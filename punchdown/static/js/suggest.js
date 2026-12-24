@@ -38,13 +38,17 @@ export function pickButton(item) {
   return button;
 }
 
-// The server's own icons (icons.py), from the one file that has them all.
+// The server's own icons (icons.py), from the one file that has them all, or
+// one a person chose, by its address, drawn as icons.py draws it.
 export function iconOf(name) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
-  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-  use.setAttribute("href", `${document.documentElement.dataset.icons}#i-${name}`);
-  svg.append(use);
+  const chosen = name.startsWith("/");
+  const drawn = document.createElementNS("http://www.w3.org/2000/svg", chosen && !name.includes("#") ? "image" : "use");
+  drawn.setAttribute("href", chosen ? name : `${document.documentElement.dataset.icons}#i-${name}`);
+  if (chosen) svg.classList.add("art", ...name.split("?").slice(1).map((tone) => `art--${tone}`));
+  if (drawn.localName === "image") ["width", "height"].forEach((side) => drawn.setAttribute(side, "24"));
+  svg.append(drawn);
   return svg;
 }
 

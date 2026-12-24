@@ -19,5 +19,8 @@ No outside contributions yet.
   [Pygments](https://pygments.org) (BSD) colors the code.
 - [WeasyPrint](https://weasyprint.org) (BSD) makes the labels' PDF and
   [Segno](https://segno.readthedocs.io) (BSD) their QR codes; [Pillow](https://python-pillow.org) (MIT-CMU)
-  scales the logo.
+  scales the logo, icons and photos.
+- Icons to choose from are searched for in [Iconify](https://iconify.design) and
+  [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons). They belong to their
+  authors, under each set's own license, and the logos to their owners.
 - [cryptography](https://cryptography.io) (Apache 2.0 or BSD) encrypts the passwords.

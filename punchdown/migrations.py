@@ -1,6 +1,10 @@
 """Schema changes for databases created by older versions."""
 
+import sqlalchemy
 from flask import Flask
+from sqlalchemy import text
+
+from .models import db
 
 
 def migrate(app: Flask) -> None:
@@ -12,7 +16,7 @@ def migrate(app: Flask) -> None:
     the database unreadable to the previous version is a MAJOR release
     (docs/RELEASING.md).
 
-    There are none yet. The first takes this shape, between the fences:
+    A step takes this shape, between the fences:
 
         inspector = sqlalchemy.inspect(db.engine)
         if "color" not in {c["name"] for c in inspector.get_columns("tags")}:
@@ -23,4 +27,11 @@ def migrate(app: Flask) -> None:
     # The steps stay byte for byte as they shipped, so the formatter is told
     # to leave them alone. New steps go at the end, before "fmt: on".
     # fmt: off
+    inspector = sqlalchemy.inspect(db.engine)
+    if "artwork_id" not in {c["name"] for c in inspector.get_columns("assets")}:
+        for column, table in (("artwork_id", "artwork"), ("photo_id", "uploads")):
+            step = f"ALTER TABLE assets ADD COLUMN {column} INTEGER REFERENCES {table} (id) ON DELETE SET NULL"
+            db.session.execute(text(step))
+        db.session.commit()
+        app.logger.info("migrated: added assets.artwork_id and assets.photo_id")
     # fmt: on

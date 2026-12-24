@@ -14,6 +14,15 @@
 /admin/users/<int:user_id>/password POST admin.reset_password
 /admin/users/<int:user_id>/toggle-admin POST admin.toggle_admin
 /admin/users/<int:user_id>/toggle-edit POST admin.toggle_edit
+/artwork/<int:artwork_id> GET artwork.show
+/artwork/<int:artwork_id>/delete POST artwork.delete
+/artwork/glyphs GET artwork.glyphs
+/artwork/logos GET artwork.logos
+/artwork/logos/<name> GET artwork.logo
+/artwork/search GET artwork.search
+/artwork/upload POST artwork.upload
+/artwork/uploads GET artwork.uploads
+/artwork/use POST artwork.use
 /assets POST assets.create
 /assets/<int:record_id> GET assets.page
 /assets/<int:record_id> POST assets.update
@@ -32,6 +41,7 @@
 /docs/preview POST documents.preview
 /files POST files.upload
 /files/<token>/<path:name> GET files.show
+/files/photo POST files.photo
 /guide GET guide.page
 /guide POST guide.add
 /hardware GET assets.hardware

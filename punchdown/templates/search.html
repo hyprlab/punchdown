@@ -7,7 +7,7 @@
 {% macro result(hit) %}
 {% set record = hit.record %}
 <article class="hit">
-  <span class="plate">{{ icon(record.spec.icon if record.type == "asset" else "document") }}</span>
+  <span class="plate">{{ icon(record.icon if record.type == "asset" else "document") }}</span>
   <div class="hit-text">
     <h2 class="hit-title"><a class="card-link" href="{{ record|url_of }}">{{ hit.title or record.title }}</a>{% if record.type == "asset" %}{{ status(record) }}{% endif %}{{ pin(record) }}</h2>
     <p class="hit-meta">
@@ -29,7 +29,7 @@
     <div>
       <h2 class="rail-title">Edited last</h2>
       {% for record in recent %}
-      <a class="rail-link" href="{{ record|url_of }}">{{ icon(record.spec.icon if record.type == "asset" else "document") }}<span>{{ record.title }}</span></a>
+      <a class="rail-link" href="{{ record|url_of }}">{{ icon(record.icon if record.type == "asset" else "document") }}<span>{{ record.title }}</span></a>
       {% endfor %}
     </div>
     {% endif %}

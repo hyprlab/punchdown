@@ -12,6 +12,8 @@ All notable changes to Punchdown are documented here. The format follows
 - Storage as a row for each sort of drive
 - Lists to pick from in nearly every field of the forms: popular choices, what is already in the library, every tag and record, and addresses made from the name and IP, each with room for your own
 - A tag for its kind on everything new, such as `server`, to keep or take off
+- An icon of your own on hardware and software, from the logos of thousands of apps, Material, Font Awesome, all of Iconify or an upload, with the logos that match a name offered in the form
+- A photo of each piece of hardware or software
 - Port maps, outlet maps and reserved addresses as numbered rows
 - Documents in Markdown with a live preview, starters, checklists, pasted images and drafts, each attached to any number of pieces of hardware and software
 - `[[Links]]` and nested `#tags` in any text, with suggestions while typing, and on every page a list of what links to it

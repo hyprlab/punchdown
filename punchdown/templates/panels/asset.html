@@ -1,6 +1,6 @@
 {# The form of a piece of hardware or software, built from its kind's fields. #}
 {% from "panels/frame.html" import head, foot, chips, popover %}
-{% from "panels/fields.html" import field, rows_of, interface_row, login_row, extra_row %}
+{% from "panels/fields.html" import field, rows_of, interface_row, login_row, extra_row, pictures %}
 {% set new = not record.id %}
 <form class="panel-form" data-form="asset" data-key="{{ 'asset:' ~ (record.id or 'new') }}" data-version="{{ record.version }}"
       action="{{ url_for('assets.update', record_id=record.id) if record.id else url_for('assets.create') }}" novalidate>
@@ -21,8 +21,9 @@
       </select>
     </label>
     {% endif %}
+    {{ pictures(record, kind) }}
     {% if kind.hosted %}
-    {{ chips("host_id", "Runs on", [(host.id, host.name, host.spec.icon)] if host else [], "asset", "Find hardware or software") }}
+    {{ chips("host_id", "Runs on", [(host.id, host.name, host.icon)] if host else [], "asset", "Find hardware or software") }}
     {% endif %}
     {% if kind.network %}
     {% call rows_of("interfaces", "IP and MAC addresses", "Add an address") %}

@@ -1,0 +1,28 @@
+{# Choosing an icon from the libraries, or uploading one (icon-chooser.js). #}
+<dialog class="modal iconchooser" id="icon-chooser" data-restore="off" aria-labelledby="icon-chooser-title">
+  <h2 class="visually-hidden" id="icon-chooser-title">Choose an icon</h2>
+  <div class="iconchooser-side">
+    <input class="input" id="icon-search" type="text" role="searchbox" aria-label="Search icons" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <div class="iconchooser-rail" id="icon-rail" role="tablist" aria-orientation="vertical" aria-label="Where to look">
+      {% for place, label in (("all", "Everywhere"), ("logos", "App logos"), ("mdi", "Material"), ("fa", "Font Awesome"), ("iconify", "Iconify"), ("uploads", "Your uploads")) %}
+      <button type="button" class="navitem" role="tab" data-place="{{ place }}">{{ label }}{% if place == "uploads" %}<span class="count" id="icon-uploads"></span>{% endif %}</button>
+      {% endfor %}
+    </div>
+    <div class="iconchooser-tint">
+      <label class="switch"><span>Color</span><input type="checkbox" role="switch" id="icon-tint"></label>
+      <input type="color" id="icon-color" value="#2263eb" aria-label="The icon's color" disabled>
+      <p class="hint" id="icon-tint-note"></p>
+    </div>
+  </div>
+  <div class="iconchooser-main">
+    <div class="iconchooser-head">
+      <span id="icon-status" role="status"></span>
+      <input type="file" id="icon-file" accept=".svg,.png,.jpg,.jpeg,.webp" multiple hidden>
+      <button type="button" class="btn btn--xs" id="icon-upload">{{ icon("upload") }}Upload</button>
+      <button type="button" class="iconbtn" data-close aria-label="Close" title="Close (Esc)">{{ icon("close") }}</button>
+    </div>
+    <div class="iconchooser-results" id="icon-results"></div>
+    <div class="iconchooser-blank" id="icon-blank" hidden></div>
+    <div class="iconchooser-drop" id="icon-drop" hidden>Drop icons to upload them</div>
+  </div>
+</dialog>

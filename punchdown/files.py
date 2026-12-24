@@ -8,7 +8,9 @@ from pathlib import Path
 
 from flask import Blueprint, abort, current_app, jsonify, request, send_file, url_for
 from flask_login import login_required
+from sqlalchemy import or_
 
+from . import pictures
 from .library import Asset, Document, Upload
 from .models import db, utcnow
 from .security import editor_required
@@ -58,6 +60,32 @@ def upload():
     return jsonify(ok=True, url=url_of(row), markdown=markdown_for(row))
 
 
+PHOTO_FIT = (2000, 2000)
+
+
+@bp.post("/photo")
+@editor_required
+def photo():
+    """A photo of a piece of hardware or software, made small enough to load
+    quickly and large enough to read a label in."""
+    sent = request.files.get("file")
+    data = pictures.read(sent, current_app.config["MAX_UPLOAD_MB"], "a photo")
+    refusal = "A photo must be a JPEG, PNG or WebP image."
+    data = pictures.raster(data, PHOTO_FIT, "WEBP", refusal)
+    row = describe(f"{Path(sent.filename or 'photo').stem}.webp", data)
+    store(row.token, data)
+    db.session.add(row)
+    db.session.commit()
+    return jsonify(ok=True, url=url_of(row))
+
+
+def photo_id(raw) -> int | None:
+    """The photo a form names by its address."""
+    token = str(raw or "").removeprefix("/files/").partition("/")[0]
+    row = Upload.query.filter_by(token=token).first() if token else None
+    return row.id if row and row.mime.startswith("image/") else None
+
+
 def describe(filename: str, data: bytes) -> Upload:
     """The row for a file: a name of its own to be stored under, and its type
     by what it holds."""
@@ -103,7 +131,8 @@ def sweep() -> int:
     count = 0
     for row in Upload.query.filter(Upload.created_at < utcnow() - timedelta(days=7)):
         used = Document.query.filter(Document.body.contains(row.token)).first()
-        used = used or Asset.query.filter(Asset.notes.contains(row.token)).first()
+        mentions = or_(Asset.notes.contains(row.token), Asset.photo_id == row.id)
+        used = used or Asset.query.filter(mentions).first()
         if used is None:
             (folder() / row.token).unlink(missing_ok=True)
             db.session.delete(row)

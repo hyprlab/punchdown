@@ -11,7 +11,7 @@ from pathlib import Path
 
 from flask import Flask, current_app, request, url_for
 
-from . import auth, drives, find, icons, links, maps, markdown, turnstile, updates
+from . import auth, drives, files, find, icons, links, maps, markdown, turnstile, updates
 from .models import utcnow
 from .security import csrf_token
 
@@ -122,7 +122,7 @@ def here(**changes) -> str:
 
 def as_chip(item) -> tuple:
     """(value, words, icon) for a chips field: of an asset, or a tag's name."""
-    return (item, item, "") if isinstance(item, str) else (item.id, item.name, item.spec.icon)
+    return (item, item, "") if isinstance(item, str) else (item.id, item.name, item.icon)
 
 
 def init_app(app: Flask, version: str) -> None:
@@ -155,6 +155,7 @@ def init_app(app: Flask, version: str) -> None:
     app.add_template_filter(day)
     app.add_template_filter(drives.parse, "drives")
     app.add_template_filter(maps.parse, "map_rows")
+    app.add_template_filter(files.url_of, "file_url")
     app.add_template_filter(markdown.summary, "summary")
     app.add_template_filter(links.url_of, "url_of")
     app.add_template_global(find.operators, "search_operators")

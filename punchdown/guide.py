@@ -54,6 +54,6 @@ def add():
         id=asset.id,
         name=asset.name,
         kind=asset.spec.label,
-        icon=asset.spec.icon,
+        icon=asset.icon,
         url=url_for("assets.page", record_id=asset.id),
     )

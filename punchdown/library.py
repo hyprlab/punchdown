@@ -84,6 +84,8 @@ class Asset(Record, db.Model):
     interfaces = db.Column(db.JSON, default=list, nullable=False)  # [{name, ip, mac}]
     extras = db.Column(db.JSON, default=list, nullable=False)  # [{label, value}], the person's own fields
     host_id = db.Column(db.ForeignKey("assets.id", ondelete="SET NULL"), index=True)
+    artwork_id = db.Column(db.ForeignKey("artwork.id", ondelete="SET NULL"))
+    photo_id = db.Column(db.ForeignKey("uploads.id", ondelete="SET NULL"))
     updated_by_id = db.Column(db.ForeignKey("users.id", ondelete="SET NULL"))
 
     tags = db.relationship(Tag, secondary=asset_tags, order_by=Tag.name, backref="assets")
@@ -91,6 +93,8 @@ class Asset(Record, db.Model):
         "Credential", order_by="Credential.id", cascade="all, delete-orphan", backref="asset"
     )
     host = db.relationship("Asset", remote_side="Asset.id", backref="guests")
+    artwork = db.relationship("Artwork")
+    photo = db.relationship("Upload")
 
     @property
     def title(self) -> str:
@@ -103,6 +107,11 @@ class Asset(Record, db.Model):
     @property
     def spec(self) -> Kind:
         return KINDS[self.kind]
+
+    @property
+    def icon(self) -> str:
+        """What icon() draws for it: the one chosen, or that of its kind."""
+        return self.artwork.icon if self.artwork else self.spec.icon
 
     @property
     def address(self) -> str:
@@ -190,6 +199,29 @@ class Upload(db.Model):
     mime = db.Column(db.String(80), nullable=False)
     size = db.Column(db.Integer, nullable=False)
     created_at = db.Column(db.DateTime, default=utcnow, nullable=False)
+
+
+class Artwork(db.Model):
+    """An icon chosen for something: one of a library's, copied, or an upload
+    (artwork.py)."""
+
+    __tablename__ = "artwork"
+
+    id = db.Column(db.Integer, primary_key=True)
+    # "mdi:server#4488cc", "plex.svg", or "upload:" and something random.
+    source = db.Column(db.String(300), unique=True, nullable=False)
+    name = db.Column(db.String(120), nullable=False)
+    mime = db.Column(db.String(40), nullable=False)
+    data = db.Column(db.LargeBinary, nullable=False)
+    uploaded = db.Column(db.Boolean, default=False, nullable=False)
+    themed = db.Column(db.Boolean, default=False, nullable=False)  # drawn in the text's color
+    tone = db.Column(db.String(8), default="", nullable=False)  # nearly all "pale" or "dark"
+    created_at = db.Column(db.DateTime, default=utcnow, nullable=False)
+
+    @property
+    def icon(self) -> str:
+        """Its address, which says how it is drawn (icons.py, suggest.js)."""
+        return f"/artwork/{self.id}{'#i' if self.themed else ''}{f'?{self.tone}' if self.tone else ''}"
 
 
 MODELS = {"document": Document, "asset": Asset}

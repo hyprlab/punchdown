@@ -46,6 +46,21 @@ CREATE INDEX ix_links_target ON links (target);
 -- index ix_users_username
 CREATE UNIQUE INDEX ix_users_username ON users (username);
 
+-- table artwork
+CREATE TABLE artwork (
+	id INTEGER NOT NULL,
+	source VARCHAR(300) NOT NULL,
+	name VARCHAR(120) NOT NULL,
+	mime VARCHAR(40) NOT NULL,
+	data BLOB NOT NULL,
+	uploaded BOOLEAN NOT NULL,
+	themed BOOLEAN NOT NULL,
+	tone VARCHAR(8) NOT NULL,
+	created_at DATETIME NOT NULL,
+	PRIMARY KEY (id),
+	UNIQUE (source)
+);
+
 -- table asset_tags
 CREATE TABLE asset_tags (
 	asset_id INTEGER NOT NULL,
@@ -64,6 +79,8 @@ CREATE TABLE assets (
 	interfaces JSON NOT NULL,
 	extras JSON NOT NULL,
 	host_id INTEGER,
+	artwork_id INTEGER,
+	photo_id INTEGER,
 	updated_by_id INTEGER,
 	id INTEGER NOT NULL,
 	pinned BOOLEAN NOT NULL,
@@ -74,6 +91,8 @@ CREATE TABLE assets (
 	origin VARCHAR(80),
 	PRIMARY KEY (id),
 	FOREIGN KEY(host_id) REFERENCES assets (id) ON DELETE SET NULL,
+	FOREIGN KEY(artwork_id) REFERENCES artwork (id) ON DELETE SET NULL,
+	FOREIGN KEY(photo_id) REFERENCES uploads (id) ON DELETE SET NULL,
 	FOREIGN KEY(updated_by_id) REFERENCES users (id) ON DELETE SET NULL
 );
 

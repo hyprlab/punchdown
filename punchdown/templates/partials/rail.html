@@ -5,7 +5,7 @@
 <section class="rail-block">
   <h2 class="rail-title">{{ heading }}</h2>
   {% for record in records %}
-  <a class="rail-link" href="{{ record|url_of }}">{{ icon(record.spec.icon if record.type == "asset" else "document") }}<span>{{ record.title }}</span></a>
+  <a class="rail-link" href="{{ record|url_of }}">{{ icon(record.icon if record.type == "asset" else "document") }}<span>{{ record.title }}</span></a>
   {% endfor %}
 </section>
 {% endif %}

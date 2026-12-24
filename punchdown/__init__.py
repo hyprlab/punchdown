@@ -14,6 +14,7 @@ from flask import Flask
 from . import (
     account,
     admin,
+    artwork,
     assets,
     auth,
     cli,
@@ -57,6 +58,7 @@ BLUEPRINTS = (
     find.bp,
     records.bp,
     files.bp,
+    artwork.bp,
     labels.bp,
     guide.bp,
     imports.bp,

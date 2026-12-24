@@ -123,7 +123,7 @@ def test_a_picture_becomes_a_png_that_prints_sharp(app, client, logo, kind):
     [
         (None, "Choose a logo."),
         (b"", "Choose a logo."),
-        (b"x" * (2 * 1024 * 1024 + 1), "The logo can be at most 2 MB."),
+        (b"x" * (2 * 1024 * 1024 + 1), "A logo can be at most 2 MB."),
         (b"GIF89a", "The logo must be a PNG, JPEG, WebP or SVG image."),
         (b"<svg <", "That SVG can't be read."),
         (b"<?xml version='1.0'?><html/>", "That file is not an SVG image."),

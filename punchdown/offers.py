@@ -63,7 +63,7 @@ class Library:
 
     def named(self, kinds: tuple[str, ...]) -> list[Option]:
         return [
-            Option(asset.name, asset.name, icon=asset.spec.icon)
+            Option(asset.name, asset.name, icon=asset.icon)
             for asset in self.assets
             if (asset.kind in kinds if kinds else asset.spec.family == "hardware")
         ]
@@ -182,7 +182,7 @@ def records(name: str, label: str, library: Library, single: bool = False) -> Of
     """Every piece of hardware and software, to choose from by its id."""
     found: dict[str, list[Option]] = {family: [] for family in FAMILIES}
     for asset in library.assets:
-        found[KINDS[asset.kind].family].append(Option(asset.id, asset.name, icon=asset.spec.icon))
+        found[KINDS[asset.kind].family].append(Option(asset.id, asset.name, icon=asset.icon))
     groups = [Group(FAMILIES[family], options) for family, options in found.items() if options]
     return Offer(name, label, groups, single, adds=False)
 

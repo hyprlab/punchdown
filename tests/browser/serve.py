@@ -1,6 +1,6 @@
 """Serve the app for the browser tests: gunicorn with the production
-arguments, and Cloudflare's siteverify answered here instead of over the
-network.
+arguments, and Cloudflare's siteverify and the icon libraries (libraries.py)
+answered here instead of over the network.
 
     python tests/browser/serve.py PORT
 
@@ -14,6 +14,11 @@ from urllib.parse import parse_qsl
 
 from requests.adapters import HTTPAdapter
 from requests.models import Response
+
+try:
+    from .libraries import respond
+except ImportError:  # run as a script
+    from libraries import respond
 
 SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 GOOD_TOKEN = "browser-test-token"
@@ -32,7 +37,8 @@ _send = HTTPAdapter.send
 
 def send(self, request, **kwargs):
     if not request.url.startswith(SITEVERIFY):
-        return _send(self, request, **kwargs)
+        answered = respond(request)  # a 404 of theirs is false, and an answer
+        return _send(self, request, **kwargs) if answered is None else answered
     body = request.body.decode() if isinstance(request.body, bytes) else request.body or ""
     resp = Response()
     resp.status_code, resp.url, resp.request = 200, request.url, request

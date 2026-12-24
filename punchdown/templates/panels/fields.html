@@ -29,6 +29,32 @@
 {% endif %}
 {% endmacro %}
 
+{# The icon and the photo (picture-fields.js), and the logos that go by the name. #}
+{% macro pictures(record, kind) %}
+<div class="pictures">
+  <div class="picture" data-icon-field="{{ kind.icon }}">
+    <span class="field-label">Icon</span>
+    <input type="hidden" name="icon" value="{{ record.artwork.icon if record.artwork }}">
+    <button type="button" class="plate plate--lg" data-choose aria-label="Choose an icon">{{ icon(record.artwork.icon if record.artwork else kind.icon) }}</button>
+    <span class="picture-buttons">
+      <button type="button" class="btn btn--xs" data-choose>Choose</button>
+      <button type="button" class="btn btn--quiet btn--xs" data-clear aria-label="Remove the icon" {{ "hidden" if not record.artwork }}>Remove</button>
+    </span>
+  </div>
+  <div class="picture" data-photo-field>
+    <span class="field-label">Photo</span>
+    <input type="hidden" name="photo" value="{{ record.photo|file_url if record.photo }}">
+    <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Photo file" hidden>
+    <button type="button" class="photo-spot" data-choose aria-label="Choose a photo">{% if record.photo %}<img src="{{ record.photo|file_url }}" alt="The photo">{% else %}{{ icon("image") }}{% endif %}</button>
+    <span class="picture-buttons">
+      <button type="button" class="btn btn--xs" data-choose><span class="btn-label">Upload</span><span class="btn-busy" hidden>Sending…</span></button>
+      <button type="button" class="btn btn--quiet btn--xs" data-clear aria-label="Remove the photo" {{ "hidden" if not record.photo }}>Remove</button>
+    </span>
+  </div>
+  <div class="logos" data-logos hidden><span>Matching logos</span><div></div></div>
+</div>
+{% endmacro %}
+
 {# Rows a person adds to: the first of the caller's templates is the empty one. #}
 {% macro rows_of(name, label, add, hint="") %}
 <fieldset class="group rows" data-rows="{{ name }}">

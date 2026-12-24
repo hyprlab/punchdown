@@ -37,6 +37,7 @@ them out of the image.
 - **There is no dashboard.** The first screen is the documents.
 - **Undo, not "Are you sure?"** A question is asked only before what can't be undone.
 - **An icon says what kind of thing it is.** Each kind has its own, on a grey plate where it leads.
+  One a person chose takes its place everywhere, in the text's color unless it has its own.
 
 ## What the app adds
 
@@ -53,6 +54,9 @@ them out of the image.
 | `.chips`, `.chipin`, `.suggest` | A field that holds chosen things, and suggestions as one types |
 | `.rowset` | A row of small fields a person adds to: addresses, sign-ins |
 | `.choice`, `.choices` | A field that is a dropdown, and the popover of things to tick or type in it (`choices.js`, `offers.py`). A field is one of these unless nothing can be offered for it |
+| `.picture`, `.logos` | The icon and the photo in a form, and the logos offered for a name |
+| `.iconchooser`, `.iconpick` | The window where an icon is chosen, one of the few that float, and an icon in it |
+| `.art`, `.photo` | A chosen icon wherever one is drawn, and the photo on a page |
 | `.editor` | The Markdown editor |
 | `.label` | A 4 × 1 inch label, in real units |
 

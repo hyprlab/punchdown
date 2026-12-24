@@ -20,7 +20,7 @@
 <div class="page">
   <article class="page-main" data-record="{{ record.ref }}">
     <header class="page-head page-head--asset">
-      <span class="plate plate--lg">{{ icon(record.spec.icon) }}</span>
+      <span class="plate plate--lg">{{ icon(record.icon) }}</span>
       <div>
         <h1 class="page-title">{{ record.name }}</h1>
         <p class="page-meta">
@@ -87,6 +87,7 @@
   </article>
 
   <aside class="rail" aria-label="Details">
+    {% if record.photo %}<a class="photo" href="{{ record.photo|file_url }}" target="_blank" title="Open the photo"><img src="{{ record.photo|file_url }}" alt="Photo of {{ record.name }}"></a>{% endif %}
     {% if record.interfaces %}
     <section class="rail-block">
       <h2 class="rail-title">Addresses</h2>

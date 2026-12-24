@@ -40,7 +40,7 @@ Everything is optional. Put values in a `.env` file next to
 | `SESSION_COOKIE_SECURE` | `0` | Set to `1` when the app is served over HTTPS |
 | `TRUST_PROXY` | `0` | How many reverse proxies are in front; see below |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | empty | Cloudflare Turnstile keys; see [Turnstile](#turnstile). Usually set in the app instead |
-| `MAX_UPLOAD_MB` | `25` | The largest file a document takes, in megabytes |
+| `MAX_UPLOAD_MB` | `25` | The largest file or photo that can be uploaded, in megabytes |
 | `ALLOW_REGISTRATION` | `0` | Whether anyone can create an account |
 | `WORKER_MINUTES` | `15` | How often background work runs; `0` turns it off |
 | `ITEMS_PER_PAGE` | `40` | Records per page |
@@ -130,7 +130,7 @@ Everything is in the volume, and a complete backup has three parts:
 | --- | --- |
 | The library | `punchdown.db` |
 | The key to the saved passwords | `secrets.key`, unless `SECRETS_KEY` is set |
-| Files put in documents | `uploads/` |
+| Files put in documents, and photos | `uploads/` |
 
 ```sh
 docker exec punchdown flask backup /data/backup-$(date +%F).db
@@ -218,6 +218,26 @@ to use that instead. In Settings > Asset tags an admin sets the prefix, the next
 digits it has at least. A number already in use is skipped, one is never given twice, and tags
 already given stay as they are when the numbering changes. Hardware brought over from Hyprvolt keeps
 its tag, and what has none gets one.
+
+## Icons and photos
+
+Everything has the icon of its kind until you choose another: Edit, then Choose under Icon.
+"Everywhere" searches all of these at once, and each has a place of its own:
+
+- App logos, some thousands of apps and brands, from Dashboard Icons
+- Material, Font Awesome, and everything else on Iconify, in the text's color or one you pick
+- Your uploads: SVG, PNG, JPEG or WebP, up to 2 MB each
+
+The form also offers logos that match the name, the system or the maker. The icon you choose is
+copied into the database, so it is there without the internet and in every backup.
+
+To find icons, the server asks `api.iconify.design` and `cdn.jsdelivr.net`, and keeps the answers
+in `icon-cache/` in the volume. Your browser never contacts them. They see your server's address
+and which icons are looked for: the words you search for, and the logos that match a form's name.
+Without a way out, uploads and the icons already chosen still work.
+
+A photo is a JPEG, PNG or WebP up to `MAX_UPLOAD_MB`. It is turned upright, made to fit 2000 pixels,
+and kept without what the camera wrote in it, such as the place.
 
 ## Labels
 

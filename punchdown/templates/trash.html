@@ -13,7 +13,7 @@
   {% for record in records %}
   {% set path = "/records/" ~ record.type ~ "/" ~ record.id %}
   <article class="row row--trash">
-    <span class="row-icon">{{ icon(record.spec.icon if record.type == "asset" else "document") }}</span>
+    <span class="row-icon">{{ icon(record.icon if record.type == "asset" else "document") }}</span>
     <h2 class="row-title">{{ record.title }}</h2>
     <span class="row-about">Deleted {{ record.deleted_at|ago }}</span>
     {% if current_user.may_edit %}

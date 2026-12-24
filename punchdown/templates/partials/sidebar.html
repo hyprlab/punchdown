@@ -33,7 +33,7 @@
       <ul class="sidelist" id="sidebar-section-pinned">
         {% for pin in side_pins %}
         <li><a class="sideitem {{ 'is-active' if pin|url_of == here }}" href="{{ pin|url_of }}">
-          {{ icon(pin.spec.icon if pin.type == "asset" else "document") }}<span class="sideitem-title">{{ pin.title }}</span>
+          {{ icon(pin.icon if pin.type == "asset" else "document") }}<span class="sideitem-title">{{ pin.title }}</span>
         </a></li>
         {% endfor %}
       </ul>

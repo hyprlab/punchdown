@@ -10,7 +10,7 @@ punchdown/
   __init__.py      __version__ and create_app(), which wires the modules below
   config.py        every environment variable, each with a working default
   models.py        accounts and settings, and the runtime settings helpers
-  library.py       the library's models: Asset, Document, Tag, Link, Credential, Upload
+  library.py       the library's models: Asset, Document, Tag, Link, Credential, Upload, Artwork
   catalog/         every kind of hardware and software, and its fields
   database.py      how every SQLite connection is set up
   migrations.py    migrate(): the guarded schema steps
@@ -33,7 +33,10 @@ punchdown/
   index.py         the full-text index
   search.py        running a query; find.py has its page and the suggestions
   vault.py         the passwords' key and encryption
-  files.py         files put in documents
+  files.py         files put in documents, and photos
+  artwork.py       icons people choose: searching for one, keeping it, uploads
+  icon_library.py  asking Iconify and Dashboard Icons, and what is kept of their answers
+  svg.py           a library's drawing made safe; pictures.py reads what people upload
   labels.py        4 x 1 inch labels; brand.py has the owner and logo, pdf.py the PDF
   hyprvolt/        reading a Hyprvolt library and making records of it
   imports.py       the import page
@@ -100,9 +103,10 @@ question.
 | A settings section | A row in `settings_sections` in `partials/settings.html`, and `partials/settings/<id>.html` |
 | Something to show | A screen: a template that extends `shell`, rendered with `shell.page()`, its controls in the topbar. Never a floating dialog; only Settings floats |
 | A form | The panel on the right: a template in `templates/panels/`, opened by anything with `data-panel="<url>"`; its behavior registered with `onForm()` from `panel.js` |
-| An icon | `icons.py`, drawn with `{{ icon("name") }}` |
+| An icon of the app's own | `icons.py`, drawn with `{{ icon("name") }}`. A record's is `{{ icon(record.icon) }}`: its kind's, or the address of the one chosen |
+| A place to search for icons | `SOURCES` in `icon-sources.js`, its tab in `partials/chooser.html`, and `icon_library.py` if it is somewhere new |
 | A JavaScript feature | One module in `static/js/` that guards on its own elements, imported by `app.js` |
-| A style | The app's own stylesheet for its part in `static/css/`: `shell`, `lists`, `page`, `prose`, `panel`, `labels`, `settings` (linked after the kit's) |
+| A style | The app's own stylesheet for its part in `static/css/`: `shell`, `lists`, `page`, `pictures`, `prose`, `panel`, `labels`, `settings` (linked after the kit's) |
 | A change to the shared look | Hyprapp, never here ([DESIGN.md](DESIGN.md#the-ui-kit)) |
 | A template global or filter | `templating.py` |
 | A request guard or header | `security.py`; error pages in `errors.py` |
@@ -211,8 +215,9 @@ presses Check for updates.
 
 | | |
 | --- | --- |
-| `DATA_DIR` (`/data` in Docker, `./var` locally) | The SQLite database, the generated `.secret_key` and `secrets.key`, and `uploads/` |
+| `DATA_DIR` (`/data` in Docker, `./var` locally) | The SQLite database, the generated `.secret_key` and `secrets.key`, `uploads/`, and `icon-cache/`, which can be deleted at any time |
 | `users` | Accounts and per-user preferences |
+| `artwork` | A copy of every icon someone chose, and uploaded icons |
 | `settings` | Instance settings an admin changes at runtime |
 | The session cookie | The signed-in user and the CSRF token |
 | The browser's storage | Drafts of what isn't saved (never a password), the panel's width, folded sidebar sections |

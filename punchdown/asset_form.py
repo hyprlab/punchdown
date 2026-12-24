@@ -4,7 +4,7 @@ this follow the one description."""
 
 import re
 
-from . import drives, maps, vault
+from . import artwork, drives, files, maps, vault
 from .catalog import KINDS, Field, Kind
 from .library import Asset, Credential
 from .validation import clean_text, refuse
@@ -39,6 +39,10 @@ def apply(asset: Asset, data: dict) -> None:
     # kind left there stays.
     if "interfaces" in data:
         asset.interfaces = interfaces(data["interfaces"])
+    if "icon" in data:
+        asset.artwork_id = artwork.chosen(data["icon"])
+    if "photo" in data:
+        asset.photo_id = files.photo_id(data["photo"])
     if "host_id" in data:
         asset.host_id = host_id(asset, data["host_id"])
     if "credentials" in data:

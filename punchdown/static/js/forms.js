@@ -2,6 +2,7 @@
  * ("details.serial" nests), its rows ([data-rows], which nest too) and its chips fields. */
 import { chipValues, setChips } from "./chips.js";
 import { showChoice } from "./choices.js";
+import { showPictures } from "./picture-fields.js";
 
 export const rowsIn = (list) => [...list.querySelectorAll(":scope > [data-row]")];
 
@@ -58,5 +59,6 @@ export function fill(form, data) {
     fillRows(list, Array.isArray(rows) ? rows : []);
   }
   form.querySelectorAll(".choice").forEach(showChoice);
+  showPictures(form);
   for (const field of form.querySelectorAll("[data-chips]")) setChips(field, [data[field.dataset.chips]].flat().filter((v) => v != null));
 }

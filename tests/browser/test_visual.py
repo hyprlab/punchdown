@@ -15,7 +15,7 @@ from contextlib import closing
 import pytest
 from playwright.sync_api import expect
 
-from .conftest import DESKTOP, PHONE, Api, Server, open_panel, open_settings
+from .conftest import DESKTOP, HERE, PHONE, Api, Server, open_panel, open_settings
 from .visual import compare, needs_ci_fonts
 
 # Between the breakpoints: 820px is past 1060 and 900, 640px past 700 too
@@ -47,6 +47,13 @@ Pull the old one, wait ten seconds, and put the new one in.
 """
 
 
+def photo(admin: Api) -> str:
+    """The address of a photo that was sent, as a form's field holds it."""
+    sent = {"file": (HERE / "rack.png").read_bytes()}
+    headers = {"X-CSRF": admin.token}
+    return admin.http.post(admin.base + "/files/photo", files=sent, headers=headers).json()["url"]
+
+
 def fill(admin: Api) -> dict[str, int]:
     """A small library: what each page of the app looks like in use."""
     pve = admin.asset(
@@ -64,7 +71,8 @@ def fill(admin: Api) -> dict[str, int]:
     )
     admin.asset("core-sw", "switch", interfaces=[{"ip": "10.0.20.2"}], details={"maker": "Cisco"})
     vm = admin.asset("docker-01", "vm", host_id=pve, interfaces=[{"ip": "10.0.20.31"}])
-    admin.asset("Jellyfin", "service", host_id=vm, tags=["media"])
+    logo = admin.post("/artwork/use", {"source": "jellyfin.svg"})["icon"]
+    admin.asset("Jellyfin", "service", host_id=vm, tags=["media"], icon=logo, photo=photo(admin))
     doc = admin.doc("Replace a disk", GUIDE, assets=[pve], tags=["runbook"])
     admin.doc("Backup schedule", "Nightly at two, kept for thirty days.", tags=["backup"])
     admin.doc("Trunks between the switches", "What each port carries.", tags=["network/vlan"])
@@ -152,6 +160,15 @@ def add_server(page):
     expect(page.locator('#panel [data-form="asset"]')).to_be_visible()
 
 
+def choose_icon(page):
+    form = open_panel(page, "e", "asset")
+    expect(form.locator("[data-logos] img")).to_have_count(1)
+    form.locator("[data-icon-field] .btn").first.click()
+    page.locator("#icon-search").fill("server")
+    expect(page.locator("#icon-status")).to_have_text("6 icons")
+    expect(page.locator("#icon-results .glyph")).to_have_count(5)
+
+
 def write(page):
     open_panel(page, "e", "document")
     expect(page.locator(".prose .callout").last).to_be_attached()
@@ -166,6 +183,8 @@ SCREENS = {
     "document": ("/docs/1", None),
     "document-form": ("/docs/1", write),
     "asset": ("/assets/1", None),
+    "asset-pictures": ("/assets/4", None),
+    "icons": ("/assets/2", choose_icon),
     "kinds": ("/hardware", lambda page: open_panel(page, "a", "kinds")),
     "asset-form": ("/hardware", add_server),
     "search": ("/search?q=disk", None),
@@ -178,7 +197,7 @@ SCREENS = {
     "import": ("/import", None),
 }
 # On every size, and only on the desktop.
-EVERYWHERE = ["documents", "document", "document-form", "asset", "asset-form", "search", "labels"]
+EVERYWHERE = ["documents", "document", "document-form", "asset", "asset-form", "icons", "search", "labels"]
 
 
 def scene_of(address, act):

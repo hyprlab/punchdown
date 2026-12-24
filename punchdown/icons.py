@@ -46,5 +46,20 @@ PATHS |= APP_PATHS | KIND_PATHS
 
 
 def icon(name: str, cls: str = "") -> Markup:
+    if name.startswith("/"):
+        return _artwork(name, cls)
     attr = f' class="{escape(cls)}"' if cls else ""
     return Markup(f'<svg{attr} viewBox="0 0 24 24">{PATHS[name]}</svg>')
+
+
+def _artwork(address: str, cls: str) -> Markup:
+    """An icon a person chose (artwork.py). One with "#i" is drawn in the
+    text's color, as the app's own are; any other is a picture. suggest.js
+    draws them the same way."""
+    tone = address.partition("?")[2]
+    classes = " ".join(filter(None, ("art", tone and f"art--{tone}", cls)))
+    drawn = "use" if "#" in address else "image"
+    size = "" if drawn == "use" else ' width="24" height="24"'
+    return Markup('<svg class="{}" viewBox="0 0 24 24"><{} href="{}"{}/></svg>').format(
+        classes, Markup(drawn), address, Markup(size)
+    )

@@ -50,6 +50,7 @@ def test_the_setup_wizard(new_page, server):
     step.get_by_role("link", name="Add hardware and software").click()
     expect(page).to_have_url(server.url + "/guide")
     expect(page.locator("#user-name")).to_have_text("Ada")
+    page.wait_for_load_state()  # its scripts have run
     page.get_by_role("button", name="Settings").click()
     page.locator('.settings-navitem[data-section="admin"]').click()
     expect(page.locator("#reg-open")).not_to_be_checked()

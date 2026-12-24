@@ -78,7 +78,7 @@ def _tags(text: str) -> list[dict]:
 
 def _assets(text: str) -> list[dict]:
     return [
-        {"value": a.id, "label": a.name, "hint": a.spec.label, "icon": a.spec.icon}
+        {"value": a.id, "label": a.name, "hint": a.spec.label, "icon": a.icon}
         for a in _named(Asset, Asset.name, text)
     ]
 
@@ -99,7 +99,7 @@ def _links(text: str) -> list[dict]:
             "value": links.insertion(record),
             "label": record.title,
             "hint": "Document" if record.type == "document" else record.spec.label,
-            "icon": "document" if record.type == "document" else record.spec.icon,
+            "icon": "document" if record.type == "document" else record.icon,
         }
         for record in _ranked(records, text)[:SUGGESTIONS]
     ]

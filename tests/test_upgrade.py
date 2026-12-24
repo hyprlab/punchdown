@@ -7,6 +7,7 @@ tests/snapshots/schema.sql is the schema a fresh install gets; a change to it
 is a change to every install's database.
 """
 
+import re
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -57,3 +58,18 @@ def test_a_fresh_install_gets_the_recorded_schema(tmp_path, app):
     fresh.mkdir()
     boot(fresh)
     assert schema(fresh / "punchdown.db") == SCHEMA.read_text()
+
+
+def test_assets_from_before_icons_and_photos_get_the_columns(tmp_path, app):
+    old = tmp_path / "old"
+    old.mkdir()
+    table = re.search(r"CREATE TABLE assets \(.*?\n\);", SCHEMA.read_text(), re.S)[0]
+    before = "\n".join(line for line in table.splitlines() if not re.search("artwork_id|photo_id", line))
+    with closing(sqlite3.connect(old / "punchdown.db")) as conn:
+        conn.execute(before)
+    boot(old)
+    boot(old)
+    columns = {row[1] for row in rows(old / "punchdown.db", "PRAGMA table_info(assets)")}
+    assert {"artwork_id", "photo_id"} <= columns
+    references = {row[2:4] for row in rows(old / "punchdown.db", "PRAGMA foreign_key_list(assets)")}
+    assert {("artwork", "artwork_id"), ("uploads", "photo_id")} <= references

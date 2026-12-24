@@ -17,7 +17,7 @@
       {% if record.live_assets %}
       <p class="page-about">
         {% for asset in record.live_assets %}
-        <a class="asset-chip" href="{{ asset|url_of }}">{{ icon(asset.spec.icon) }}{{ asset.name }}</a>
+        <a class="asset-chip" href="{{ asset|url_of }}">{{ icon(asset.icon) }}{{ asset.name }}</a>
         {% endfor %}
       </p>
       {% endif %}

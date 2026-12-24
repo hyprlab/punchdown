@@ -4,9 +4,10 @@ import io
 from datetime import timedelta
 
 import pytest
+from PIL import Image
 
 from punchdown import files
-from punchdown.library import Upload
+from punchdown.library import Asset, Upload
 from punchdown.models import db, utcnow
 
 from .conftest import add, write
@@ -86,3 +87,46 @@ def test_the_worker_removes_what_nothing_mentions(app, post, upload):
         assert {row.name for row in Upload.query} == {"0.png", "1.png", "3.png"}
         assert len(list(files.folder().iterdir())) == 3
     assert unused and fresh
+
+
+@pytest.fixture()
+def photo(client, csrf, admin):
+    def send(data, name="IMG 1.jpg"):
+        return client.post("/files/photo", data={"file": (io.BytesIO(data), name)}, headers={"X-CSRF": csrf})
+
+    return send
+
+
+def phone_photo() -> bytes:
+    """One taken sideways, that says where."""
+    exif = Image.Exif()
+    exif[0x0112] = 6  # turn it a quarter to see it upright
+    exif[0x010F] = "Phone in the basement"
+    out = io.BytesIO()
+    Image.new("RGB", (3000, 1500), "green").save(out, "JPEG", exif=exif)
+    return out.getvalue()
+
+
+def test_a_photo_is_turned_upright_and_says_nothing_more(app, client, post, photo):
+    url = photo(phone_photo()).get_json()["url"]
+    kept = client.get(url)
+    assert kept.mimetype == "image/webp" and b"basement" not in kept.data
+    with Image.open(io.BytesIO(kept.data)) as image:
+        assert image.size == (1000, 2000) and not image.getexif()
+    server = add(post, photo=url)
+    assert f'src="{url}"' in client.get(f"/assets/{server}").text
+    with app.app_context():
+        Upload.query.update({"created_at": utcnow() - timedelta(days=8)})
+        db.session.commit()
+        assert files.sweep() == 0
+        post(f"/assets/{server}", {"name": "pve1", "kind": "server", "photo": ""})
+        assert db.session.get(Asset, server).photo_id is None
+        assert files.sweep() == 1
+
+
+def test_a_photo_that_is_none(app, upload, photo):
+    assert photo(b"text").get_json()["error"] == "A photo must be a JPEG, PNG or WebP image."
+    assert photo(b"").get_json()["error"] == "Choose a photo."
+    conf = upload(b"a", "a.conf").get_json()["url"]
+    with app.app_context():
+        assert [files.photo_id(raw) for raw in (conf, "/files/none/x.png", None)] == [None] * 3

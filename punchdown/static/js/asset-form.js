@@ -4,6 +4,7 @@ import { setUpChoices } from "./choices.js";
 import { setUpEditor } from "./editor.js";
 import { addRow, rowsIn } from "./forms.js";
 import { onForm, openPanel } from "./panel.js";
+import { setUpPictures } from "./picture-fields.js";
 
 // The port after the last one, or the address.
 function countOn(before, row) {
@@ -34,6 +35,7 @@ function onRowClick(form, event) {
 
 onForm("asset", (form) => {
   setUpChoices(form);
+  setUpPictures(form);
   form.querySelectorAll("textarea[data-editor]").forEach(setUpEditor);
   form.addEventListener("click", (event) => onRowClick(form, event));
   const kind = form.querySelector("[data-change-kind]");

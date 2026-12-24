@@ -1,0 +1,70 @@
+/* The icon and the photo of a piece of hardware or software: choosing them,
+   and showing what was chosen. */
+
+/* An icon a person chose, wherever the icon of its kind would be. */
+.art { stroke: none; }
+/* One nearly all white or black gets something behind it on a page of its shade. */
+html[data-theme="light"] .art--pale, html[data-theme="light"] .plate--pale img { background: #2b2b2e; box-shadow: 0 0 0 2px #2b2b2e; border-radius: 3px; }
+html[data-theme="dark"] .art--dark, html[data-theme="dark"] .plate--dark img { background: #ececef; box-shadow: 0 0 0 2px #ececef; border-radius: 3px; }
+.glyph { fill: #000; stroke: none; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
+.photo { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.photo img { display: block; width: 100%; max-height: 300px; object-fit: cover; }
+.photo + .rail-block { margin-top: 24px; }
+
+/* ————— In the form ————— */
+.pictures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.picture { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 0 12px; }
+.picture .field-label { grid-column: 1 / -1; }
+.picture .plate, .photo-spot { width: 58px; height: 58px; cursor: pointer; transition: border-color .12s; }
+.photo-spot { display: grid; place-items: center; overflow: hidden; border: 1px dashed var(--line-strong); border-radius: 15px; color: var(--faint); }
+.photo-spot:has(img) { border-style: solid; }
+.photo-spot img { width: 100%; height: 100%; object-fit: cover; }
+@media (hover: hover) { .picture .plate:hover, .photo-spot:hover { border-color: var(--accent); } }
+.picture-buttons { display: grid; justify-items: start; gap: 2px; }
+.logos { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--faint); }
+.logos div { display: flex; flex-wrap: wrap; gap: 6px; }
+.logos button { border-radius: 10px; }
+.plate img, .plate .glyph { width: 60%; height: auto; aspect-ratio: 1; object-fit: contain; }
+@media (hover: hover) { .logos .plate:hover { border-color: var(--accent); } }
+
+/* ————— The chooser ————— */
+.iconchooser { width: min(960px, calc(100vw - 32px)); height: min(690px, calc(100dvh - 48px)); }
+.iconchooser.modal[open] { display: grid; grid-template: minmax(0, 1fr) / 230px minmax(0, 1fr); overflow: hidden; }
+.iconchooser-side { display: flex; flex-direction: column; min-height: 0; padding: 14px 12px; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); }
+.iconchooser-rail { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
+.iconchooser-rail .navitem { flex: none; text-align: left; }
+.iconchooser-rail .navitem.is-active::before { left: 0; }
+.iconchooser-tint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding: 14px 8px 0; }
+.iconchooser-tint [type="color"] { width: 34px; height: 30px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); cursor: pointer; }
+.iconchooser-tint [type="color"]:disabled { opacity: .35; cursor: default; }
+.iconchooser-tint .hint { width: 100%; min-height: 18px; }
+.iconchooser-main { position: relative; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+.iconchooser-head { display: flex; align-items: center; gap: 8px; min-height: 54px; padding: 8px 12px 4px 20px; }
+.iconchooser-head > span { flex: 1; font-size: 13px; color: var(--faint); }
+.iconchooser-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 4px; align-content: start; padding: 4px 14px 18px; overflow-y: auto; overscroll-behavior: contain; }
+.iconpick { position: relative; min-width: 0; }
+.iconpick-button { display: grid; justify-items: center; gap: 7px; width: 100%; padding: 11px 6px 9px; border-radius: 12px; }
+.iconpick .plate { width: 52px; height: 52px; border-radius: 13px; }
+.iconpick-name { width: 100%; font-size: 12px; text-align: center; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iconchooser-results:not(.is-mixed) small { display: none; }
+.iconpick small { margin-top: -6px; font-size: 11px; color: var(--faint); }
+.iconpick-delete { position: absolute; top: 2px; right: 2px; }
+@media (hover: hover) {
+  .iconpick-button:hover { background: var(--hover); }
+  .iconpick:not(:hover, :focus-within) .iconpick-delete { opacity: 0; }
+}
+.iconchooser-blank { margin: auto; padding: 0 24px 60px; text-align: center; }
+.iconchooser-blank h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
+.iconchooser-blank p { margin: 6px auto 16px; max-width: 44ch; font-size: 14px; color: var(--muted); text-wrap: pretty; }
+.iconchooser-blank div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.iconchooser-drop { position: absolute; inset: 10px; display: grid; place-items: center; border: 2px dashed var(--accent); border-radius: 12px; font-weight: 650; background: var(--surface); }
+@media (max-width: 700px) {
+  .iconchooser { inset: 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .iconchooser.modal[open] { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .iconchooser-side { padding: 12px 12px 8px; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); }
+  .iconchooser-rail { flex-direction: row; margin-top: 8px; overflow-x: auto; }
+  .iconchooser-rail .navitem { width: auto; }
+  .iconchooser-rail .navitem.is-active::before { display: none; }
+  .iconchooser-tint { padding-top: 8px; }
+  .iconchooser-tint .hint { min-height: 0; }
+}
