@@ -1,0 +1,36 @@
+{#- An open record, shown in the content pane in place of the list: its bar,
+    which takes the topbar's place (topbar.html), and its article (app.html).
+    record-view.js fills both and switches between them and the list. -#}
+{% macro action(id, label, title, icon_name, cls="") %}
+          <button class="iconbtn {{ cls }}" id="{{ id }}" aria-label="{{ label }}" title="{{ title }}">
+            {{ icon(icon_name) }}
+          </button>
+{% endmacro %}
+
+{% macro bar(list_title, searching) %}
+      {%- set back_to = "Search" if searching else list_title %}
+      <div class="topbar-record">
+        <button class="topbar-back" id="record-back" aria-label="Back to {{ back_to }}" title="Back (Esc)">
+          {{ icon("arrow-left") }}
+          <span id="record-back-label" data-list="{{ list_title }}">{{ back_to }}</span>
+        </button>
+        <div class="topbar-actions">
+          {{ action("record-prev", "Previous record", "Previous (k)", "chevron-up", "record-step") }}
+          {{ action("record-next", "Next record", "Next (j)", "chevron-down", "record-step") }}
+          {{ action("record-done", "Mark as done", "Mark as done (d)", "done") }}
+          {{ action("record-pin", "Pin", "Pin (p)", "pin") }}
+          {{ action("record-edit", "Edit", "Edit (e)", "edit") }}
+          {{ action("record-copy", "Copy link", "Copy link", "link") }}
+          {{ action("record-delete", "Delete", "Delete", "delete", "iconbtn--danger") }}
+        </div>
+      </div>
+{% endmacro %}
+
+{% macro article() %}
+    <article class="record-view" id="record-view" aria-labelledby="record-title">
+      <p class="kicker" id="record-kicker"></p>
+      <h1 class="record-title" id="record-title"></h1>
+      <p class="record-meta" id="record-meta"></p>
+      <div class="prose" id="record-body"></div>
+    </article>
+{% endmacro %}

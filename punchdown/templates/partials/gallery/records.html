@@ -1,0 +1,107 @@
+{#- This app's own parts in the UI kit gallery: the worked example's records
+    (static/css/records.css). An app replaces this with its own. -#}
+{% from "ui/gallery.html" import specimen %}
+{% macro pinbtn(pinned=false) %}<button class="pinbtn{{ ' is-pinned' if pinned }}" type="button" aria-label="Pin">{{ icon("pin") }}</button>{% endmacro %}
+<p class="gal-intro">Not the kit's: this app's own, in <code>static/css/records.css</code>.
+  Records show as cards or list rows, open in the content pane, and page or scroll in more.</p>
+
+<div class="gal-grid gal-grid--wide">
+  {% call specimen("Cards", ".grid--cards .card .kicker .new-dot .card-title .card-dek .card-meta .pinbtn", note="New records carry the dot; .is-done greys the title; the pin shows on hover, or always once pinned", wide=true) %}
+    <div class="grid--cards gal-fill">
+      <article class="card">
+        <p class="kicker"><span class="new-dot"></span><time>2h ago</time></p>
+        <h3 class="card-title">A record with a title</h3>
+        <p class="card-dek">The first lines of its notes, cut off after three lines so cards in a row stay level.</p>
+        <p class="card-meta">Open</p>{{ pinbtn() }}
+      </article>
+      <article class="card">
+        <p class="kicker"><span class="new-dot"></span><span>Pinned</span><span class="kicker-sep">·</span><time>Dec 3</time></p>
+        <h3 class="card-title">A pinned one, found by a <mark>search</mark></h3>
+        <p class="card-meta">Open</p>{{ pinbtn(true) }}
+      </article>
+      <article class="card is-done">
+        <p class="kicker"><span class="new-dot"></span><time>Nov 28</time></p>
+        <h3 class="card-title">One marked as done</h3>
+        <p class="card-meta">Done</p>{{ pinbtn() }}
+      </article>
+    </div>
+  {% endcall %}
+  {% call specimen("List rows", ".grid--list .row .row-title .row-dek .row-time", note="A grid: a hidden dot keeps its cell", wide=true) %}
+    <div class="grid--list gal-fill">
+      {% for title, done, pinned in (("A record with a title", false, false), ("A pinned one", false, true), ("One marked as done", true, false)) %}
+      <article class="row{{ ' is-done' if done }}">
+        <span class="new-dot"></span><h3 class="row-title">{{ title }}</h3>
+        <p class="row-dek">The first line of its notes</p><time class="row-time">2h ago</time>{{ pinbtn(pinned) }}
+      </article>
+      {% endfor %}
+    </div>
+  {% endcall %}
+  {% call specimen("Empty state", ".empty.empty--onboard .empty-title .empty-text") %}
+    <div class="empty empty--onboard gal-fill" style="padding: 20px">
+      {% with extra = 'mark--xl' %}{% include "partials/mark.html" %}{% endwith %}
+      <p class="empty-title">Nothing here yet</p>
+      <p class="empty-text">Create a record to see how the list fits together.</p>
+      <button class="btn btn--primary" type="button">New record</button>
+    </div>
+  {% endcall %}
+  {% call specimen("Paging", ".pager .pager-auto .pager-spin .pager-end", note="Load more; with infinite scroll, a loading line; at the end, a short accent rule", stage="column") %}
+    <div class="pager" style="padding: 0"><button class="btn" type="button">Load more</button></div>
+    <div class="pager" style="padding: 0"><span class="pager-auto" style="display: inline-flex">{{ icon("loading", "pager-spin") }} Loading more</span></div>
+    <p class="pager-end">That's everything.</p>
+  {% endcall %}
+  {% call specimen("Search bar", ".content.is-searching .topbar-search", note="The topbar while searching; the list's controls hide", wide=true) %}
+    <div class="content is-searching gal-fill">
+      <div class="topbar" style="position: relative; z-index: auto">
+        <p class="context-title topbar-list">Open</p>
+        <form class="topbar-search">{{ icon("search") }}<input aria-label="Search records" placeholder="Search records" value="search">
+          <button type="button" class="iconbtn iconbtn--sm" aria-label="Close search">{{ icon("close") }}</button></form>
+      </div>
+    </div>
+  {% endcall %}
+  {% call specimen("An open record's bar", ".content.is-reading .topbar-record .topbar-back .record-step", note="Back to the list, then the record's actions; .is-pinned and .is-done fill them with the accent", wide=true) %}
+    <div class="content is-reading gal-fill">
+      <div class="topbar" style="position: relative; z-index: auto">
+        <div class="topbar-record">
+          <button class="topbar-back" type="button">{{ icon("arrow-left") }}<span>Open</span></button>
+          <div class="topbar-actions">
+            <button class="iconbtn record-step" type="button" aria-label="Previous record">{{ icon("chevron-up") }}</button>
+            <button class="iconbtn record-step" type="button" aria-label="Next record">{{ icon("chevron-down") }}</button>
+            <button class="iconbtn" type="button" aria-label="Mark as done">{{ icon("done") }}</button>
+            <button class="iconbtn" type="button" aria-label="Edit">{{ icon("edit") }}</button>
+            <button class="iconbtn iconbtn--danger" type="button" aria-label="Delete">{{ icon("delete") }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endcall %}
+  {% call specimen("An open record", ".record-view .record-title .record-meta .prose", note="A 700px column; .prose is long-form text at 16.5px", wide=true) %}
+    <div class="content is-reading gal-fill">
+      <article class="record-view">
+        <p class="kicker">Open</p>
+        <p class="record-title">A record, open in the content pane</p>
+        <p class="record-meta">Created Dec 17, 2026 · edited 2h ago</p>
+        <div class="prose">
+          <p>Long-form text, with <a href="#gal-records">a link</a>, <strong>strong</strong>, <em>emphasis</em> and <code>inline code</code>.</p>
+          <h3>A heading</h3>
+          <p>A paragraph under it.</p>
+          <h4>A smaller heading</h4>
+          <blockquote>A quotation, set off by the accent.</blockquote>
+          <ul><li>A list</li><li>Of things</li></ul>
+          <ol><li>Numbered</li><li>In order</li></ol>
+          <pre><code>docker compose pull && docker compose up -d</code></pre>
+          <table><tr><th>Column</th><th>Column</th></tr><tr><td>A cell</td><td>A cell</td></tr></table>
+          <hr>
+          <figure><svg viewBox="0 0 24 24" style="width: 100%; height: 60px; stroke: var(--line-strong)"><path d="M2 20 9 9l5 7 3-4 5 8"/></svg><figcaption>A figure's caption</figcaption></figure>
+        </div>
+      </article>
+    </div>
+  {% endcall %}
+  {% call specimen("Pull to refresh", ".ptr.is-dragging .ptr.is-armed .ptr.is-refreshing", note="On touch screens: while pulled, past the point it refreshes at, and refreshing") %}
+    <div class="ptr is-dragging">{{ icon("refresh") }}</div>
+    <div class="ptr is-armed">{{ icon("refresh") }}</div>
+    <div class="ptr is-refreshing">{{ icon("refresh") }}</div>
+  {% endcall %}
+  {% call specimen("Growing notes", ".field.field--grow", note="In the slideout, the notes take the height left", stage="column") %}
+    <label class="field field--grow" style="height: 160px"><span class="field-label">Notes</span><textarea></textarea></label>
+  {% endcall %}
+</div>

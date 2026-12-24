@@ -1,0 +1,13 @@
+{% from "ui/settings.html" import settings_window with context %}
+<!-- ————— Settings ————— -->
+{# The one place a section is declared: (id, label, group, icon). The rail,
+   the header and the panes all follow it; a section's pane is
+   partials/settings/<id>.html. About is pinned at the rail's foot. #}
+{% set settings_sections = [
+  ('appearance', 'Appearance', 'Preferences', 'sun'),
+  ('account', 'Account', 'Preferences', 'account'),
+] + ([
+  ('admin', 'Admin', 'Instance', 'admin'),
+  ('security', 'Security', 'Instance', 'security'),
+] if current_user.is_admin else []) %}
+{{ settings_window(settings_sections, "partials/settings/") }}

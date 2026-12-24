@@ -1,0 +1,29 @@
+/* This app's own settings sections: Security's Turnstile, Account, and
+   Admin's instance fields and users. The window itself is the UI kit's
+   (ui/css/settings.css). */
+
+/* Security: Turnstile */
+.ts-status { display: flex; align-items: center; gap: 10px; margin: 14px 0 18px; }
+.ts-challenge { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+#ts-widget { min-height: 65px; }
+.ts-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.ts-recovery { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+.account-meta { margin-top: 20px; }
+.admin-stats { margin: 10px 0 18px; }
+.inst-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.inst-grid + .hint { margin-top: 8px; }
+.adduser { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; align-items: center; margin-bottom: 14px; }
+.adduser input {
+  padding: 9px 11px; font: inherit; font-size: 13.5px; color: var(--ink);
+  background: var(--field); border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.adduser-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.adduser .check { font-size: 13.5px; }
+.adduser .btn { justify-self: end; }
+.adduser input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--wash); }
+.adduser + .form-error { margin-bottom: 12px; }
+@media (max-width: 700px) {
+  /* Phones: admin fields stack instead of sitting side by side. */
+  .inst-grid, .adduser { grid-template-columns: 1fr; }
+}

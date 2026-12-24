@@ -1,0 +1,28 @@
+<!doctype html>
+{% from "ui/head.html" import stylesheets, theme_script %}
+<html lang="en"{% if current_user.is_authenticated %} data-theme-pref="{{ current_user.theme }}" data-theme-save="{{ url_for('account.settings') }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="csrf" content="{{ csrf_token() }}">
+  <meta name="theme-color" content="#F6F6F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202020" media="(prefers-color-scheme: dark)">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="icon" href="{{ static_url('img/logo.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ static_url('img/apple-touch-icon.png') }}">
+  {{ stylesheets() }}
+  {% for sheet in ("records", "settings") %}
+  <link rel="stylesheet" href="{{ static_url('css/' ~ sheet ~ '.css') }}">
+  {% endfor %}
+  {% block head %}{% endblock %}
+  {{ theme_script() }}
+  <script type="importmap">{{ js_import_map()|tojson }}</script>
+  {% for url in js_preloads() %}
+  <link rel="modulepreload" href="{{ url }}">
+  {% endfor %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+  {% block body %}{% endblock %}
+  <script type="module" src="{{ static_url('js/app.js') }}"></script>
+</body>
+</html>

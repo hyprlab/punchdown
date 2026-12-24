@@ -1,0 +1,47 @@
+{% from "ui/sidebar.html" import sidebar_head, sidebar_foot, fold_sections with context %}
+{% macro navitem(name, label, icon_name, active, count=None) %}
+        <a class="navitem {{ 'is-active' if active }}" href="{{ url_for('main.index', filter=name) }}">
+          {{ icon(icon_name) }}
+          <span>{{ label }}</span>
+          {{ caller() if caller else "" }}
+          {%- if count %}<span class="count">{{ count }}</span>{% endif %}
+        </a>
+{% endmacro %}
+  <aside class="sidebar" id="sidebar">
+    {{ sidebar_head(url_for("main.index")) }}
+
+{% include "partials/dock.html" %}
+
+    <div class="sidebar-scroll">
+      <nav class="nav-primary" aria-label="Records">
+        {% call navitem("open", "Open", "open", filter == "open") -%}
+          {% if counts.open %}<span class="count count--accent" id="count-open">{{ counts.open if counts.open < 1000 else '999+' }}</span>{% endif %}
+        {%- endcall %}
+        {{ navitem("all", "All records", "all", filter == "all") }}
+        {{ navitem("pinned", "Pinned", "pin", filter == "pinned", counts.pinned) }}
+        {{ navitem("done", "Done", "done", filter == "done", counts.done) }}
+      </nav>
+
+      {# The scrolling section: where an app lists its own collection (feeds,
+         projects, boards). The head and dock above and the foot below stay pinned
+         however long it grows. .sideitem is the row style. A section's heading
+         folds it: data-sidebar-section names it for the saved state, and
+         aria-controls points at its rows (sidebar.js). #}
+      <div class="sidebar-label">
+        <button type="button" class="sidebar-section-toggle" data-sidebar-section="collections"
+                aria-expanded="true" aria-controls="sidebar-section-collections">
+          <span>Collections</span>
+          {{ icon("chevron-down", "sidebar-section-chev") }}
+        </button>
+        <button class="iconbtn iconbtn--sm" data-open="item-modal" aria-label="New record" title="New record">
+          {{ icon("plus") }}
+        </button>
+      </div>
+      <ul class="sidelist" id="sidebar-section-collections">
+        <li class="sidelist-empty">The app's own collection goes here.</li>
+      </ul>
+    </div>
+    {{ fold_sections() }}
+
+    {{ sidebar_foot(url_for("auth.logout")) }}
+  </aside>
