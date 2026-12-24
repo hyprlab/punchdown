@@ -18,9 +18,14 @@ EXEMPT = {
     "is-showing-pane": "settings on a phone, while a section is shown",
     "auth-body": "the sign-in and setup pages' body",
     "auth-wrap": "the sign-in and setup pages' outer column",
-    "records": "the record list's container on the home page",
-    "show-tip": "the open record's Copied tip, for a moment after copying",
+    "is-opening": "set while the panel slides in",
+    "is-loading": "set while the panel fetches its form",
+    "is-widening": "set while the panel's edge is dragged",
+    "is-dropping": "set while a file is over the editor",
+    "shows-preview": "set while a narrow screen shows the preview in the panel",
 }
+# Prefixes of classes someone else names.
+FOREIGN = ("hl-",)  # Pygments' tokens: the code in the Markdown specimen has some
 
 
 def stylesheet_classes() -> dict[str, str]:
@@ -49,7 +54,8 @@ def test_an_admin_sees_every_section(client, admin):
     sections = re.findall(r'<section class="gal-section" id="gal-([\w-]+)"', html)
     assert sections == [
         *("colors", "type", "shape", "icons", "buttons", "fields", "labels"),
-        *("sidebar", "topbar", "dialogs", "settings", "pages", "layout", "rules", "records"),
+        *("sidebar", "topbar", "dialogs", "settings", "pages", "layout", "rules"),
+        *("library", "record", "writing"),
     ]
     # Each is listed down the sidebar, in the same order.
     assert re.findall(r'data-gallery-nav="([\w-]+)"', html) == sections
@@ -60,7 +66,7 @@ def test_every_stylesheet_class_has_a_specimen(client, admin):
     missing = sorted(
         f"{sheet}: .{name}"
         for name, sheet in stylesheet_classes().items()
-        if name not in shown and name not in EXEMPT
+        if name not in shown and name not in EXEMPT and not name.startswith(FOREIGN)
     )
     where = "templates/ui/gallery/, or partials/gallery/ for the app's own"
     assert not missing, f"no specimen in {where}: " + ", ".join(missing)

@@ -99,7 +99,7 @@ class Api:
         return resp.json()
 
     def setup(self, **fields) -> "Api":
-        self.post("/setup", {**ADMIN, "registration_open": True, "worker_minutes": 15, **fields})
+        self.post("/setup", {**ADMIN, "registration_open": True, **fields})
         return self
 
     def login(self, username: str, password: str) -> "Api":
@@ -111,14 +111,21 @@ class Api:
         assert resp.status_code == 302, resp.status_code
         return self
 
-    def item(self, title: str, body: str = "", **flags) -> dict:
-        item = self.post("/items", {"title": title, "body": body})["item"]
-        if flags:
-            item = self.post(f"/items/{item['id']}", flags)["item"]
-        return item
+    def doc(self, title: str, body: str = "", **more) -> int:
+        return self.post("/docs", {"title": title, "body": body, **more})["id"]
 
-    def items(self, count: int, prefix: str = "Record") -> list[dict]:
-        return [self.item(f"{prefix} {n:03d}") for n in range(count)]
+    def docs(self, count: int, prefix: str = "Page") -> None:
+        for n in range(count):
+            self.doc(f"{prefix} {n:03d}")
+
+    def asset(self, name: str, kind: str = "server", **more) -> int:
+        return self.post("/assets", {"name": name, "kind": kind, **more})["id"]
+
+    def reader(self, server: Server) -> "Api":
+        """An account that can read and not edit, signed in."""
+        bob = {"username": "bob@example.com", "password": "password1", "can_edit": False}
+        self.post("/admin/users", bob)
+        return Api(server).login(bob["username"], bob["password"])
 
     def cookies(self) -> list[dict]:
         return [{"name": c.name, "value": c.value, "url": self.base} for c in self.http.cookies]
@@ -213,8 +220,10 @@ def page(new_page, api):
 
 
 def card(page, title):
-    """A record's card or row."""
-    return page.locator("[data-item]", has_text=title)
+    """A record's card or row in a list, or its search result."""
+    return page.locator("article.card, article.row, article.hit").filter(
+        has=page.locator(".card-link", has_text=title)
+    )
 
 
 def pointer_offset(host):
@@ -226,9 +235,26 @@ def pointer_offset(host):
 
 
 def open_record(page, title):
-    """Open a record by clicking it, and wait until it shows."""
-    card(page, title).click()
-    playwright_api.expect(page.locator("#record-title")).to_have_text(title)
+    """Go to a record's page from the list, and wait until it shows."""
+    card(page, title).locator(".card-link").click()
+    playwright_api.expect(page.locator("#pane h1.page-title")).to_have_text(title)
+    page.wait_for_load_state()  # its scripts have run
+
+
+def open_panel(page, key: str, form: str):
+    """Press the key that opens a form in the panel, and wait for the form."""
+    page.keyboard.press(key)
+    opened = page.locator(f'#panel [data-form="{form}"]')
+    playwright_api.expect(opened).to_be_visible()
+    return opened
+
+
+def open_settings(page, section: str | None = None):
+    page.locator(".sidebar-foot").get_by_role("button", name="Settings").click()
+    playwright_api.expect(page.locator("#settings-modal")).to_be_visible()
+    if section:
+        page.locator(f'.settings-navitem[data-section="{section}"]').click()
+        playwright_api.expect(page.locator(f'.settings-pane[data-pane="{section}"]')).to_be_visible()
 
 
 # Short enough that the Admin pane overflows.

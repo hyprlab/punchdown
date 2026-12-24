@@ -6,20 +6,16 @@ import re
 import pytest
 from playwright.sync_api import expect
 
-from .conftest import PHONE, SHORT, scroll_partway
+from .conftest import PHONE, SHORT, open_settings, scroll_partway, wait_for_reload
 
 SECTIONS = [
     ("appearance", "Appearance"),
     ("account", "Account"),
     ("admin", "Admin"),
+    ("labels", "Labels"),
     ("security", "Security"),
     ("about", "About"),
 ]
-
-
-def open_settings(page):
-    page.locator(".sidebar-foot").get_by_role("button", name="Settings").click()
-    expect(page.locator("#settings-modal")).to_be_visible()
 
 
 def active(page):
@@ -90,8 +86,6 @@ def test_arrow_keys_move_through_the_rail(page):
 
 
 def test_a_section_keeps_its_scroll_when_chosen_again(new_page, api):
-    """A quirk the refactor keeps (see the final report): the code resets the
-    scroll while the pane is still hidden, which has no effect."""
     page = new_page(api, viewport=SHORT)
     page.goto("/")
     open_settings(page)
@@ -134,7 +128,7 @@ def test_changing_the_password(page, api):
     expect(page.locator("#pw-current")).to_have_value("")
     expect(page.locator("#pw-new")).to_have_value("")
     page.reload()
-    expect(page.locator(".context-title")).to_have_text("Open")  # still signed in
+    expect(page.locator(".context-title")).to_have_text("Documents")  # still signed in
 
 
 def phone_settings(new_page, api):
@@ -203,9 +197,23 @@ def test_arrow_keys_on_a_phone_stay_on_the_list(new_page, api):
     assert active(page) == "account"
 
 
-def test_the_view_switch_lives_in_settings_on_a_phone(new_page, api):
-    page = new_page(api, viewport=PHONE)
-    page.goto("/")
-    expect(page.locator(".viewswitch")).to_be_hidden()
-    expect(page.locator(".menubtn-label")).to_be_hidden()
-    expect(page.locator("#search-kbd")).to_be_hidden()
+def test_the_label_s_name_and_logo(page, api):
+    api.asset("pve1")
+    page.goto("/labels")
+    page.get_by_role("button", name="Add your name and a logo").click()
+    expect(page.locator("#settings-section-title")).to_have_text("Labels")
+    page.fill("#label-owner", "Ada Lovelace")
+    page.locator("#label-owner").press("Tab")
+    expect(page.locator("#toast")).to_have_text("Name saved")
+    page.locator("#label-logo").set_input_files(
+        {"name": "a.svg", "mimeType": "image/svg+xml", "buffer": b"nothing like an image"}
+    )
+    expect(page.locator("#label-error")).to_be_visible()
+    svg = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>'
+    file = {"name": "a.svg", "mimeType": "image/svg+xml", "buffer": svg}
+    wait_for_reload(page, lambda: page.locator("#label-logo").set_input_files(file))
+    expect(page.locator(".logo-preview img")).to_be_visible()
+    expect(page.locator(".label").first).to_contain_text("Ada Lovelace")
+    expect(page.locator(".label img").first).to_be_visible()
+    wait_for_reload(page, lambda: page.locator("#label-logo-remove").click())
+    expect(page.locator(".label img")).to_have_count(0)

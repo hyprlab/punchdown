@@ -48,14 +48,19 @@ def _int(name: str, default: int) -> int:
         return default
 
 
+def _data_dir() -> Path:
+    """Where runtime state lives: the SQLite file, the keys, the uploads. In
+    Docker it is the /data volume; locally it is ./var, which git ignores. The
+    repository's own data/ directory holds tracked assets and is a different thing."""
+    folder = Path(os.environ.get("DATA_DIR", BASE_DIR / "var"))
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
 def from_environment() -> type:
     """The configuration as the environment has it now. Config, below, is
     this read once at import; a test builds its own after setting variables."""
-    # Runtime state (the SQLite file, the generated secret key) lives here. In
-    # Docker it is the /data volume; locally it is ./var, which git ignores. The
-    # repository's own data/ directory holds tracked assets and is a different thing.
-    data_dir = Path(os.environ.get("DATA_DIR", BASE_DIR / "var"))
-    data_dir.mkdir(parents=True, exist_ok=True)
+    data_dir = _data_dir()
 
     class Config:
         APP_NAME = os.environ.get("APP_NAME", "Punchdown")
@@ -65,6 +70,11 @@ def from_environment() -> type:
         SOURCE_URL = os.environ.get("SOURCE_URL", "https://github.com/hyprlab/punchdown")
 
         SECRET_KEY = _secret_key(data_dir)
+        # The uploads, and the passwords' key unless SECRETS_KEY gives one (vault.py).
+        DATA_DIR = str(data_dir)
+        SECRETS_KEY = os.environ.get("SECRETS_KEY", "").strip()
+        # The largest file a document takes, in megabytes.
+        MAX_UPLOAD_MB = _int("MAX_UPLOAD_MB", 25)
         SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL", f"sqlite:///{data_dir / 'punchdown.db'}")
         SQLALCHEMY_TRACK_MODIFICATIONS = False
         SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
@@ -90,7 +100,8 @@ def from_environment() -> type:
         TURNSTILE_SECRET_KEY = os.environ.get("TURNSTILE_SECRET_KEY", "")
 
         # ——— Fresh-install defaults; an admin overrides these at runtime ———
-        ALLOW_REGISTRATION = _flag("ALLOW_REGISTRATION", "1")
+        # Closed: an instance describes its owner's network.
+        ALLOW_REGISTRATION = _flag("ALLOW_REGISTRATION", "0")
         # Background worker cadence, in minutes. 0 keeps the thread from starting.
         WORKER_MINUTES = _int("WORKER_MINUTES", 15)
         ITEMS_PER_PAGE = _int("ITEMS_PER_PAGE", 40)

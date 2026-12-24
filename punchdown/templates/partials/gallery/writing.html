@@ -1,0 +1,54 @@
+{#- The panel, its forms and rendered Markdown in the UI kit gallery (static/css/panel.css, prose.css). -#}
+{% from "ui/gallery.html" import specimen %}
+<p class="gal-intro">Adding and editing happen in a panel beside the page, never over it. Documents are written there in Markdown while the pane shows them as they will look.</p>
+
+<div class="gal-grid gal-grid--wide">
+  {% call specimen("The panel", ".panel .panel-grip .panel-form .panel-head .panel-title .panel-body .panel-foot", note="Stands beside the pane; its left edge drags. Under 1180px it covers part of the page, on a phone all of it", wide=true) %}
+    <div class="panel gal-fill" style="position: relative; z-index: auto; height: 250px; width: 440px">
+      <div class="panel-grip" tabindex="0" role="separator" aria-label="Panel width"></div>
+      <div class="panel-slot"><form class="panel-form"><header class="panel-head">{{ icon("kind-server") }}<h2 class="panel-title">New server</h2><button type="button" class="iconbtn" aria-label="Close">{{ icon("close") }}</button></header>
+        <div class="panel-body"><label class="field"><span class="field-label">Name</span><input class="input"></label></div>
+        <footer class="panel-foot"><button type="button" class="btn btn--quiet">Discard</button><button type="button" class="btn btn--primary">Add</button></footer></form></div></div>
+  {% endcall %}
+  {% call specimen("Choosing a kind", ".kinds .kind", stage="column") %}
+    <section class="kinds gal-fill"><h3 class="rail-title">Hardware</h3>{% for name, kind, hint in (("server", "Server", "Runs services around the clock"), ("nas", "NAS", "Network storage")) %}
+      <button type="button" class="kind"><span class="plate">{{ icon("kind-" ~ name) }}</span><span><strong>{{ kind }}</strong><small>{{ hint }}</small></span></button>{% endfor %}</section>
+  {% endcall %}
+  {% call specimen("Rows of fields", ".group .field--wide .rows .rowset--net .rowset--login .rowset--extra .secret .grows", note="Addresses, sign-ins and fields of one's own; a password that is saved is never sent to the form", wide=true, stage="column") %}
+    <fieldset class="group rows gal-fill"><legend class="field-label">IP and MAC addresses</legend>
+      <div class="rowset rowset--net"><input class="input mono" value="10.0.1.5" aria-label="IP"><input class="input mono" placeholder="MAC address" aria-label="MAC"><input class="input" placeholder="Interface" aria-label="Interface"><button type="button" class="iconbtn iconbtn--sm" aria-label="Remove">{{ icon("close") }}</button></div>
+      <div class="rowset rowset--login"><input class="input" value="root" aria-label="Username"><span class="secret"><input class="input" type="password" placeholder="Unchanged" aria-label="Password"><button type="button" class="copybtn" aria-label="Show">{{ icon("eye") }}</button></span><input class="input" value="SSH" aria-label="For"><button type="button" class="iconbtn iconbtn--sm" aria-label="Remove">{{ icon("close") }}</button></div>
+      <div class="rowset rowset--extra"><input class="input" value="Rack position" aria-label="Field"><input class="input" value="U16" aria-label="Value"><button type="button" class="iconbtn iconbtn--sm" aria-label="Remove">{{ icon("close") }}</button></div>
+    </fieldset>
+    <fieldset class="group gal-fill"><label class="field field--wide"><span class="field-label">Storage</span><textarea class="grows">2 × 1 TB NVMe</textarea></label></fieldset>
+  {% endcall %}
+  {% call specimen("Chips and suggestions", ".chips .chipin .suggest .pick.is-current", note="Chosen things sit in the field they are chosen in", stage="column") %}
+    <div class="field gal-fill"><div class="chips"><span class="chipin">{{ icon("kind-server") }}<span>pve1</span><button type="button" aria-label="Remove">{{ icon("close") }}</button></span><input aria-label="About" placeholder="Find hardware or software"></div></div>
+    <div class="suggest" style="position: static"><button type="button" class="pick is-current">{{ icon("kind-nas") }}<span>tank</span><small>NAS</small></button><button type="button" class="pick">{{ icon("kind-switch") }}<span>sw-core</span><small>Switch</small></button></div>
+    <div class="picks"><button type="button" class="pick">{{ icon("document") }}<span>Restore a backup</span></button></div>
+  {% endcall %}
+  {% call specimen("The editor", ".panel-form--document .editor .editor-tools .editor-help .starters .preview-toggle", note="The starters show until something is written", wide=true) %}
+    <div class="panel-form panel-form--document gal-fill"><div class="starters"><span class="field-label">Start from</span><button type="button" class="filter">{{ icon("callout-warning") }}Runbook</button></div>
+      <div class="editor" style="margin: 12px 0 0; min-height: 170px"><div class="editor-tools"><button type="button" class="iconbtn iconbtn--sm" aria-label="Bold">{{ icon("bold") }}</button><a class="iconbtn iconbtn--sm editor-help" href="#gal-writing" aria-label="What Markdown can do">{{ icon("help") }}</a></div>
+        <textarea aria-label="Text" placeholder="Write in Markdown."></textarea></div>
+      <p><button type="button" class="btn preview-toggle" style="display: inline-flex">{{ icon("eye") }}Preview</button></p></div>
+  {% endcall %}
+  {% call specimen("The preview", ".pane--preview .preview-note .panel-preview", stage="column") %}
+    <div class="pane pane--preview gal-fill" style="padding: 0"><p class="preview-note">Preview, not saved yet</p><h1 class="page-title">Untitled</h1></div>
+    <div class="panel-preview" style="display: block; padding: 0"><p class="preview-note">In the panel, where the two take turns</p></div>
+  {% endcall %}
+  {% call specimen("Adding several at once", ".guide-family .guide-kinds .guide-kind .guide-rows .guide-row .guide-done", wide=true, stage="column") %}
+    <section class="guide-family gal-fill"><div class="guide-kinds"><button type="button" class="guide-kind">{{ icon("kind-server") }}<span>Server</span></button><button type="button" class="guide-kind">{{ icon("kind-nas") }}<span>NAS</span></button></div>
+      <div class="guide-rows"><p class="guide-done">{{ icon("done") }}<a href="#gal-writing">pve1</a><small>Server</small></p>
+        <form class="guide-row"><span class="plate">{{ icon("kind-nas") }}</span><input class="input" placeholder="Name" aria-label="Name"><input class="input mono" placeholder="IP address" aria-label="IP address"><button class="btn" type="button">Add</button><button type="button" class="iconbtn" aria-label="Remove">{{ icon("close") }}</button></form></div></section>
+  {% endcall %}
+  {% call specimen("Importing", ".import .filepick .import-found .import-left", stage="column") %}
+    <div class="import gal-fill"><input class="input filepick" type="file" aria-label="File"><section class="import-found"><h2 class="block-title">This brings:</h2><ul class="import-left"><li>Locations: 8. Each is written on what is in it instead.</li></ul></section></div>
+  {% endcall %}
+  {% call specimen("Markdown", ".prose .wikilink .hashtag .task .code .callout .table-scroll .footnotes", note="Drawn by the server's own renderer", wide=true) %}
+    <div class="prose prose--notes gal-fill">{{ sample }}</div>
+  {% endcall %}
+  {% call specimen("What Markdown can do", ".mdguide .mdguide-row .mdguide-source", wide=true) %}
+    <div class="mdguide gal-fill"><section class="mdguide-row"><h2 class="block-title">Text</h2><pre class="mdguide-source">**Bold** and *italic*</pre><div class="prose"><p><strong>Bold</strong> and <em>italic</em></p></div></section></div>
+  {% endcall %}
+</div>

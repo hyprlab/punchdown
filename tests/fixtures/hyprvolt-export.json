@@ -1,0 +1,115 @@
+{
+"format": "hyprvolt-export",
+"version": 1,
+"tables": {
+  "entities": [
+    {"id": 1, "type": "site", "name": "Home", "slug": "home", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 2, "type": "rack", "name": "Rack 1", "slug": "rack-1", "status": "active", "location_id": 1, "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 10, "type": "server", "name": "pve1", "slug": "pve1", "status": "active", "location_id": 2, "notes": "See [[lab-notes|the notes]] and [[gone]].", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 11, "type": "vm", "name": "docker1", "slug": "docker1", "status": "stopped", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 12, "type": "network_device", "name": "sw-core", "slug": "sw-core", "status": "active", "notes": "", "archived": true, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 13, "type": "vlan", "name": "Servers", "slug": "servers", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 14, "type": "subnet", "name": "Servers subnet", "slug": "servers-subnet", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 15, "type": "ip_address", "name": "10.0.20.5", "slug": "10.0.20.5", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 16, "type": "ip_address", "name": "10.0.20.9", "slug": "10.0.20.9", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 17, "type": "ip_address", "name": "10.9.9.9", "slug": "10.9.9.9", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 18, "type": "hypervisor", "name": "node1", "slug": "node1", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 19, "type": "cluster", "name": "lab", "slug": "lab", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 20, "type": "stack", "name": "media", "slug": "media", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 21, "type": "software", "name": "Jellyfin", "slug": "jellyfin", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 22, "type": "domain", "name": "example.net", "slug": "example.net", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 30, "type": "document", "name": "Lab notes", "slug": "lab-notes", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 31, "type": "document", "name": "Child", "slug": "child", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 32, "type": "document", "name": "Private", "slug": "private", "status": "active", "notes": "", "archived": false, "access": "private", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 33, "type": "document", "name": "Deleted", "slug": "deleted", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": "2026-03-01T10:00:00", "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 34, "type": "vendor", "name": "Acme", "slug": "acme", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 35, "type": "person", "name": "Dana", "slug": "dana", "status": "active", "notes": "Ask for Dana.", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"},
+    {"id": 36, "type": "maintenance", "name": "Upgrade", "slug": "upgrade", "status": "active", "notes": "", "archived": false, "access": "", "deleted_at": null, "created_at": "2026-03-01T10:00:00", "updated_at": "2026-03-01T10:00:00"}
+  ],
+  "hardware_details": [
+    {"entity_id": 10, "manufacturer": "Dell", "model": "R630", "serial": "7XK2", "purchase_date": "2023-06-02", "kind": "rack", "cpu": "Xeon", "ram_gb": 128, "storage": "2 x SSD\n4 x HDD", "power_w": 145.0, "os": "Proxmox", "price": 850.5},
+    {"entity_id": 12, "manufacturer": "Dell", "model": "R630", "serial": "7XK2", "purchase_date": "2023-06-02", "kind": "switch", "cpu": "Xeon", "ram_gb": 128, "storage": "2 x SSD\n4 x HDD", "power_w": 145.0, "os": "UniFi 7", "ports": 24, "managed": 1, "price": 850.5}
+  ],
+  "virtual_details": [
+    {"entity_id": 11, "vmid": 101, "autostart": 1},
+    {"entity_id": 18, "platform": "proxmox", "version": "9"},
+    {"entity_id": 20, "path": "/opt/media", "compose": "services:\n  x: ```"}
+  ],
+  "network_details": [
+    {"entity_id": 13, "vid": 20},
+    {"entity_id": 14, "vlan": 13, "cidr": "10.0.20.0/24"},
+    {"entity_id": 15, "address": "10.0.20.5", "assigned": 10, "mac": "D0-94-66-4A-1B-20", "subnet": 14},
+    {"entity_id": 16, "address": "10.0.20.9", "mac": "odd", "subnet": 14},
+    {"entity_id": 17, "address": "10.9.9.9"}
+  ],
+  "network_ports": [
+    {"id": 1, "device_id": 10, "name": "eno1", "position": 1, "mac": "d0:94:66:4a:1b:20", "description": "", "tagged": ""},
+    {"id": 2, "device_id": 10, "name": "eno2", "position": 2, "mac": "d0946604a1b2", "description": "spare", "tagged": ""},
+    {"id": 3, "device_id": 12, "name": "1", "position": 3, "description": "", "vlan_id": 13, "tagged": ""},
+    {"id": 4, "device_id": 12, "name": "2", "position": 4, "description": "trunk", "tagged": "20,30"}
+  ],
+  "network_cables": [
+    {"a_id": 1, "b_id": 3}
+  ],
+  "network_dns_records": [
+    {"domain_id": 22, "name": "@", "type": "A", "value": "203.0.113.4", "note": null}
+  ],
+  "software_details": [
+    {"entity_id": 21, "current_version": "10.9", "category": "media"}
+  ],
+  "software_installations": [
+    {"software_id": 21, "host_id": 11, "version": "10.9", "note": "a | b"}
+  ],
+  "document_bodies": [
+    {"entity_id": 30, "body": "On [[pve1]], `[[pve1]]`, [it](https://hv.example/e/10-pve1) and [x](/e/33). ![Plan](/attachments/1/plan.png) ![Gone](/attachments/9/x.png)"},
+    {"entity_id": 31, "body": "Text", "parent": 30},
+    {"entity_id": 32, "body": "Secret"}
+  ],
+  "contact_details": [
+    {"entity_id": 34, "website": "https://acme.example"},
+    {"entity_id": 35, "organization": 34, "role": "Sales"}
+  ],
+  "maintenance_details": [
+    {"entity_id": 36, "starts": "2026-12-26 22:00:00.000", "impact": "outage", "announced": 1, "plan": "Back up."}
+  ],
+  "relationships": [
+    {"source_id": 11, "kind": "runs_on", "target_id": 10, "note": ""},
+    {"source_id": 18, "kind": "hosted_by", "target_id": 10, "note": ""},
+    {"source_id": 18, "kind": "part_of", "target_id": 19, "note": ""},
+    {"source_id": 10, "kind": "documented_by", "target_id": 30, "note": ""},
+    {"source_id": 10, "kind": "powered_by", "target_id": 12, "note": "port 8"},
+    {"source_id": 10, "kind": "backs_up", "target_id": 33, "note": ""},
+    {"source_id": 11, "kind": "made_up", "target_id": 10, "note": ""}
+  ],
+  "custom_fields": [
+    {"id": 1, "label": "Rail kit"}
+  ],
+  "custom_values": [
+    {"entity_id": 10, "field_id": 1, "value": "Yes"},
+    {"entity_id": 11, "field_id": 1, "value": ""}
+  ],
+  "rack_mounts": [
+    {"entity_id": 10, "position_u": 16}
+  ],
+  "tags": [
+    {"id": 1, "name": "Home Lab"}
+  ],
+  "entity_tags": [
+    {"entity_id": 10, "tag_id": 1},
+    {"entity_id": 30, "tag_id": 1}
+  ],
+  "attachments": [
+    {"id": 1, "entity_id": 30, "filename": "plan.png", "stored_as": "aa11", "deleted_at": null},
+    {"id": 2, "entity_id": 10, "filename": "manual.pdf", "stored_as": "bb22", "deleted_at": null},
+    {"id": 3, "entity_id": 10, "filename": "lost.txt", "stored_as": "cc33", "deleted_at": null},
+    {"id": 4, "entity_id": 10, "filename": "old.txt", "stored_as": "dd44", "deleted_at": "2026-03-01T10:00:00"}
+  ],
+  "backup_runs": [
+    {"id": 1},
+    {"id": 2}
+  ],
+  "vault_secrets": [
+    {"entity_id": 10, "name": "iDRAC", "username": "root", "deleted_at": null},
+    {"entity_id": 10, "name": "Old", "username": "old", "deleted_at": "2026-03-01T10:00:00"}
+  ]
+}}

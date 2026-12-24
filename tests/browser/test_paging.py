@@ -13,7 +13,7 @@ def query(url: str) -> dict:
 def arrange(api, count, per_page=10, infinite=False):
     api.post("/admin/instance", {"items_per_page": per_page})
     api.post("/settings", {"infinite_scroll": infinite})
-    api.items(count)
+    api.docs(count)
 
 
 def test_load_more_by_hand(page, api):
@@ -22,7 +22,7 @@ def test_load_more_by_hand(page, api):
     cards = page.locator(".grid--cards .card")
     expect(cards).to_have_count(10)
     expect(page.locator(".pager-auto")).to_be_hidden()
-    with page.expect_request(re.compile(r"page=2&partial=1&view=cards")):
+    with page.expect_request(re.compile(r"page=2&partial=1")):
         page.get_by_role("button", name="Load more").click()
     expect(cards).to_have_count(20)
     expect(page.locator(".grid--cards")).to_have_count(1)
@@ -30,22 +30,22 @@ def test_load_more_by_hand(page, api):
     expect(cards).to_have_count(25)
     expect(page.locator(".pager-end")).to_have_text("That's everything.")
     expect(page.locator("#load-more")).to_have_count(0)
-    expect(cards.last.locator(".card-title")).to_have_text("Record 000")
+    expect(cards.last.locator(".card-title")).to_have_text("Page 000")
     # A record that arrived by paging opens like any other.
     cards.last.click()
-    expect(page.locator("#record-title")).to_have_text("Record 000")
+    expect(page.locator("h1.page-title")).to_have_text("Page 000")
 
 
 def test_load_more_keeps_the_view_filter_and_sort(page, api):
     arrange(api, 15)
-    page.goto("/?view=list&sort=oldest&open=")
+    page.goto("/?view=list&sort=title")
     rows = page.locator(".grid--list .row")
     expect(rows).to_have_count(10)
     with page.expect_request(lambda r: "partial=1" in r.url) as request:
         page.get_by_role("button", name="Load more").click()
-    assert query(request.value.url) == {"view": "list", "sort": "oldest", "page": "2", "partial": "1"}
+    assert query(request.value.url) == {"view": "list", "sort": "title", "page": "2", "partial": "1"}
     expect(rows).to_have_count(15)
-    expect(rows.last.locator(".row-title")).to_have_text("Record 014")
+    expect(rows.last.locator(".row-title")).to_have_text("Page 014")
 
 
 def test_infinite_scroll(page, api):
@@ -64,9 +64,9 @@ def test_infinite_scroll(page, api):
 def test_infinite_scroll_fills_a_short_page_at_once(page, api):
     """The pager is watched with a 600px margin, so pages keep coming while
     it is that close to the viewport."""
-    arrange(api, 35, infinite=True)
+    arrange(api, 25, infinite=True)
     page.reload()
-    expect(page.locator(".grid--cards .card")).to_have_count(35)
+    expect(page.locator(".grid--cards .card")).to_have_count(25)
 
 
 def test_turning_infinite_scroll_on_needs_no_reload(page, api):
@@ -75,7 +75,7 @@ def test_turning_infinite_scroll_on_needs_no_reload(page, api):
     page.get_by_role("button", name="Settings").click()
     page.locator("#infinite-scroll").check()
     expect(page.locator("#toast")).to_have_text("Records load as you scroll")
-    expect(page.locator("#records-root")).to_have_attribute("data-infinite", "1")
+    expect(page.locator("html")).to_have_attribute("data-infinite", "1")
     page.keyboard.press("Escape")
     page.mouse.wheel(0, 20000)
     expect(page.locator(".grid--cards .card")).to_have_count(80)
@@ -114,3 +114,13 @@ def test_the_button_is_busy_while_loading(page, api):
     expect(button.locator(".btn-label")).to_be_hidden()
     held[0].continue_()
     expect(page.locator(".grid--cards .card")).to_have_count(15)
+
+
+def test_a_search_pages_too(page, api):
+    arrange(api, 15)
+    page.goto("/search?q=page")
+    hits = page.locator(".hit")
+    expect(hits).to_have_count(10)
+    page.get_by_role("button", name="Load more").click()
+    expect(hits).to_have_count(15)
+    expect(page.locator(".pager-end")).to_be_visible()

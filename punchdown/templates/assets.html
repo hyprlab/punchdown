@@ -1,0 +1,42 @@
+{% extends shell %}
+{% from "partials/bar.html" import heading, sort_menu, view_switch, panel_button with context %}
+{% from "partials/lists.html" import listing_of, pager %}
+{% block page_title %}{{ kind.plural if kind else title }}{% endblock %}
+{% block screen %}assets{% endblock %}
+{% block bar_title %}{{ heading(title) }}{% endblock %}
+{% block bar_actions %}
+{{ sort_menu(sorts, listing.sort) }}
+{{ view_switch(listing.view) }}
+{% if family == "hardware" and total %}
+<a class="iconbtn" href="{{ url_for('labels.page', kind=kind.key if kind else none) }}" aria-label="Print labels" title="Print labels">{{ icon("label") }}</a>
+{% endif %}
+{% if current_user.may_edit %}
+{{ panel_button("Add " ~ (kind.label|lower if kind and kind.label != kind.label|upper else kind.label if kind else family), "plus",
+   url_for("assets.new_form", kind=kind.key) if kind else url_for("assets.choose", family=family), primary=true) }}
+{% endif %}
+{% endblock %}
+{% block pane %}
+{% if total %}
+<nav class="filters" aria-label="Kind">
+  <a class="filter {{ 'is-active' if not kind }}" href="{{ here(kind=none, page=none) }}">All <span>{{ total }}</span></a>
+  {% for item, count in kind_counts %}
+  <a class="filter {{ 'is-active' if kind and kind.key == item.key }}" href="{{ here(kind=item.key, page=none) }}">{{ icon(item.icon) }}{{ item.plural }} <span>{{ count }}</span></a>
+  {% endfor %}
+</nav>
+{{ listing_of(listing.records, listing.view) }}
+{{ pager(listing.page, listing.has_more) }}
+{% else %}
+<div class="empty">
+  <span class="plate plate--xl">{{ icon(family) }}</span>
+  <h2 class="empty-title">No {{ family }} yet</h2>
+  <p class="empty-text">{% if family == "hardware" %}Servers, switches, printers: each gets a page with its addresses, sign-ins and every document about it.
+    {%- else %}Services, containers, VLANs, domains: each gets a page with what it runs on and every document about it.{% endif %}</p>
+  {% if current_user.may_edit %}
+  <div class="empty-actions">
+    <button class="btn btn--primary" data-panel="{{ url_for('assets.choose', family=family) }}">Add {{ family }}</button>
+    <a class="btn" href="{{ url_for('guide.page') }}">Add several at once</a>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

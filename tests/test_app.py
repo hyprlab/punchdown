@@ -5,6 +5,8 @@ notice later: the setup gate, CSRF, record ownership, the admin guard, and the
 error shapes the client depends on. Add to them rather than replacing them.
 """
 
+from .conftest import write
+
 
 def test_fresh_install_steers_to_setup(client):
     resp = client.get("/")
@@ -27,60 +29,23 @@ def test_setup_runs_once(client, csrf, admin):
 
 
 def test_post_without_csrf_is_refused(client, csrf, admin):
-    resp = client.post("/items", json={"title": "x"})
+    resp = client.post("/docs", json={"title": "x"})
     assert resp.status_code == 400
     assert "error" in resp.get_json()
 
 
-def test_item_round_trip(client, csrf, admin):
-    h = {"X-CSRF": csrf}
-    item = client.post("/items", json={"title": "Write it down", "body": "Later."}, headers=h).get_json()[
-        "item"
-    ]
-    assert client.get(f"/items/{item['id']}").get_json()["item"]["title"] == "Write it down"
-
-    updated = client.post(f"/items/{item['id']}", json={"pinned": True, "done": True}, headers=h).get_json()[
-        "item"
-    ]
-    assert updated["pinned"] and updated["done"]
-
-    deleted = client.post(f"/items/{item['id']}/delete", headers=h).get_json()
-    assert client.get(f"/items/{item['id']}", headers=h).status_code == 404
-
-    restored = client.post("/items/restore", json=deleted["item"], headers=h).get_json()["item"]
-    assert restored["title"] == "Write it down" and restored["pinned"]
+def test_record_round_trip(client, post, admin):
+    document = write(post, "Write it down", "Later.")
+    assert "Write it down" in client.get(f"/docs/{document}").get_data(as_text=True)
+    assert post(f"/records/document/{document}/delete").status_code == 200
+    assert client.get(f"/docs/{document}").status_code == 404
+    assert post(f"/records/document/{document}/restore").get_json()["url"] == f"/docs/{document}"
+    assert client.get(f"/docs/{document}").status_code == 200
 
 
-def test_item_needs_a_title(client, csrf, admin):
-    resp = client.post("/items", json={"title": "   "}, headers={"X-CSRF": csrf})
-    assert resp.status_code == 400
-    assert "title" in resp.get_json()["error"].lower()
-
-
-def test_records_belong_to_their_owner(client, csrf, admin, second_user):
-    mine = client.post("/items", json={"title": "Private"}, headers={"X-CSRF": csrf}).get_json()["item"]
-    other, token = second_user
-    assert other.get(f"/items/{mine['id']}", headers={"X-CSRF": token}).status_code == 404
-    assert (
-        other.post(f"/items/{mine['id']}", json={"title": "Stolen"}, headers={"X-CSRF": token}).status_code
-        == 404
-    )
-    assert "Private" not in other.get("/?q=priv&partial=1").data.decode()
-
-
-def test_listing_filters_sorts_and_pages(client, csrf, app, admin):
-    h = {"X-CSRF": csrf}
-    for n in range(12):
-        client.post("/items", json={"title": f"Item {n:02d}"}, headers=h)
-    client.post("/admin/instance", json={"items_per_page": 10}, headers=h)
-
-    first = client.get("/?sort=title&view=list").data.decode()
-    assert first.index("Item 00") < first.index("Item 09")
-    assert 'id="load-more"' in first and "Item 11" not in first
-
-    second = client.get("/?sort=title&view=list&page=2&partial=1").data.decode()
-    assert "Item 11" in second and "<aside" not in second
-    assert "That's everything" in second
+def test_the_library_is_read_by_every_account(post, second_user):
+    document = write(post, "Shared")
+    assert "Shared" in second_user[0].get(f"/docs/{document}").get_data(as_text=True)
 
 
 def test_admin_routes_refuse_a_plain_account(second_user):
@@ -100,16 +65,6 @@ def test_admin_cannot_delete_or_demote_itself(client, csrf, admin):
     )
     assert client.post("/admin/users/1/delete", headers=h).status_code == 400
     assert client.post("/admin/users/1/toggle-admin", headers=h).status_code == 400
-
-
-def test_deleting_a_user_deletes_their_records(client, csrf, admin, second_user):
-    other, token = second_user
-    other.post("/items", json={"title": "Theirs"}, headers={"X-CSRF": token})
-    assert client.post("/admin/users/2/delete", headers={"X-CSRF": csrf}).status_code == 200
-    from punchdown.models import Item
-
-    with client.application.app_context():
-        assert Item.query.count() == 0
 
 
 def test_instance_settings_are_range_checked(client, csrf, admin):
@@ -149,7 +104,7 @@ def test_failed_sign_ins_are_throttled(client, csrf, admin):
 
 
 def test_errors_are_json_for_the_api_and_a_page_for_people(client, csrf, admin):
-    api = client.get("/items/999", headers={"X-CSRF": csrf})
+    api = client.get("/assets/999", headers={"X-CSRF": csrf})
     assert api.status_code == 404 and "error" in api.get_json()
     page = client.get("/no-such-page")
     assert page.status_code == 404 and b"error-code" in page.data
@@ -157,7 +112,7 @@ def test_errors_are_json_for_the_api_and_a_page_for_people(client, csrf, admin):
 
 def test_signed_out_api_calls_get_json_401(app, admin):
     stranger = app.test_client()
-    resp = stranger.get("/items/1", headers={"Accept": "application/json"})
+    resp = stranger.get("/docs/1", headers={"Accept": "application/json"})
     assert resp.status_code == 401 and "error" in resp.get_json()
 
 
@@ -168,13 +123,10 @@ def test_security_headers(client):
     assert resp.headers["Cache-Control"] == "no-store"
 
 
-def test_admin_tab_shows_instance_counts(client, csrf, admin):
-    """A dict key named like a dict method ("items") renders as the method in
-    Jinja; the stats must come out as numbers."""
-    client.post("/items", json={"title": "One"}, headers={"X-CSRF": csrf})
+def test_admin_tab_shows_instance_counts(client, post, admin):
+    write(post, "One")
     body = client.get("/").data.decode()
-    assert "1 user · 1 record" in body
-    assert "built-in method" not in body
+    assert "1 document · 0 hardware and software · 1 user" in body
 
 
 def test_a_client_that_accepts_anything_is_sent_to_sign_in(app, admin):

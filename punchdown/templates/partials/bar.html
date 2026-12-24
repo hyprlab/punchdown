@@ -1,0 +1,43 @@
+{#- The pieces of a screen's topbar. -#}
+
+{% macro heading(text) %}<h1 class="context-title">{{ text }}</h1>{% endmacro %}
+
+{# The way back from a record: to its list. #}
+{% macro back(label, href) %}
+<a class="topbar-back" href="{{ href }}" title="Back to {{ label|lower }}">{{ icon("arrow-left") }}<span>{{ label }}</span></a>
+{% endmacro %}
+
+{% macro sort_menu(sorts, current) %}
+<div class="menu" id="sort-menu">
+  <button class="menubtn" aria-haspopup="true" aria-expanded="false" title="Sort">
+    {{ icon("sort") }}<span class="menubtn-label">{{ sorts[current][0] }}</span>{{ icon("chevron-down", "chev") }}
+  </button>
+  <div class="menupop" role="menu" hidden>
+    <p class="menupop-head">Sort by</p>
+    {% for key, (label, _order) in sorts.items() %}
+    <a class="menuopt {{ 'is-active' if key == current }}" role="menuitem" href="{{ here(sort=key) }}"><span>{{ label }}</span>{{ icon("tick", "tick") }}</a>
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro view_switch(view) %}
+<div class="viewswitch" role="group" aria-label="View">
+  {% for name, label in (("cards", "Cards"), ("list", "List")) %}
+  <a class="viewswitch-btn {{ 'is-active' if view == name }}" title="{{ label }}" aria-label="{{ label }}"
+     {%- if view == name %} aria-current="true"{% endif %} href="{{ here(view=name) }}">{{ icon(name) }}</a>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{# A button that opens a form in the panel, with its label where there is room. #}
+{% macro panel_button(label, icon_name, url, primary=false) %}
+<button type="button" class="btn {{ 'btn--primary' if primary }} bar-btn" data-panel="{{ url }}" title="{{ label }}">{{ icon(icon_name) }}<span>{{ label }}</span></button>
+{% endmacro %}
+
+{# What can be done to the record on screen. #}
+{% macro record_actions(record) %}
+{% set path = "/records/" ~ record.type ~ "/" ~ record.id %}
+<button type="button" class="iconbtn" data-pin="{{ path }}/pin" aria-pressed="{{ 'true' if record.pinned else 'false' }}" aria-label="Pin" title="Pin to the sidebar (p)">{{ icon("pin") }}</button>
+<button type="button" class="iconbtn iconbtn--danger" data-delete="{{ path }}" data-name="{{ record.title }}" aria-label="Delete" title="Delete">{{ icon("delete") }}</button>
+{% endmacro %}

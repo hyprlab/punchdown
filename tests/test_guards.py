@@ -5,34 +5,22 @@ from urllib.parse import parse_qs, urlparse
 
 import pytest
 from flask import abort
-from werkzeug.exceptions import Forbidden, MethodNotAllowed
+from werkzeug.exceptions import MethodNotAllowed
 
 from .conftest import token_for
+from .test_access import ADMIN_POSTS, EDITOR_POSTS
 
 SESSION_EXPIRED = {"error": "Your session expired. Reload the page and try again."}
 SIGNED_OUT = {"error": "You are signed out. Reload the page to sign in again."}
 
-ADMIN_POSTS = [
-    "/admin/instance",
-    "/admin/registration",
-    "/admin/turnstile",
-    "/admin/turnstile/disable",
-    "/admin/users",
-    "/admin/users/1/password",
-    "/admin/users/1/toggle-admin",
-    "/admin/users/1/delete",
-]
 USER_POSTS = [
-    "/items",
-    "/items/1",
-    "/items/1/delete",
-    "/items/restore",
+    *EDITOR_POSTS,
     "/settings",
     "/account/password",
     "/logout",
 ]
 ALL_POSTS = USER_POSTS + ADMIN_POSTS + ["/setup", "/login", "/register"]
-SIGNED_IN_GETS = ["/", "/items/1", "/?q=abc&partial=1"]
+SIGNED_IN_GETS = ["/", "/docs/1", "/assets/1", "/search?q=abc&partial=1", "/files/x/y.png", "/labels.pdf"]
 
 
 # ———— CSRF ————
@@ -44,7 +32,7 @@ def test_a_post_without_the_token_is_refused(client, csrf, admin, url):
     assert resp.status_code == 400 and resp.get_json() == SESSION_EXPIRED
 
 
-@pytest.mark.parametrize("url", ["/items", "/login"])
+@pytest.mark.parametrize("url", ["/docs", "/login"])
 def test_a_wrong_token_is_refused(client, csrf, admin, url):
     assert client.post(url, json={}, headers={"X-CSRF": "nope"}).get_json() == SESSION_EXPIRED
     assert client.post(url, data={"_csrf": "nope"}).get_json() == SESSION_EXPIRED
@@ -57,13 +45,13 @@ def test_a_session_without_a_token_refuses_even_an_empty_one(app, admin):
 
 
 def test_the_form_field_and_the_header_both_carry_the_token(client, csrf, admin):
-    assert client.post("/items", json={"title": "a"}, headers={"X-CSRF": csrf}).status_code == 200
+    assert client.post("/docs", json={"title": "a"}, headers={"X-CSRF": csrf}).status_code == 200
     assert client.post("/logout", data={"_csrf": csrf}).status_code == 302
 
 
 @pytest.mark.parametrize("method", ["put", "patch", "delete"])
 def test_other_mutating_methods_need_the_token_too(client, csrf, admin, method):
-    resp = getattr(client, method)("/items/1")
+    resp = getattr(client, method)("/docs/1")
     assert resp.status_code == 400 and resp.get_json() == SESSION_EXPIRED
 
 
@@ -107,25 +95,6 @@ def test_a_session_for_an_unknown_id_is_signed_out(app, admin):
         assert stranger.get("/").status_code == 302, bad
 
 
-# ———— admin required ————
-
-
-@pytest.mark.parametrize("url", ADMIN_POSTS)
-def test_admin_routes_refuse_a_plain_account(second_user, url):
-    other, token = second_user
-    resp = other.post(url, json={"username": "bad"}, headers={"X-CSRF": token})
-    assert resp.status_code == 403
-    assert resp.get_json() == {"error": Forbidden.description}
-
-
-@pytest.mark.parametrize(
-    "url", ["/admin/users/99/delete", "/admin/users/99/password", "/admin/users/99/toggle-admin"]
-)
-def test_the_admin_check_comes_before_looking_up_the_user(second_user, url):
-    other, token = second_user
-    assert other.post(url, json={}, headers={"X-CSRF": token}).status_code == 403
-
-
 # ———— the setup gate ————
 
 
@@ -136,7 +105,7 @@ def test_the_admin_check_comes_before_looking_up_the_user(second_user, url):
         ("get", "/login"),
         ("get", "/register"),
         ("get", "/?q=ab"),
-        ("post", "/items"),
+        ("post", "/docs"),
         ("post", "/login"),
         ("get", "/no-such-page"),
     ],
@@ -147,7 +116,7 @@ def test_before_setup_everything_goes_to_the_wizard(client, method, url):
 
 
 def test_before_setup_static_files_and_health_are_served(client):
-    assert client.get("/static/img/logo.svg").status_code == 200
+    assert client.get("/static/img/mark.png").status_code == 200
     assert client.get("/healthz").status_code == 200
     assert client.get("/setup").status_code == 200
 
@@ -193,7 +162,7 @@ def test_a_server_error_is_logged_and_shown(signed_in, caplog, monkeypatch):
     page = client.get("/_boom")
     assert page.status_code == 500 and b'<p class="error-code">500</p>' in page.data
     assert b"Something went wrong on the server. It has been logged." in page.data
-    assert b"<title>Server error \xe2\x80\x94 Punchdown</title>" in page.data
+    assert b"<title>Server error \xc2\xb7 Punchdown</title>" in page.data
     api = client.get("/_boom", headers={"X-CSRF": token})
     assert api.status_code == 500
     assert api.get_json() == {"error": "Something went wrong on the server."}
@@ -214,7 +183,7 @@ def test_error_pages(signed_in, url, code, title, text):
     page = client.get(url)
     assert page.status_code == code
     html = page.data.decode()
-    assert f"<title>{title} — Punchdown</title>" in html
+    assert f"<title>{title} · Punchdown</title>" in html
     assert f'<p class="error-code">{code}</p>' in html and f'<p class="error-text">{text}</p>' in html
     assert '<a class="btn btn--primary btn--block" href="/">Back to Punchdown</a>' in html
 
@@ -263,7 +232,7 @@ SECURITY_HEADERS = {
 }
 
 
-@pytest.mark.parametrize("url", ["/setup", "/healthz", "/static/img/logo.svg"])
+@pytest.mark.parametrize("url", ["/setup", "/healthz", "/static/img/mark.png"])
 def test_every_response_carries_the_security_headers(client, url):
     resp = client.get(url)
     for name, value in SECURITY_HEADERS.items():
@@ -274,9 +243,8 @@ def test_only_html_is_no_store(client, csrf, admin):
     assert client.get("/").headers["Cache-Control"] == "no-store"
     assert client.get("/?partial=1").headers["Cache-Control"] == "no-store"
     assert "no-store" not in client.get("/healthz").headers.get("Cache-Control", "")
-    item = client.post("/items", json={"title": "JSON"}, headers={"X-CSRF": csrf}).get_json()["item"]
-    assert "no-store" not in client.get(f"/items/{item['id']}").headers.get("Cache-Control", "")
-    assert "no-store" not in client.get("/static/img/logo.svg").headers.get("Cache-Control", "")
+    assert "no-store" not in client.get("/suggest/tag").headers.get("Cache-Control", "")
+    assert "no-store" not in client.get("/static/img/mark.png").headers.get("Cache-Control", "")
 
 
 def test_health_reports_the_version(client):

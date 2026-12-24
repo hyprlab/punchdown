@@ -1,27 +1,35 @@
 /* Punchdown client: native ES modules, no dependencies, no build step.
  *
  * The UI kit (../ui/js/kit.js: theme, sidebar drawer, dialogs, settings
- * window, menus) sets up first, then the app's own modules. Each module
- * guards on the elements it needs. A feature that nothing else imports
- * (preferences, admin, turnstile, search, paging, pull to refresh, updates,
- * the UI kit gallery) is removed by deleting its module and its line here;
- * records, record-form and record-view are shared. restoreDialogs() runs last, once every dialog
- * has registered what it remembers across a reload. Every module URL is
- * versioned by the import map in base.html, so a redeploy is never served
- * from a stale cache.
+ * window, menus) sets up first, then the app's own modules. Each guards on
+ * the elements it needs, and one that nothing else imports is removed by
+ * deleting it and its line here. The forms register with panel.js before it
+ * reopens what a reload closed. restoreDialogs() runs last, once every dialog
+ * has registered what it remembers. Every module URL is versioned by the
+ * import map in base.html, so a redeploy is never served from a stale cache.
  */
 import "../ui/js/kit.js";
 import "./preferences.js";
 import "./admin.js";
+import "./label-settings.js";
 import "./turnstile.js";
-import "./records.js";
-import "./record-form.js";
-import "./record-view.js";
+import "./asset-form.js";
+import "./document-form.js";
+import { reopenPanel } from "./panel.js";
 import "./search.js";
 import "./paging.js";
+import "./records.js";
+import "./copy.js";
+import "./document-page.js";
+import "./attach.js";
+import "./tags.js";
+import "./guide.js";
+import "./import.js";
+import "./keys.js";
 import "./pull-to-refresh.js";
 import "./updates.js";
 import "../ui/js/gallery.js";
 import { restoreDialogs } from "../ui/js/restore.js";
 
+reopenPanel();
 restoreDialogs();

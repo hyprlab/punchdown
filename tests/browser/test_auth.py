@@ -32,24 +32,8 @@ def wizard_instance(page):
     step.get_by_role("button", name="Back").click()
     expect(page.locator('.wiz-step[data-step="1"]')).to_have_class("wiz-step is-active")
     page.locator('.wiz-step[data-step="1"]').get_by_role("button", name="Continue").click()
-    page.uncheck("#wiz-registration")
-    page.fill("#wiz-worker", "99999")
+    expect(page.locator("#wiz-registration")).not_to_be_checked()
     step.get_by_role("button", name="Create the instance").click()
-    expect(page.locator("#wiz-error-2")).to_have_text(
-        "The background interval must be between 0 and 1440 minutes."
-    )
-    page.fill("#wiz-worker", "0")
-    step.get_by_role("button", name="Create the instance").click()
-
-
-def wizard_first_record(page):
-    step = page.locator('.wiz-step[data-step="3"]')
-    expect(step).to_have_class("wiz-step is-active")
-    page.fill("#wiz-title", "My first record")
-    step.get_by_role("button", name="Add").click()
-    expect(page.locator("#wiz-added li")).to_have_text(["My first record"])
-    expect(page.locator("#wiz-title")).to_have_value("")
-    page.get_by_role("button", name="Open Punchdown").click()
 
 
 def test_the_setup_wizard(new_page, server):
@@ -60,15 +44,15 @@ def test_the_setup_wizard(new_page, server):
     page.get_by_role("button", name="Get started").click()
     wizard_account(page)
     wizard_instance(page)
-    wizard_first_record(page)
-
-    expect(page).to_have_url(server.url + "/")
-    expect(page.locator(".card-title")).to_have_text(["My first record"])
+    step = page.locator('.wiz-step[data-step="3"]')
+    expect(step).to_have_class("wiz-step is-active")
+    expect(step.get_by_role("link", name="Import from Hyprvolt")).to_be_visible()
+    step.get_by_role("link", name="Add hardware and software").click()
+    expect(page).to_have_url(server.url + "/guide")
     expect(page.locator("#user-name")).to_have_text("Ada")
     page.get_by_role("button", name="Settings").click()
     page.locator('.settings-navitem[data-section="admin"]').click()
     expect(page.locator("#reg-open")).not_to_be_checked()
-    expect(page.locator("#inst-worker")).to_have_value("0")
 
 
 def test_signing_in_and_out(new_page, server):
@@ -86,16 +70,16 @@ def test_signing_in_and_out(new_page, server):
     page.fill('input[name="password"]', ADMIN["password"])
     page.get_by_role("button", name="Sign in").click()
     expect(page).to_have_url(server.url + "/")
-    expect(page.locator(".context-title")).to_have_text("Open")
+    expect(page.locator(".context-title")).to_have_text("Documents")
 
     page.get_by_role("button", name="Sign out").click()
     expect(page).to_have_url(server.url + "/login")
-    page.goto("/?filter=done")
-    expect(page).to_have_url(server.url + "/login?next=/?filter%3Ddone")
+    page.goto("/?filter=pinned")
+    expect(page).to_have_url(server.url + "/login?next=/?filter%3Dpinned")
     page.fill('input[name="username"]', ADMIN["username"])
     page.fill('input[name="password"]', ADMIN["password"])
     page.get_by_role("button", name="Sign in").click()
-    expect(page).to_have_url(server.url + "/?filter=done")
+    expect(page).to_have_url(server.url + "/?filter=pinned")
 
 
 def test_registration_open(new_page, server):

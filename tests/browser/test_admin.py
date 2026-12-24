@@ -44,10 +44,11 @@ def test_instance_settings(page, api):
 
 
 def test_the_instance_counts(page, api):
-    api.item("One")
+    api.doc("One")
+    api.asset("pve1")
     page.reload()
     admin_section(page)
-    expect(page.locator(".admin-stats")).to_have_text("1 user · 1 record")
+    expect(page.locator(".admin-stats")).to_have_text("1 document · 1 hardware and software · 1 user")
 
 
 def test_adding_a_user(page, api):
@@ -67,7 +68,7 @@ def test_adding_a_user(page, api):
     grace = row(page, "grace@example.com")
     expect(grace.locator(".manage-title")).to_contain_text("Grace")
     expect(grace.locator(".chip")).to_have_text("admin")
-    expect(page.locator(".admin-stats")).to_have_text("2 users · 0 records")
+    expect(page.locator(".admin-stats")).to_have_text("0 documents · 0 hardware and software · 2 users")
 
 
 def test_resetting_a_password(page, api, server):
@@ -111,6 +112,19 @@ def test_toggling_admin(page, api):
     expect(page.locator("#toast")).to_have_text("bob@example.com is no longer an admin")
 
 
+def test_letting_an_account_edit(page, api):
+    account = {"username": "bob@example.com", "password": "password1", "can_edit": False}
+    api.post("/admin/users", account)
+    page.reload()
+    admin_section(page)
+    bob = row(page, "bob@example.com")
+    expect(bob.locator(".chip")).to_have_text("reads only")
+    wait_for_reload(page, lambda: bob.get_by_role("button", name="Let them edit").click())
+    expect(bob.locator(".chip")).to_have_count(0)
+    wait_for_reload(page, lambda: bob.get_by_role("button", name="Only let them read").click())
+    expect(bob.locator(".chip")).to_have_text("reads only")
+
+
 def test_deleting_a_user(page, api):
     api.post("/admin/users", {"username": "bob@example.com", "password": "password1"})
     page.reload()
@@ -120,7 +134,9 @@ def test_deleting_a_user(page, api):
     ask = page.locator("#ask-modal")
     expect(ask).to_be_visible()
     expect(ask.locator("#ask-title")).to_have_text("Delete bob@example.com?")
-    expect(ask.locator("#ask-text")).to_have_text("Everything they own goes too. This can't be undone.")
+    expect(ask.locator("#ask-text")).to_have_text(
+        "What they wrote stays in the library. This can't be undone."
+    )
     ask.get_by_role("button", name="Cancel").click()
     expect(ask).to_be_hidden()
     expect(row(page, "bob@example.com")).to_have_count(1)

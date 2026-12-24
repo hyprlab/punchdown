@@ -20,7 +20,7 @@ def submit(client, csrf, **fields):
 def test_the_wizard_page(client):
     html = client.get("/setup").data.decode()
     assert "<title>Set up Punchdown</title>" in html
-    assert 'data-step="3"' in html and 'id="wiz-worker" type="number" min="0" max="1440"' in html
+    assert 'data-step="3"' in html and 'href="/guide"' in html and 'href="/import"' in html
 
 
 @pytest.mark.parametrize(
@@ -31,10 +31,6 @@ def test_the_wizard_page(client):
         ({"username": "x" * 75 + "@e.com"}, "Enter a valid email address."),
         ({"password": "short"}, "Passwords need at least 8 characters."),
         ({"password": None}, "Passwords need at least 8 characters."),
-        ({"worker_minutes": "x"}, "The background interval must be a number."),
-        ({"worker_minutes": None}, "The background interval must be a number."),
-        ({"worker_minutes": -1}, "The background interval must be between 0 and 1440 minutes."),
-        ({"worker_minutes": 1441}, "The background interval must be between 0 and 1440 minutes."),
     ],
 )
 def test_refusals_create_nothing(app, client, csrf, fields, error):
@@ -52,7 +48,6 @@ def test_setting_up(app, client, csrf):
         username="  Admin@Example.COM ",
         name="  Ada  ",
         registration_open=False,
-        worker_minutes="30",
     )
     assert resp.status_code == 200 and resp.get_json() == {"ok": True}
     assert client.get_cookie(client.application.config["REMEMBER_COOKIE_NAME"]) is not None
@@ -60,14 +55,14 @@ def test_setting_up(app, client, csrf):
     with app.app_context():
         admin = User.query.one()
         assert (admin.username, admin.name, admin.is_admin) == ("admin@example.com", "Ada", True)
-        assert get_setting("registration_open") == "0" and get_setting("worker_minutes") == "30"
+        assert get_setting("registration_open") == "0"
 
 
 def test_the_defaults(app, client, csrf):
     submit(client, csrf, name="   ")
     with app.app_context():
         assert User.query.one().name is None
-        assert get_setting("registration_open") == "1" and get_setting("worker_minutes") == "15"
+        assert get_setting("registration_open") == "0" and get_setting("worker_minutes") is None
         assert get_setting("items_per_page") is None
 
 

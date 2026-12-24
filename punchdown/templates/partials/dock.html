@@ -2,13 +2,11 @@
     are the kit's dock_button (ui/dock.html). -#}
 {% from "ui/dock.html" import dock_button %}
     <div class="dock" role="toolbar" aria-label="Tools">
-      {{ dock_button("Search", "search", attrs={"data-open-search": ""}, kbd="Ctrl K") }}
-      {{ dock_button("New record", "plus", attrs={"data-open": "item-modal"}, kbd="N") }}
-      <span class="dock-pair">
-        {% for name, label in (("cards", "Show as cards"), ("list", "Show as a list")) %}
-        {{ dock_button(label, name, href=url_for('main.index', view=name, filter=filter, sort=sort), current=view == name) }}
-        {% endfor %}
-      </span>
+      {{ dock_button("Search", "search", attrs={"data-focus-search": ""}, kbd="Ctrl K") }}
+      {% if current_user.may_edit %}
+      {{ dock_button("New document", "plus", attrs={"data-panel": url_for("documents.form")}, kbd="N") }}
+      {{ dock_button("Add hardware or software", "hardware", attrs={"data-panel": url_for("assets.choose")}, kbd="A") }}
+      {% endif %}
       {% if current_user.is_admin %}
       {{ dock_button("UI kit", "palette", href=url_for("gallery.index")) }}
       {{ dock_button("Admin", "admin", attrs={"data-open": "settings-modal", "data-settings-section": "admin"}) }}

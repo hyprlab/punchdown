@@ -9,31 +9,51 @@ JavaScript modules with no build step. This page is how the pieces fit and why.
 punchdown/
   __init__.py      __version__ and create_app(), which wires the modules below
   config.py        every environment variable, each with a working default
-  models.py        the models, user lookup and creation, the runtime settings helpers
+  models.py        accounts and settings, and the runtime settings helpers
+  library.py       the library's models: Asset, Document, Tag, Link, Credential, Upload
+  catalog/         every kind of hardware and software, and its fields
   database.py      how every SQLite connection is set up
   migrations.py    migrate(): the guarded schema steps
-  security.py      the session CSRF token, the admin check, response headers
-  errors.py        JSON errors for the API, error pages for people
-  validation.py    reading a JSON body, the shared checks, refusing in words
-  templating.py    template globals: static_url, the module import map, icons, ago
-  icons.py         every icon, as inline SVG
+  shell.py         page(): the sidebar and settings around every screen, or the pane alone
+  listing.py       one page of a list: order, view and paging, read from the URL
+  main.py          the home page: the list of documents
+  documents.py     a document's page, form, preview and saving
+  assets.py        hardware and software: lists, pages, forms, sign-ins
+  asset_form.py    reading and checking what that form sends
+  guide.py         adding several things at once
+  saving.py        what every change ends with: version, links, search index, tags
+  records.py       pin, trash, restore, remove for good
+  markdown.py      Markdown to HTML; markdown_rules.py has this app's own syntax
+  links.py         [[links]] and what links here
+  tagging.py       tags; tags.py has their pages
+  query.py         reading what is typed in search
+  index.py         the full-text index
+  search.py        running a query; find.py has its page and the suggestions
+  vault.py         the passwords' key and encryption
+  files.py         files put in documents
+  labels.py        4 x 1 inch labels; brand.py has the owner and logo, pdf.py the PDF
+  hyprvolt/        reading a Hyprvolt library and making records of it
+  imports.py       the import page
   auth.py          sign in, sign up, sign out, the sign-in throttle
   setup.py         the first-run wizard and the gate that sends a fresh install to it
-  main.py          the home page and the worked example's JSON API
   account.py       a person's own preferences and password
   admin.py         instance settings, registration and users
+  security.py      the session CSRF token, who may do what, response headers
+  errors.py        JSON errors for the API, error pages for people
+  validation.py    reading a JSON body, the shared checks, refusing in words
+  templating.py    template globals and filters; icons.py and icons_kinds.py the icons
   turnstile.py     Cloudflare Turnstile: its keys, the challenge check, its admin routes
-  updates.py       the release notes and issues links and the check for a newer release, on GitHub
-  gallery.py       the UI kit gallery: every part of the kit on one page, for admins
+  updates.py       the check for a newer release, on GitHub
+  gallery.py       the UI kit gallery, for admins
   health.py        /healthz
-  cli.py           flask commands: create-user, reset-password, backup, turnstile
+  cli.py           flask commands: create-user, reset-password, backup, reindex, turnstile
   worker.py        the periodic work and the thread that runs it
   sanitize.py      allowlist HTML sanitizer, stdlib only
   static/ui/       the UI kit, shared by every app: css, js, fonts, kit.json
-  static/css/      the app's own styles: records, settings
+  static/css/      the app's own styles
   static/js/       one module per feature, app.js imports them and the kit's
   templates/ui/    the UI kit's templates: the head, sidebar, settings window
-  templates/       base and card layouts, the app shell, auth, setup, error, partials
+  templates/       the screens; panels/ the forms, partials/ what they share
 tools/             release and repository tooling, and the checks (check.sh)
 tests/             pytest; tests/browser drives the app in Chromium
 ```
@@ -41,39 +61,46 @@ tests/             pytest; tests/browser drives the app in Chromium
 `run.py` is the development server. Production runs gunicorn against
 `punchdown:create_app()`.
 
-## Why the files are split this way
+## The library
 
-Each module has one job that can be named in a sentence, and the worked
-example is in as few places as possible: `Item` in `models.py`, its routes in
-`main.py`, its list in `partials/records.html`, its client in `records.js`,
-`record-form.js` and `record-view.js`, its look in `records.css`. A new app replaces
-those and keeps everything else.
+Two kinds of record: a **document**, which is a title and Markdown, and an **asset**,
+which is a piece of hardware or software. A document is about any number of assets. An
+asset can run on another, so a server's page also leads to the documents about
+its virtual machines and services. Tags go on both, and `network/vlan` is
+inside `network`.
 
-A feature is a module: Turnstile is `turnstile.py`, `turnstile.js` and the
-Security pane; pull to refresh is `pull-to-refresh.js`. Removing one is
-removing its files and the line that wires them in. Shared pieces have one
-home each, so there is one copy of every check, every icon and every request
-helper, and the JavaScript modules reach each other through small registries
-(`onOpen`, `remember`, `onOpenRecord`) rather than through each other's
-insides.
+An asset's kind comes from `catalog/`, where a kind is a name, an icon and a list of
+fields. The form, the page, the search index and the importer are all built from that one description,
+so a new kind or field is one line and no migration: values are stored as JSON in
+`Asset.details`. What several kinds share and search has to reach on its own (name, addresses,
+what it runs on, sign-ins) has columns or tables.
+
+Every save goes through `saving.saved()`: it raises the version, finds the links and
+tags in the text, and writes the index rows of the record and of whatever mentions it.
+A second save from an old version is refused with a 409, which the form turns into a
+question.
 
 ## Where code goes
 
 | A change | Goes in |
 | --- | --- |
-| A route | The blueprint for its concern: `main.py` (the home page and the worked example), `account.py`, `admin.py`, `auth.py`, `setup.py`, `turnstile.py`, `updates.py`, `health.py`. A new blueprint joins `BLUEPRINTS` in `__init__.py`; a new route, `tests/snapshots/routes.txt` |
-| A model or a column | `models.py`; a column on an existing table also needs a migration step |
+| A route | The blueprint for its concern: `documents.py`, `assets.py`, `records.py` (what both have), `tags.py`, `find.py`, `guide.py`, `labels.py`, `files.py`, `imports.py`, `account.py`, `admin.py`, `auth.py`, `setup.py`, `turnstile.py`, `updates.py`, `health.py`. A new blueprint joins `BLUEPRINTS` in `__init__.py`; a new route, `tests/snapshots/routes.txt` |
+| A kind of hardware or software, or a field of one | `catalog/hardware.py` or `catalog/software.py`; its icon in `icons_kinds.py` |
+| A search filter | `OPERATORS` in `query.py`, its condition in `search.py`, its line in `search_operators()` in `find.py` |
+| Markdown syntax | `markdown_rules.py`, drawn in `markdown.py`, shown in `markdown_guide.py` |
+| Something Hyprvolt exports | `hyprvolt/shapes.py` for a type or column, `hyprvolt/sections.py` for what becomes text |
+| A model or a column | `library.py`, or `models.py` for accounts and settings; a column on an existing table also needs a migration step |
 | A migration step | The end of `migrate()` in `migrations.py`, inside its `fmt: off` fence |
 | A validation rule or refusal | `validation.py` when more than one route checks it; the route's module otherwise |
 | A per-user setting | See "Code" below; `infinite_scroll` is the worked example |
 | An admin setting | `INSTANCE_SETTINGS` in `admin.py` (see "Code" below) |
 | A settings section | A row in `settings_sections` in `partials/settings.html`, and `partials/settings/<id>.html` |
-| Something to show | The content pane, in place of the list, with its controls in the topbar: `partials/record.html` and `record-view.js` are the worked example. Never a floating dialog; only Settings floats |
-| A form | The slideout down the right edge: a `<dialog class="slideout" data-exit>` partial included by `app.html`, as `record_form.html` is; its behavior in its JavaScript module |
+| Something to show | A screen: a template that extends `shell`, rendered with `shell.page()`, its controls in the topbar. Never a floating dialog; only Settings floats |
+| A form | The panel on the right: a template in `templates/panels/`, opened by anything with `data-panel="<url>"`; its behavior registered with `onForm()` from `panel.js` |
 | An icon | `icons.py`, drawn with `{{ icon("name") }}` |
 | A JavaScript feature | One module in `static/js/` that guards on its own elements, imported by `app.js` |
-| A style | The app's own stylesheet for its part in `static/css/`: `records`, `settings` (linked after the kit's) |
-| A change to the shared look | The UI kit in `static/ui/` and `templates/ui/`, then `tools/ui-kit.py stamp` ([DESIGN.md](DESIGN.md), "The UI kit") |
+| A style | The app's own stylesheet for its part in `static/css/`: `shell`, `lists`, `page`, `prose`, `panel`, `labels`, `settings` (linked after the kit's) |
+| A change to the shared look | Hyprapp, never here ([DESIGN.md](DESIGN.md#the-ui-kit)) |
 | A template global or filter | `templating.py` |
 | A request guard or header | `security.py`; error pages in `errors.py` |
 | Periodic work | `_work()` in `worker.py` |
@@ -108,13 +135,33 @@ database that lives on one machine, and a deployment stays
 
 **Server-rendered HTML, native JavaScript modules.** Jinja renders pages; the
 modules in `static/js/` and the kit's in `static/ui/js/` handle what would
-be worse as a page load. Paging
-asks the server for the same list template (`?partial=1`) and splices it in,
-so there is one renderer for the list, not two that drift apart. Nothing is
+be worse as a page load. Paging, search and the
+live preview ask the server for the same HTML a page load gets (`?partial=1`, `/docs/preview`)
+and put it in place, so there is one renderer, not two that drift apart. Nothing is
 compiled, so what is in the repository is what runs. A module imports another
 by a relative path, which carries no version, so `base.html` renders an import
 map that sends each module's URL to its `static_url()` version, and
 `modulepreload` links that fetch the whole graph at once.
+
+**Full-text search in SQLite.** An FTS5 table holds a row for each live record, and a
+document's row includes the names and tags of what it is about, which is how
+"pve1 backup" finds a page that never says pve1. It is written with each
+save in the same transaction; `flask reindex` makes it again from nothing.
+
+**Links by name.** `[[pve1]]` is stored as typed, so a document stays plain Markdown.
+Renaming a record rewrites the links to it.
+
+**The search text is the whole state.** The filters beside the results only add to or
+take from it, so a search is a URL and every filter can be typed.
+
+**Passwords apart from their key.** They are encrypted with Fernet under a key that is a file
+or an environment variable, never a row, so a copy of the database alone gives
+nothing away. They are never rendered into a page: a button asks for one.
+
+**A trial import is a real one, undone.** Checking a Hyprvolt file runs the whole import and rolls it
+back, so what the check reports is what the import does. The browser keeps the file and sends it
+again to save. Each record remembers where it came from (`origin`), which is what
+makes a second import add only what is new.
 
 **Session CSRF, not an extension.** A token in the session goes back as a
 hidden `_csrf` field from forms and an `X-CSRF` header from `fetch`, compared
@@ -152,7 +199,7 @@ presses Check for updates.
 4. The route runs; `@login_required` covers everything but the auth pages,
    the wizard and `/healthz`, and `@admin_required` the admin routes. A
    signed-out API call gets a JSON 401, a signed-in one that isn't an admin's
-   a 403. A route refuses a request with `refuse()`, which answers
+   a 403, as does an account that only reads when it tries to change something. A route refuses a request with `refuse()`, which answers
    `{"error": "..."}`.
 5. `headers` adds `no-store` to HTML (the back button must never show records
    that have since changed) and the security headers.
@@ -161,10 +208,11 @@ presses Check for updates.
 
 | | |
 | --- | --- |
-| `DATA_DIR` (`/data` in Docker, `./var` locally) | The SQLite database and the generated `.secret_key` |
+| `DATA_DIR` (`/data` in Docker, `./var` locally) | The SQLite database, the generated `.secret_key` and `secrets.key`, and `uploads/` |
 | `users` | Accounts and per-user preferences |
 | `settings` | Instance settings an admin changes at runtime |
 | The session cookie | The signed-in user and the CSRF token |
+| The browser's storage | Drafts of what isn't saved (never a password), the panel's width, folded sidebar sections |
 
 Backing up the app is backing up `DATA_DIR` (see
 [DOCUMENTATION.md](DOCUMENTATION.md#backups)).

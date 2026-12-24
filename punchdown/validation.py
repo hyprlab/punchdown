@@ -40,6 +40,14 @@ def json_body() -> dict:
     return request.get_json(silent=True) or {}
 
 
+def clean_text(raw, most: int, label: str) -> str:
+    """A line of text without spaces around it, or a refusal naming the field."""
+    text = " ".join(str(raw or "").split())
+    if len(text) > most:
+        refuse(f"{label} can be at most {most} characters.")
+    return text
+
+
 def clean_email(raw) -> str:
     return (raw or "").strip().lower()
 

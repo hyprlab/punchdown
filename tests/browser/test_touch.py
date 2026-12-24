@@ -82,8 +82,8 @@ def test_the_phone_sidebar_is_a_drawer(new_page, api):
     page.get_by_role("button", name="Open menu").click()
     scrim.click(position={"x": 370, "y": 400})
     expect(sidebar).not_to_have_class(re.compile(r"\bis-open\b"))
-    # Opening a dialog from the drawer closes it.
+    # Opening the panel from the drawer closes it.
     page.get_by_role("button", name="Open menu").click()
-    page.locator(".sidebar-label").get_by_role("button", name="New record").click()
-    expect(page.locator("#item-modal")).to_be_visible()
+    page.get_by_role("toolbar", name="Tools").get_by_role("button", name="New document").click()
+    expect(page.locator('#panel [data-form="document"]')).to_be_visible()
     expect(sidebar).not_to_have_class(re.compile(r"\bis-open\b"))

@@ -1,4 +1,10 @@
-      <p class="setting-label">Cloudflare Turnstile</p>
+      <p class="setting-label">Passwords in the library</p>
+      <p class="hint">{% if secrets_source == "environment" %}Encrypted with the key in the SECRETS_KEY environment variable.
+        {%- elif secrets_source == "file" %}Encrypted with the key in <code>secrets.key</code>, in the data folder.
+        {%- else %}Encrypted with a key made when the first one is saved, in <code>secrets.key</code> in the data folder.{% endif %}
+        A backup of the database can't be read without it, so keep a copy of the key somewhere else.</p>
+
+      <p class="setting-label setting-label--spaced">Cloudflare Turnstile</p>
       <p class="hint">Adds a Cloudflare challenge to the sign-in and sign-up pages,
         which stops most automated password guessing and sign-up spam. It needs a
         free widget from the <a class="link" href="https://dash.cloudflare.com/?to=/:account/turnstile" target="_blank" rel="noopener">Cloudflare dashboard</a>

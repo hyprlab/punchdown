@@ -1,0 +1,59 @@
+{#- The inputs the hardware and software form is made of. -#}
+
+{% macro field(item, value) %}
+<label class="field {{ 'field--wide' if item.type in ('lines', 'url') }}">
+  <span class="field-label">{{ item.label }}{% if item.unit %} <small>{{ item.unit }}</small>{% endif %}</span>
+  {% if item.type == "select" %}
+  <select name="details.{{ item.key }}">
+    <option value=""></option>
+    {% for option in item.options %}<option {{ "selected" if option == value }}>{{ option }}</option>{% endfor %}
+  </select>
+  {% elif item.type == "lines" %}
+  <textarea name="details.{{ item.key }}" rows="2" class="grows" placeholder="{{ item.placeholder }}" spellcheck="false">{{ value }}</textarea>
+  {% else %}
+  <input name="details.{{ item.key }}" value="{{ value }}" placeholder="{{ item.placeholder }}" autocomplete="off" spellcheck="false"
+         type="{{ {'date': 'date', 'url': 'url'}.get(item.type, 'text') }}" {{ 'inputmode="decimal"'|safe if item.type == "number" }}>
+  {% endif %}
+</label>
+{% endmacro %}
+
+{# Rows a person adds to: the first of the caller's templates is the empty one. #}
+{% macro rows_of(name, label, add, hint="") %}
+<fieldset class="group rows" data-rows="{{ name }}">
+  <legend class="field-label">{{ label }}</legend>
+  {{ caller() }}
+  <button type="button" class="btn btn--quiet btn--xs" data-row-add>{{ icon("plus") }}{{ add }}</button>
+  {% if hint %}<p class="hint">{{ hint }}</p>{% endif %}
+</fieldset>
+{% endmacro %}
+
+{% macro remove() %}<button type="button" class="iconbtn iconbtn--sm" data-row-remove aria-label="Remove this row" title="Remove">{{ icon("close") }}</button>{% endmacro %}
+
+{% macro interface_row(row) %}
+<div class="rowset rowset--net" data-row>
+  <input class="input mono" data-name="ip" value="{{ row.ip }}" maxlength="80" placeholder="IP address" aria-label="IP address" autocomplete="off" spellcheck="false">
+  <input class="input mono" data-name="mac" value="{{ row.mac }}" maxlength="40" placeholder="MAC address" aria-label="MAC address" autocomplete="off" spellcheck="false">
+  <input class="input" data-name="name" value="{{ row.name }}" maxlength="60" placeholder="Interface" aria-label="Interface" autocomplete="off" spellcheck="false">
+  {{ remove() }}
+</div>
+{% endmacro %}
+
+{% macro login_row(login, username) %}
+<div class="rowset rowset--login" data-row {% if login %}data-id="{{ login.id }}"{% endif %}>
+  <input class="input" data-name="username" value="{{ username }}" maxlength="200" placeholder="Username" aria-label="Username" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <span class="secret">
+    <input class="input" type="password" data-name="password" maxlength="4000" placeholder="{{ 'Unchanged' if login and login.password else 'Password' }}" aria-label="Password" autocomplete="new-password">
+    <button type="button" class="copybtn" data-secret-show aria-label="Show the password" title="Show">{{ icon("eye") }}</button>
+  </span>
+  <input class="input" data-name="label" value="{{ login.label if login }}" maxlength="80" placeholder="Web or SSH" aria-label="What it is for" autocomplete="off">
+  {{ remove() }}
+</div>
+{% endmacro %}
+
+{% macro extra_row(row) %}
+<div class="rowset rowset--extra" data-row>
+  <input class="input" data-name="label" value="{{ row.label }}" maxlength="60" placeholder="Name" aria-label="Field name" autocomplete="off">
+  <input class="input" data-name="value" value="{{ row.value }}" maxlength="500" placeholder="Value" aria-label="Value" autocomplete="off">
+  {{ remove() }}
+</div>
+{% endmacro %}

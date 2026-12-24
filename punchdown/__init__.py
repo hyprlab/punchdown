@@ -14,15 +14,26 @@ from flask import Flask
 from . import (
     account,
     admin,
+    assets,
     auth,
     cli,
+    documents,
     errors,
+    files,
+    find,
     gallery,
+    guide,
     health,
+    imports,
+    index,
+    labels,
     main,
     migrations,
+    records,
     security,
     setup,
+    site,
+    tags,
     templating,
     turnstile,
     updates,
@@ -41,6 +52,15 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 BLUEPRINTS = (
     auth.bp,
     main.bp,
+    documents.bp,
+    assets.bp,
+    tags.bp,
+    find.bp,
+    records.bp,
+    files.bp,
+    labels.bp,
+    guide.bp,
+    imports.bp,
     setup.bp,
     account.bp,
     admin.bp,
@@ -48,6 +68,7 @@ BLUEPRINTS = (
     updates.bp,
     gallery.bp,
     health.bp,
+    site.bp,
 )
 
 
@@ -76,6 +97,7 @@ def create_app(config_class=Config) -> Flask:
     with app.app_context():
         db.create_all()
         migrations.migrate(app)
+        index.ensure()
 
     worker.start(app)
     return app

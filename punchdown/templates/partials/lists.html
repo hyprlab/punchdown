@@ -1,0 +1,96 @@
+{#- How records are drawn in lists: cards and rows of documents, hardware and
+    software, wherever they are listed. A card's title is its link, stretched
+    over the card, so the tags on it can be links too. -#}
+
+{% macro tags(record, limit=4) -%}
+{%- if record.tags %}
+<span class="tagline">
+  {%- for tag in record.tags[:limit] %}<a class="tag" href="{{ url_for('tags.page', name=tag.name) }}">{{ tag.name }}</a>{% endfor %}
+  {%- if record.tags|length > limit %}<span class="tag tag--more">+{{ record.tags|length - limit }}</span>{% endif -%}
+</span>
+{%- endif %}
+{%- endmacro %}
+
+{#- What a document is about. On an asset's own page `but` leaves that one out. -#}
+{% macro subjects(document, limit=3, but=none) -%}
+{%- set assets = document.live_assets|reject("equalto", but)|list %}
+{%- for asset in assets[:limit] %}<span class="subject">{{ icon(asset.spec.icon) }}{{ asset.name }}</span>{% endfor %}
+{%- if assets|length > limit %}<span class="subject">+{{ assets|length - limit }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro pin(record) -%}
+{%- if record.pinned %}<span class="pinned" title="Pinned">{{ icon("pin") }}<span class="visually-hidden">Pinned</span></span>{% endif %}
+{%- endmacro %}
+
+{% macro document_card(record, title=none, snippet=none) %}
+<article class="card">
+  <p class="kicker">{% if record.live_assets %}{{ subjects(record, 2) }}{% else %}<span>Document</span>{% endif %}{{ pin(record) }}</p>
+  <h3 class="card-title"><a class="card-link" href="{{ record|url_of }}">{{ title or record.title }}</a></h3>
+  <p class="card-dek">{{ snippet or record.body|summary }}</p>
+  <p class="card-meta">{{ tags(record, 3) }}<time datetime="{{ record.updated_at.isoformat() }}Z">{{ record.updated_at|ago }}</time></p>
+</article>
+{% endmacro %}
+
+{% macro document_row(record, title=none, but=none, shown=2) %}
+<article class="row">
+  <span class="row-icon">{{ icon("document") }}</span>
+  <h3 class="row-title"><a class="card-link" href="{{ record|url_of }}">{{ title or record.title }}</a>{{ pin(record) }}</h3>
+  <span class="row-about">{{ subjects(record, but=but) }}</span>
+  <span class="row-tags">{{ tags(record, shown) }}</span>
+  <time class="row-time" datetime="{{ record.updated_at.isoformat() }}Z">{{ record.updated_at|ago }}</time>
+</article>
+{% endmacro %}
+
+{% macro status(record) -%}
+{%- set value = record.details.status %}
+{%- if value and value != "In use" %}<span class="chip chip--muted">{{ value }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro asset_card(record, title=none) %}
+{% set count = record.documents|selectattr("deleted_at", "none")|list|length %}
+<article class="card card--asset">
+  <span class="plate">{{ icon(record.spec.icon) }}</span>
+  <div class="card-text">
+    <h3 class="card-title"><a class="card-link" href="{{ record|url_of }}">{{ title or record.name }}</a>{{ status(record) }}{{ pin(record) }}</h3>
+    <p class="card-sub">{{ record.spec.label }}{% if record.make %} · {{ record.make }}{% elif record.live_host %} on {{ record.live_host.name }}{% endif %}</p>
+  </div>
+  <p class="card-meta">
+    {% if record.address %}<span class="mono">{{ record.address }}</span>{% else %}{{ tags(record, 2) }}{% endif %}
+    <span class="doc-count">{{ icon("document") }}{{ count }}<span class="visually-hidden"> {{ "document" if count == 1 else "documents" }}</span></span>
+  </p>
+</article>
+{% endmacro %}
+
+{% macro asset_row(record, title=none) %}
+{% set count = record.documents|selectattr("deleted_at", "none")|list|length %}
+<article class="row row--asset">
+  <span class="row-icon">{{ icon(record.spec.icon) }}</span>
+  <h3 class="row-title"><a class="card-link" href="{{ record|url_of }}">{{ title or record.name }}</a>{{ status(record) }}{{ pin(record) }}</h3>
+  <span class="row-about">{{ record.spec.label }}{% if record.make %} · {{ record.make }}{% elif record.live_host %} on {{ record.live_host.name }}{% endif %}</span>
+  <span class="mono row-address">{{ record.address }}</span>
+  <span class="doc-count" title="{{ count }} {{ 'document' if count == 1 else 'documents' }}">{{ icon("document") }}{{ count }}</span>
+</article>
+{% endmacro %}
+
+{% macro listing_of(records, view) %}
+<div class="{{ 'grid--list' if view == 'list' else 'grid--cards' }}" data-list>
+  {% for record in records %}
+  {% if view == "list" %}{{ asset_row(record) if record.type == "asset" else document_row(record) }}
+  {% else %}{{ asset_card(record) if record.type == "asset" else document_card(record) }}{% endif %}
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro pager(page, has_more) %}
+{% if has_more %}
+<div class="pager">
+  <button class="btn" id="load-more" data-page="{{ page + 1 }}">
+    <span class="btn-label">Load more</span>
+    <span class="btn-busy" hidden>Loading…</span>
+  </button>
+  <span class="pager-auto">{{ icon("loading", "pager-spin") }}Loading more</span>
+</div>
+{% elif page > 1 %}
+<p class="pager-end">That's everything.</p>
+{% endif %}
+{% endmacro %}

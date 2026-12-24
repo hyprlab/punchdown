@@ -1,45 +1,63 @@
 {% from "ui/sidebar.html" import sidebar_head, sidebar_foot, fold_sections with context %}
-{% macro navitem(name, label, icon_name, active, count=None) %}
-        <a class="navitem {{ 'is-active' if active }}" href="{{ url_for('main.index', filter=name) }}">
+{% macro navitem(label, icon_name, href, active, count=None) %}
+        <a class="navitem {{ 'is-active' if active }}" href="{{ href }}"{% if active %} aria-current="page"{% endif %}>
           {{ icon(icon_name) }}
           <span>{{ label }}</span>
-          {{ caller() if caller else "" }}
-          {%- if count %}<span class="count">{{ count }}</span>{% endif %}
+          {%- if count %}<span class="count">{{ count if count < 1000 else '999+' }}</span>{% endif %}
         </a>
 {% endmacro %}
+{% macro section(name, label) %}
+      <div class="sidebar-label">
+        <button type="button" class="sidebar-section-toggle" data-sidebar-section="{{ name }}"
+                aria-expanded="true" aria-controls="sidebar-section-{{ name }}">
+          <span>{{ label }}</span>
+          {{ icon("chevron-down", "sidebar-section-chev") }}
+        </button>
+      </div>
+{% endmacro %}
+{% set here = request.path %}
+{% set family = record.spec.family if record and record.type == "asset" else none %}
   <aside class="sidebar" id="sidebar">
     {{ sidebar_head(url_for("main.index")) }}
 
 {% include "partials/dock.html" %}
 
     <div class="sidebar-scroll">
-      <nav class="nav-primary" aria-label="Records">
-        {% call navitem("open", "Open", "open", filter == "open") -%}
-          {% if counts.open %}<span class="count count--accent" id="count-open">{{ counts.open if counts.open < 1000 else '999+' }}</span>{% endif %}
-        {%- endcall %}
-        {{ navitem("all", "All records", "all", filter == "all") }}
-        {{ navitem("pinned", "Pinned", "pin", filter == "pinned", counts.pinned) }}
-        {{ navitem("done", "Done", "done", filter == "done", counts.done) }}
+      <nav class="nav-primary" aria-label="Library">
+        {{ navitem("Documents", "document", url_for("main.index"), here == "/" or here.startswith("/docs/"), counts.document) }}
+        {{ navitem("Hardware", "hardware", url_for("assets.hardware"), here == "/hardware" or family == "hardware", counts.hardware) }}
+        {{ navitem("Software", "software", url_for("assets.software"), here == "/software" or family == "software", counts.software) }}
+        {{ navitem("Tags", "tag", url_for("tags.all_tags"), here == "/tags", counts.tag) }}
       </nav>
 
-      {# The scrolling section: where an app lists its own collection (feeds,
-         projects, boards). The head and dock above and the foot below stay pinned
-         however long it grows. .sideitem is the row style. A section's heading
-         folds it: data-sidebar-section names it for the saved state, and
-         aria-controls points at its rows (sidebar.js). #}
-      <div class="sidebar-label">
-        <button type="button" class="sidebar-section-toggle" data-sidebar-section="collections"
-                aria-expanded="true" aria-controls="sidebar-section-collections">
-          <span>Collections</span>
-          {{ icon("chevron-down", "sidebar-section-chev") }}
-        </button>
-        <button class="iconbtn iconbtn--sm" data-open="item-modal" aria-label="New record" title="New record">
-          {{ icon("plus") }}
-        </button>
-      </div>
-      <ul class="sidelist" id="sidebar-section-collections">
-        <li class="sidelist-empty">The app's own collection goes here.</li>
+      {% if side_pins %}
+      {{ section("pinned", "Pinned") }}
+      <ul class="sidelist" id="sidebar-section-pinned">
+        {% for pin in side_pins %}
+        <li><a class="sideitem {{ 'is-active' if pin|url_of == here }}" href="{{ pin|url_of }}">
+          {{ icon(pin.spec.icon if pin.type == "asset" else "document") }}<span class="sideitem-title">{{ pin.title }}</span>
+        </a></li>
+        {% endfor %}
       </ul>
+      {% endif %}
+
+      {% if side_tags %}
+      {{ section("tags", "Tags") }}
+      <ul class="sidelist" id="sidebar-section-tags">
+        {% for tag, count in side_tags %}
+        {% set url = url_for("tags.page", name=tag) %}
+        <li><a class="sideitem {{ 'is-active' if url == here }}" href="{{ url }}">
+          <span class="sidehash" aria-hidden="true">#</span><span class="sideitem-title">{{ tag }}</span><span class="count">{{ count }}</span>
+        </a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if counts.trash %}
+      <nav class="nav-primary nav-last" aria-label="Trash">
+        {{ navitem("Trash", "delete", url_for("records.trash"), here == "/trash", counts.trash) }}
+      </nav>
+      {% endif %}
     </div>
     {{ fold_sections() }}
 

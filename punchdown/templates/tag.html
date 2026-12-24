@@ -1,0 +1,40 @@
+{% extends shell %}
+{% from "partials/bar.html" import back, view_switch with context %}
+{% from "partials/lists.html" import listing_of %}
+{% block page_title %}#{{ name }}{% endblock %}
+{% block screen %}tag{% endblock %}
+{% block bar_title %}{{ back("Tags", url_for("tags.all_tags")) }}{% endblock %}
+{% block bar_actions %}
+{{ view_switch(view) }}
+{% if current_user.may_edit and own %}
+<button type="button" class="iconbtn" popovertarget="tag-rename" aria-label="Rename the tag" title="Rename">{{ icon("edit") }}</button>
+<button type="button" class="iconbtn iconbtn--danger" id="tag-delete" data-name="{{ name }}" aria-label="Remove the tag" title="Remove the tag">{{ icon("delete") }}</button>
+<form class="popover" id="tag-rename" popover data-name="{{ name }}">
+  <p class="popover-title">Rename the tag</p>
+  <input class="input" name="new" value="{{ name }}" maxlength="80" aria-label="New name" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+  <p class="hint">A name already in use joins the two.</p>
+  <p class="form-error" hidden></p>
+  <div class="popover-actions"><button class="btn btn--primary btn--xs" type="submit">Rename</button></div>
+</form>
+{% endif %}
+{% endblock %}
+{% block pane %}
+<header class="tag-head">
+  <h1 class="page-title"><span class="sidehash" aria-hidden="true">#</span>
+    {%- for parent in parents %}<a href="{{ url_for('tags.page', name=parent) }}">{{ parent.split("/")[-1] }}</a>/{% endfor %}{{ name.split("/")[-1] }}</h1>
+  {% if nested or alongside or also %}
+  <p class="tagline">
+    {% for tag in also %}<a class="tag is-active" href="{{ here(with=also|reject('equalto', tag)|list) }}" title="Remove this">{{ tag }}{{ icon("close") }}</a>{% endfor %}
+    {% for tag, count in nested %}<a class="tag tag--nested" href="{{ url_for('tags.page', name=tag) }}">/{{ tag[name|length + 1:] }} <small>{{ count }}</small></a>{% endfor %}
+    {% for tag, count in alongside %}<a class="tag" href="{{ here(with=also + [tag]) }}" title="Also tagged {{ tag }}">+ {{ tag }} <small>{{ count }}</small></a>{% endfor %}
+  </p>
+  {% endif %}
+</header>
+{% for heading, records in (("Hardware and software", assets), ("Documents", documents)) if records %}
+<section class="block">
+  <div class="block-head"><h2 class="block-title">{{ heading }} <span>{{ records|length }}</span></h2></div>
+  {{ listing_of(records, view) }}
+</section>
+{% endfor %}
+{% if not assets and not documents %}<p class="block-empty">Nothing has all of these tags.</p>{% endif %}
+{% endblock %}

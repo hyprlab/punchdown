@@ -2,10 +2,11 @@
 desktop and a phone, in light and dark. See visual.py for the comparison.
 
 The data is fixed, dates included, so the pages look the same on every run.
-Masked: the version and the links that name it, which change with each release, and
-any paragraph with <code> in it, which is drawn in the system's monospace
-font. Run with tools/browser-tests.sh: the baselines hold the fonts of CI's
-container, so anywhere else these tests are skipped.
+Masked: the version and the links that name it, which change with each release,
+the labels' codes, which hold the test server's port, and any paragraph with
+<code> in it, which is drawn in the system's monospace font. Run with
+tools/browser-tests.sh: the baselines hold the fonts of CI's container, so
+anywhere else these tests are skipped.
 """
 
 import sqlite3
@@ -14,40 +15,81 @@ from contextlib import closing
 import pytest
 from playwright.sync_api import expect
 
-from .conftest import DESKTOP, PHONE, Api, Server
+from .conftest import DESKTOP, PHONE, Api, Server, open_panel, open_settings
 from .visual import compare, needs_ci_fonts
 
 # Between the breakpoints: 820px is past 1060 and 900, 640px past 700 too
 # but not 560, so a media query applied out of order shows up here.
 TABLET = {"width": 820, "height": 1000}
 SMALL = {"width": 640, "height": 900}
-MASKS = [".settings-nav-version", ".about-version", ".about-links", "p:has(code)"]
-SECTIONS = ["appearance", "account", "admin", "security", "about"]
-RECORDS = [
-    ("Plan the garden", "Seeds, soil and a fence before the first frost.", {"pinned": True}),
-    ("Write the quarterly report", "Numbers from finance, then the summary for the board.", {}),
-    ("Call the plumber", "", {"done": True}),
-    ("Read the field guide", "Chapters four to six, with notes on the birds by the river.", {}),
-    ("Renew the passport", "Photos first.", {}),
-]
+MASKS = [".settings-nav-version", ".about-version", ".about-links", "p:has(code)", ".label-qr"]
+SECTIONS = ["appearance", "account", "admin", "labels", "security", "about"]
+GUIDE = """Swap a failed disk without taking the pool offline. #zfs
+
+> [!WARNING] Check the serial number first
+> Pulling the wrong disk degrades the pool twice.
+
+## Find it
+
+Run `zpool status` on [[pve1]] and note the name.
+
+- [x] Order the disk
+- [ ] Put it in bay 4
+
+| Bay | Disk |
+| --- | --- |
+| 3 | IronWolf 8 TB |
+| 4 | IronWolf 8 TB |
+
+## Swap it
+
+Pull the old one, wait ten seconds, and put the new one in.
+"""
+
+
+def fill(admin: Api) -> dict[str, int]:
+    """A small library: what each page of the app looks like in use."""
+    pve = admin.asset(
+        "pve1",
+        details={
+            "maker": "Dell",
+            "model": "PowerEdge R630",
+            "serial": "7XK2Q13",
+            "ram": "128",
+            "purpose": "Runs the VMs",
+        },
+        interfaces=[{"name": "mgmt", "ip": "10.0.20.5", "mac": "d0:94:66:4a:1b:20"}],
+        credentials=[{"label": "Web", "username": "root", "password": "hunter2"}],
+        tags=["proxmox"],
+    )
+    admin.asset("core-sw", "switch", interfaces=[{"ip": "10.0.20.2"}], details={"maker": "Cisco"})
+    vm = admin.asset("docker-01", "vm", host_id=pve, interfaces=[{"ip": "10.0.20.31"}])
+    admin.asset("Jellyfin", "service", host_id=vm, tags=["media"])
+    doc = admin.doc("Replace a disk", GUIDE, assets=[pve], tags=["runbook"])
+    admin.doc("Backup schedule", "Nightly at two, kept for thirty days.", tags=["backup"])
+    admin.doc("Trunks between the switches", "What each port carries.", tags=["network/vlan"])
+    admin.post(f"/records/document/{doc}/pin", {"pinned": True})
+    gone = admin.doc("Old notes")
+    admin.post(f"/records/document/{gone}/delete")
+    return {"asset": pve, "doc": doc}
 
 
 @pytest.fixture(scope="module")
 def shots_server(tmp_path_factory):
     """One instance with fixed data for every shot in this module."""
     with Server(tmp_path_factory.mktemp("visual")) as server:
-        admin = Api(server).setup(worker_minutes=15)
-        admin.post("/admin/users", {"username": "bob@example.com", "password": "password1", "name": "Bob"})
-        for title, body, flags in reversed(RECORDS):
-            admin.item(title, body, **flags)
+        admin = Api(server).setup()
+        fill(admin)
+        bob = admin.reader(server)
         with closing(sqlite3.connect(server.data_dir / "punchdown.db")) as db:
             db.execute("UPDATE users SET created_at = '2024-01-15 09:00:00.000000'")
-            db.execute(
-                "UPDATE items SET created_at = datetime('2024-03-01', '+' || id || ' days'), "
-                "updated_at = created_at"
-            )
+            for table in ("documents", "assets"):
+                db.execute(
+                    f"UPDATE {table} SET created_at = datetime('2024-03-01', '+' || id || ' days'), "
+                    "updated_at = datetime('2024-03-01', '+' || id || ' days')"
+                )
+            db.execute("UPDATE documents SET deleted_at = '2024-03-10 00:00:00' WHERE deleted_at IS NOT NULL")
             db.commit()
-        bob = Api(server).login("bob@example.com", "password1")
         yield server, {"admin": admin, "bob": bob}
 
 
@@ -68,13 +110,10 @@ def shot(name, viewport=DESKTOP, user="admin", fresh=False):
     return register
 
 
-def open_settings(page, section, phone=False):
+def settings(page, section=None, phone=False):
     if phone:
         page.get_by_role("button", name="Open menu").click()
-    page.locator(".sidebar-foot").get_by_role("button", name="Settings").click()
-    if section:
-        page.locator(f'.settings-navitem[data-section="{section}"]').click()
-        expect(page.locator(f'.settings-pane[data-pane="{section}"]')).to_be_visible()
+    open_settings(page, section)
 
 
 # ———— pages ————
@@ -107,68 +146,61 @@ def _error(page):
     page.goto("/no-such-page")
 
 
-@shot("cards")
-def _cards(page):
-    page.goto("/")
+# The screens: name, address, and what to do there before the picture.
+def add_server(page):
+    open_panel(page, "a", "kinds").locator(".kind", has_text="Server").first.click()
+    expect(page.locator('#panel [data-form="asset"]')).to_be_visible()
 
 
-@shot("list")
-def _list(page):
-    page.goto("/?view=list&filter=all")
+def write(page):
+    open_panel(page, "e", "document")
+    expect(page.locator(".prose .callout").last).to_be_attached()
 
 
-@shot("empty", user="bob")
-def _empty(page):
-    page.goto("/")
+SCREENS = {
+    "documents": ("/", None),
+    "documents-list": ("/?view=list", None),
+    "sort-menu": ("/?sort=title", lambda page: page.locator("#sort-menu .menubtn").click()),
+    "hardware": ("/hardware", None),
+    "software-list": ("/software?view=list", None),
+    "document": ("/docs/1", None),
+    "document-form": ("/docs/1", write),
+    "asset": ("/assets/1", None),
+    "kinds": ("/hardware", lambda page: open_panel(page, "a", "kinds")),
+    "asset-form": ("/hardware", add_server),
+    "search": ("/search?q=disk", None),
+    "search-start": ("/search", None),
+    "tags": ("/tags", None),
+    "tag": ("/tags/runbook", None),
+    "trash": ("/trash", None),
+    "labels": ("/labels", None),
+    "guide": ("/guide", None),
+    "import": ("/import", None),
+}
+# On every size, and only on the desktop.
+EVERYWHERE = ["documents", "document", "document-form", "asset", "asset-form", "search", "labels"]
 
 
-@shot("sort-menu")
-def _menu(page):
-    page.goto("/?sort=title")
-    page.locator("#sort-menu .menubtn").click()
+def scene_of(address, act):
+    def scene(page):
+        page.goto(address)
+        if act:
+            act(page)
+
+    return scene
 
 
-@shot("record")
-def _record(page):
-    page.goto("/")
-    page.locator("[data-item]", has_text="Plan the garden").click()
-    expect(page.locator("#record-title")).to_have_text("Plan the garden")
-
-
-@shot("search")
-def _search(page):
-    page.goto("/")
-    page.keyboard.press("Control+k")
-    page.locator("#search-input").fill("the")
-    expect(page.locator(".card-title mark")).to_have_count(5)
-
-
-@shot("record-form")
-def _form(page):
-    page.goto("/")
-    page.keyboard.press("n")
-    page.fill("#item-title", "A new record")
-
-
-for _section in SECTIONS:
-
-    @shot(f"settings-{_section}")
-    def _settings(page, section=_section):
-        page.goto("/")
-        open_settings(page, section)
-
-
-# ———— phones ————
+for _name, _screen in SCREENS.items():
+    shot(_name)(scene_of(*_screen))
+for _prefix, _viewport in (("phone", PHONE), ("tablet", TABLET), ("small", SMALL)):
+    for _name in EVERYWHERE:
+        shot(f"{_prefix}-{_name}", viewport=_viewport)(scene_of(*SCREENS[_name]))
+shot("reader", user="bob")(scene_of("/assets/1", None))
 
 
 @shot("phone-login", viewport=PHONE, user=None)
 def _phone_login(page):
     page.goto("/login")
-
-
-@shot("phone-cards", viewport=PHONE)
-def _phone_cards(page):
-    page.goto("/")
 
 
 @shot("phone-drawer", viewport=PHONE)
@@ -177,69 +209,23 @@ def _phone_drawer(page):
     page.get_by_role("button", name="Open menu").click()
 
 
-@shot("phone-record", viewport=PHONE)
-def _phone_record(page):
-    page.goto("/")
-    page.locator("[data-item]", has_text="Read the field guide").click()
-    expect(page.locator("#record-title")).to_have_text("Read the field guide")
-
-
-@shot("phone-search", viewport=PHONE)
-def _phone_search(page):
-    page.goto("/")
-    page.keyboard.press("Control+k")
-    page.locator("#search-input").fill("the")
-    expect(page.locator(".card-title mark")).to_have_count(5)
-
-
-@shot("phone-record-form", viewport=PHONE)
-def _phone_form(page):
-    page.goto("/")
-    page.keyboard.press("n")
-    page.fill("#item-title", "A new record")
-
-
 @shot("phone-settings", viewport=PHONE)
 def _phone_settings(page):
     page.goto("/")
-    open_settings(page, None, phone=True)
+    settings(page, phone=True)
 
 
 for _section in SECTIONS:
 
+    @shot(f"settings-{_section}")
+    def _settings(page, section=_section):
+        page.goto("/")
+        settings(page, section)
+
     @shot(f"phone-settings-{_section}", viewport=PHONE)
     def _phone_section(page, section=_section):
         page.goto("/")
-        open_settings(page, section, phone=True)
-
-
-# ———— between the breakpoints ————
-
-for _prefix, _viewport in (("tablet", TABLET), ("small", SMALL)):
-
-    @shot(f"{_prefix}-cards", viewport=_viewport)
-    def _mid_cards(page):
-        page.goto("/")
-
-    @shot(f"{_prefix}-list", viewport=_viewport)
-    def _mid_list(page):
-        page.goto("/?view=list&filter=all")
-
-    @shot(f"{_prefix}-drawer", viewport=_viewport)
-    def _mid_drawer(page):
-        page.goto("/")
-        page.get_by_role("button", name="Open menu").click()
-
-    @shot(f"{_prefix}-record", viewport=_viewport)
-    def _mid_record(page):
-        page.goto("/")
-        page.locator("[data-item]", has_text="Plan the garden").click()
-        expect(page.locator("#record-title")).to_have_text("Plan the garden")
-
-    @shot(f"{_prefix}-settings-admin", viewport=_viewport)
-    def _mid_admin(page):
-        page.goto("/")
-        open_settings(page, "admin", phone=True)
+        settings(page, section, phone=True)
 
 
 @pytest.mark.parametrize("theme", ["light", "dark"])

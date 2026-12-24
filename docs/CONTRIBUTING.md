@@ -14,6 +14,10 @@ tools/check.sh                                    # everything CI checks
 .venv/bin/python run.py                           # http://localhost:8000
 ```
 
+The labels' PDF needs the Pango library, which most Linux desktops have; the Dockerfile
+names the packages. `DATA_DIR=/tmp/demo .venv/bin/python tools/seed-demo.py` fills an empty
+instance with a sample homelab.
+
 The hooks enforce the commit rules below and run the quick checks before
 every commit. Without `core.hooksPath` they silently do nothing, so set it in
 every clone and every worktree.

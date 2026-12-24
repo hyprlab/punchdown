@@ -5,6 +5,7 @@ Inside the container:
     docker exec -it punchdown flask create-user you@example.com --admin
     docker exec -it punchdown flask reset-password you@example.com
     docker exec punchdown flask backup /data/backup-$(date +%F).db
+    docker exec punchdown flask reindex
     docker exec punchdown flask turnstile off
 
 (The image sets FLASK_APP, so no --app is needed inside the container.)
@@ -22,6 +23,7 @@ import click
 from flask import Flask, current_app
 from flask.cli import with_appcontext
 
+from . import index
 from . import turnstile as turnstile_feature
 from .models import User, db, set_setting
 from .validation import EMAIL_RE, password_problem
@@ -31,6 +33,7 @@ def register(app: Flask) -> None:
     app.cli.add_command(create_user)
     app.cli.add_command(reset_password)
     app.cli.add_command(backup)
+    app.cli.add_command(reindex)
     app.cli.add_command(turnstile)
 
 
@@ -55,7 +58,7 @@ def create_user(username, name, admin):
         raise click.ClickException("The username must be an email address.")
     if User.find(username):
         raise click.ClickException(f"{username} already exists.")
-    User.create(username, _ask_password(), name=name, is_admin=admin)
+    User.create(username, _ask_password(), name=name, is_admin=admin, can_edit=True)
     click.echo(f"Created {username}{' (admin)' if admin else ''}.")
 
 
@@ -79,7 +82,8 @@ def backup(destination: Path):
     """Write a consistent copy of the SQLite database, safe while the app runs.
 
     Uses SQLite's online backup API, so a write in progress can't leave a torn
-    copy the way copying the file (and its -wal) by hand can.
+    copy the way copying the file (and its -wal) by hand can. Uploaded files
+    and the passwords' key are files beside it (docs/DOCUMENTATION.md).
     """
     uri = current_app.config["SQLALCHEMY_DATABASE_URI"]
     if not uri.startswith("sqlite:///"):
@@ -95,6 +99,13 @@ def backup(destination: Path):
         dst.close()
         src.close()
     click.echo(f"Backed up to {destination} ({destination.stat().st_size // 1024} KB).")
+
+
+@click.command("reindex")
+@with_appcontext
+def reindex():
+    """Write the search index again from the library."""
+    click.echo(f"Indexed {index.rebuild()} records.")
 
 
 @click.group("turnstile")

@@ -20,18 +20,24 @@ Only the latest stable release receives security fixes.
 | Threat | Defense |
 | --- | --- |
 | Cross-site request forgery | A per-session token on every POST, PUT, PATCH and DELETE, compared in constant time |
-| Cross-site scripting | Jinja autoescaping; user text rendered with `textContent` in JavaScript; foreign HTML through an allowlist sanitizer |
+| Cross-site scripting | Jinja autoescaping; user text rendered with `textContent` in JavaScript; Markdown and the HTML in it through an allowlist sanitizer |
 | Clickjacking | `X-Frame-Options: DENY` |
 | Password guessing | Salted hashes (Werkzeug's scrypt/pbkdf2); a throttle of eight failures per account and address per fifteen minutes; optional Cloudflare Turnstile, turned on in Settings > Security only after a challenge passes with the new keys |
 | Open redirects | The post-sign-in `next` must be a same-site path |
 | Session theft | `HttpOnly` and `SameSite=Lax` cookies; `Secure` with `SESSION_COOKIE_SECURE=1`; sign-in ids carry a stamp of the password, so changing or resetting it ends every other session and remember-me cookie of the account |
-| Reading other accounts' data | Every record route checks ownership and answers 404, not 403 |
+| Reading the saved passwords | Usernames and passwords are encrypted (Fernet: AES-128-CBC with an HMAC) under a key that is never in the database. A password is sent only when it is asked for, one at a time, to an account that can edit; pages, forms, search and drafts never hold one |
+| An account that only reads | Every route that changes something refuses it, and it never sees sign-ins |
+| Files put in documents | Served only to someone signed in, from random names, with `nosniff`; anything but common image types is a download |
+| A hostile import | Only an admin can import. Nothing in the archive is unpacked by its own name, the database's size is capped, and a failure rolls everything back |
 | A default password | There is none: the first account is created in the setup wizard |
 | Stale pages | HTML is served `no-store` |
 | Running as root | The container runs as an unprivileged user |
 
 ## Out of scope
 
+- Everyone who can sign in reads the whole library; there are no private records.
+- Whoever can read the volume has both the database and the generated key, unless
+  `SECRETS_KEY` is kept elsewhere.
 - The app sends no email, so there is no self-service password reset; an
   admin resets passwords in Settings, or with `flask reset-password`.
 - There is no two-factor authentication yet.

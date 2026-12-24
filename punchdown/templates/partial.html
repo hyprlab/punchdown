@@ -1,0 +1,6 @@
+{#- The regions of app.html that change from screen to screen, alone: what
+    pane.js puts in place of the ones on the page. -#}
+<title>{% block page_title %}{% endblock %} · {{ app_name }}</title>
+<div data-region="title">{% block bar_title %}{% endblock %}</div>
+<div data-region="actions">{% block bar_actions %}{% endblock %}</div>
+<div data-region="pane">{% block pane %}{% endblock %}</div>

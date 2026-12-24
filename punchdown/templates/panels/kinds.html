@@ -1,0 +1,18 @@
+{# The panel's first step when adding hardware or software: what kind it is. #}
+{% from "panels/frame.html" import head %}
+{{ head("Add to the library") }}
+<div class="panel-body" data-form="kinds">
+  <input class="input" type="search" id="kind-filter" placeholder="Find a kind: switch, VLAN, license" aria-label="Find a kind" autocomplete="off" spellcheck="false" autofocus>
+  {% for key, label, kinds in groups|sort(attribute="0", reverse=(family == "software")) %}
+  <section class="kinds" data-family="{{ key }}">
+    <h3 class="rail-title">{{ label }}</h3>
+    {% for kind in kinds %}
+    <button type="button" class="kind" data-panel="{{ url_for('assets.new_form', kind=kind.key, name=name or none, host=request.args.get('host')) }}"
+            data-words="{{ (kind.label ~ ' ' ~ kind.plural ~ ' ' ~ kind.hint)|lower }}">
+      <span class="plate">{{ icon(kind.icon) }}</span><span><strong>{{ kind.label }}</strong><small>{{ kind.hint }}</small></span>
+    </button>
+    {% endfor %}
+  </section>
+  {% endfor %}
+  <p class="block-empty" id="kind-none" hidden>No kind matches. “Other hardware” and “Other software” take fields of your own.</p>
+</div>

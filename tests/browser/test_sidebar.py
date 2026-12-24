@@ -2,9 +2,19 @@
 
 import re
 
+import pytest
 from playwright.sync_api import expect
 
 from .conftest import PHONE, pointer_offset
+
+
+@pytest.fixture()
+def page(page, api):
+    """With a tag, so the sidebar has a section that folds."""
+    api.doc("Notes", tags=["media"])
+    page.reload()
+    return page
+
 
 FILL = """() => {
   const list = document.querySelector(".sidelist");
@@ -62,12 +72,12 @@ def test_dock_buttons_do_their_jobs(page):
     dock.get_by_role("button", name="Search").click()
     expect(page.locator("#search-input")).to_be_focused()
     page.keyboard.press("Escape")
-    dock.get_by_role("button", name="New record").click()
-    expect(page.locator("#item-modal")).to_be_visible()
+    dock.get_by_role("button", name="New document").click()
+    expect(page.locator('#panel [data-form="document"]')).to_be_visible()
     page.keyboard.press("Escape")
-    dock.get_by_role("link", name="Show as a list").click()
-    expect(page.locator("#records-root")).to_have_attribute("data-view", "list")
-    expect(dock.get_by_role("link", name="Show as a list")).to_have_attribute("aria-current", "page")
+    dock.get_by_role("button", name="Add hardware or software").click()
+    expect(page.locator('#panel [data-form="kinds"]')).to_be_visible()
+    page.keyboard.press("Escape")
     dock.get_by_role("button", name="Admin").click()
     expect(page.locator("#settings-admin")).to_be_visible()
 
@@ -84,8 +94,8 @@ def test_dock_search_shuts_the_phone_drawer(new_page, api):
 
 
 def test_a_section_folds_and_stays_folded(page):
-    toggle = page.get_by_role("button", name="Collections")
-    rows = page.locator("#sidebar-section-collections")
+    toggle = page.get_by_role("button", name="Tags", exact=True)
+    rows = page.locator("#sidebar-section-tags")
     expect(toggle).to_have_attribute("aria-expanded", "true")
     toggle.click()
     expect(toggle).to_have_attribute("aria-expanded", "false")
@@ -93,28 +103,28 @@ def test_a_section_folds_and_stays_folded(page):
     # Folded again before first paint after a reload, with no slide.
     page.reload()
     expect(toggle).to_have_attribute("aria-expanded", "false")
-    assert page.evaluate("document.getElementById('sidebar-section-collections').hidden")
+    assert page.evaluate("document.getElementById('sidebar-section-tags').hidden")
     toggle.click()
     expect(rows).to_be_visible()
-    page.wait_for_function("!document.getElementById('sidebar-section-collections').getAnimations().length")
+    page.wait_for_function("!document.getElementById('sidebar-section-tags').getAnimations().length")
     page.reload()
     expect(rows).to_be_visible()
 
 
 def test_a_click_mid_slide_reverses_it(page):
-    toggle = page.get_by_role("button", name="Collections")
+    toggle = page.get_by_role("button", name="Tags", exact=True)
     toggle.click()
-    assert page.evaluate("document.getElementById('sidebar-section-collections').getAnimations().length") == 1
+    assert page.evaluate("document.getElementById('sidebar-section-tags').getAnimations().length") == 1
     toggle.click()
     expect(toggle).to_have_attribute("aria-expanded", "true")
-    expect(page.locator("#sidebar-section-collections")).to_be_visible()
-    page.wait_for_function("!document.getElementById('sidebar-section-collections').getAnimations().length")
-    assert not page.evaluate("document.getElementById('sidebar-section-collections').hidden")
+    expect(page.locator("#sidebar-section-tags")).to_be_visible()
+    page.wait_for_function("!document.getElementById('sidebar-section-tags').getAnimations().length")
+    assert not page.evaluate("document.getElementById('sidebar-section-tags').hidden")
 
 
 def test_a_section_heading_lines_up_with_the_rows(page):
     row = page.locator(".navitem").first
-    label = page.get_by_role("button", name="Collections").locator("span")
+    label = page.get_by_role("button", name="Tags", exact=True).locator("span")
     chevron = page.locator(".sidebar-section-chev")
     row_box, icon_box = row.bounding_box(), row.locator("svg").bounding_box()
     assert label.bounding_box()["x"] == icon_box["x"]

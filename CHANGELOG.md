@@ -6,6 +6,17 @@ All notable changes to Punchdown are documented here. The format follows
 
 ## Unreleased
 
+### Added
+- Pages for hardware and software, with fields for each of 32 kinds, IP and MAC addresses, and sign-ins stored encrypted
+- Documents in Markdown with a live preview, starters, checklists, pasted images and drafts, each attached to any number of pieces of hardware and software
+- `[[Links]]` and nested `#tags` in any text, with suggestions while typing, and on every page a list of what links to it
+- Search on every screen, with results while typing and filters by type, kind, tag and what a document is about
+- 4 × 1 inch labels with a QR code, as a PDF or printed from the browser
+- Importing a Hyprvolt backup or export, with a check first of what it would bring
+- A page for adding many things at once, offered at the end of the setup
+- A trash that keeps deleted records for 30 days
+- Accounts that only read, which never see sign-ins
+
 ## [0.1.0] — 2026-12-24
 
 ### Added

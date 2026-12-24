@@ -1,0 +1,40 @@
+{% extends shell %}
+{% from "partials/bar.html" import back with context %}
+{% block page_title %}Import from Hyprvolt{% endblock %}
+{% block screen %}import{% endblock %}
+{% block bar_title %}{{ back("Documents", url_for("main.index")) }}{% endblock %}
+{% block pane %}
+<div class="import">
+  <header class="labels-head">
+    <h1 class="page-title">Import from Hyprvolt</h1>
+    <p class="hint">Hardware, software, networks, documents, tags and what connects them. Nothing already here is changed, and importing
+      the same library again adds only what is new.</p>
+  </header>
+  <form class="stack" id="import-form" action="{{ url_for('imports.from_hyprvolt') }}">
+    <label class="field">
+      <span class="field-label">File from Hyprvolt</span>
+      <input class="input filepick" type="file" name="file" accept=".json,.gz,.tgz,.tar" required>
+    </label>
+    <p class="hint"><strong>A backup</strong> (Settings > Backups there, .tar.gz) brings everything, attached files included.
+      <strong>The JSON export</strong> (Settings > Admin) has no files and no passwords.</p>
+    <label class="field">
+      <span class="field-label">Secrets key, to bring the passwords</span>
+      <input name="key" type="password" autocomplete="off" spellcheck="false" maxlength="100" placeholder="From Settings > Security in Hyprvolt, or secrets.key in its data folder">
+    </label>
+    <p class="hint">Used for this import and not kept. Passwords are encrypted again with this app's own key.</p>
+    <label class="check"><input type="checkbox" name="restricted" value="1"><span>Bring restricted documents too. Everyone who can sign in here can read them.</span></label>
+    <p class="form-error" data-error hidden></p>
+    <button class="btn" type="submit"><span class="btn-label">Check the file</span><span class="btn-busy" hidden>Reading…</span></button>
+  </form>
+  <section class="import-found" id="import-found" aria-live="polite" hidden>
+    <h2 class="block-title" data-title></h2>
+    <dl class="facts" data-made></dl>
+    <div data-left-block>
+      <h3 class="rail-title">Left out</h3>
+      <ul class="import-left" data-left></ul>
+    </div>
+    <button type="button" class="btn btn--primary" data-import><span class="btn-label">Import</span><span class="btn-busy" hidden>Importing…</span></button>
+    <a class="btn btn--primary" href="{{ url_for('assets.hardware') }}" data-done hidden>See the library</a>
+  </section>
+</div>
+{% endblock %}

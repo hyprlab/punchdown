@@ -1,0 +1,31 @@
+{% extends shell %}
+{% from "partials/bar.html" import heading with context %}
+{% block page_title %}Trash{% endblock %}
+{% block screen %}trash{% endblock %}
+{% block bar_title %}{{ heading("Trash") }}{% endblock %}
+{% block bar_actions %}
+{% if records and current_user.may_edit %}<button type="button" class="btn btn--danger" id="trash-empty">Empty the trash</button>{% endif %}
+{% endblock %}
+{% block pane %}
+{% if records %}
+<p class="lede">What is here is removed for good {{ keep_days }} days after it was deleted.</p>
+<div class="grid--list">
+  {% for record in records %}
+  {% set path = "/records/" ~ record.type ~ "/" ~ record.id %}
+  <article class="row row--trash">
+    <span class="row-icon">{{ icon(record.spec.icon if record.type == "asset" else "document") }}</span>
+    <h2 class="row-title">{{ record.title }}</h2>
+    <span class="row-about">Deleted {{ record.deleted_at|ago }}</span>
+    {% if current_user.may_edit %}
+    <span class="row-actions">
+      <button type="button" class="btn btn--xs" data-restore-record="{{ path }}">{{ icon("restore") }}Restore</button>
+      <button type="button" class="iconbtn iconbtn--sm iconbtn--danger" data-purge="{{ path }}" data-name="{{ record.title }}" aria-label="Delete for good" title="Delete for good">{{ icon("delete") }}</button>
+    </span>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty"><h2 class="empty-title">The trash is empty</h2><p class="empty-text">Deleted records wait here for {{ keep_days }} days.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{#- What every form in the panel has: a head level with the topbar, and a foot
+    with Save. -#}
+
+{% macro head(title, icon_name=none) %}
+<div class="panel-head">
+  {% if icon_name %}{{ icon(icon_name) }}{% endif %}
+  <h2 class="panel-title" tabindex="-1">{{ title }}</h2>
+  {{ caller() if caller else "" }}
+  <button type="button" class="iconbtn" data-panel-close aria-label="Close" title="Close (Esc)">{{ icon("close") }}</button>
+</div>
+{% endmacro %}
+
+{% macro foot(new) %}
+<div class="panel-foot">
+  <p class="form-error" data-error hidden></p>
+  <button type="button" class="btn btn--quiet" data-panel-discard>Discard</button>
+  <button type="submit" class="btn btn--primary" title="Save (Ctrl+S)">
+    <span class="btn-label">{{ "Add" if new else "Save" }}</span>
+    <span class="btn-busy" hidden>Saving…</span>
+  </button>
+</div>
+{% endmacro %}
+
+{# Tags, or what a document is about: chosen things as chips in the field, and
+   suggestions as one types (chips.js). items: (value, label, icon). #}
+{% macro chips(name, label, items, source, placeholder, hint="") %}
+<div class="field">
+  <label class="field-label" for="chips-{{ name }}">{{ label }}</label>
+  <div class="chips" data-chips="{{ name }}" data-source="{{ source }}">
+    {% for value, words, icon_name in items %}
+    <span class="chipin" data-value="{{ value }}">{% if icon_name %}{{ icon(icon_name) }}{% endif %}<span>{{ words }}</span><button type="button" aria-label="Remove {{ words }}">{{ icon("close") }}</button></span>
+    {% endfor %}
+    <input id="chips-{{ name }}" type="text" placeholder="{{ placeholder }}" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </div>
+  {% if hint %}<p class="hint">{{ hint }}</p>{% endif %}
+</div>
+{% endmacro %}

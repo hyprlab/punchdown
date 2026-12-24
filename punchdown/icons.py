@@ -6,6 +6,8 @@ a page draws dozens and a macro call costs far more than a lookup.
 
 from markupsafe import Markup, escape
 
+from .icons_kinds import APP_PATHS, KIND_PATHS
+
 PATHS = {
     "about": '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/>',
     "account": '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/>',
@@ -51,6 +53,8 @@ PATHS = {
     "type": '<path d="M5 7.5V5h14v2.5M12 5v14M9 19h6"/>',
     "window": '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><rect x="7.5" y="8.5" width="9" height="7" rx="1.2"/>',
 }
+
+PATHS |= APP_PATHS | KIND_PATHS
 
 
 def icon(name: str, cls: str = "") -> Markup:

@@ -1,0 +1,37 @@
+/* 4 x 1 inch labels in real units: they print as they show. Used by the page
+   and, on its own with the kit's tokens, by the PDF (labels_pdf.html). Nothing
+   is under 7.5pt: a 203 dpi thermal printer breaks up smaller type. */
+
+.labels-head { display: grid; gap: 8px; max-width: 62ch; margin-bottom: 26px; }
+.labels { display: grid; gap: 4mm; width: max-content; max-width: 100%; overflow-x: auto; page: label; }
+@page label { size: 4in 1in; margin: 0; }
+.label {
+  box-sizing: border-box; display: flex; align-items: center; gap: .09in; width: 4in; height: 1in; padding: .07in .1in; overflow: hidden;
+  font-family: "Inter", sans-serif; background: #fff; color: #000; border-radius: 6px; box-shadow: 0 0 0 1px var(--line-strong); break-inside: avoid;
+}
+.label-logo { flex: none; width: auto; height: auto; max-width: .95in; max-height: .72in; object-fit: contain; }
+.label-text { flex: 1 1 0; display: flex; flex-direction: column; min-width: 0; line-height: 1.12; }
+.label-text > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.label-owner { font-size: 7.5pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.label-tag { font-size: 14pt; font-weight: 700; font-variant-numeric: tabular-nums slashed-zero; }
+.label-name { font-size: 9pt; font-weight: 700; }
+.label-line { font-size: 8pt; }
+/* The zero slashed, so it is never read as an O. */
+.label-line b { font-weight: 500; font-variant-numeric: tabular-nums slashed-zero; }
+.label-qr { flex: none; width: .86in; height: .86in; stroke: #000; stroke-width: 1; stroke-linecap: butt; shape-rendering: crispEdges; }
+/* On a phone's screen a little smaller, so the code isn't cut off. */
+@media screen and (max-width: 440px) { .label { zoom: .84; } }
+
+.logo-preview { display: inline-flex; padding: 10px 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.logo-preview img { display: block; height: 56px; width: auto; max-width: 220px; object-fit: contain; }
+.logo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media print {
+  .sidebar, .topbar, .scrim, .labels-head, .toast, .panel, .rail, .ptr, dialog { display: none !important; }
+  .shell { display: block; }
+  .content { container: none; }
+  body, .pane { background: #fff; padding: 0; margin: 0; }
+  .labels { display: block; width: auto; overflow: visible; }
+  .label { box-shadow: none; border-radius: 0; }
+  .label:not(:last-child) { break-after: page; }
+}

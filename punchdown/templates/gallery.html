@@ -6,7 +6,7 @@
 {% from "ui/sidebar.html" import sidebar_head, sidebar_foot, fold_sections, menu_button with context %}
 {% from "ui/dock.html" import dock_button %}
 {% set sections = kit_sections + app_sections %}
-{% block title %}UI kit — {{ app_name }}{% endblock %}
+{% block title %}UI kit · {{ app_name }}{% endblock %}
 {% block head %}
   <link rel="stylesheet" href="{{ static_url('ui/css/gallery.css') }}">
 {% endblock %}
@@ -53,7 +53,7 @@
     <div class="gal">
       <p class="gal-lede">Every part of the UI kit as it looks with this app's styles, each with
         its name and classes. The values are read from the page, so a change to a token or a
-        rule shows here on the next load. The kit is changed in Punchdown only
+        rule shows here on the next load. The kit is changed in Hyprapp only
         (<code>docs/DESIGN.md</code>, "The UI kit").</p>
       {{ gallery(app_sections, "partials/gallery/") }}
     </div>

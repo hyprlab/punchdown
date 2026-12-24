@@ -1,0 +1,9 @@
+{# In the topbar of every screen. Typing in it fills the pane with results
+   (search.js); without JavaScript it is an ordinary form. #}
+<form class="searchbar" id="search-form" role="search" action="{{ url_for('search.page') }}">
+  {{ icon("search") }}
+  <input id="search-input" name="q" value="{{ request.args.get('q', '') if request.endpoint == 'search.page' }}"
+         placeholder="Search everything" aria-label="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <kbd data-mod-kbd>Ctrl K</kbd>
+  <button type="button" class="iconbtn iconbtn--sm" id="search-clear" aria-label="Clear the search" title="Clear (Esc)" hidden>{{ icon("close") }}</button>
+</form>

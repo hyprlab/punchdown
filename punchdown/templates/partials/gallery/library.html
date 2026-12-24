@@ -1,0 +1,87 @@
+{#- The library's lists in the UI kit gallery (static/css/lists.css, shell.css). -#}
+{% from "ui/gallery.html" import specimen %}
+<p class="gal-intro">Not the kit's: this app's own, in <code>static/css/lists.css</code> and <code>shell.css</code>.
+  Everything in the library is drawn as a card or a row, by the macros in <code>partials/lists.html</code>.</p>
+
+<div class="gal-grid gal-grid--wide">
+  {% call specimen("Topbar", ".topbar .bar-title .searchbar .topbar-actions .bar-btn", note="The search field begins in the same place on every screen", wide=true) %}
+    <div class="topbar gal-fill" style="position: relative; z-index: auto">
+      <div class="bar-title"><a class="topbar-back" href="#gal-library">{{ icon("arrow-left") }}<span>Hardware</span></a></div>
+      <div class="searchbar">{{ icon("search") }}<input aria-label="Search" placeholder="Search everything"><kbd>Ctrl K</kbd></div>
+      <div class="topbar-actions">
+        <button class="iconbtn" type="button" aria-label="Pin" data-pin aria-pressed="true">{{ icon("pin") }}</button>
+        <button class="btn btn--primary bar-btn" type="button">{{ icon("edit") }}<span>Edit</span></button>
+      </div>
+    </div>
+  {% endcall %}
+  {% call specimen("In the sidebar", ".sideitem .sidehash .nav-last", note="Pinned records and the most used tags", stage="column") %}
+    <a class="sideitem is-active" href="#gal-library">{{ icon("kind-server") }}<span class="sideitem-title">pve1</span></a>
+    <a class="sideitem" href="#gal-library"><span class="sidehash" aria-hidden="true">#</span><span class="sideitem-title">backup</span><span class="count">4</span></a>
+    <nav class="nav-primary nav-last" aria-label="Trash specimen"><a class="navitem" href="#gal-library">{{ icon("delete") }}<span>Trash</span><span class="count">2</span></a></nav>
+  {% endcall %}
+  {% call specimen("The mark", ".mark .mark--xl", note="A picture, unlike the kit's shape in the accent") %}
+    {% include "partials/mark.html" %}{% with extra = "mark--xl" %}{% include "partials/mark.html" %}{% endwith %}
+  {% endcall %}
+  {% call specimen("Filters", ".filters .filter.is-active", note="Over a list, with how many each holds", wide=true) %}
+    <p class="lede gal-fill">Hardware and software tagged with it, and the documents about them.</p>
+    <nav class="filters" aria-label="Filter specimen"><a class="filter is-active" href="#gal-library">All <span>12</span></a><a class="filter" href="#gal-library">{{ icon("kind-server") }}Servers <span>2</span></a></nav>
+  {% endcall %}
+  {% call specimen("Tags", ".tagline .tag .tag--nested .tag--more", note="Neutral: a tag has no color of its own") %}
+    <span class="tagline"><a class="tag" href="#gal-library">backup</a><a class="tag is-active" href="#gal-library">chosen</a><a class="tag tag--nested" href="#gal-library">#restore <small>2</small></a><span class="tag tag--more">+3</span></span>
+  {% endcall %}
+  {% call specimen("Plates", ".plate .plate--lg .plate--xl", note="The icon of a kind") %}
+    <span class="plate">{{ icon("kind-server") }}</span><span class="plate plate--lg">{{ icon("kind-nas") }}</span><span class="plate plate--xl">{{ icon("kind-ups") }}</span>
+  {% endcall %}
+  {% call specimen("Cards", ".grid--cards .card .card--asset .kicker .card-title .card-dek .card-sub .card-meta", note="The title's link covers the card; its tags sit above it", wide=true) %}
+    <div class="grid--cards gal-fill">
+      <article class="card">
+        <p class="kicker"><span class="subject">{{ icon("kind-server") }}pve1</span><span class="subject">+1</span><span class="pinned">{{ icon("pin") }}</span></p>
+        <h3 class="card-title"><a class="card-link" href="#gal-library">A document</a></h3>
+        <p class="card-dek">How its text starts, cut off after three lines so cards in a row stay level.</p>
+        <p class="card-meta"><span class="tagline"><a class="tag" href="#gal-library">runbook</a></span><time>2h ago</time></p>
+      </article>
+      <article class="card card--asset">
+        <span class="plate">{{ icon("kind-server") }}</span>
+        <div class="card-text"><h3 class="card-title"><a class="card-link" href="#gal-library">pve1</a><span class="chip chip--muted">Spare</span></h3><p class="card-sub">Server · Dell PowerEdge R630</p></div>
+        <p class="card-meta"><span class="mono">10.0.1.5</span><span class="doc-count">{{ icon("document") }}3</span></p>
+      </article>
+    </div>
+  {% endcall %}
+  {% call specimen("Rows", ".grid--list .row .row--asset .row--trash .row-title .row-about .row-tags .row-time", note="A narrow pane drops the middle columns first", wide=true) %}
+    <div class="grid--list gal-fill">
+      <article class="row"><span class="row-icon">{{ icon("document") }}</span><h3 class="row-title"><a class="card-link" href="#gal-library">A document</a></h3>
+        <span class="row-about"><span class="subject">{{ icon("kind-server") }}pve1</span></span><span class="row-tags"><span class="tagline"><a class="tag" href="#gal-library">runbook</a></span></span><time class="row-time">2h ago</time></article>
+      <article class="row row--asset"><span class="row-icon">{{ icon("kind-server") }}</span><h3 class="row-title"><a class="card-link" href="#gal-library">pve1</a></h3>
+        <span class="row-about">Server · Dell PowerEdge R630</span><span class="mono row-address">10.0.1.5</span><span class="doc-count">{{ icon("document") }}3</span></article>
+      <article class="row row--trash"><span class="row-icon">{{ icon("document") }}</span><h3 class="row-title">In the trash</h3>
+        <span class="row-about">Deleted 2 days ago</span><span class="row-actions"><button class="btn btn--xs" type="button">Restore</button></span></article>
+    </div>
+  {% endcall %}
+  {% call specimen("A list under a heading", ".block .block-head .block-title .block-empty", stage="column") %}
+    <section class="block gal-fill"><div class="block-head"><h2 class="block-title">Documents <span>3</span></h2><button class="btn btn--xs" type="button">{{ icon("plus") }}New document</button></div>
+      <p class="block-empty">Nothing is written about pve1 yet.</p></section>
+  {% endcall %}
+  {% call specimen("All tags", ".taglist .taggroup .taggroup-head .tagbar .tag-head", note="The bar is the tag's share of the most used one", stage="column") %}
+    <div class="taglist gal-fill"><div class="taggroup"><a class="taggroup-head" href="#gal-library"><span class="sidehash">#</span><strong>network</strong><span class="count">4</span><span class="tagbar" style="--share: 60%"></span></a></div></div>
+    <header class="tag-head"><h1 class="page-title">#network</h1></header>
+  {% endcall %}
+  {% call specimen("Nothing here", ".empty.empty--onboard .empty-title .empty-text .empty-actions .starts .start", note="An empty library's first screen; .empty--slim for a filter that finds nothing", wide=true) %}
+    <div class="empty empty--onboard gal-fill" style="padding: 20px">
+      <p class="empty-title">Document your stuff!</p><p class="empty-text">Add the hardware and software you run.</p>
+      <div class="starts"><button type="button" class="start">{{ icon("hardware") }}<strong>Add what you have</strong><span>Pick from a list</span></button>
+        <button type="button" class="start">{{ icon("document") }}<strong>Write a document</strong><span>Markdown</span></button></div>
+    </div>
+    <div class="empty empty--slim gal-fill" style="padding: 10px"><p class="empty-title">Nothing matches</p><div class="empty-actions"><button class="btn" type="button">Clear the filter</button></div></div>
+  {% endcall %}
+  {% call specimen("Where to begin", ".wiz-ways", note="The setup's last step", stage="column") %}
+    <div class="wiz-ways"><button class="btn btn--primary btn--block" type="button">Add what you have</button><button class="btn btn--block" type="button">Import from Hyprvolt</button></div>
+  {% endcall %}
+  {% call specimen("Paging", ".pager .pager-auto .pager-spin .pager-end", note="Load more; with infinite scroll, a loading line; at the end, a line that says so", stage="column") %}
+    <div class="pager" style="padding: 0"><button class="btn" type="button">Load more</button></div>
+    <div class="pager" style="padding: 0"><span class="pager-auto" style="display: inline-flex">{{ icon("loading", "pager-spin") }} Loading more</span></div>
+    <p class="pager-end">That's everything.</p>
+  {% endcall %}
+  {% call specimen("Pull to refresh", ".ptr.is-dragging .ptr.is-armed .ptr.is-refreshing", note="On touch screens: while pulled, past the point it refreshes at, and refreshing") %}
+    <div class="ptr is-dragging">{{ icon("refresh") }}</div><div class="ptr is-armed">{{ icon("refresh") }}</div><div class="ptr is-refreshing">{{ icon("refresh") }}</div>
+  {% endcall %}
+</div>

@@ -1,0 +1,43 @@
+{% extends shell %}
+{% from "partials/bar.html" import back with context %}
+{% block page_title %}Add what you have{% endblock %}
+{% block screen %}guide{% endblock %}
+{% block bar_title %}{{ back("Hardware", url_for("assets.hardware")) }}{% endblock %}
+{% block bar_actions %}<a class="btn btn--primary" href="{{ url_for('assets.hardware') }}">Done</a>{% endblock %}
+{% block pane %}
+<div class="guide" id="guide" data-url="{{ url_for('guide.add') }}">
+  <header class="labels-head">
+    <h1 class="page-title">Add what you have</h1>
+    <p class="hint">Choose a kind for each thing, then give it a name. Add or Enter saves it, and everything else can be filled in
+      later on its own page.</p>
+  </header>
+  {% for family, label, kinds in groups %}
+  <section class="guide-family" data-family="{{ family }}">
+    <h2 class="block-title">{{ label }}</h2>
+    <div class="guide-kinds">
+      {% for kind in kinds %}
+      <button type="button" class="guide-kind" data-kind="{{ kind.key }}" data-label="{{ kind.label }}"
+              data-network="{{ '1' if kind.network }}" data-hosted="{{ '1' if kind.hosted }}"
+              data-url="{{ '1' if kind.fields|selectattr('key', 'equalto', 'url')|list }}">{{ icon(kind.icon) }}<span>{{ kind.label }}</span></button>
+      {% endfor %}
+    </div>
+    <div class="guide-rows"></div>
+  </section>
+  {% endfor %}
+</div>
+<template id="guide-row">
+  <form class="guide-row" autocomplete="off">
+    <span class="plate"></span>
+    <input class="input" name="name" maxlength="200" placeholder="Name" spellcheck="false">
+    <input class="input mono" name="ip" maxlength="80" placeholder="IP address" aria-label="IP address" spellcheck="false">
+    <input class="input" name="url" type="url" placeholder="https://" aria-label="Address" spellcheck="false">
+    <select class="select" name="host_id" aria-label="Runs on">
+      <option value="">Runs on…</option>
+      {% for host in hosts %}<option value="{{ host.id }}">{{ host.name }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="btn">Add</button>
+    <button type="button" class="iconbtn" data-row-remove aria-label="Remove this row" title="Remove">{{ icon("close") }}</button>
+    <p class="form-error" hidden></p>
+  </form>
+</template>
+{% endblock %}

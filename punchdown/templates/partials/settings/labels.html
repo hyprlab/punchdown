@@ -1,0 +1,19 @@
+      <p class="setting-label">On every label</p>
+      <label class="field field--narrow">
+        <span class="field-label">Property of</span>
+        <input id="label-owner" value="{{ label_owner }}" maxlength="80" placeholder="Your name" autocomplete="off">
+      </label>
+      <p class="hint">Empty leaves the line off.</p>
+
+      <p class="setting-label setting-label--spaced">Logo</p>
+      {% if label_logo %}<div class="logo-preview"><img src="{{ label_logo }}" alt="The logo on the labels"></div>{% endif %}
+      <p class="hint">SVG, PNG, JPEG or WebP, up to 2 MB. Label printers print in black, so black on white comes out best.</p>
+      <div class="logo-actions">
+        <label class="btn" for="label-logo">{{ "Replace" if label_logo else "Choose a logo" }}</label>
+        <input class="visually-hidden" type="file" id="label-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg">
+        {% if label_logo %}<button type="button" class="btn btn--quiet" id="label-logo-remove">Remove</button>{% endif %}
+      </div>
+      <p class="form-error" id="label-error" hidden></p>
+
+      <p class="setting-label setting-label--spaced">Printing</p>
+      <p class="hint">Labels are 4 × 1 inch. Print one from a device's page, or all of a list from the label button over it.</p>

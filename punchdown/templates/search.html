@@ -1,0 +1,85 @@
+{% extends shell %}
+{% from "partials/bar.html" import heading with context %}
+{% from "partials/lists.html" import tags, subjects, pager, pin, status %}
+{% block page_title %}{{ query.raw or "Search" }}{% endblock %}
+{% block screen %}search{% endblock %}
+{% block bar_title %}{{ heading("Search") }}{% endblock %}
+{% macro result(hit) %}
+{% set record = hit.record %}
+<article class="hit">
+  <span class="plate">{{ icon(record.spec.icon if record.type == "asset" else "document") }}</span>
+  <div class="hit-text">
+    <h2 class="hit-title"><a class="card-link" href="{{ record|url_of }}">{{ hit.title or record.title }}</a>{% if record.type == "asset" %}{{ status(record) }}{% endif %}{{ pin(record) }}</h2>
+    <p class="hit-meta">
+      {% if record.type == "asset" %}<span>{{ record.spec.label }}{% if record.make %} · {{ record.make }}{% elif record.live_host %} on {{ record.live_host.name }}{% endif %}</span>
+      {% if record.address %}<span class="mono">{{ record.address }}</span>{% endif %}
+      {% else %}{{ subjects(record) }}{% endif %}
+      {{ tags(record) }}
+      <time>{{ record.updated_at|ago }}</time>
+    </p>
+    {% if hit.snippet %}<p class="hit-snippet">{{ hit.snippet }}</p>{% endif %}
+  </div>
+</article>
+{% endmacro %}
+{% block pane %}
+<div class="search">
+  {% if query.empty %}
+  <section class="search-start">
+    {% if recent %}
+    <div>
+      <h2 class="rail-title">Edited last</h2>
+      {% for record in recent %}
+      <a class="rail-link" href="{{ record|url_of }}">{{ icon(record.spec.icon if record.type == "asset" else "document") }}<span>{{ record.title }}</span></a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div>
+      {% if known_tags %}
+      <h2 class="rail-title">Tags</h2>
+      <p class="tagline">{% for tag in known_tags %}<a class="tag" href="{{ url_for('search.page', q='tag:' ~ tag) }}">{{ tag }}</a>{% endfor %}</p>
+      {% endif %}
+      <h2 class="rail-title">What you can type</h2>
+      <dl class="syntax">
+        {% for example, words in search_operators() %}<div><dt><a href="{{ url_for('search.page', q=example) }}">{{ example }}</a></dt><dd>{{ words }}</dd></div>{% endfor %}
+      </dl>
+    </div>
+  </section>
+  {% else %}
+  <nav class="filters" aria-label="Type">
+    {% for words, to, count, chosen in results.types %}
+    <a class="filter {{ 'is-active' if chosen }}" href="{{ url_for('search.page', q=to) }}" data-query="{{ to }}">{{ words }} <span>{{ count }}</span></a>
+    {% endfor %}
+  </nav>
+  <div class="search-cols">
+    <div class="hits" id="hits" data-list>
+      {% for hit in hits %}{{ result(hit) }}{% endfor %}
+      {% if not hits and page == 1 %}
+      <div class="empty empty--slim">
+        <h2 class="empty-title">No matches</h2>
+        {% if results.suggestion %}
+        <p class="empty-text">Did you mean <a class="link" href="{{ url_for('search.page', q=results.suggestion) }}" data-query="{{ results.suggestion }}">{{ results.suggestion }}</a>?</p>
+        {% elif query.filters %}
+        <p class="empty-text">Take away a filter, or search with fewer words.</p>
+        {% else %}
+        <p class="empty-text">Nothing in the library has all of those words.</p>
+        {% endif %}
+        {% if current_user.may_edit and query.words %}<button class="btn" data-panel="{{ url_for('documents.form', title=query.words|join(' ')) }}">Write “{{ query.words|join(" ") }}”</button>{% endif %}
+      </div>
+      {% endif %}
+      {{ pager(page, has_more) }}
+    </div>
+    <aside class="facets" aria-label="Narrow the results">
+      {% for heading, rows in results.facets %}
+      <section class="rail-block">
+        <h2 class="rail-title">{{ heading }}</h2>
+        {% for words, token, count, chosen in rows %}
+        {% set to = query.without(token) if chosen else query.adding(token) %}
+        <a class="facet {{ 'is-active' if chosen }}" href="{{ url_for('search.page', q=to) }}" data-query="{{ to }}"{% if chosen %} aria-current="true"{% endif %}><span>{{ words }}</span><span class="count">{{ count }}</span></a>
+        {% endfor %}
+      </section>
+      {% endfor %}
+    </aside>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

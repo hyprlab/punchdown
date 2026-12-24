@@ -3,7 +3,8 @@ Turnstile has its own file."""
 
 import pytest
 
-from punchdown.models import Item, User, get_setting
+from punchdown.library import Document
+from punchdown.models import User, db, get_setting
 
 from .conftest import token_for
 
@@ -84,7 +85,7 @@ def test_the_admin_section_shows_the_saved_values(client, post, admin):
 
 def test_the_admin_section_defaults(client, admin):
     html = client.get("/").data.decode()
-    # The wizard stored worker_minutes 0; nothing stored a page size.
+    # Nothing is stored yet: the tests' WORKER_MINUTES is 0.
     assert 'id="inst-worker" min="0" max="1440" step="1" value="0"' in html
     assert 'id="inst-perpage" min="10" max="500" step="10" value="40"' in html
 
@@ -171,11 +172,9 @@ def test_a_created_user_without_a_name_or_admin_flag(app, post, admin):
 
 
 def test_the_user_list(client, post, second_user):
-    other, token = second_user
-    other.post("/items", json={"title": "One"}, headers={"X-CSRF": token})
     html = client.get("/").data.decode()
     assert 'data-user="2" data-username="other@example.com"' in html
-    assert "other@example.com · joined" in html and "· 1 record</span>" in html
+    assert "other@example.com · joined" in html and "reads only</span>" in html
     assert '<span class="chip chip--muted">you</span>' in html
     assert 'aria-label="Make admin"' in html and 'aria-label="Delete user"' in html
 
@@ -227,11 +226,13 @@ def test_an_admin_cannot_delete_themselves(post, admin):
 
 def test_deleting_a_user(app, post, second_user):
     other, token = second_user
-    other.post("/items", json={"title": "Theirs"}, headers={"X-CSRF": token})
+    post("/admin/users/2/toggle-edit")
+    mine = other.post("/docs", json={"title": "Theirs"}, headers={"X-CSRF": token}).get_json()["id"]
     assert post("/admin/users/2/delete").get_json() == {"ok": True}
     assert user(app, "other@example.com") is None
     with app.app_context():
-        assert Item.query.count() == 0
+        # The library is the instance's: what they wrote stays.
+        assert db.session.get(Document, mine).updated_by_id is None
     assert other.get("/", headers={"Accept": "text/html"}).status_code == 302
 
 
@@ -240,3 +241,26 @@ def test_deleting_a_user(app, post, second_user):
 )
 def test_a_missing_user_is_404(post, admin, url):
     assert post(url, {"new": "password1"}).status_code == 404
+
+
+def test_letting_an_account_edit(app, post, second_user):
+    other, token = second_user
+    headers = {"X-CSRF": token}
+    assert other.post("/docs", json={"title": "x"}, headers=headers).status_code == 403
+    assert post("/admin/users/2/toggle-edit").get_json()["ok"] is True
+    assert other.post("/docs", json={"title": "x"}, headers=headers).status_code == 200
+    post("/admin/users/2/toggle-edit")
+    assert other.post("/docs", json={"title": "x"}, headers=headers).status_code == 403
+
+
+def test_the_page_says_where_the_passwords_key_is(app, client, post, admin):
+    from .conftest import add
+
+    add(post, credentials=[{"username": "root", "password": "x"}])
+    assert "<code>secrets.key</code>" in client.get("/").get_data(as_text=True)
+    app.config["SECRETS_KEY"] = "x"
+    assert "in the SECRETS_KEY environment variable" in client.get("/").get_data(as_text=True)
+
+
+def test_an_admin_always_edits(post, admin):
+    assert post("/admin/users/1/toggle-edit").status_code == 400

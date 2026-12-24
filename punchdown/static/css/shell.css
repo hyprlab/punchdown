@@ -1,0 +1,82 @@
+/* The shell as this app arranges it: the sidebar, the content with its bar,
+   and the panel beside it. The kit has the rest (ui/css/shell.css). */
+
+.shell { grid-template-columns: var(--sidebar-w) minmax(0, 1fr) auto; }
+@media (max-width: 900px) { .shell { grid-template-columns: minmax(0, 1fr); } }
+/* The pane answers to its own width, which the panel changes, not to the window's. */
+.content { container: content / inline-size; background: var(--bg); }
+.pane { padding: clamp(18px, 3cqw, 30px) clamp(16px, 3.5cqw, 36px) 80px; }
+
+/* ————— The mark ————— */
+/* This app's mark is a picture, not a shape in the accent. */
+.mark { width: 26px; height: 26px; filter: none; }
+.mark--xl { width: 88px; height: 88px; }
+.auth-mark .mark { width: 72px; height: 72px; margin-left: 0; }
+
+/* ————— Topbar ————— */
+/* The search field begins in the same place on every screen. */
+.topbar { display: grid; grid-template-columns: 136px minmax(200px, 560px) minmax(max-content, 1fr); }
+.bar-title { min-width: 0; display: flex; }
+.topbar-actions { justify-content: flex-end; }
+.topbar .btn { height: 34px; }
+.topbar-back {
+  display: inline-flex; align-items: center; gap: 8px; min-width: 0; height: 34px; margin-left: -8px; padding: 0 10px 0 8px;
+  border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; color: var(--muted); transition: background .15s, color .15s;
+}
+.topbar-back svg { width: 18px; height: 18px; }
+.topbar-back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) { .topbar-back:hover { background: var(--tint); color: var(--ink); } }
+.iconbtn[data-pin][aria-pressed="true"] { background: none; color: var(--ink); }
+.iconbtn[data-pin][aria-pressed="true"] svg { fill: currentColor; }
+
+.searchbar {
+  display: flex; align-items: center; gap: 9px; min-width: 0; height: 34px; padding: 0 4px 0 11px;
+  background: var(--field); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  transition: border-color .15s, box-shadow .15s;
+}
+.searchbar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--wash); }
+.searchbar > svg { width: 17px; height: 17px; color: var(--faint); }
+.searchbar input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font-size: 14.5px; }
+.searchbar input::placeholder { color: var(--faint); }
+.searchbar kbd {
+  margin-right: 5px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface);
+  font-family: inherit; font-size: 10.5px; font-weight: 650; letter-spacing: .04em; color: var(--faint); white-space: nowrap;
+}
+.searchbar:focus-within kbd, .searchbar:has(input:not(:placeholder-shown)) kbd { display: none; }
+@media (pointer: coarse) { .searchbar input { font-size: 16px; } .searchbar kbd { display: none; } }
+
+@container content (max-width: 860px) {
+  .topbar .bar-btn { width: 34px; padding: 0; }
+  .topbar .bar-btn span, .topbar .menubtn-label, .topbar .menubtn .chev { display: none; }
+  .topbar .menubtn { padding: 0 8px; }
+}
+@container content (max-width: 640px) {
+  .topbar { display: flex; gap: 8px; }
+  .searchbar { flex: 1; }
+  .searchbar kbd, .bar-title .context-title, .topbar-back span, .topbar .viewswitch { display: none; }
+  .topbar-back { padding: 0 6px; margin: 0; }
+  .topbar-actions { gap: 2px; }
+}
+@media (max-width: 900px) { .topbar { display: flex; } .searchbar { flex: 1; } .bar-title { flex: 0 1 auto; } }
+
+/* ————— Sidebar ————— */
+.sideitem svg { width: 16px; height: 16px; }
+.sidehash { color: var(--faint); font-weight: 650; }
+.sideitem .count { margin-left: auto; }
+.nav-last { margin-top: 18px; }
+
+/* ————— Pull to refresh (touch) ————— */
+html { overscroll-behavior-y: contain; }  /* keep the browser's own pull-to-refresh out of the way */
+.ptr {
+  position: fixed; top: -56px; left: 50%; margin-left: -22px; z-index: 90;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--line);
+  color: var(--muted); box-shadow: var(--shadow-2);
+  transition: transform .25s ease; will-change: transform;
+}
+/* Hidden at rest: parked above the viewport, its shadow would still show. */
+.ptr:not(.is-dragging):not(.is-refreshing) { visibility: hidden; }
+.ptr.is-dragging { transition: none; }
+.ptr.is-armed { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ptr.is-refreshing svg { animation: spin .8s linear infinite; }

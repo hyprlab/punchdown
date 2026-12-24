@@ -1,0 +1,16 @@
+{# The labels themselves, in real units (labels.css): on the page, and in the
+   PDF made from it. The asset tag in large type, or the name without one. #}
+<div class="labels">
+  {% for label in labels %}
+  <div class="label">
+    {% if logo %}<img class="label-logo" src="{{ logo }}" alt="">{% endif %}
+    <div class="label-text">
+      {% if owner %}<span class="label-owner">Property of {{ owner }}</span>{% endif %}
+      <span class="label-tag">{{ label.tag or label.name }}</span>
+      {% if label.tag %}<span class="label-name">{{ label.name }}</span>{% endif %}
+      {% for what, value in label.lines %}<span class="label-line">{{ what }} <b>{{ value }}</b></span>{% endfor %}
+    </div>
+    {{ label.qr }}
+  </div>
+  {% endfor %}
+</div>

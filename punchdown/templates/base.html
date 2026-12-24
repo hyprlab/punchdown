@@ -1,6 +1,6 @@
 <!doctype html>
 {% from "ui/head.html" import stylesheets, theme_script %}
-<html lang="en"{% if current_user.is_authenticated %} data-theme-pref="{{ current_user.theme }}" data-theme-save="{{ url_for('account.settings') }}"{% endif %}>
+<html lang="en" data-icons="{{ url_for('site.icons', v=icons_version) }}"{% if current_user.is_authenticated %} data-theme-pref="{{ current_user.theme }}" data-theme-save="{{ url_for('account.settings') }}" data-infinite="{{ '1' if current_user.infinite_scroll else '0' }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,10 +8,12 @@
   <meta name="theme-color" content="#F6F6F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#202020" media="(prefers-color-scheme: dark)">
   <title>{% block title %}{{ app_name }}{% endblock %}</title>
-  <link rel="icon" href="{{ static_url('img/logo.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ static_url('img/favicon.ico') }}" sizes="48x48">
+  <link rel="icon" href="{{ static_url('img/icon-192.png') }}" type="image/png" sizes="192x192">
+  <link rel="manifest" href="{{ url_for('site.manifest') }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ static_url('img/apple-touch-icon.png') }}">
   {{ stylesheets() }}
-  {% for sheet in ("records", "settings") %}
+  {% for sheet in ("shell", "lists", "page", "prose", "panel", "labels", "settings") %}
   <link rel="stylesheet" href="{{ static_url('css/' ~ sheet ~ '.css') }}">
   {% endfor %}
   {% block head %}{% endblock %}

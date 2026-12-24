@@ -2,9 +2,9 @@
 
     python -m tests.browser.perf OUT.json [--image]
 
-Starts the app as the browser tests do, with 300 records, and records:
+Starts the app as the browser tests do, with 300 documents, and records:
   * the first load of / in a cold browser: requests, bytes, the time to
-    DOMContentLoaded, and the time until a click on Search opens the field
+    DOMContentLoaded, and the time until a click on Search reaches the field
     (median of several loads)
   * server response times for /, a search and a ?partial=1 page (median, p90)
   * with --image, the size of the Docker image built from the working tree
@@ -25,15 +25,14 @@ from .conftest import ROOT, Api, Server
 LOADS = 15
 REQUESTS = 60
 
-# Clicks Search as early as the page allows and notes when the field opens.
+# Clicks Search as early as the page allows and notes when the field has the focus.
 FIRST_USE = """
 window.__firstUse = null;
 document.addEventListener("DOMContentLoaded", function () {
   (function attempt() {
-    var button = document.getElementById("search-btn");
-    var content = document.querySelector(".content");
+    var button = document.querySelector("[data-focus-search]");
     if (button) button.click();
-    if (content && content.classList.contains("is-searching")) window.__firstUse = performance.now();
+    if (document.activeElement && document.activeElement.id === "search-input") window.__firstUse = performance.now();
     else requestAnimationFrame(attempt);
   })();
 });
@@ -81,7 +80,7 @@ def server_times(api) -> dict:
     out = {}
     for name, path, headers in [
         ("index", "/", {"Accept": "text/html"}),
-        ("search", "/?q=record&partial=1", {"Accept": "text/html"}),
+        ("search", "/search?q=page&partial=1", {"Accept": "text/html"}),
         ("page_2_partial", "/?page=2&partial=1", {"Accept": "text/html"}),
     ]:
         times = []
@@ -114,7 +113,7 @@ def image_size() -> int:
 def main(out: str, with_image: bool) -> None:
     with tempfile.TemporaryDirectory() as tmp, Server(Path(tmp) / "data") as server, sync_playwright() as pw:
         api = Api(server).setup()
-        api.items(300)
+        api.docs(300)
         browser = pw.chromium.launch()
         result = {
             "git": subprocess.run(

@@ -16,7 +16,7 @@
       <ul class="wiz-list">
         <li>Create the admin account</li>
         <li>Choose how the instance behaves</li>
-        <li>Add a first record</li>
+        <li>Add what you have, or bring it from Hyprvolt</li>
       </ul>
       <div class="wiz-nav">
         <button class="btn btn--primary btn--block" data-next>Get started</button>
@@ -59,14 +59,10 @@
       <p class="wiz-text">Everything here can be changed later in Settings, under Admin.</p>
       <div class="auth-form">
         <label class="check">
-          <input type="checkbox" id="wiz-registration" checked>
+          <input type="checkbox" id="wiz-registration">
           <span>Allow others to create accounts</span>
         </label>
-        <label class="field">
-          <span class="field-label">Background work every (minutes)</span>
-          <input id="wiz-worker" type="number" min="0" max="1440" step="1" value="15">
-        </label>
-        <p class="hint">0 turns the background worker off.</p>
+        <p class="hint">They can read, not edit, until you say so.</p>
       </div>
       <p class="form-error" id="wiz-error-2" hidden></p>
       <div class="wiz-nav">
@@ -78,24 +74,15 @@
       </div>
     </section>
 
-    <!-- Step 4 · First record -->
+    <!-- Step 4 · The library -->
     <section class="wiz-step" data-step="3">
-      <h2 class="wiz-title">Add a first record</h2>
-      <p class="wiz-text">Something to look at when the app opens. This step can be skipped.</p>
-      <form class="auth-form" id="wiz-add-form">
-        <label class="field">
-          <span class="field-label">Title</span>
-          <input id="wiz-title" type="text" maxlength="300" placeholder="Shape this app into something">
-        </label>
-        <button class="btn" type="submit">
-          <span class="btn-label">Add</span>
-          <span class="btn-busy" hidden>Adding…</span>
-        </button>
-      </form>
-      <p class="form-error" id="wiz-error-3" hidden></p>
-      <ul class="wiz-added" id="wiz-added"></ul>
-      <div class="wiz-nav">
-        <button class="btn btn--primary btn--block" id="wiz-finish">Open {{ app_name }}</button>
+      <h2 class="wiz-title">Add what you have</h2>
+      <p class="wiz-text">Pick your hardware and software from a list and give each a name. Details and
+        documents can come later.</p>
+      <div class="wiz-ways">
+        <a class="btn btn--primary btn--block" id="wiz-guide" href="{{ url_for('guide.page') }}">Add hardware and software</a>
+        <a class="btn btn--block" href="{{ url_for('imports.page') }}">Import from Hyprvolt</a>
+        <a class="btn btn--quiet btn--block" href="{{ url_for('main.index') }}">Skip to {{ app_name }}</a>
       </div>
     </section>
 

@@ -34,7 +34,8 @@ if (adduserForm) {
       name: document.getElementById("au-name").value.trim(),
       username: document.getElementById("au-email").value.trim(),
       password: document.getElementById("au-password").value,
-      is_admin: document.getElementById("au-admin").checked
+      is_admin: document.getElementById("au-admin").checked,
+      can_edit: document.getElementById("au-edit").checked
     }).then(function () {
       reloadWith("User created");
     }).catch(function (err) { formError(errEl, err.message); });
@@ -63,11 +64,19 @@ function bindUserRow(item) {
       }).catch(toastError);
     });
   }
+  var editBtn = item.querySelector("[data-admin-edit]");
+  if (editBtn) {
+    editBtn.addEventListener("click", function () {
+      api("/admin/users/" + userId + "/toggle-edit").then(function (data) {
+        reloadWith(username + (data.can_edit ? " can edit" : " can only read"));
+      }).catch(toastError);
+    });
+  }
   if (deleteBtn) {
     deleteBtn.addEventListener("click", function () {
       ask({
         title: "Delete " + username + "?",
-        text: "Everything they own goes too. This can't be undone.",
+        text: "What they wrote stays in the library. This can't be undone.",
         action: "Delete",
         danger: true
       }).then(function (yes) {

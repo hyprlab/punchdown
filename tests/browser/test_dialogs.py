@@ -1,73 +1,44 @@
-"""Dialogs: closing from the backdrop, and coming back after a reload."""
+"""Dialogs: closing from the backdrop, the page behind, and coming back after
+a reload."""
 
-import json
+import re
 
 from playwright.sync_api import expect
 
-from .conftest import SHORT, scroll_partway, wait_for_reload
-
-
-def open_form(page):
-    page.keyboard.press("n")
-    expect(page.locator("#item-modal")).to_be_visible()
+from .conftest import SHORT, open_settings, scroll_partway
 
 
 def test_a_backdrop_click_closes_a_modal(page):
-    open_form(page)
+    open_settings(page)
     page.mouse.click(15, 15)
-    expect(page.locator("#item-modal")).to_be_hidden()
+    expect(page.locator("#settings-modal")).to_be_hidden()
 
 
 def test_a_click_inside_does_not(page):
-    open_form(page)
-    page.locator("#item-modal .modal-head h3").click()
-    box = page.locator("#item-modal").bounding_box()
+    open_settings(page)
+    box = page.locator("#settings-modal").bounding_box()
     page.mouse.click(box["x"] + 3, box["y"] + box["height"] - 3)
-    expect(page.locator("#item-modal")).to_be_visible()
+    expect(page.locator("#settings-modal")).to_be_visible()
 
 
-def test_a_drag_from_inside_to_outside_does_not(page):
-    open_form(page)
-    box = page.locator("#item-title").bounding_box()
-    page.mouse.move(box["x"] + 5, box["y"] + 5)
-    page.mouse.down()
-    page.mouse.move(10, 10, steps=5)
-    page.mouse.up()
-    expect(page.locator("#item-modal")).to_be_visible()
-
-
-def test_a_drag_from_outside_to_inside_does_not(page):
-    open_form(page)
-    box = page.locator("#item-title").bounding_box()
-    page.mouse.move(10, 10)
-    page.mouse.down()
-    page.mouse.move(box["x"] + 5, box["y"] + 5, steps=5)
-    page.mouse.up()
-    expect(page.locator("#item-modal")).to_be_visible()
-
-
-def test_the_slideout_animates_out(page):
-    open_form(page)
-    page.keyboard.press("Escape")
-    expect(page.locator("#item-modal")).to_have_class("slideout is-closing")
-    expect(page.locator("#item-modal")).to_be_hidden()
-    expect(page.locator("#item-modal")).to_have_class("slideout")
-
-
-def test_with_reduced_motion_the_slideout_closes_at_once(new_page, api):
-    page = new_page(api, reduced_motion="reduce")
-    page.goto("/")
-    open_form(page)
-    page.keyboard.press("Escape")
-    assert page.evaluate("document.getElementById('item-modal').open") is False
+def test_a_drag_across_the_edge_does_not(page):
+    open_settings(page, "account")
+    box = page.locator("#acct-name").bounding_box()
+    inside, outside = (box["x"] + 5, box["y"] + 5), (10, 10)
+    for start, end in ((inside, outside), (outside, inside)):
+        page.mouse.move(*start)
+        page.mouse.down()
+        page.mouse.move(*end, steps=5)
+        page.mouse.up()
+        expect(page.locator("#settings-modal")).to_be_visible()
 
 
 def test_the_page_behind_a_dialog_does_not_scroll(page, api):
-    api.items(60)
+    api.docs(60)
     page.reload()
     page.mouse.wheel(0, 300)
     page.wait_for_function("window.scrollY >= 300")
-    open_form(page)
+    open_settings(page)
     page.mouse.move(15, 400)
     page.mouse.wheel(0, 600)
     page.wait_for_timeout(200)
@@ -76,14 +47,13 @@ def test_the_page_behind_a_dialog_does_not_scroll(page, api):
     assert page.evaluate("window.scrollY") == 300
 
 
-# ———— coming back after a reload ————
+# ———— Coming back after a reload ————
 
 
 def test_settings_come_back_with_their_section_and_scroll(new_page, api):
     page = new_page(api, viewport=SHORT)
     page.goto("/")
-    page.locator(".sidebar-foot").get_by_role("button", name="Settings").click()
-    page.locator('.settings-navitem[data-section="admin"]').click()
+    open_settings(page, "admin")
     scrolled = scroll_partway(page.locator('.settings-pane[data-pane="admin"]'))
     page.reload()
     expect(page.locator("#settings-modal")).to_be_visible()
@@ -91,81 +61,19 @@ def test_settings_come_back_with_their_section_and_scroll(new_page, api):
     page.wait_for_function(f"document.querySelector('.settings-pane.is-active').scrollTop === {scrolled}")
 
 
-def test_a_draft_comes_back(page):
-    open_form(page)
-    page.fill("#item-title", "Half written")
-    page.fill("#item-body", "Some notes")
-    page.reload()
-    expect(page.locator("#item-modal")).to_be_visible()
-    expect(page.locator("#item-modal-title")).to_have_text("New record")
-    expect(page.locator("#item-title")).to_have_value("Half written")
-    expect(page.locator("#item-body")).to_have_value("Some notes")
-
-
-def test_an_edit_in_progress_comes_back(page, api, server):
-    item = api.item("Original")
-    page.reload()
-    page.locator("[data-item]").click()
-    expect(page.locator("#record-title")).to_have_text("Original")
-    page.keyboard.press("e")
-    expect(page.locator("#item-modal")).to_be_visible()
-    page.fill("#item-title", "Changed")
-    page.reload()
-    expect(page.locator("#item-modal-title")).to_have_text("Edit record")
-    expect(page.locator("#item-title")).to_have_value("Changed")
-    expect(page.locator("#item-id")).to_have_value(str(item["id"]))
-    expect(page.locator("#record-title")).to_have_text("Original")  # behind it, as it was
-    wait_for_reload(page, lambda: page.locator("#item-modal").get_by_role("button", name="Save").click())
-    expect(page.locator("#record-title")).to_have_text("Changed")
-    expect(page.locator("#item-modal")).to_be_hidden()
-
-
-def test_a_search_comes_back(page, api):
-    api.item("Findable thing")
-    api.item("Other")
-    page.keyboard.press("Control+k")
-    page.locator("#search-input").fill("findable")
-    expect(page.locator(".card-title")).to_have_count(1)
-    page.reload()
-    expect(page.locator("#search-input")).to_be_visible()
-    expect(page.locator("#search-input")).to_have_value("findable")
-    expect(page.locator(".card-title")).to_have_count(1)
-
-
-def test_an_open_record_comes_back_where_it_was_scrolled(page, api, server):
-    item = api.item("Long read", body="\n\n".join(f"Paragraph {n} " + "word " * 60 for n in range(30)))
-    page.reload()
-    page.locator("[data-item]").click()
-    expect(page.locator("#record-title")).to_have_text("Long read")
-    page.evaluate("window.scrollTo(0, 900)")
-    page.reload()
-    expect(page).to_have_url(f"{server.url}/?open={item['id']}")
-    expect(page.locator("#record-view")).to_be_visible()
-    page.wait_for_function("window.scrollY === 900")
-
-
 def test_only_a_reload_brings_a_dialog_back(page, server):
-    page.locator(".sidebar-foot").get_by_role("button", name="Settings").click()
-    expect(page.locator("#settings-modal")).to_be_visible()
+    open_settings(page)
     page.goto(server.url + "/")
     page.wait_for_timeout(300)
     expect(page.locator("#settings-modal")).to_be_hidden()
 
 
 def test_a_closed_dialog_does_not_come_back(page):
-    open_form(page)
+    open_settings(page)
     page.keyboard.press("Escape")
     page.reload()
     page.wait_for_timeout(300)
-    expect(page.locator("#item-modal")).to_be_hidden()
-
-
-def test_a_saved_record_closes_its_form_before_the_reload(page):
-    open_form(page)
-    page.fill("#item-title", "Saved")
-    wait_for_reload(page, lambda: page.locator("#item-modal").get_by_role("button", name="Save").click())
-    page.wait_for_timeout(300)
-    expect(page.locator("#item-modal")).to_be_hidden()
+    expect(page.locator("#settings-modal")).to_be_hidden()
 
 
 EXTRA_DIALOG = """
@@ -190,42 +98,17 @@ def test_a_dialog_with_nothing_to_remember_comes_back(page):
 
 
 def test_restore_off_keeps_a_dialog_from_coming_back(page):
-    page.evaluate("document.getElementById('item-modal').setAttribute('data-restore', 'off')")
-    open_form(page)
-    page.fill("#item-title", "anything")
+    page.goto("/ui-kit#gal-dialogs")
+    page.locator('[data-open="gal-slideout"]').click()
+    expect(page.locator("#gal-slideout")).to_be_visible()
     page.reload()
     page.wait_for_timeout(300)
-    expect(page.locator("#item-modal")).to_be_hidden()
+    expect(page.locator("#gal-slideout")).to_be_hidden()
 
 
-PLANT = """
-(function () {
-  var planted = sessionStorage.getItem("test-plant");
-  if (planted) {
-    sessionStorage.removeItem("test-plant");
-    sessionStorage.setItem("app-dialog", planted);
-  }
-})();
-"""
-MARK_OFF = """
-new MutationObserver(function () {
-  var d = document.getElementById("item-modal");
-  if (d) d.setAttribute("data-restore", "off");
-}).observe(document, { childList: true, subtree: true });
-"""
-
-
-def test_restore_off_is_honored_on_the_way_back_too(page):
-    """A remembered dialog marked data-restore="off" by the time the page
-    loads stays closed."""
-    remembered = json.dumps({"id": "item-modal", "path": "/", "state": {"title": "x"}})
-    page.add_init_script(PLANT)
-    page.evaluate("s => sessionStorage.setItem('test-plant', s)", remembered)
-    page.reload()
-    expect(page.locator("#item-modal")).to_be_visible()  # the control: it does come back
+def test_a_slideout_animates_out(page):
+    page.goto("/ui-kit#gal-dialogs")
+    page.locator('[data-open="gal-slideout"]').click()
     page.keyboard.press("Escape")
-    page.add_init_script(MARK_OFF)
-    page.evaluate("s => sessionStorage.setItem('test-plant', s)", remembered)
-    page.reload()
-    page.wait_for_timeout(300)
-    expect(page.locator("#item-modal")).to_be_hidden()
+    expect(page.locator("#gal-slideout")).to_have_class(re.compile("is-closing"))
+    expect(page.locator("#gal-slideout")).to_be_hidden()

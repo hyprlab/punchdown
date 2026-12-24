@@ -9,10 +9,9 @@ from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
-from flask import Flask, current_app, url_for
-from markupsafe import Markup, escape
+from flask import Flask, current_app, request, url_for
 
-from . import auth, icons, turnstile, updates
+from . import auth, find, icons, links, markdown, turnstile, updates
 from .models import utcnow
 from .security import csrf_token
 
@@ -107,19 +106,28 @@ def ago(dt: datetime) -> str:
     return dt.strftime("%b %-d, %Y")
 
 
-def highlight(text: str, query: str) -> Markup:
-    """The text, escaped, with the first case-insensitive match of the query
-    in <mark>: how a search result shows why it matched."""
-    at = text.lower().find(query.lower()) if query else -1
-    if at == -1:
-        return escape(text)
-    end = at + len(query)
-    return (
-        escape(text[:at]) + Markup("<mark>") + escape(text[at:end]) + Markup("</mark>") + escape(text[end:])
-    )
+def day(text: str) -> str:
+    """A stored date (2026-03-14) as people write it."""
+    try:
+        return datetime.fromisoformat(text).strftime("%b %-d, %Y")
+    except ValueError:
+        return text
+
+
+def here(**changes) -> str:
+    """This page's address with some of its query changed; None takes one out."""
+    args = {**(request.view_args or {}), **request.args.to_dict(flat=False), **changes}
+    return url_for(request.endpoint, **{key: value for key, value in args.items() if key != "partial"})
+
+
+def as_chip(item) -> tuple:
+    """(value, words, icon) for a chips field: of an asset, or a tag's name."""
+    return (item, item, "") if isinstance(item, str) else (item.id, item.name, item.spec.icon)
 
 
 def init_app(app: Flask, version: str) -> None:
+    from . import site  # it links static files through this module
+
     @app.context_processor
     def inject_globals():
         return {
@@ -132,6 +140,7 @@ def init_app(app: Flask, version: str) -> None:
             "releases_url": updates.repo_page("releases"),
             "issues_url": updates.repo_page("issues"),
             "app_version": version,
+            "icons_version": site.ICONS_VERSION,
             # The package name, which is also the container name in compose.
             "app_package": app.import_name,
         }
@@ -141,4 +150,9 @@ def init_app(app: Flask, version: str) -> None:
     app.add_template_global(js_preloads)
     app.add_template_global(js_import_map)
     app.add_template_filter(ago)
-    app.add_template_filter(highlight)
+    app.add_template_global(here)
+    app.add_template_filter(as_chip)
+    app.add_template_filter(day)
+    app.add_template_filter(markdown.summary, "summary")
+    app.add_template_filter(links.url_of, "url_of")
+    app.add_template_global(find.operators, "search_operators")

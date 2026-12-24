@@ -1,11 +1,11 @@
 """Instance settings, registration and user management, for admins only."""
 
-from flask import Blueprint, jsonify
+from flask import Blueprint, current_app, jsonify
 from flask_login import current_user
-from sqlalchemy import func
 
-from . import turnstile
-from .models import Item, User, db, int_setting, set_setting
+from . import brand, turnstile, vault
+from .library import Asset, Document
+from .models import User, db, int_setting, set_setting
 from .security import admin_required
 from .validation import (
     bounded_int,
@@ -34,13 +34,17 @@ def pane_context() -> dict:
         return {}
     return {
         "admin_users": User.query.order_by(User.created_at).all(),
-        "admin_item_counts": dict(
-            db.session.query(Item.user_id, func.count(Item.id)).group_by(Item.user_id).all()
-        ),
-        "admin_stats": {"users": User.query.count(), "records": Item.query.count()},
-        "inst_worker": int_setting("worker_minutes", 15),
+        "admin_stats": {
+            "users": User.query.count(),
+            "documents": Document.live().count(),
+            "assets": Asset.live().count(),
+        },
+        "inst_worker": int_setting("worker_minutes", current_app.config["WORKER_MINUTES"]),
         "inst_per_page": int_setting("items_per_page", 40),
         "turnstile": turnstile.status(),
+        "secrets_source": vault.source(),
+        "label_owner": brand.owner(),
+        "label_logo": brand.logo_url(),
     }
 
 
@@ -74,7 +78,11 @@ def create_user():
     if User.find(username):
         refuse("An account with that email already exists.", 409)
     user = User.create(
-        username, password, name=clean_name(data.get("name")), is_admin=bool(data.get("is_admin"))
+        username,
+        password,
+        name=clean_name(data.get("name")),
+        is_admin=bool(data.get("is_admin")),
+        can_edit=bool(data.get("can_edit", True)),
     )
     return jsonify(ok=True, id=user.id)
 
@@ -101,12 +109,23 @@ def toggle_admin(user_id):
     return jsonify(ok=True, is_admin=user.is_admin)
 
 
+@bp.post("/users/<int:user_id>/toggle-edit")
+@admin_required
+def toggle_edit(user_id):
+    user = db.get_or_404(User, user_id)
+    if user.is_admin:
+        refuse("An admin can always edit.")
+    user.can_edit = not user.can_edit
+    db.session.commit()
+    return jsonify(ok=True, can_edit=user.can_edit)
+
+
 @bp.post("/users/<int:user_id>/delete")
 @admin_required
 def delete_user(user_id):
     user = db.get_or_404(User, user_id)
     if user.id == current_user.id:
         refuse("You can't delete your own account from here.")
-    db.session.delete(user)  # their records cascade through the relationship
+    db.session.delete(user)  # what they wrote stays: the library is the instance's
     db.session.commit()
     return jsonify(ok=True)

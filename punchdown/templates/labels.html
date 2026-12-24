@@ -1,0 +1,25 @@
+{% extends shell %}
+{% from "partials/bar.html" import back with context %}
+{% block page_title %}Labels{% endblock %}
+{% block screen %}labels{% endblock %}
+{% block bar_title %}
+{%- if single %}{{ back(single.name, single|url_of) }}{% else %}{{ back("Hardware", url_for("assets.hardware", kind=kind.key if kind else none)) }}{% endif -%}
+{% endblock %}
+{% block bar_actions %}
+{% if labels %}
+<button type="button" class="btn bar-btn" data-print title="Print">{{ icon("print") }}<span>Print</span></button>
+<a class="btn btn--primary bar-btn" href="{{ url_for('labels.download', id=single.id if single else none, kind=kind.key if kind else none) }}" title="Download PDF">{{ icon("download") }}<span>Download PDF</span></a>
+{% endif %}
+{% endblock %}
+{% block pane %}
+<header class="labels-head">
+  <h1 class="page-title">{{ labels|length }} {{ "label" if labels|length == 1 else "labels" }}</h1>
+  <p class="hint">4 × 1 inch, one to a page, for a label printer. Print the PDF at actual size. To print from the browser, choose the
+    printer's 4 × 1 in label, 100% scale and no margins. The code opens the page of what it is on.</p>
+  {% if not (owner and logo) and current_user.is_admin %}
+  <p class="hint"><button type="button" class="link" data-open="settings-modal" data-settings-section="labels">Add {{ "your name" if logo else "a logo" if owner else "your name and a logo" }}</button> to the labels.</p>
+  {% endif %}
+</header>
+{% if labels %}{% include "partials/label_sheet.html" %}{% else %}
+<p class="block-empty">There is no hardware to label here.</p>{% endif %}
+{% endblock %}

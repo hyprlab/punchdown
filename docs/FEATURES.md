@@ -1,63 +1,99 @@
 # Features
 
-Everything Punchdown starts with. The [README](../README.md) has the short
+Everything Punchdown does. The [README](../README.md) has the short
 version, and [DOCUMENTATION.md](DOCUMENTATION.md) covers installing and
 running it.
 
 **Contents**
 
-- [The shell](#the-shell)
+- [Hardware and software](#hardware-and-software)
+- [Documents](#documents)
+- [Connections](#connections)
+- [Search](#search)
+- [Labels](#labels)
+- [Moving from Hyprvolt](#moving-from-hyprvolt)
+- [The interface](#the-interface)
 - [Accounts and the admin panel](#accounts-and-the-admin-panel)
-- [The worked example](#the-worked-example)
 - [Operations](#operations)
-- [The release machinery](#the-release-machinery)
-- [Checks that keep the code's shape](#checks-that-keep-the-codes-shape)
-- [Claude Code set up](#claude-code-set-up)
 
-## The shell
+## Hardware and software
 
-- A sidebar with a pinned head and foot, and a content pane under a sticky
-  topbar that carries the controls for what the pane shows: the list's search,
-  sort and view, a search field, or an open record's actions.
-- A slideout form down the right edge, and a two-pane settings window, the
-  only window that floats over the page.
-- Ctrl/Cmd+K search, with the results in the content pane, and single-key
-  shortcuts ([the list](DOCUMENTATION.md#keyboard)).
-- Toasts with Undo, and pull to refresh.
-- Light and dark themes.
-- The design system behind it: tokens, components and interface rules
-  ([DESIGN.md](DESIGN.md)).
-- A UI kit gallery for admins, from the dock or Settings > About: the palette in both
-  themes with its contrast, type, icons and every component in each state,
-  named, as the app's own styles draw them.
+- 32 kinds, from servers, switches and UPSes to services, VLANs, domains, backup jobs and
+  licenses, each with the fields that suit it. "Other" kinds take any fields.
+- IP and MAC addresses for as many interfaces as a device has, copied with a click.
+- Sign-ins, as many as needed, with the username and password stored encrypted
+  ([Security](SECURITY.md)). A password is fetched only when it is shown or copied.
+- Fields of your own on any record, and notes in Markdown.
+- What runs on what: a server's page lists its virtual machines and services, and the
+  documents about them.
+- Changing a record's kind keeps everything it has.
+- A page for adding many things at once, a row for each, which is also the last step
+  of the setup.
+
+## Documents
+
+- Markdown with tables, footnotes, highlighted code, callouts and highlights
+  ([Writing](DOCUMENTATION.md#writing)).
+- A form beside the page, which shows the document as it will look while it is written.
+- A toolbar and the usual keys; lists that go on by themselves; images and files pasted,
+  dropped or chosen.
+- Starters for the common ones, such as a how-to, a runbook or a change log.
+- Checkboxes ticked on the page, without opening the form.
+- "On this page" for longer documents, following what is being read.
+- What is typed is kept as a draft until it is saved. Two people editing the same document are
+  told, and nothing is overwritten by accident.
+
+## Connections
+
+- A document can be about several pieces of hardware and software, and shows on the page of each.
+- `[[Links]]` to any record or heading, suggested while typing, that follow a rename.
+- Tags in a field or in the text as `#tag`, nested as `#network/vlan`. A tag's page
+  shows everything with it and the tags it goes with; renaming one changes it everywhere.
+- Every page lists what links to it, and a document the others most like it.
+
+## Search
+
+- One field at the top of every page, with results as you type and the match marked.
+- Titles, text, tags, fields, addresses, serial numbers, and the names of what a
+  document is about.
+- Filters beside the results, by type, kind, tag and what it is about, with counts. Every
+  filter can be typed too ([Search](DOCUMENTATION.md#search)).
+- A suggestion when a word is misspelled, and an offer to write what isn't there.
+
+## Labels
+
+- 4 × 1 inch labels for hardware, with the asset tag, name, serial number, addresses, and a QR
+  code that opens the page. As a PDF or printed from the browser, one or all of a list
+  ([Labels](DOCUMENTATION.md#labels)).
+- A "Property of" line and a logo.
+
+## Moving from Hyprvolt
+
+- Imports a Hyprvolt backup or JSON export, with documents, files, tags, connections and
+  passwords, after showing what it would bring
+  ([Importing from Hyprvolt](DOCUMENTATION.md#importing-from-hyprvolt)).
+
+## The interface
+
+- The sidebar on the left, the page in the middle, and forms in a panel on the right whose width
+  can be dragged. Only the settings window floats.
+- Cards or rows, sorting, filters, pinned records, and paging by button or by scrolling.
+- Deleting is undone with one click, or from the trash for 30 days.
+- A key for everything common ([Keyboard](DOCUMENTATION.md#keyboard)).
+- Light and dark themes, and the whole app on a phone.
+- A UI kit gallery for admins, from the dock or Settings > About, with every component.
 
 ## Accounts and the admin panel
 
 - Email sign-in, a first-run setup wizard and per-user preferences. There is no
-  default account or password.
+  default account or password. The first account is the admin.
+- Accounts that edit, and accounts that only read and never see sign-ins.
 - A sign-in throttle, and Cloudflare Turnstile on the sign-in and sign-up pages,
   set up from Settings ([Turnstile](DOCUMENTATION.md#turnstile)).
-- The first account is the admin. The admin panel manages users and passwords,
-  opens or closes registration, and changes instance settings live.
+- The admin panel manages users and passwords, opens or closes registration, and changes
+  instance settings live.
 - In Settings > About, an admin can check GitHub for a newer release and anyone
   can open the release notes.
-
-## The worked example
-
-One model, `Item`, wired through everything, so nothing in the shell is wired
-to a placeholder:
-
-- A list and a card view over the same records, switched in the topbar, with
-  the default a per-user preference.
-- A sort menu, and filters in the sidebar with live counts.
-- An optimistic toggle (the pin) that rolls back if the server refuses.
-- A record opened in the content pane from a card, a search result, or
-  `?open=<id>`; the browser's back button returns to the list.
-- Search through titles and notes, as `?q=`, its results the same cards
-  and rows as the list.
-- Delete with Undo instead of a confirmation dialog.
-- Paging by "Load more" or infinite scroll, a user preference.
-- One form for create and edit, and the JSON API.
 
 ## Operations
 
@@ -70,26 +106,3 @@ to a placeholder:
   ([Commands](DOCUMENTATION.md#commands)).
 - Settings for running behind a reverse proxy
   ([Behind a reverse proxy](DOCUMENTATION.md#behind-a-reverse-proxy)).
-
-## The release machinery
-
-- Strict SemVer, read from Conventional Commits.
-- Beta and stable channels ([RELEASING.md](RELEASING.md)).
-- Release notes linked from the About section.
-- Commit hooks that keep AI attribution out of the history.
-- A documentation checker, `tools/check-docs.py`.
-
-## Checks that keep the code's shape
-
-- ruff.
-- Budgets for the size of files and functions.
-- A duplicate finder.
-- A coverage floor.
-- A browser suite with a visual comparison.
-- All run by one command (`tools/check.sh`), the commit hook and CI.
-
-## Claude Code set up
-
-- Linked at creation to the shared agent rules (hypragents): a `CLAUDE.md`
-  that imports them, the ship and tidy skills, and a check of each edited
-  file.

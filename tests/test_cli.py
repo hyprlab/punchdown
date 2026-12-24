@@ -25,7 +25,7 @@ def test_backup_writes_a_readable_copy(app, tmp_path):
     result = app.test_cli_runner().invoke(args=["backup", str(dest)])
     assert result.exit_code == 0, result.output
     tables = {r[0] for r in sqlite3.connect(dest).execute("SELECT name FROM sqlite_master")}
-    assert {"users", "items", "settings"} <= tables
+    assert {"users", "documents", "settings"} <= tables
 
 
 # ———— characterization ————
@@ -95,3 +95,12 @@ def test_turnstile_status_from_the_environment(app):
     app.config["TURNSTILE_SECRET_KEY"] = "env-secret"
     result = app.test_cli_runner().invoke(args=["turnstile", "status"])
     assert result.output == "Turnstile is on, site key env-site, from the environment.\n"
+
+
+def test_reindex(app, post, admin):
+    from .conftest import add, write
+
+    add(post)
+    write(post)
+    result = app.test_cli_runner().invoke(args=["reindex"])
+    assert result.output == "Indexed 2 records.\n"

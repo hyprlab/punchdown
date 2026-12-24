@@ -1,0 +1,61 @@
+{% extends shell %}
+{% from "partials/bar.html" import back, record_actions, panel_button with context %}
+{% from "partials/rail.html" import links_list, facts %}
+{% block page_title %}{{ record.title }}{% endblock %}
+{% block screen %}document{% endblock %}
+{% block bar_title %}{{ back("Documents", url_for("main.index")) }}{% endblock %}
+{% block bar_actions %}
+{% if current_user.may_edit %}
+{{ record_actions(record) }}
+{{ panel_button("Edit", "edit", url_for("documents.form", record_id=record.id), primary=true) }}
+{% endif %}
+{% endblock %}
+{% block pane %}
+<div class="page">
+  <article class="page-main" data-record="{{ record.ref }}" data-version="{{ record.version }}">
+    <header class="page-head">
+      {% if record.live_assets %}
+      <p class="page-about">
+        {% for asset in record.live_assets %}
+        <a class="asset-chip" href="{{ asset|url_of }}">{{ icon(asset.spec.icon) }}{{ asset.name }}</a>
+        {% endfor %}
+      </p>
+      {% endif %}
+      <h1 class="page-title">{{ record.title }}</h1>
+      <p class="page-meta">
+        <span>Edited {{ record.updated_at|ago }}{% if record.editor %} by {{ record.editor.display_name }}{% endif %}</span>
+        {% for tag in record.tags %}<a class="tag" href="{{ url_for('tags.page', name=tag.name) }}">{{ tag.name }}</a>{% endfor %}
+      </p>
+    </header>
+    {% if rendered.html %}
+    <div class="prose" id="prose" {% if current_user.may_edit %}data-tasks="{{ url_for('documents.task', record_id=record.id) }}"{% endif %}>{{ rendered.html }}</div>
+    {% else %}
+    <div class="empty empty--slim">
+      <p class="empty-text">This document has a title and nothing else yet.</p>
+      {% if current_user.may_edit %}<button class="btn" data-panel="{{ url_for('documents.form', record_id=record.id) }}">Write it</button>{% endif %}
+    </div>
+    {% endif %}
+  </article>
+
+  <aside class="rail" aria-label="About this document">
+    {% if rendered.toc|length > 1 %}
+    <nav class="rail-block rail-toc" aria-label="On this page">
+      <h2 class="rail-title">On this page</h2>
+      {% set top = rendered.toc|map(attribute=0)|min %}
+      {% for level, id, words in rendered.toc if level < top + 3 %}
+      <a class="toc-link" style="--depth: {{ level - top }}" href="#{{ id }}">{{ words }}</a>
+      {% endfor %}
+    </nav>
+    {% endif %}
+    {{ links_list("Linked from", backlinks) }}
+    {% if related %}
+    <section class="rail-block">
+      <h2 class="rail-title">Related</h2>
+      {% for other, shared in related %}
+      <a class="rail-link" href="{{ other|url_of }}">{{ icon("document") }}<span>{{ other.title }}<small>{{ shared[:3]|join(", ") }}</small></span></a>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

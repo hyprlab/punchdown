@@ -1,0 +1,53 @@
+{# The form of a piece of hardware or software, built from its kind's fields. #}
+{% from "panels/frame.html" import head, foot, chips %}
+{% from "panels/fields.html" import field, rows_of, interface_row, login_row, extra_row %}
+{% set new = not record.id %}
+<form class="panel-form" data-form="asset" data-key="{{ 'asset:' ~ (record.id or 'new') }}" data-version="{{ record.version }}"
+      action="{{ url_for('assets.update', record_id=record.id) if record.id else url_for('assets.create') }}" novalidate>
+  {% call head(("New " ~ (kind.label if kind.label[1:2]|upper == kind.label[1:2] else kind.label|lower)) if new else "Edit", kind.icon) %}
+  {% if new %}<button type="button" class="btn btn--xs btn--quiet" data-panel="{{ url_for('assets.choose', family=kind.family) }}">Change kind</button>{% endif %}
+  {% endcall %}
+  <div class="panel-body">
+    <input type="hidden" name="kind" value="{{ kind.key }}">
+    <label class="field">
+      <span class="field-label">Name</span>
+      <input name="name" value="{{ record.name }}" maxlength="200" autocomplete="off" spellcheck="false" required {{ "autofocus" if new }}>
+    </label>
+    {% if not new %}
+    <label class="field">
+      <span class="field-label">Kind</span>
+      <select data-change-kind="{{ url_for('assets.form', record_id=record.id) }}">
+        {% for item in kinds %}<option value="{{ item.key }}" {{ "selected" if item.key == kind.key }}>{{ item.label }}</option>{% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    {% if kind.hosted %}
+    {{ chips("host_id", "Runs on", [(host.id, host.name, host.spec.icon)] if host else [], "asset", "Find hardware or software") }}
+    {% endif %}
+    {% if kind.network %}
+    {% call rows_of("interfaces", "IP and MAC addresses", "Add an address") %}
+      {% for row in interfaces or [{}] %}{{ interface_row(row) }}{% endfor %}<template>{{ interface_row({}) }}</template>
+    {% endcall %}
+    {% endif %}
+    {% if kind.logins %}
+    {% call rows_of("credentials", "Sign-ins", "Add a sign-in", "Encrypted. Only accounts that can edit see them.") %}
+      {% for login, username in logins %}{{ login_row(login, username) }}{% else %}{{ login_row(none, "") }}{% endfor %}<template>{{ login_row(none, "") }}</template>
+    {% endcall %}
+    {% endif %}
+    {% for heading, fields in kind.groups %}
+    <fieldset class="group">
+      <legend class="rail-title">{{ heading }}</legend>
+      {% for item in fields %}{{ field(item, values.get(item.key, "")) }}{% endfor %}
+    </fieldset>
+    {% endfor %}
+    {% call rows_of("extras", "Fields of your own", "Add a field") %}
+      {% for row in extras %}{{ extra_row(row) }}{% endfor %}<template>{{ extra_row({}) }}</template>
+    {% endcall %}
+    {{ chips("tags", "Tags", tags|map("as_chip")|list, "tag", "Add a tag") }}
+    <label class="field">
+      <span class="field-label">Notes</span>
+      <textarea name="notes" rows="5" data-editor placeholder="Markdown. [[ links to another record.">{{ record.notes or "" }}</textarea>
+    </label>
+  </div>
+  {{ foot(new) }}
+</form>

@@ -47,6 +47,9 @@ ALLOWED = {
     "td": (),
     "sup": (),
     "sub": (),
+    "kbd": (),
+    "details": (),
+    "summary": (),
 }
 VOID = {"br", "hr", "img"}
 # Headings in article bodies get demoted so they sit under the reader's own title.

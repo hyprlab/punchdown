@@ -7,13 +7,12 @@ var CSRF = document.querySelector('meta[name="csrf"]').content;
 var steps = Array.prototype.slice.call(document.querySelectorAll(".wiz-step"));
 var dots = Array.prototype.slice.call(document.querySelectorAll(".wiz-dot"));
 var current = 0;
-var accountCreated = false;
 
 function show(n) {
   current = n;
   steps.forEach(function (s, i) { s.classList.toggle("is-active", i === n); });
   dots.forEach(function (d, i) { d.classList.toggle("is-active", i <= n); });
-  var focus = steps[n].querySelector("input");
+  var focus = steps[n].querySelector("input, .btn--primary");
   if (focus) focus.focus();
 }
 
@@ -61,38 +60,12 @@ document.querySelectorAll("[data-next]").forEach(function (btn) {
         name: document.getElementById("wiz-name").value.trim(),
         username: document.getElementById("wiz-email").value.trim(),
         password: document.getElementById("wiz-password").value,
-        registration_open: document.getElementById("wiz-registration").checked,
-        worker_minutes: parseInt(document.getElementById("wiz-worker").value, 10)
+        registration_open: document.getElementById("wiz-registration").checked
       }).then(function () {
-        accountCreated = true;
         show(3);
       }).catch(function (e) {
         err(2, e.message);
       }).finally(function () { setBusy(btn, false); });
     }
   });
-});
-
-document.getElementById("wiz-add-form").addEventListener("submit", function (e) {
-  e.preventDefault();
-  if (!accountCreated) return;
-  var input = document.getElementById("wiz-title");
-  var title = input.value.trim();
-  if (!title) return;
-  var btn = this.querySelector("button");
-  err(3, null);
-  setBusy(btn, true);
-  post("/items", { title: title })
-    .then(function (data) {
-      var li = document.createElement("li");
-      li.textContent = data.item.title;
-      document.getElementById("wiz-added").appendChild(li);
-      input.value = "";
-    })
-    .catch(function (e) { err(3, e.message); })
-    .finally(function () { setBusy(btn, false); });
-});
-
-document.getElementById("wiz-finish").addEventListener("click", function () {
-  location.href = "/";
 });

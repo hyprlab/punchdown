@@ -12,10 +12,13 @@ curl -O https://raw.githubusercontent.com/hyprlab/punchdown/main/docker-compose.
 docker compose up -d
 ```
 
-Open `http://<host>:8100`. The first visit opens the setup wizard, which
+Open `http://<host>:8114`. The first visit opens the setup wizard, which
 creates the admin account. There is no default account or password.
 Changing a password, in Settings > Account or by an admin's reset, signs the
 account out everywhere else; the session that changed it stays signed in.
+
+The wizard's last step leads to a page where you pick the kinds of hardware and
+software you have and give each a name, or to the [importer](#importing-from-hyprvolt).
 
 From a clone of the repository, `docker compose up -d --build` builds the
 image from source instead: `docker-compose.override.yml` is picked up
@@ -33,10 +36,12 @@ Everything is optional. Put values in a `.env` file next to
 | `APP_NAME` | `Punchdown` | What the app calls itself |
 | `APP_TAGLINE` | `Document your stuff!` | The line under the name on the sign-in page |
 | `SECRET_KEY` | generated | Signs sessions. If unset, one is generated and kept in the volume. The sign-in cookies are named after it so that other apps at the same address don't sign this one out |
+| `SECRETS_KEY` | generated | Encrypts the saved usernames and passwords. A Fernet key: 32 bytes in URL-safe base64, 44 characters. If unset, one is generated and kept in the volume as `secrets.key`; see [Backups](#backups) |
 | `SESSION_COOKIE_SECURE` | `0` | Set to `1` when the app is served over HTTPS |
 | `TRUST_PROXY` | `0` | How many reverse proxies are in front; see below |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | empty | Cloudflare Turnstile keys; see [Turnstile](#turnstile). Usually set in the app instead |
-| `ALLOW_REGISTRATION` | `1` | Whether anyone can create an account |
+| `MAX_UPLOAD_MB` | `25` | The largest file a document takes, in megabytes |
+| `ALLOW_REGISTRATION` | `0` | Whether anyone can create an account |
 | `WORKER_MINUTES` | `15` | How often background work runs; `0` turns it off |
 | `ITEMS_PER_PAGE` | `40` | Records per page |
 | `DATA_DIR` | `/data` | Where the database lives inside the container |
@@ -44,6 +49,13 @@ Everything is optional. Put values in a `.env` file next to
 `ALLOW_REGISTRATION`, `WORKER_MINUTES`, `ITEMS_PER_PAGE` and the Turnstile
 keys are only defaults for a fresh install. Once they are changed in Settings
 (under Admin or Security), what is saved there wins.
+
+## Accounts
+
+Everyone who signs in sees the whole library. An account either edits or only
+reads; one that only reads never sees sign-ins. The accounts an admin adds can edit
+unless the admin says otherwise. When registration is open, an account someone creates
+for themselves only reads until an admin lets it edit, in Settings > Admin.
 
 ## Turnstile
 
@@ -112,13 +124,23 @@ existing install needs something done by hand; the changelog says what.
 
 ## Backups
 
-Everything is in the volume: the SQLite database and the generated secret key.
-For a consistent copy while the app runs:
+Everything is in the volume, and a complete backup has three parts:
+
+| What | Where |
+| --- | --- |
+| The library | `punchdown.db` |
+| The key to the saved passwords | `secrets.key`, unless `SECRETS_KEY` is set |
+| Files put in documents | `uploads/` |
 
 ```sh
 docker exec punchdown flask backup /data/backup-$(date +%F).db
 docker cp punchdown:/data/backup-$(date +%F).db .
+docker cp punchdown:/data/secrets.key .
+docker cp punchdown:/data/uploads .
 ```
+
+Without the key the usernames and passwords in the database can't be read by anyone,
+you included. Keep it apart from the database: whoever has both has the passwords.
 
 `flask backup` uses SQLite's online backup API; copying the `.db` file by hand
 while the app writes can produce a torn copy. To restore, stop the container,
@@ -134,6 +156,7 @@ Run inside the container:
 | `flask create-user EMAIL [--admin] [--name NAME]` | Create an account; asks for the password |
 | `flask reset-password EMAIL` | Set a new password; the way back in for a locked-out admin |
 | `flask backup PATH` | Write a consistent copy of the database |
+| `flask reindex` | Write the search index again, should search ever miss something |
 | `flask turnstile status`, `flask turnstile off` | Show whether Turnstile is on; turn it off when nobody can sign in |
 
 ```sh
@@ -146,17 +169,96 @@ docker exec -it punchdown flask reset-password you@example.com
 its database, without signing in. The image's `HEALTHCHECK` uses it, so
 `docker ps` shows the container as healthy or not.
 
+## Search
+
+Type in the field at the top of any page, or press Ctrl K. It looks through
+titles, text, fields, addresses and serial numbers, and the start of a word is enough. A
+document is also found by the name of what it is about. The filters beside the results only add to what is typed,
+so any search can be written by hand or kept as a bookmark.
+
+| Type | To find |
+| --- | --- |
+| `proxmox backup` | Both words |
+| `"zfs send"` | Those words together |
+| `-draft` | Without a word |
+| `tag:backup` or `#backup` | With a tag, or one inside it (`backup/offsite`) |
+| `on:pve1` | About one piece of hardware or software |
+| `kind:server` | One kind of thing |
+| `type:document`, `type:hardware`, `type:software` | One type of record |
+| `title:restore` | In the title only |
+| `edited:7d` | Changed in the last 7 days |
+| `is:pinned`, `is:untagged`, `is:loose` | Pinned, without a tag, attached to nothing |
+
+A minus in front turns a filter around: `-tag:draft`.
+
+## Writing
+
+Documents and notes are Markdown: headings, lists, tables, footnotes, fenced code with
+highlighting. The help button in the editor shows all of it with examples. This app adds:
+
+| Type | To get |
+| --- | --- |
+| `[[pve1]]` | A link to the record of that name. It follows when the record is renamed |
+| `[[pve1#Disks\|its disks]]` | A link to a heading, in words of your own |
+| `#backup`, `#network/vlan` | A tag, or one inside another |
+| `- [ ] Order the disk` | A checkbox that can be ticked on the page |
+| `> [!WARNING]` | A callout: `NOTE`, `TIP`, `IMPORTANT`, `WARNING` or `DANGER` |
+| `==marked==` | Highlighted text |
+
+A link to something that isn't written yet offers to write it. Images and other
+files can be pasted, dropped or chosen; they are only served to someone signed in.
+
+What is typed is kept in the browser until it is saved, so closing the panel or the
+page loses nothing. Passwords are left out of that.
+
+## Labels
+
+The label button over the hardware list prints a label for each thing in it, and the one on a
+page prints that one. A label is 4 × 1 inch and has the asset tag or the name,
+the serial number, the first IP and MAC address, and a QR code that opens its page. Print the PDF at
+actual size. An admin can add a "Property of" line and a logo in Settings > Labels.
+
+The code holds the address the app was opened at when the label was made. Open it by the
+address other devices use, not `localhost`, before printing.
+
+## Importing from Hyprvolt
+
+An admin can bring a Hyprvolt library over in Settings > Admin > Import from Hyprvolt.
+It takes either file Hyprvolt writes:
+
+| File | From, in Hyprvolt | Brings |
+| --- | --- | --- |
+| A backup (`.tar.gz`) | Settings > Backups | Everything, attached files included |
+| The JSON export | Settings > Admin | Everything but files and passwords |
+
+To bring the passwords, use a backup and give Hyprvolt's secrets key with it. The key is
+used for that import only, and the passwords are encrypted again with this app's own key.
+
+**Check the file** first shows what would be made and what would be left out, without
+saving anything. **Import** then saves it. Importing the same library again adds only
+what is new; what was edited here in the meantime stays as it is.
+
+Some things take another form here, as this app has only hardware, software and documents:
+
+- Racks, rooms and sites become the location field of what is in them.
+- IP addresses, ports, cables, installed software and DNS records go to the page of the
+  device, service or domain they belong to.
+- People, vendors, contracts, maintenance and changes become documents with a tag.
+- Restricted documents are left out unless you ask for them: here, everyone who signs in can read them.
+
 ## Keyboard
 
 | Key | Where | What it does |
 | --- | --- | --- |
 | Ctrl K, ⌘K or `/` | anywhere | Search |
-| `n` | the list | New record |
-| `j`, `k` | a record | Next, previous |
-| `p`, `d`, `e` | a record | Pin, mark as done, edit |
-| Enter, ↓ | the search field | Open the first result, move to the results |
-| Esc | a record, a search | Back to the list |
-| Esc | a dialog or the form | Close it |
+| ↓, ↑, Enter | the search field | Choose a result, open it |
+| `n` | anywhere | New document |
+| `a` | anywhere | Add hardware or software |
+| `e`, `p` | a page | Edit, pin to the sidebar |
+| Ctrl S, Ctrl Enter | a form | Save |
+| Ctrl B, Ctrl I, Ctrl E | the editor | Bold, italic, code |
+| Tab, Shift Tab | a list in the editor | Indent, and back |
+| Esc | a form, a search, a dialog | Close it |
 
 ## Troubleshooting
 
@@ -172,6 +274,9 @@ persistent, so a new key is generated each time. Keep the volume, or set
 address lock that pair out for fifteen minutes. Restarting the container
 clears it. Behind a proxy without `TRUST_PROXY`, every client shares the
 proxy's address.
+
+**"This can't be read with the key in use."** `secrets.key` was replaced or
+lost, or `SECRETS_KEY` changed. Put the old key back, or type the passwords again.
 
 **The challenge on the sign-in page fails for everyone.** The Turnstile
 widget no longer lists the hostname the app is reached on. Run

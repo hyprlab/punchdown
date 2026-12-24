@@ -38,6 +38,8 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-dev.txt
+      # What draws the labels' PDF, as in the Dockerfile.
+      - run: sudo apt-get update && sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
       - name: Tests, with the coverage floor
         run: tools/check.sh tests
 

@@ -1,0 +1,132 @@
+{% extends shell %}
+{% from "partials/bar.html" import back, record_actions, panel_button with context %}
+{% from "partials/rail.html" import links_list, facts, copy %}
+{% from "partials/lists.html" import document_row, asset_row, status %}
+{% set family = record.spec.family %}
+{% block page_title %}{{ record.name }}{% endblock %}
+{% block screen %}asset{% endblock %}
+{% block bar_title %}{{ back(family|capitalize, url_for("assets.hardware") if family == "hardware" else url_for("assets.software")) }}{% endblock %}
+{% block bar_actions %}
+{% if record.spec.family == "hardware" %}
+<a class="iconbtn" href="{{ url_for('labels.page', id=record.id) }}" aria-label="Print a label" title="Print a label">{{ icon("label") }}</a>
+{% endif %}
+{% if current_user.may_edit %}
+{{ record_actions(record) }}
+{{ panel_button("Edit", "edit", url_for("assets.form", record_id=record.id), primary=true) }}
+{% endif %}
+{% endblock %}
+{% block pane %}
+{% set may_edit = current_user.may_edit %}
+<div class="page">
+  <article class="page-main" data-record="{{ record.ref }}">
+    <header class="page-head page-head--asset">
+      <span class="plate plate--lg">{{ icon(record.spec.icon) }}</span>
+      <div>
+        <h1 class="page-title">{{ record.name }}</h1>
+        <p class="page-meta">
+          <span>{{ record.spec.label }}{% if record.make %} · {{ record.make }}{% endif %}</span>
+          {%- if record.live_host %}<span>on <a class="link" href="{{ record.live_host|url_of }}">{{ record.live_host.name }}</a></span>{% endif %}
+          {{ status(record) }}
+          {% for tag in record.tags %}<a class="tag" href="{{ url_for('tags.page', name=tag.name) }}">{{ tag.name }}</a>{% endfor %}
+        </p>
+        {% if record.details.purpose %}<p class="page-lede">{{ record.details.purpose }}</p>{% endif %}
+      </div>
+    </header>
+
+    {% if record.address or record.details.url or record.details.ssh %}
+    <div class="quick">
+      {% if record.details.url %}<a class="btn" href="{{ record.details.url }}" target="_blank" rel="noopener noreferrer">{{ icon("external") }}Open</a>{% endif %}
+      {% if record.address %}<button type="button" class="btn mono" data-copy="{{ record.address }}" title="Copy the address">{{ record.address }}{{ icon("copy") }}</button>{% endif %}
+      {% if record.details.ssh %}<button type="button" class="btn mono" data-copy="ssh {{ record.details.ssh }}" title="Copy the command">ssh {{ record.details.ssh }}{{ icon("copy") }}</button>{% endif %}
+    </div>
+    {% endif %}
+
+    <section class="block" aria-labelledby="docs-title">
+      <div class="block-head">
+        <h2 class="block-title" id="docs-title">Documents{% if documents %} <span>{{ documents|length }}</span>{% endif %}</h2>
+        {% if may_edit %}
+        <button type="button" class="btn btn--xs" popovertarget="attach-pop">{{ icon("attach") }}Attach</button>
+        <button type="button" class="btn btn--xs" data-panel="{{ url_for('documents.form', asset=record.id) }}">{{ icon("plus") }}New document</button>
+        <div class="popover" id="attach-pop" popover data-attach="{{ url_for('assets.attach', record_id=record.id) }}">
+          <p class="popover-title">Attach a document</p>
+          <input class="input" type="text" placeholder="Find by title" aria-label="Find a document by title" autocomplete="off" spellcheck="false">
+          <div class="picks" role="listbox" aria-label="Documents"></div>
+        </div>
+        {% endif %}
+      </div>
+      {% if documents %}
+      <div class="grid--list">{% for document in documents %}{{ document_row(document, but=record, shown=1) }}{% endfor %}</div>
+      {% else %}
+      <p class="block-empty">Nothing is written about {{ record.name }} yet.</p>
+      {% endif %}
+    </section>
+
+    {% if record.live_guests %}
+    <section class="block">
+      <div class="block-head">
+        <h2 class="block-title">Runs here <span>{{ record.live_guests|length }}</span></h2>
+        {% if may_edit %}<button type="button" class="btn btn--xs" data-panel="{{ url_for('assets.choose', family='software', host=record.id) }}">{{ icon("plus") }}Add</button>{% endif %}
+      </div>
+      <div class="grid--list">{% for guest in record.live_guests %}{{ asset_row(guest) }}{% endfor %}</div>
+    </section>
+    {% endif %}
+
+    {% if below %}
+    <section class="block">
+      <div class="block-head"><h2 class="block-title">Documents about what runs here <span>{{ below|length }}</span></h2></div>
+      <div class="grid--list">{% for document, _guest in below %}{{ document_row(document, shown=1) }}{% endfor %}</div>
+    </section>
+    {% endif %}
+
+    {% if notes.html %}
+    <section class="block">
+      <div class="block-head"><h2 class="block-title">Notes</h2></div>
+      <div class="prose prose--notes">{{ notes.html }}</div>
+    </section>
+    {% endif %}
+  </article>
+
+  <aside class="rail" aria-label="Details">
+    {% if record.interfaces %}
+    <section class="rail-block">
+      <h2 class="rail-title">Addresses</h2>
+      {% for row in record.interfaces %}
+      <div class="address">
+        {% if row.name %}<span class="address-name">{{ row.name }}</span>{% endif %}
+        {% if row.ip %}<span class="mono">{{ row.ip }}{{ copy(row.ip, "IP address") }}</span>{% endif %}
+        {% if row.mac %}<span class="mono address-mac">{{ row.mac }}{{ copy(row.mac, "MAC address") }}</span>{% endif %}
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if logins and may_edit %}
+    <section class="rail-block">
+      <h2 class="rail-title">Sign-ins</h2>
+      {% for login, username in logins %}
+      <div class="login" data-login="{{ url_for('assets.reveal', record_id=record.id, login_id=login.id) }}">
+        {% if login.label %}<span class="address-name">{{ login.label }}</span>{% endif %}
+        {% if username %}<span class="mono">{{ username }}{{ copy(username, "username") }}</span>{% endif %}
+        {% if login.password %}
+        <span class="mono login-password"><output>••••••••</output>
+          <button type="button" class="copybtn" data-login-show aria-label="Show the password" title="Show">{{ icon("eye") }}</button>
+          <button type="button" class="copybtn" data-login-copy aria-label="Copy the password" title="Copy">{{ icon("copy") }}</button></span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {{ facts(record.spec, record.details, ("purpose", "url", "ssh") if record.details.status != "In use" else ("purpose", "url", "ssh", "status")) }}
+
+    {% if record.extras %}
+    <section class="rail-block">
+      <h2 class="rail-title">More</h2>
+      <dl class="facts">{% for row in record.extras %}<div class="fact"><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div>{% endfor %}</dl>
+    </section>
+    {% endif %}
+    {{ links_list("Linked from", backlinks) }}
+    <p class="rail-foot">Edited {{ record.updated_at|ago }}</p>
+  </aside>
+</div>
+{% endblock %}

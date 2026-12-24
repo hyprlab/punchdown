@@ -10,18 +10,20 @@ import pytest
 from flask import render_template_string
 
 import punchdown
-from punchdown.models import Item, Setting, User, db, get_setting, int_setting, set_setting, utcnow
+from punchdown.models import Setting, User, db, get_setting, int_setting, set_setting, utcnow
+
+from .conftest import add, write
 
 # ———— template globals and filters ————
 
 
 def test_static_url_carries_the_file_time(app):
-    path = os.path.join(app.static_folder, "img", "logo.svg")
+    path = os.path.join(app.static_folder, "img", "mark.png")
     with app.test_request_context():
-        url = app.jinja_env.globals["static_url"]("img/logo.svg")
-        missing = app.jinja_env.globals["static_url"]("img/none.svg")
-    assert url == f"/static/img/logo.svg?v={int(os.path.getmtime(path))}"
-    assert missing == "/static/img/none.svg?v=0"
+        url = app.jinja_env.globals["static_url"]("img/mark.png")
+        missing = app.jinja_env.globals["static_url"]("img/none.png")
+    assert url == f"/static/img/mark.png?v={int(os.path.getmtime(path))}"
+    assert missing == "/static/img/none.png?v=0"
 
 
 @pytest.mark.parametrize(
@@ -58,7 +60,7 @@ def test_the_globals_every_template_reads(app):
         )
     assert out == (
         f"Punchdown|Document your stuff!|{punchdown.__version__}|punchdown|"
-        f"https://github.com/hyprlab/punchdown|True||32|https://github.com/hyprlab/punchdown/releases|"
+        f"https://github.com/hyprlab/punchdown|False||32|https://github.com/hyprlab/punchdown/releases|"
         "https://github.com/hyprlab/punchdown/issues"
     )
 
@@ -124,7 +126,7 @@ def test_defaults(config, tmp_path):
     assert (cfg.APP_NAME, cfg.APP_TAGLINE) == ("Punchdown", "Document your stuff!")
     assert cfg.SOURCE_URL == "https://github.com/hyprlab/punchdown"
     assert (cfg.TRUST_PROXY, cfg.WORKER_MINUTES, cfg.ITEMS_PER_PAGE) == (0, 15, 40)
-    assert cfg.ALLOW_REGISTRATION is True and cfg.SESSION_COOKIE_SECURE is False
+    assert cfg.ALLOW_REGISTRATION is False and cfg.SESSION_COOKIE_SECURE is False
     assert cfg.SQLALCHEMY_DATABASE_URI == f"sqlite:///{tmp_path / 'data' / 'punchdown.db'}"
     assert (cfg.SESSION_COOKIE_HTTPONLY, cfg.SESSION_COOKIE_SAMESITE) == (True, "Lax")
     assert (cfg.REMEMBER_COOKIE_HTTPONLY, cfg.REMEMBER_COOKIE_SAMESITE) == (True, "Lax")
@@ -165,14 +167,16 @@ def test_the_connection_pragmas(app):
         assert pragma("foreign_keys") == 1
 
 
-def test_foreign_keys_cascade_in_the_database(app, admin):
+def test_foreign_keys_cascade_in_the_database(app, post, admin):
+    asset = add(post, "pve1", credentials=[{"username": "root", "password": "x"}])
+    write(post, "About it", "[[pve1]]", assets=[asset], tags=["rack"])
     with app.app_context():
-        owner = User.query.one()
-        db.session.add(Item(user_id=owner.id, title="x"))
-        db.session.commit()
         db.session.execute(db.text("DELETE FROM users"))
+        db.session.execute(db.text("DELETE FROM assets"))
+        db.session.execute(db.text("DELETE FROM documents"))
         db.session.commit()
-        assert db.session.execute(db.text("SELECT COUNT(*) FROM items")).scalar() == 0
+        for table in ("credentials", "document_assets", "document_tags", "links"):
+            assert db.session.execute(db.text(f"SELECT COUNT(*) FROM {table}")).scalar() == 0, table
 
 
 # ———— models ————
@@ -192,12 +196,6 @@ def test_display_name_and_password_stamp(app):
         db.session.add(user)
         db.session.commit()
         assert user.get_id() == f"{user.id}.{user.password_stamp}"
-
-
-def test_summary_is_one_line_and_short():
-    item = Item(title="t", body="  one\n\ntwo\tthree  " + "x" * 300)
-    assert item.summary.startswith("one two three ") and len(item.summary) == 220
-    assert Item(title="t", body=None).summary == ""
 
 
 def test_settings_helpers(app):

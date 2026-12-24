@@ -1,0 +1,35 @@
+{% extends shell %}
+{% from "partials/bar.html" import heading, sort_menu, view_switch, panel_button with context %}
+{% from "partials/lists.html" import listing_of, pager %}
+{% block page_title %}Documents{% endblock %}
+{% block screen %}documents{% endblock %}
+{% block bar_title %}{{ heading("Documents") }}{% endblock %}
+{% block bar_actions %}
+{{ sort_menu(sorts, listing.sort) }}
+{{ view_switch(listing.view) }}
+{% if current_user.may_edit %}{{ panel_button("New document", "plus", url_for("documents.form"), primary=true) }}{% endif %}
+{% endblock %}
+{% block pane %}
+{% if fresh %}
+{% include "partials/start.html" %}
+{% else %}
+<nav class="filters" aria-label="Filter">
+  <a class="filter {{ 'is-active' if not filter }}" href="{{ here(filter=none, page=none) }}">All <span>{{ total }}</span></a>
+  {% for key, label, count in filters if count or key == filter %}
+  <a class="filter {{ 'is-active' if filter == key }}" href="{{ here(filter=key, page=none) }}">{{ label }} <span>{{ count }}</span></a>
+  {% endfor %}
+</nav>
+{% if listing.records %}
+{{ listing_of(listing.records, listing.view) }}
+{{ pager(listing.page, listing.has_more) }}
+{% else %}
+<div class="empty">
+  <h2 class="empty-title">{{ "Nothing here" if filter else "No documents yet" }}</h2>
+  <p class="empty-text">{% if filter == "loose" %}Every document is attached to some hardware or software.
+    {%- elif filter %}No document matches this filter.
+    {%- else %}Write down how something is set up, or how to fix it, and connect it to the hardware and software it is about.{% endif %}</p>
+  {% if current_user.may_edit and not filter %}<button class="btn btn--primary" data-panel="{{ url_for('documents.form') }}">New document</button>{% endif %}
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

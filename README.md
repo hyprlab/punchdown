@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="punchdown/static/img/logo.svg" width="72" alt="Punchdown logo">
+  <img src="data/repo/logo.png" width="72" alt="Punchdown logo">
 </p>
 
 <h1 align="center">Punchdown</h1>
@@ -10,13 +10,29 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="AGPL-3.0 license"></a>
 </p>
 
-Punchdown is a self-hosted web app that runs in one Docker container with its data
-in a single SQLite volume.
+Punchdown is a self-hosted web app for documenting a homelab or a small network.
+Every server, switch, service and VLAN gets a page, and the documents about it are
+attached to it. It runs in one Docker container with its data in one SQLite volume.
+
+![The page of a server: its documents, what runs on it, its addresses and sign-ins](data/repo/screenshot-server.png)
 
 ## Features
 
-- Accounts with a first-run setup wizard; the first account is the admin
-- Light and dark themes that follow the system
+- Pages for hardware and software, with fields for each of 32 kinds: addresses,
+  serial numbers, specs, warranties, and sign-ins that are stored encrypted
+- Documents in Markdown, with a live preview, checklists, callouts, tables,
+  highlighted code and pasted images
+- Connections: a document can be about several things, `[[links]]` and `#tags`
+  work anywhere in the text, and each page lists what links to it
+- Search as you type through everything, with filters such as `tag:backup on:pve1`
+- 4 × 1 inch labels with a QR code that opens the page of what it is stuck to
+- An importer for Hyprvolt libraries
+- Accounts that can edit and accounts that only read
+- Light and dark themes, and the same app on a phone
+
+The full list is in [docs/FEATURES.md](docs/FEATURES.md).
+
+![Writing a document, with its preview beside it](data/repo/screenshot-writing.png)
 
 ## Install with Docker Compose
 
@@ -32,7 +48,7 @@ Configuration is covered in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 | | |
 | --- | --- |
-| [Documentation](docs/DOCUMENTATION.md) | Configuration, deployment, backups |
+| [Documentation](docs/DOCUMENTATION.md) | Configuration, backups, search, Markdown, importing from Hyprvolt |
 | [Architecture](docs/ARCHITECTURE.md) | How the pieces fit, and why |
 | [Contributing](docs/CONTRIBUTING.md) | Commits, prose style, tests |
 | [Releasing](docs/RELEASING.md) | Versions, the beta and stable channels |

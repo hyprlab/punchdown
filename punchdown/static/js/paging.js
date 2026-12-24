@@ -1,40 +1,39 @@
 /* Paging: Load more, or infinite scroll, both through the same ?partial=1
  * list the server renders for a page load. */
 import { api, setBusy } from "../ui/js/api.js";
-import { recordsRoot } from "./records.js";
 import { toast, toastError } from "../ui/js/toast.js";
 
 var loading = false;
 var pagerObserver = null;
 
 function infiniteOn() {
-  return recordsRoot && recordsRoot.getAttribute("data-infinite") === "1";
+  return document.documentElement.dataset.infinite === "1";
 }
 
 function pageUrl(btn) {
   var params = new URLSearchParams(location.search);
-  params.delete("open");
   params.set("page", btn.getAttribute("data-page"));
   params.set("partial", "1");
-  params.set("view", recordsRoot.getAttribute("data-view"));
   return location.pathname + "?" + params.toString();
 }
 
 function appendPage(html, btn) {
   var holder = document.createElement("div");
   holder.innerHTML = html;
-  var incoming = holder.querySelector(".grid--cards, .grid--list");
-  var target = recordsRoot.querySelector(".grid--cards, .grid--list");
-  if (incoming && target) {
-    while (incoming.firstChild) target.appendChild(incoming.firstChild);
-  }
+  var incoming = holder.querySelector("[data-list]");
+  var target = document.querySelector("#pane [data-list]");
   var oldPager = btn.closest(".pager");
   var newPager = holder.querySelector(".pager, .pager-end");
   if (newPager) oldPager.replaceWith(newPager); else oldPager.remove();
+  if (incoming && target) {
+    // Search has its pager inside the list: records go before it.
+    var before = newPager && target.contains(newPager) ? newPager : null;
+    while (incoming.firstChild) target.insertBefore(incoming.firstChild, before);
+  }
 }
 
 function loadMore(btn) {
-  if (loading || !btn || !recordsRoot) return;
+  if (loading || !btn) return;
   loading = true;
   setBusy(btn, true);
   fetch(pageUrl(btn), { headers: { "Accept": "text/html" } })
@@ -77,7 +76,7 @@ var infinite = document.getElementById("infinite-scroll");
 if (infinite) {
   infinite.addEventListener("change", function () {
     // Takes effect on the page behind the modal, no reload needed.
-    if (recordsRoot) recordsRoot.setAttribute("data-infinite", infinite.checked ? "1" : "0");
+    document.documentElement.dataset.infinite = infinite.checked ? "1" : "0";
     watchPager();
     api("/settings", { infinite_scroll: infinite.checked })
       .then(function () {

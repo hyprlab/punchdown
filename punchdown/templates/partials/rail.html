@@ -1,0 +1,43 @@
+{#- The column beside a record: lists of links, and its fields. -#}
+
+{% macro links_list(heading, records) %}
+{% if records %}
+<section class="rail-block">
+  <h2 class="rail-title">{{ heading }}</h2>
+  {% for record in records %}
+  <a class="rail-link" href="{{ record|url_of }}">{{ icon(record.spec.icon if record.type == "asset" else "document") }}<span>{{ record.title }}</span></a>
+  {% endfor %}
+</section>
+{% endif %}
+{% endmacro %}
+
+{% macro copy(value, what) -%}
+<button type="button" class="copybtn" data-copy="{{ value }}" aria-label="Copy the {{ what }}" title="Copy">{{ icon("copy") }}</button>
+{%- endmacro %}
+
+{# A field's value as its type reads best. #}
+{% macro shown(field, value) -%}
+{%- if field.type == "url" %}<a class="link" href="{{ value }}" target="_blank" rel="noopener noreferrer">{{ value|replace("https://", "")|replace("http://", "")|trim("/") }}</a>
+{%- elif field.type == "date" %}{{ value|day }}
+{%- elif field.type == "lines" %}<span class="fact-lines">{{ value }}</span>
+{%- else %}{{ value }}{% if field.unit %} {{ field.unit }}{% endif %}
+{%- endif %}
+{%- endmacro %}
+
+{# The fields that have a value, under their headings. #}
+{% macro facts(kind, details, skip=()) %}
+{% for heading, fields in kind.groups %}
+{% set filled = fields|selectattr("key", "in", details)|rejectattr("key", "in", skip)|list %}
+{% if filled %}
+<section class="rail-block">
+  <h2 class="rail-title">{{ heading }}</h2>
+  <dl class="facts">
+    {% for field in filled %}
+    <div class="fact"><dt>{{ field.label }}</dt><dd>{{ shown(field, details[field.key]) }}
+      {%- if field.key in ("serial", "asset_tag", "ssh", "hostname") %}{{ copy(details[field.key], field.label|lower) }}{% endif %}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+{% endif %}
+{% endfor %}
+{% endmacro %}

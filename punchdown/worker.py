@@ -5,9 +5,8 @@
 environment variable). It runs in the web process, so keep it short and let it
 fail loudly: the caller logs the traceback and tries again next cycle.
 
-Replace ``_work`` with whatever the app does on a schedule: fetch, prune, send,
-reconcile. If the work grows past a few seconds or needs more than one process,
-move it to its own container rather than growing this thread.
+It empties the trash of what has been there a month and removes uploaded files
+nothing mentions any more.
 """
 
 import logging
@@ -18,6 +17,7 @@ from functools import partial
 
 from flask import Flask
 
+from . import files, records, saving
 from .models import db, int_setting
 
 log = logging.getLogger(__name__)
@@ -76,4 +76,4 @@ def run_once(app: Flask) -> None:
 
 def _work() -> int:
     """The actual work. Returns the number of rows it changed, for the log."""
-    return 0
+    return saving.purge_older(records.KEEP_DAYS) + files.sweep()

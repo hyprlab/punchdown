@@ -35,11 +35,18 @@ def app(tmp_path, monkeypatch):
         db.engine.dispose()  # close its SQLite connections now, not at exit
 
 
-def make(post, title="Record", **extra) -> dict:
-    """A record, created through the API as the client creates one."""
-    resp = post("/items", {"title": title, **extra})
+def write(post, title="Notes", body="", **extra) -> int:
+    """A document, created through the API as the client creates one."""
+    resp = post("/docs", {"title": title, "body": body, **extra})
     assert resp.status_code == 200, resp.get_json()
-    return resp.get_json()["item"]
+    return resp.get_json()["id"]
+
+
+def add(post, name="pve1", kind="server", **extra) -> int:
+    """Hardware or software, created the same way."""
+    resp = post("/assets", {"name": name, "kind": kind, **extra})
+    assert resp.status_code == 200, resp.get_json()
+    return resp.get_json()["id"]
 
 
 def token_for(client) -> str:
@@ -78,7 +85,6 @@ def admin(client, csrf):
             "password": "password1",
             "name": "Ada",
             "registration_open": True,
-            "worker_minutes": 0,
         },
         headers={"X-CSRF": csrf},
     )
@@ -88,7 +94,8 @@ def admin(client, csrf):
 
 @pytest.fixture()
 def second_user(app, admin):
-    """A second, non-admin account, signed in on its own client."""
+    """A second account, signed in on its own client. It signed itself up, so
+    it reads the library and can't change it."""
     other = app.test_client()
     token = token_for(other)
     resp = other.post(

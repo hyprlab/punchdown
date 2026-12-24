@@ -1,0 +1,30 @@
+{% extends shell %}
+{% from "partials/bar.html" import heading with context %}
+{% block page_title %}Tags{% endblock %}
+{% block screen %}tags{% endblock %}
+{% block bar_title %}{{ heading("Tags") }}{% endblock %}
+{% block pane %}
+{% if groups %}
+<div class="taglist">
+  {% for group in groups %}
+  <section class="taggroup">
+    <a class="taggroup-head" href="{{ url_for('tags.page', name=group.name) }}">
+      <span class="sidehash" aria-hidden="true">#</span><strong>{{ group.name }}</strong>
+      {% if group.count %}<span class="count">{{ group.count }}</span>{% endif %}
+      <span class="tagbar" style="--share: {{ (100 * group.count / most)|round }}%"></span>
+    </a>
+    {% if group.under %}
+    <p class="tagline">
+      {% for name, rest, count in group.under %}<a class="tag" href="{{ url_for('tags.page', name=name) }}">{{ rest }} <small>{{ count }}</small></a>{% endfor %}
+    </p>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">
+  <h2 class="empty-title">No tags yet</h2>
+  <p class="empty-text">Add tags to a record in its form, or write them in a document: <code>#backup</code>, or <code>#network/vlan</code> for one inside another.</p>
+</div>
+{% endif %}
+{% endblock %}

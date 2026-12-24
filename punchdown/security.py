@@ -1,4 +1,4 @@
-"""What guards every request: the session CSRF token, the admin check, and
+"""What guards every request: the session CSRF token, who may do what, and
 the response headers."""
 
 import secrets
@@ -49,6 +49,20 @@ def admin_required(view):
     def guarded(*args, **kwargs):
         if not current_user.is_admin:
             abort(403)
+        return view(*args, **kwargs)
+
+    return guarded
+
+
+def editor_required(view):
+    """Signed in and allowed to change the library. Reading a password needs
+    it too."""
+
+    @wraps(view)
+    @login_required
+    def guarded(*args, **kwargs):
+        if not current_user.may_edit:
+            abort(403, description="Your account can read the library but not change it. Ask an admin.")
         return view(*args, **kwargs)
 
     return guarded

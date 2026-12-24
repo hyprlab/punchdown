@@ -5,6 +5,8 @@ import re
 
 from playwright.sync_api import expect
 
+from .conftest import wait_for_reload
+
 
 def test_a_confirmation_appears_and_leaves(page):
     page.get_by_role("button", name="Settings").click()
@@ -24,15 +26,15 @@ def test_a_toast_raised_in_a_dialog_shows_inside_it(page):
 
 
 def test_a_toast_outside_dialogs_lives_in_the_body(page, api):
-    item = api.item("Pinnable")
-    page.reload()
+    doc = api.doc("Pinnable")
+    page.goto(f"/docs/{doc}")
     page.route(
-        f"**/items/{item['id']}",
+        f"**/records/document/{doc}/pin",
         lambda route: route.fulfill(
             status=400, content_type="application/json", body=json.dumps({"error": "Refused."})
         ),
     )
-    page.locator(".pinbtn").click()
+    page.locator("[data-pin]").click()
     expect(page.locator("#toast")).to_be_visible()
     assert page.evaluate("document.getElementById('toast').parentNode.tagName") == "BODY"
 
@@ -69,12 +71,14 @@ def test_a_new_toast_replaces_the_last(page):
     expect(page.locator(".toast")).to_have_count(1)
 
 
-def test_a_toast_survives_the_reload_it_asked_for(page):
-    page.keyboard.press("n")
-    page.fill("#item-title", "Made")
-    with page.expect_navigation(wait_until="load"):
-        page.locator("#item-modal").get_by_role("button", name="Save").click()
-    expect(page.locator("#toast")).to_have_text("Record created")
+def test_a_toast_survives_the_reload_it_asked_for(page, api):
+    api.post(f"/records/document/{api.doc('Gone')}/delete")
+    page.goto("/trash")
+    page.locator("#trash-empty").click()
+    wait_for_reload(
+        page, lambda: page.locator("#ask-modal").get_by_role("button", name="Empty the trash").click()
+    )
+    expect(page.locator("#toast")).to_have_text("The trash is empty")
     page.reload()
     page.wait_for_timeout(400)
     expect(page.locator("#toast")).to_be_hidden()

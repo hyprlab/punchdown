@@ -1,137 +1,137 @@
-/* Search, in the content pane. Ctrl/Cmd+K, / when nothing else has the
- * keyboard, the topbar's pill or the dock's Search button turn the topbar
- * into a search field; the results take the list's place as the server
- * renders any list (?q=...&partial=1), so they page, pin and open like it.
- * The query is in the URL, so a reload or a link keeps it. */
-import { openDialogElement, plainKey } from "../ui/js/dom.js";
+/* Search: the field in the topbar of every screen. Typing in it fills the
+ * pane with results, and clearing it brings back what was there. The query is
+ * the whole state: the filters beside the results only change its text. */
+import { plainKey, openDialogElement } from "../ui/js/dom.js";
+import { toastError } from "../ui/js/toast.js";
+import { fetchScreen, keepScreen, showScreen } from "./page.js";
 import { watchPager } from "./paging.js";
-import { closeRecord } from "./record-view.js";
-import { openRecord, recordsRoot } from "./records.js";
-import { setSidebar } from "../ui/js/sidebar.js";
-import { toast } from "../ui/js/toast.js";
 
-var content = document.querySelector(".content");
-var form = document.getElementById("search-form");
-var input = document.getElementById("search-input");
-var timer = null;
-var seq = 0;
-var shown = form ? queryOf(input.value) : "";   // the query the pane shows
+const form = document.getElementById("search-form");
+const input = document.getElementById("search-input");
+const clear = document.getElementById("search-clear");
+const WAIT = 130; // ms after the last key
+let putBack = null; // the screen search took the place of
+let timer = null;
+let turn = 0;
 
-// "Ctrl " in a shortcut hint is the command key on Apple devices.
-if (/Mac|iPhone|iPad/.test(navigator.platform)) {
-  document.querySelectorAll("kbd[data-mod-kbd]").forEach(function (kbd) {
-    kbd.textContent = kbd.textContent.replace("Ctrl ", "⌘");
-  });
-}
+const address = (query) => `/search${query ? `?q=${encodeURIComponent(query)}` : ""}`;
+const onSearchPage = () => location.pathname === "/search";
 
-// Under two characters a search would match nearly everything: the list stays.
-function queryOf(text) {
-  text = text.trim();
-  return text.length >= 2 ? text : "";
-}
-
-function searching() { return content.classList.contains("is-searching"); }
-
-function listUrl(query, partial) {
-  var params = new URLSearchParams(location.search);
-  params.delete("open");
-  params.delete("page");
-  if (query) params.set("q", query); else params.delete("q");
-  if (partial) {
-    params.set("partial", "1");
-    params.set("view", recordsRoot.getAttribute("data-view"));
+async function run(query) {
+  const mine = ++turn;
+  let screen;
+  try {
+    screen = await fetchScreen(address(query));
+  } catch (err) {
+    toastError(err);
+    return;
   }
-  var qs = params.toString();
-  return location.pathname + (qs ? "?" + qs : "");
+  if (mine !== turn) return; // something newer was typed
+  if (onSearchPage()) {
+    history.replaceState(null, "", address(query));
+  } else {
+    putBack = { restore: keepScreen(), path: location.pathname + location.search };
+    history.pushState(null, "", address(query));
+  }
+  showScreen(screen);
+  window.scrollTo(0, 0);
+  watchPager();
 }
 
-// Sequenced, so a slow answer to an old query never replaces a newer one.
-function show(query) {
-  if (query === shown) return Promise.resolve();
-  shown = query;
-  var mine = ++seq;
-  return fetch(listUrl(query, true), { headers: { "Accept": "text/html" } })
-    .then(function (resp) {
-      if (!resp.ok) throw new Error();
-      return resp.text();
-    })
-    .then(function (html) {
-      if (mine !== seq) return;
-      recordsRoot.innerHTML = html;
-      history.replaceState(history.state, "", listUrl(query));
-      watchPager();
-    })
-    .catch(function () {
-      if (mine !== seq) return;
-      shown = null;   // so the same query can be tried again
-      toast("Couldn't search right now.", null, null, true);
-    });
+function leave() {
+  clearTimeout(timer);
+  turn++;
+  input.value = "";
+  sync();
+  if (putBack) history.back(); // popstate puts the screen back
+  else if (onSearchPage()) run("");
 }
 
-function openSearch() {
-  if (!form || openDialogElement()) return;
-  setSidebar(false);   // opened from the phone drawer, it shuts behind
-  closeRecord();
-  content.classList.add("is-searching");
+function sync() {
+  clear.hidden = !input.value;
+}
+
+function setQuery(query) {
+  input.value = query;
+  sync();
+  clearTimeout(timer);
+  if (query.trim()) run(query.trim());
+  else leave();
+}
+
+// The arrow keys go through the results while the field keeps the focus.
+function move(step) {
+  const hits = [...document.querySelectorAll("#hits .hit")];
+  if (!hits.length) return;
+  const at = hits.findIndex((hit) => hit.classList.contains("is-current"));
+  const next = Math.max(0, Math.min(hits.length - 1, at + step));
+  hits[at]?.classList.remove("is-current");
+  hits[next].classList.add("is-current");
+  hits[next].scrollIntoView({ block: "nearest" });
+}
+
+function openCurrent() {
+  const hit = document.querySelector("#hits .hit.is-current") || document.querySelector("#hits .hit");
+  hit?.querySelector(".card-link").click();
+}
+
+function onKey(event) {
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    move(event.key === "ArrowDown" ? 1 : -1);
+  } else if (event.key === "Escape") {
+    event.stopPropagation();
+    if (input.value) leave();
+    else input.blur();
+  }
+}
+
+function focusField() {
+  document.querySelector("[data-close-sidebar]")?.click();
   input.focus();
   input.select();
 }
 
-function closeSearch() {
-  if (!searching()) return;
-  clearTimeout(timer);
-  content.classList.remove("is-searching");
-  input.value = "";
-  input.blur();
-  show("");
-  history.replaceState(history.state, "", listUrl(""));
-}
-
-function openFirst() {
-  var first = recordsRoot.querySelector("[data-item]");
-  if (first && shown) openRecord(parseInt(first.getAttribute("data-item"), 10));
-}
-
-function onKey(e) {
-  if (e.key === "Escape") { e.preventDefault(); closeSearch(); }
-  else if (e.key === "ArrowDown") {
-    var first = recordsRoot.querySelector("[data-item]");
-    if (first) { e.preventDefault(); first.focus(); }
-  }
+function onShortcut(event) {
+  const palette = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k";
+  if (openDialogElement() || !(palette || (event.key === "/" && plainKey(event)))) return;
+  event.preventDefault();
+  focusField();
 }
 
 if (form) {
-  input.addEventListener("input", function () {
+  sync();
+  input.addEventListener("input", () => {
+    sync();
     clearTimeout(timer);
-    timer = setTimeout(function () { show(queryOf(input.value)); }, 150);
+    const query = input.value.trim();
+    if (query) timer = setTimeout(run, WAIT, query);
+    else if (putBack || onSearchPage()) leave();
   });
   input.addEventListener("keydown", onKey);
-  // Enter opens the first result, once the results are for what was typed.
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    clearTimeout(timer);
-    show(queryOf(input.value)).then(openFirst);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    // Results still on their way: Enter waits for them rather than for a second press.
+    if (onSearchPage() && document.querySelector("#hits .hit")) openCurrent();
+    else if (input.value.trim()) setQuery(input.value);
   });
-  document.getElementById("search-close").addEventListener("click", closeSearch);
-  // Escape from a result goes back to the list, unless a record has it.
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !e.defaultPrevented && searching() && plainKey(e) && !openDialogElement()) {
-      closeSearch();
+  clear.addEventListener("click", () => { leave(); input.focus(); });
+  document.addEventListener("keydown", onShortcut);
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-focus-search]")) focusField();
+    const link = event.target.closest("a[data-query]");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    setQuery(link.dataset.query);
+  });
+  window.addEventListener("popstate", () => {
+    if (putBack && location.pathname + location.search === putBack.path) {
+      putBack.restore();
+      putBack = null;
+      input.value = "";
+      sync();
+    } else {
+      location.reload();
     }
   });
 }
-
-// The topbar's search pill, the dock's Search button, and any other.
-document.addEventListener("click", function (e) {
-  if (e.target.closest("[data-open-search]")) openSearch();
-});
-
-// On every page: these keys are the app's even where there is nothing to search.
-document.addEventListener("keydown", function (e) {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-    e.preventDefault();
-    openSearch();
-    return;
-  }
-  if (plainKey(e) && !openDialogElement() && e.key === "/") { e.preventDefault(); openSearch(); }
-});

@@ -11,6 +11,7 @@
 
 .account-meta { margin-top: 20px; }
 .admin-stats { margin: 10px 0 18px; }
+.admin-import { margin-top: 8px; }
 .inst-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 .inst-grid + .hint { margin-top: 8px; }
 .adduser { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; align-items: center; margin-bottom: 14px; }
@@ -27,3 +28,5 @@
   /* Phones: admin fields stack instead of sitting side by side. */
   .inst-grid, .adduser { grid-template-columns: 1fr; }
 }
+/* The setup wizard's last step: where to begin. */
+.wiz-ways { display: grid; gap: 10px; }

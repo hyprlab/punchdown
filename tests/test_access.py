@@ -1,0 +1,70 @@
+"""Who may do what: an account that only reads, one that edits, an admin."""
+
+import pytest
+from werkzeug.exceptions import Forbidden
+
+ADMIN_POSTS = [
+    "/admin/instance",
+    "/admin/registration",
+    "/admin/turnstile",
+    "/admin/turnstile/disable",
+    "/admin/users",
+    "/admin/users/1/password",
+    "/admin/users/1/toggle-admin",
+    "/admin/users/1/delete",
+    "/admin/users/1/toggle-edit",
+    "/labels/owner",
+    "/labels/logo",
+    "/labels/logo/remove",
+    "/import/hyprvolt",
+]
+EDITOR_POSTS = [
+    "/docs",
+    "/docs/1",
+    "/docs/1/task",
+    "/assets",
+    "/assets/1",
+    "/assets/1/logins/1",
+    "/assets/1/documents",
+    "/records/document/1/pin",
+    "/records/document/1/delete",
+    "/records/document/1/restore",
+    "/records/document/1/purge",
+    "/trash/empty",
+    "/tags/rename",
+    "/tags/delete",
+    "/files",
+    "/guide",
+]
+
+# ———— admin required ————
+
+
+@pytest.mark.parametrize("url", ADMIN_POSTS)
+def test_admin_routes_refuse_a_plain_account(second_user, url):
+    other, token = second_user
+    resp = other.post(url, json={"username": "bad"}, headers={"X-CSRF": token})
+    assert resp.status_code == 403
+    assert resp.get_json() == {"error": Forbidden.description}
+
+
+@pytest.mark.parametrize(
+    "url", ["/admin/users/99/delete", "/admin/users/99/password", "/admin/users/99/toggle-admin"]
+)
+def test_the_admin_check_comes_before_looking_up_the_user(second_user, url):
+    other, token = second_user
+    assert other.post(url, json={}, headers={"X-CSRF": token}).status_code == 403
+
+
+# ———— accounts that only read ————
+
+
+@pytest.mark.parametrize("url", EDITOR_POSTS + ADMIN_POSTS)
+def test_an_account_that_only_reads_changes_nothing(second_user, url):
+    other, token = second_user
+    assert other.post(url, json={}, headers={"X-CSRF": token}).status_code == 403
+
+
+@pytest.mark.parametrize("url", ["/docs/form", "/assets/new", "/assets/form?kind=server", "/import"])
+def test_an_account_that_only_reads_gets_no_forms(second_user, url):
+    assert second_user[0].get(url).status_code == 403

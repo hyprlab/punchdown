@@ -18,7 +18,7 @@ from . import database  # noqa: F401  (its SQLite connection listeners register 
 db = SQLAlchemy()
 
 
-# The views of the record list a person can choose as their default.
+# The views of a list of records a person can choose as their default.
 VIEWS = ("cards", "list")
 
 
@@ -36,6 +36,9 @@ class User(UserMixin, db.Model):
     name = db.Column(db.String(120))
     password_hash = db.Column(db.String(256), nullable=False)
     is_admin = db.Column(db.Boolean, default=False, nullable=False)
+    # May change the library and see its passwords. An account made by signing
+    # up only reads until an admin says otherwise; an admin always may.
+    can_edit = db.Column(db.Boolean, default=False, nullable=False)
     # Preferences live on the account, not in localStorage, so they follow the
     # user to another browser.
     theme = db.Column(db.String(10), default="system", nullable=False)  # system|light|dark
@@ -43,16 +46,21 @@ class User(UserMixin, db.Model):
     infinite_scroll = db.Column(db.Boolean, default=True, nullable=False)
     created_at = db.Column(db.DateTime, default=utcnow, nullable=False)
 
-    items = db.relationship("Item", backref="owner", cascade="all, delete-orphan", lazy="dynamic")
-
     @classmethod
     def find(cls, username: str) -> "User | None":
         """The account with this email, whatever its case."""
         return cls.query.filter(func.lower(cls.username) == username.strip().lower()).first()
 
     @classmethod
-    def create(cls, username: str, password: str, name: str | None = None, is_admin: bool = False) -> "User":
-        user = cls(username=username, name=name, is_admin=is_admin)
+    def create(
+        cls,
+        username: str,
+        password: str,
+        name: str | None = None,
+        is_admin: bool = False,
+        can_edit: bool = False,
+    ) -> "User":
+        user = cls(username=username, name=name, is_admin=is_admin, can_edit=can_edit)
         user.set_password(password)
         db.session.add(user)
         db.session.commit()
@@ -61,6 +69,10 @@ class User(UserMixin, db.Model):
     @property
     def display_name(self) -> str:
         return self.name or self.username
+
+    @property
+    def may_edit(self) -> bool:
+        return self.is_admin or self.can_edit
 
     def get_id(self) -> str:
         """What the session and the remember-me cookie hold: the id and a
@@ -114,30 +126,3 @@ def set_setting(key: str, value: str) -> None:
     else:
         db.session.add(Setting(key=key, value=value))
     db.session.commit()
-
-
-class Item(db.Model):
-    """The one domain model the template ships with.
-
-    It exists so the shell, the list and grid views, the record view, search
-    and the JSON API are wired to something real. Rename it to
-    whatever the app is about, or replace it and keep the machinery around it
-    (docs/TEMPLATE.md).
-    """
-
-    __tablename__ = "items"
-    __table_args__ = (db.Index("ix_items_user_created", "user_id", "created_at"),)
-
-    id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
-    title = db.Column(db.String(300), nullable=False)
-    body = db.Column(db.Text, default="", nullable=False)
-    pinned = db.Column(db.Boolean, default=False, nullable=False)
-    done = db.Column(db.Boolean, default=False, nullable=False)
-    created_at = db.Column(db.DateTime, default=utcnow, nullable=False)
-    updated_at = db.Column(db.DateTime, default=utcnow, onupdate=utcnow, nullable=False)
-
-    @property
-    def summary(self) -> str:
-        """The body on one line, for the card dek and the list row."""
-        return " ".join((self.body or "").split())[:220]

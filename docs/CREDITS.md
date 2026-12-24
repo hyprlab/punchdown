@@ -13,4 +13,11 @@ No outside contributions yet.
 ## Third-party work
 
 - [Inter](https://rsms.me/inter/) by Rasmus Andersson, under the SIL Open Font
-  License 1.1, embedded in `static/fonts/`.
+  License 1.1, embedded in `static/ui/fonts/`.
+- [markdown-it-py](https://github.com/executablebooks/markdown-it-py) and its plugins (MIT) and
+  [linkify-it-py](https://github.com/tsutsu3/linkify-it-py) (MIT) read the Markdown;
+  [Pygments](https://pygments.org) (BSD) colors the code.
+- [WeasyPrint](https://weasyprint.org) (BSD) makes the labels' PDF and
+  [Segno](https://segno.readthedocs.io) (BSD) their QR codes; [Pillow](https://python-pillow.org) (MIT-CMU)
+  scales the logo.
+- [cryptography](https://cryptography.io) (Apache 2.0 or BSD) encrypts the passwords.
