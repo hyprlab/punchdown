@@ -44,7 +44,6 @@ punchdown/
   templating.py    template globals and filters; icons.py and icons_kinds.py the icons
   turnstile.py     Cloudflare Turnstile: its keys, the challenge check, its admin routes
   updates.py       the check for a newer release, on GitHub
-  gallery.py       the UI kit gallery, for admins
   health.py        /healthz
   cli.py           flask commands: create-user, reset-password, backup, reindex, turnstile
   worker.py        the periodic work and the thread that runs it

@@ -66,4 +66,3 @@
 /tags/rename POST tags.rename
 /trash GET records.trash
 /trash/empty POST records.empty_trash
-/ui-kit GET gallery.index

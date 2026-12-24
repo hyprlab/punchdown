@@ -1,11 +1,7 @@
-"""The sidebar's tool dock and the fades at the ends of its scrolling middle."""
-
-import re
+"""The sidebar's sections and the fades at the ends of its scrolling middle."""
 
 import pytest
 from playwright.sync_api import expect
-
-from .conftest import PHONE, pointer_offset
 
 
 @pytest.fixture()
@@ -44,53 +40,6 @@ def test_the_top_fade_follows_the_scroll(page):
     wait_for_fade(page, "40px")
     scroller.evaluate("n => { n.scrollTop = 0; }")
     wait_for_fade(page, "0px")
-
-
-def test_dock_buttons_name_themselves(page):
-    dock = page.get_by_role("toolbar", name="Tools")
-    search = dock.get_by_role("button", name="Search")
-    tip = search.locator(".dockbtn-tip")
-    expect(tip).to_have_css("opacity", "0")
-    search.hover()
-    expect(tip).to_have_css("opacity", "1")
-    expect(tip).to_contain_text("Ctrl K")
-    # The first and last tooltips line up with the dock's edges, inside the sidebar.
-    sidebar = page.locator("#sidebar").bounding_box()
-    for button in (search, dock.get_by_role("button", name="Admin")):
-        button.hover()
-        box = button.locator(".dockbtn-tip").bounding_box()
-        assert sidebar["x"] <= box["x"] and box["x"] + box["width"] <= sidebar["x"] + sidebar["width"]
-        # Its pointer shows with it, at the button's center all the same.
-        page.wait_for_function(
-            "e => getComputedStyle(e, '::after').opacity === '1'", arg=button.element_handle()
-        )
-        assert pointer_offset(button) == 0
-
-
-def test_dock_buttons_do_their_jobs(page):
-    dock = page.get_by_role("toolbar", name="Tools")
-    dock.get_by_role("button", name="Search").click()
-    expect(page.locator("#search-input")).to_be_focused()
-    page.keyboard.press("Escape")
-    dock.get_by_role("button", name="New document").click()
-    expect(page.locator('#panel [data-form="document"]')).to_be_visible()
-    page.keyboard.press("Escape")
-    dock.get_by_role("button", name="Add hardware or software").click()
-    expect(page.locator('#panel [data-form="kinds"]')).to_be_visible()
-    page.keyboard.press("Escape")
-    dock.get_by_role("button", name="Admin").click()
-    expect(page.locator("#settings-admin")).to_be_visible()
-
-
-def test_dock_search_shuts_the_phone_drawer(new_page, api):
-    page = new_page(api, viewport=PHONE)
-    page.goto("/")
-    page.get_by_role("button", name="Open menu").click()
-    sidebar = page.locator("#sidebar")
-    expect(sidebar).to_have_class(re.compile(r"\bis-open\b"))
-    page.get_by_role("toolbar", name="Tools").get_by_role("button", name="Search").click()
-    expect(page.locator("#search-input")).to_be_focused()
-    expect(sidebar).not_to_have_class(re.compile(r"\bis-open\b"))
 
 
 def test_a_section_folds_and_stays_folded(page):

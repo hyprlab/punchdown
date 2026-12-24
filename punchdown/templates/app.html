@@ -16,6 +16,14 @@
       <div class="bar-title" data-region="title">{% block bar_title %}{% endblock %}</div>
       {% include "partials/search_field.html" %}
       <div class="topbar-actions" data-region="actions">{% block bar_actions %}{% endblock %}</div>
+      {# Adding, in the same corner of every screen. A screen of one kind sets `adding`. #}
+      {% if current_user.may_edit %}
+      {% set label, url = adding or ("Add hardware or software", url_for("assets.choose")) %}
+      <div class="topbar-add">
+        <button type="button" class="iconbtn" id="add-document" data-panel="{{ url_for('documents.form') }}" aria-label="New document" title="New document (n)">{{ icon("plus") }}</button>
+        <button type="button" class="iconbtn" id="add-asset" data-panel="{{ url }}" aria-label="{{ label }}" title="{{ label }} (a)">{{ icon("hardware") }}</button>
+      </div>
+      {% endif %}
     </header>
     <div class="pane" id="pane" data-region="pane">{% block pane %}{% endblock %}</div>
     {# What is being written, as it will look (document-form.js). #}

@@ -5,7 +5,7 @@ import re
 import pytest
 from playwright.sync_api import expect
 
-from .conftest import open_panel, open_settings
+from .conftest import PHONE, open_panel, open_settings
 
 
 @pytest.fixture()
@@ -45,7 +45,7 @@ def test_a_draft_can_be_thrown_away(page, form):
 
 
 def test_escape_closes_it_and_returns_the_focus(page):
-    opener = page.get_by_role("toolbar", name="Tools").get_by_role("button", name="New document")
+    opener = page.locator(".topbar").get_by_role("button", name="New document")
     opener.click()
     expect(page.locator("#panel").get_by_label("Title")).to_be_focused()
     page.keyboard.press("Escape")
@@ -133,3 +133,30 @@ def test_a_form_that_is_refused(page):
     expect(page.locator("#toast")).to_have_text("No.")
     expect(page.locator("#toast")).to_have_class(re.compile("toast--error"))
     expect(page.locator("#panel")).to_have_attribute("inert", "")
+
+
+def test_adding_is_in_the_corner_of_every_screen(page, api):
+    asset = api.asset("pve1")
+    for path, label in (
+        ("/", "Add hardware or software"),
+        (f"/assets/{asset}", "Add hardware or software"),
+        ("/software", "Add software"),
+        ("/hardware?kind=server", "Add server"),
+    ):
+        page.goto(path)
+        bar = page.locator(".topbar-add")
+        expect(bar.get_by_role("button")).to_have_count(2)
+        expect(bar.get_by_role("button", name="New document")).to_be_visible()
+        expect(bar.get_by_role("button", name=label, exact=True)).to_be_visible()
+    # From a list of one kind it goes straight to that kind's form.
+    page.wait_for_load_state()
+    bar.get_by_role("button", name="Add server").click()
+    expect(page.locator("#panel .panel-title")).to_have_text("New server")
+
+
+def test_on_a_phone_a_record_has_the_bar_to_itself(new_page, api):
+    page = new_page(api, viewport=PHONE)
+    page.goto(f"/assets/{api.asset('pve1')}")
+    expect(page.locator(".topbar-add")).to_be_hidden()
+    page.goto("/hardware")
+    expect(page.locator(".topbar-add")).to_be_visible()

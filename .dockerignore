@@ -14,3 +14,9 @@ __pycache__
 .env
 *.md
 claude-memory-hylki
+# The UI kit's gallery is a page of Hyprapp's, not of this app.
+punchdown/static/ui/css/gallery.css
+punchdown/static/ui/js/gallery.js
+punchdown/static/ui/js/palette.js
+punchdown/templates/ui/gallery
+punchdown/templates/ui/gallery.html

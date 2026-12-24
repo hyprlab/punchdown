@@ -35,8 +35,6 @@ def test_the_keys_that_reach_it(library):
         expect(field).to_be_focused()
         page.keyboard.press("Escape")
         expect(field).not_to_be_focused()
-    page.get_by_role("toolbar", name="Tools").get_by_role("button", name="Search").click()
-    expect(field).to_be_focused()
 
 
 def test_not_while_a_dialog_is_open(library):

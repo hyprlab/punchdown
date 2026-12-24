@@ -4,8 +4,8 @@
 import { openDialogElement, plainKey } from "../ui/js/dom.js";
 
 const KEYS = {
-  n: '.dock [data-panel^="/docs/form"]',
-  a: '.dock [data-panel^="/assets/new"]',
+  n: "#add-document",
+  a: "#add-asset",
   e: '.topbar-actions .btn--primary[data-panel$="/form"]',
   p: ".topbar-actions [data-pin]",
 };

@@ -1,8 +1,6 @@
 """Dialogs: closing from the backdrop, the page behind, and coming back after
 a reload."""
 
-import re
-
 from playwright.sync_api import expect
 
 from .conftest import SHORT, open_settings, scroll_partway
@@ -95,20 +93,3 @@ def test_a_dialog_with_nothing_to_remember_comes_back(page):
     page.evaluate("document.getElementById('extra-dialog').showModal()")
     page.reload()
     expect(page.locator("#extra-dialog")).to_be_visible()
-
-
-def test_restore_off_keeps_a_dialog_from_coming_back(page):
-    page.goto("/ui-kit#gal-dialogs")
-    page.locator('[data-open="gal-slideout"]').click()
-    expect(page.locator("#gal-slideout")).to_be_visible()
-    page.reload()
-    page.wait_for_timeout(300)
-    expect(page.locator("#gal-slideout")).to_be_hidden()
-
-
-def test_a_slideout_animates_out(page):
-    page.goto("/ui-kit#gal-dialogs")
-    page.locator('[data-open="gal-slideout"]').click()
-    page.keyboard.press("Escape")
-    expect(page.locator("#gal-slideout")).to_have_class(re.compile("is-closing"))
-    expect(page.locator("#gal-slideout")).to_be_hidden()

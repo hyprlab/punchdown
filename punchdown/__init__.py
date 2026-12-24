@@ -21,7 +21,6 @@ from . import (
     errors,
     files,
     find,
-    gallery,
     guide,
     health,
     imports,
@@ -66,7 +65,6 @@ BLUEPRINTS = (
     admin.bp,
     turnstile.bp,
     updates.bp,
-    gallery.bp,
     health.bp,
     site.bp,
 )

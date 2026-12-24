@@ -118,7 +118,6 @@ if (form) {
   clear.addEventListener("click", () => { leave(); input.focus(); });
   document.addEventListener("keydown", onShortcut);
   document.addEventListener("click", (event) => {
-    if (event.target.closest("[data-focus-search]")) focusField();
     const link = event.target.closest("a[data-query]");
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();

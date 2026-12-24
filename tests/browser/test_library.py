@@ -210,4 +210,4 @@ def test_an_account_that_reads_has_nothing_to_edit_with(new_page, api, server):
     page.goto(f"/assets/{asset}")
     expect(page.locator(".login")).to_have_count(0)
     expect(page.locator("#panel")).to_have_attribute("inert", "")
-    expect(page.locator(".dockbtn")).to_have_count(1)
+    expect(page.locator(".topbar-add")).to_have_count(0)

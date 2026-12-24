@@ -20,8 +20,6 @@
   <aside class="sidebar" id="sidebar">
     {{ sidebar_head(url_for("main.index")) }}
 
-{% include "partials/dock.html" %}
-
     <div class="sidebar-scroll">
       <nav class="nav-primary" aria-label="Library">
         {{ navitem("Documents", "document", url_for("main.index"), here == "/" or here.startswith("/docs/"), counts.document) }}

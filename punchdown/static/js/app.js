@@ -28,7 +28,6 @@ import "./import.js";
 import "./keys.js";
 import "./pull-to-refresh.js";
 import "./updates.js";
-import "../ui/js/gallery.js";
 import { restoreDialogs } from "../ui/js/restore.js";
 
 reopenPanel();

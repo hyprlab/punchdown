@@ -14,10 +14,15 @@ The reference for every token and component is Hyprapp's `docs/DESIGN.md`.
 The kit is inside a cascade layer and the app's stylesheets are not, so an ordinary rule here
 wins over the kit's. The colors, the accent included, are never overridden.
 
-The UI kit button in the dock (`/ui-kit`, admins only) shows every component of the kit and of this
-app under its class names. The app's own are in `partials/gallery/`, listed in
-`APP_SECTIONS` in `gallery.py`, and `tests/test_gallery.py` fails when a class
-in a stylesheet has no specimen there.
+The kit changes only in Hyprapp, and the change comes here by itself: `tools/redeploy.sh` starts
+with `tools/pull-kit.sh`, which asks the Hyprapp checkout beside this one (or in `$HYPRAPP`) for
+the kit as last pushed. A newer one is copied in, tested and committed. If the tests fail it is left
+uncommitted to look into. Without a Hyprapp checkout, or offline, the copy stays as it is. The
+app ships with its copy, so an instance never needs Hyprapp.
+
+Hyprapp's gallery (`/ui-kit` there) shows every component. Punchdown has no such page: the
+gallery's files come with the kit, but nothing here links them and `.dockerignore` keeps
+them out of the image.
 
 ## Principles
 
@@ -27,6 +32,8 @@ in a stylesheet has no specimen there.
   A document's page turns into its live preview meanwhile.
 - **Search is always in the same place**, the topbar of every screen, and starts at the same
   point whatever is beside it.
+- **So is adding**: a plus for a document and the hardware icon for hardware or software, at the
+  end of the topbar. On a phone a page's own buttons take their place. There is no tool dock.
 - **There is no dashboard.** The first screen is the documents.
 - **Undo, not "Are you sure?"** A question is asked only before what can't be undone.
 - **An icon says what kind of thing it is.** Each kind has its own, on a grey plate where it leads.

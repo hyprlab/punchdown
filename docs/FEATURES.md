@@ -81,7 +81,6 @@ running it.
 - Deleting is undone with one click, or from the trash for 30 days.
 - A key for everything common ([Keyboard](DOCUMENTATION.md#keyboard)).
 - Light and dark themes, and the whole app on a phone.
-- A UI kit gallery for admins, from the dock or Settings > About, with every component.
 
 ## Accounts and the admin panel
 

@@ -1,6 +1,8 @@
 {% extends shell %}
-{% from "partials/bar.html" import heading, sort_menu, view_switch, panel_button with context %}
+{% from "partials/bar.html" import heading, sort_menu, view_switch with context %}
 {% from "partials/lists.html" import listing_of, pager %}
+{% set adding = ("Add " ~ (kind.label|lower if kind and kind.label != kind.label|upper else kind.label if kind else family),
+   url_for("assets.new_form", kind=kind.key) if kind else url_for("assets.choose", family=family)) %}
 {% block page_title %}{{ kind.plural if kind else title }}{% endblock %}
 {% block screen %}assets{% endblock %}
 {% block bar_title %}{{ heading(title) }}{% endblock %}
@@ -9,10 +11,6 @@
 {{ view_switch(listing.view) }}
 {% if family == "hardware" and total %}
 <a class="iconbtn" href="{{ url_for('labels.page', kind=kind.key if kind else none) }}" aria-label="Print labels" title="Print labels">{{ icon("label") }}</a>
-{% endif %}
-{% if current_user.may_edit %}
-{{ panel_button("Add " ~ (kind.label|lower if kind and kind.label != kind.label|upper else kind.label if kind else family), "plus",
-   url_for("assets.new_form", kind=kind.key) if kind else url_for("assets.choose", family=family), primary=true) }}
 {% endif %}
 {% endblock %}
 {% block pane %}

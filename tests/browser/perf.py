@@ -25,13 +25,12 @@ from .conftest import ROOT, Api, Server
 LOADS = 15
 REQUESTS = 60
 
-# Clicks Search as early as the page allows and notes when the field has the focus.
+# Presses / for the search as early as the page allows and notes when the field has the focus.
 FIRST_USE = """
 window.__firstUse = null;
 document.addEventListener("DOMContentLoaded", function () {
   (function attempt() {
-    var button = document.querySelector("[data-focus-search]");
-    if (button) button.click();
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "/", bubbles: true, cancelable: true }));
     if (document.activeElement && document.activeElement.id === "search-input") window.__firstUse = performance.now();
     else requestAnimationFrame(attempt);
   })();

@@ -19,12 +19,6 @@
         </div>
         {% endif %}
 
-        {% if current_user.is_admin %}
-        <div class="about-row about-links">
-          <a class="btn" href="{{ url_for('gallery.index') }}">{{ icon("palette") }}UI kit gallery</a>
-        </div>
-        {% endif %}
-
         {% if source_url %}
         <div class="about-row about-links">
           {% if releases_url %}<a class="btn" href="{{ releases_url }}" target="_blank" rel="noopener">What's new in {{ app_version }}</a>{% endif %}

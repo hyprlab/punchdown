@@ -157,9 +157,7 @@ def test_text_is_shown_as_text(page, api):
 def test_on_a_phone_the_text_and_its_preview_take_turns(new_page, api):
     page = new_page(api, viewport=PHONE)
     page.goto("/")
-    page.locator(".topbar-actions").get_by_role("button", name="New document").or_(
-        page.get_by_role("button", name="Write a document")
-    ).first.click()
+    page.locator(".topbar").get_by_role("button", name="New document").click()
     form = page.locator('#panel [data-form="document"]')
     expect(form).to_be_visible()
     page.wait_for_timeout(300)  # it slides in
