@@ -22,7 +22,8 @@ running it.
   licenses, each with the fields that suit it. "Other" kinds take any fields.
 - IP and MAC addresses for as many interfaces as a device has, copied with a click. Tick what each
   is (Ethernet, Wi-Fi, LAN, Management) and what each sign-in is for (Web, SSH), or type your own.
-- Storage as a row for each sort of drive: how many, how large, what type and what for.
+- Storage as a row for each sort of drive: how many, how large and what type, what it is
+  used for and how it is set up (Boot, VMs, Mirrored, RAIDZ1) to tick, and notes.
 - Little to type: nearly every field opens a list of popular choices for that kind and what you
   used before, narrowed as you type, and takes your own. An admin page, an SSH address, a
   gateway or a path is offered from the name and addresses already filled in.

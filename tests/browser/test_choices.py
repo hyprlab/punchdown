@@ -24,7 +24,7 @@ def test_ticking_what_an_address_and_a_sign_in_are_for(page, api):
     expect(form).to_be_visible()
     expect(nets).to_have_text(["Ethernet, LAN, eno1", "Management"])
     type_own(page, form.get_by_role("button", name="Username"), "root")
-    login = form.get_by_role("button", name="Used for")
+    login = form.locator(".rowset--login").get_by_role("button", name="Used for")
     choose(page, login, "Web", "SSH")
     own = page.locator("#choices-sign-in").get_by_label("Find or add")
     own.fill("proxmox")
@@ -76,7 +76,11 @@ def test_storage_is_a_row_for_each_drive(page, api):
     expect(drives.get_by_label("Quantity")).to_have_value("2")
     sizes = drives.get_by_role("button", name="Size")
     expect(sizes).to_have_text("480 GB")
-    expect(drives.get_by_label("Details")).to_have_value("boot")
+    use, note = drives.get_by_role("button", name="Used for"), drives.get_by_label("Notes")
+    expect(use).to_have_text("boot")
+    choose(page, use, "Mirrored")
+    page.keyboard.press("Escape")
+    note.fill("Bought used")
     drives.get_by_role("button", name="Add a drive").click()
     page.keyboard.type("4")
     choose(page, sizes.nth(1), "8 TB")
@@ -90,9 +94,10 @@ def test_storage_is_a_row_for_each_drive(page, api):
     page.reload()  # the rows come back from the draft
     expect(sizes.nth(1)).to_have_text("8 TB")
     expect(kind).to_have_text("NVMe")
+    expect(note.first).to_have_value("Bought used")
     wait_for_reload(page, lambda: page.keyboard.press("Control+s"))
     expect(page.locator(".fact", has_text="Storage").locator("dd")).to_have_text(
-        "2 × 480 GB SSD, boot 4 × 8 TB NVMe"
+        "2 × 480 GB SSD, Boot, Mirrored; Bought used 4 × 8 TB NVMe"
     )
 
 

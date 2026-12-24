@@ -81,7 +81,8 @@
   <input class="input" data-name="count" value="{{ row.count }}" maxlength="3" placeholder="Qty" aria-label="Quantity" inputmode="numeric" autocomplete="off">
   {{ choice("data-name", "size", row.size, "Size", "choices-size") }}
   {{ choice("data-name", "type", row.type, "Type", "choices-drive") }}
-  <input class="input" data-name="note" value="{{ row.note }}" maxlength="200" placeholder="Mirrored, for VMs" aria-label="Details" autocomplete="off">
+  {{ choice("data-name", "use", row.use, "Used for", "choices-drive-use") }}
+  <input class="input" data-name="note" value="{{ row.note }}" maxlength="200" placeholder="Notes" aria-label="Notes" autocomplete="off">
   {{ remove() }}
 </div>
 {% endmacro %}

@@ -21,7 +21,7 @@ ASSETS = [
             "form": "Rack mount",
             "cpu": "2 × Xeon E5-2680 v4",
             "ram": "256",
-            "storage": "2 × 480 GB SSD, mirrored (boot)\n4 × 1.92 TB SSD, RAIDZ1 (VMs)",
+            "storage": "2 × 480 GB SSD, Boot, Mirrored\n4 × 1.92 TB SSD, VMs, RAIDZ1",
             "bmc": "iDRAC at 10.0.1.6",
             "power": "145",
             "maker": "Dell",

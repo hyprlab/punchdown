@@ -1,4 +1,4 @@
-"""What a record, an address and a sign-in can be for, of which any number can
+"""What a record, an address, a sign-in and a drive can be for, of which any number can
 be ticked, and the types of drive. The value is kept as text ("Ethernet, LAN")
 and a person can add their own, so these lists can change without touching
 what is saved."""
@@ -19,6 +19,29 @@ INTERFACES: tuple[Group, ...] = (
 SIGN_INS: tuple[Group, ...] = (
     ("Reached by", (("Web", ""), ("SSH", ""), ("Console", "Keyboard and screen"), ("Remote desktop", ""))),
     ("For", (("Management", "iDRAC, iLO, IPMI"), ("File share", ""), ("Database", ""), ("API", ""))),
+)
+DRIVES: tuple[Group, ...] = (
+    (
+        "Used for",
+        tuple(
+            (name, "")
+            for name in ("Boot", "VMs", "Containers", "Media", "Files", "Backups", "Databases", "Cache")
+        ),
+    ),
+    (
+        "Set up as",
+        (
+            ("Mirrored", "RAID 1"),
+            ("RAIDZ1", ""),
+            ("RAIDZ2", ""),
+            ("RAID 5", ""),
+            ("RAID 6", ""),
+            ("RAID 10", ""),
+            ("Striped", "RAID 0"),
+            ("Parity", "Unraid, SnapRAID"),
+            ("Hot spare", ""),
+        ),
+    ),
 )
 DRIVE_TYPES = ("NVMe", "SATA SSD", "SAS SSD", "HDD", "SAS HDD", "SSD", "eMMC", "SD card", "USB")
 

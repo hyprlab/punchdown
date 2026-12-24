@@ -8,9 +8,9 @@ from collections import Counter
 from collections.abc import Iterable
 from typing import NamedTuple
 
-from . import tagging
+from . import drives, tagging
 from .catalog import FAMILIES, KINDS, Field, Kind, makes
-from .catalog.choices import DRIVE_TYPES, INTERFACES, OTHER, PURPOSES, SIGN_INS
+from .catalog.choices import DRIVE_TYPES, DRIVES, INTERFACES, OTHER, PURPOSES, SIGN_INS
 from .catalog.popular import RECORDS, WEB_PORTS, texts
 from .library import Asset, Credential
 from .models import db
@@ -171,12 +171,15 @@ def _rows(library: Library) -> list[Offer]:
     assets = library.assets
     names = most_used((row.get("name", "") for a in assets for row in a.interfaces or []), several=True)
     logins = most_used(db.session.scalars(db.select(Credential.label)), several=True)
+    lines = "\n".join(str(a.details.get(key) or "") for a in assets for key in ("storage", "drives"))
+    uses = most_used((row["use"] for row in drives.parse(lines)), several=True)
     extras = most_used(row["label"] for a in assets for row in a.extras or [])
     return [
         Offer("interface", "Interface", _columns(INTERFACES, names), single=False),
         Offer("sign-in", "Used for", _columns(SIGN_INS, logins), single=False),
         Offer("username", "Username", _groups(("Popular", texts("", "username")))),
         Offer("drive", "Type", _groups(("Type", DRIVE_TYPES))),
+        Offer("drive-use", "Used for", _columns(DRIVES, uses), single=False),
         Offer("size", "Size", _groups(("Size", texts("", "size")))),
         Offer("extra", "Field name", _groups(("Used before", extras), ("Popular", texts("", "extra")))),
     ]

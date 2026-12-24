@@ -9,7 +9,7 @@ All notable changes to Punchdown are documented here. The format follows
 ### Added
 - Pages for hardware and software, with fields for each of 32 kinds, IP and MAC addresses, and sign-ins stored encrypted
 - Asset tags given to new hardware, PD-1000 and up, with a prefix and numbering of your own in Settings
-- Storage as a row for each sort of drive
+- Storage as a row for each sort of drive, with what it is used for to tick and notes
 - Lists to pick from in nearly every field of the forms: popular choices, what is already in the library, every tag and record, and addresses made from the name and IP, each with room for your own
 - Lists of about 60,000 models of hardware, processors, graphics cards and systems from the last 20 years, searched as you type; a model chosen fills in who makes it
 - A hostname beside the name that follows it as you type, in lower case with hyphens
