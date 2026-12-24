@@ -11,9 +11,17 @@ does not go out while it fails (docs/RELEASING.md).
   4. The README stays a front door: at most README_MAX_LINES lines.
   5. CHANGELOG.md keeps an "## Unreleased" section, its version headings are
      valid SemVer, newest first, and none repeats.
-  6. The newest CHANGELOG version equals __version__ in the package.
+  6. The newest CHANGELOG version equals the project's version (Cargo.toml's
+     [package] version, or __version__ in a Python package), when it has one.
+  7. docs/RELEASE_NOTES.md, where a project keeps one, has a newest
+     "## What's new in" section in the release notes shape: the groups below,
+     in order, of one-line items, with no bold and no prose.
+  8. Optionally (NO_EM_DASHES), no em dash in the documentation outside the
+     changelog and the release notes.
 
-Markdown that git ignores or excludes (CLAUDE.md is local only) is skipped.
+Markdown that git ignores or excludes (CLAUDE.md, AGENTS.md and .claude/ are
+local only) is skipped. This file comes from the hypragents repository; adjust
+the constants below for the project rather than loosening a check.
 """
 
 import re
@@ -23,6 +31,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 README_MAX_LINES = 200
+NO_EM_DASHES = False
+EM_DASH_OK = {"CHANGELOG.md", "RELEASE_NOTES.md"}
+NOTES_GROUPS = ["### New features:", "### Changes:", "### Fixes:", "### Translations:"]
+NOTES_ITEM_MAX = 90
 SEMVER = re.compile(
     r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
     r"(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?"
@@ -33,12 +45,12 @@ LINK = re.compile(
 )
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*$", re.M)
 FENCE = re.compile(r"^```.*?^```", re.M | re.S)
+INLINE_CODE = re.compile(r"`[^`\n]*`")
 SKIP_DIRS = {
     ".git",
     ".venv",
     "venv",
     "node_modules",
-    "claude-memory-hylki",
     ".claude",
     ".pytest_cache",
     "var",
@@ -66,7 +78,7 @@ def markdown_files() -> list[Path]:
     return sorted(
         p
         for p in files
-        if p.exists() and p.name != "CLAUDE.md" and not SKIP_DIRS & set(p.relative_to(ROOT).parts)
+        if p.exists() and p.name not in ("CLAUDE.md", "AGENTS.md") and not SKIP_DIRS & set(p.relative_to(ROOT).parts)
     )
 
 
@@ -98,7 +110,7 @@ def anchors(path: Path) -> set[str]:
 def check_links(files: list[Path]) -> None:
     for path in files:
         rel = path.relative_to(ROOT)
-        text = FENCE.sub("", path.read_text(encoding="utf-8"))
+        text = INLINE_CODE.sub("", FENCE.sub("", path.read_text(encoding="utf-8")))
         for groups in LINK.findall(text):
             target = next(g for g in groups if g)
             if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I):
@@ -171,16 +183,71 @@ def check_changelog() -> str | None:
     return versions[0] if versions else None
 
 
-def check_version(newest: str | None) -> None:
+def project_version() -> tuple[str, str] | None:
+    cargo = ROOT / "Cargo.toml"
+    if cargo.exists():
+        m = re.search(r'^\[package\][^\[]*?^version\s*=\s*"([^"]+)"', cargo.read_text(), re.M | re.S)
+        if m:
+            return "Cargo.toml", m.group(1)
     inits = [p for p in ROOT.glob("*/__init__.py") if p.parent.name not in ("tests", "tools")]
-    if len(inits) != 1:
-        fail(f"expected one package directory, found {len(inits)}")
+    for init in inits:
+        m = re.search(r'^__version__\s*=\s*"([^"]+)"', init.read_text(), re.M)
+        if m:
+            return str(init.relative_to(ROOT)), m.group(1)
+    return None
+
+
+def check_version(newest: str | None) -> None:
+    found = project_version()
+    if found and newest and found[1] != newest:
+        fail(f"{found[0]} says {found[1]} but CHANGELOG.md's newest section is {newest}")
+
+
+def check_release_notes() -> None:
+    """The newest section only: the older ones are a record of what was published."""
+    path = ROOT / "docs" / "RELEASE_NOTES.md"
+    if not path.exists():
         return
-    m = re.search(r'^__version__\s*=\s*"([^"]+)"', inits[0].read_text(), re.M)
-    if not m:
-        fail(f"{inits[0].relative_to(ROOT)} has no __version__")
-    elif newest and m.group(1) != newest:
-        fail(f"__version__ is {m.group(1)} but CHANGELOG.md's newest section is {newest}")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start = next((i for i, line in enumerate(lines) if line.startswith("## What's new in ")), None)
+    if start is None:
+        fail("docs/RELEASE_NOTES.md has no \"## What's new in\" section")
+        return
+    seen: list[str] = []
+    items = 0
+    for i in range(start + 1, len(lines)):
+        line, where = lines[i], f"docs/RELEASE_NOTES.md:{i + 1}"
+        if line.startswith("## "):
+            break
+        if not line.strip():
+            continue
+        if "**" in line or "__" in line:
+            fail(f"{where}: no bold in the release notes")
+        if line in NOTES_GROUPS:
+            if line in seen or any(NOTES_GROUPS.index(g) > NOTES_GROUPS.index(line) for g in seen):
+                fail(f"{where}: groups go once each, in the order {NOTES_GROUPS}")
+            seen.append(line)
+        elif line.startswith("- "):
+            if not seen:
+                fail(f"{where}: an item goes under one of {NOTES_GROUPS}")
+            if len(line) > NOTES_ITEM_MAX:
+                fail(f"{where}: item over {NOTES_ITEM_MAX} characters; the detail is for CHANGELOG.md")
+            items += 1
+        else:
+            fail(f"{where}: only the group headings and one-line \"- \" items: {line[:40]}")
+    if items == 0:
+        fail("docs/RELEASE_NOTES.md: the newest section lists nothing")
+
+
+def check_em_dashes(files: list[Path]) -> None:
+    if not NO_EM_DASHES:
+        return
+    for path in files:
+        if path.name in EM_DASH_OK:
+            continue
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if "\u2014" in line:
+                fail(f"{path.relative_to(ROOT)}:{n}: em dash; a colon, a comma or a full stop replaces it")
 
 
 def main() -> int:
@@ -189,6 +256,8 @@ def main() -> int:
     check_docs_dir()
     check_readme()
     check_version(check_changelog())
+    check_release_notes()
+    check_em_dashes(files)
     if problems:
         for problem in problems:
             print(f"check-docs: {problem}", file=sys.stderr)

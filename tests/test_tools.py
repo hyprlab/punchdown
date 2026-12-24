@@ -98,3 +98,38 @@ def test_a_named_version_goes_through_only_when_forced(tmp_path):
     assert "calls for a release" in prepare("stable", "1.0.1").stderr
     forced = prepare("stable", "1.0.1", force=True)
     assert "past the gate" in forced.stderr, forced.stderr
+
+
+def pull_kit(tmp_path, hyprapp: Path) -> subprocess.CompletedProcess:
+    (tmp_path / "app" / "tools").mkdir(parents=True)
+    script = tmp_path / "app" / "tools" / "pull-kit.sh"
+    script.write_bytes((ROOT / "tools" / "pull-kit.sh").read_bytes())
+    env = {**os.environ, "HYPRAPP": str(hyprapp)}
+    return subprocess.run(["bash", str(script)], env=env, capture_output=True, text=True)
+
+
+def fake_hyprapp(tmp_path, origin: Path) -> Path:
+    """A checkout whose ui-kit.py says what it was asked and then fails."""
+    hyprapp = tmp_path / "hyprapp"
+    (hyprapp / "tools").mkdir(parents=True)
+    (hyprapp / "tools" / "ui-kit.py").write_text("import sys\nprint(*sys.argv[1:])\nsys.exit(3)\n")
+    subprocess.run(["git", "init", "-q", str(hyprapp)], check=True)
+    subprocess.run(["git", "-C", str(hyprapp), "remote", "add", "origin", str(origin)], check=True)
+    return hyprapp
+
+
+def test_the_kit_is_pulled_from_hyprapp(tmp_path):
+    subprocess.run(["git", "init", "-q", "--bare", str(tmp_path / "origin")], check=True)
+    done = pull_kit(tmp_path, fake_hyprapp(tmp_path, tmp_path / "origin"))
+    assert done.stdout.split() == ["sync", str(tmp_path / "app")]
+    assert done.returncode == 3  # a kit that couldn't be taken is not passed over
+
+
+def test_without_hyprapp_the_kit_is_kept(tmp_path):
+    done = pull_kit(tmp_path, tmp_path / "nowhere")
+    assert done.returncode == 0 and "no Hyprapp checkout" in done.stdout
+
+
+def test_offline_the_kit_is_kept(tmp_path):
+    done = pull_kit(tmp_path, fake_hyprapp(tmp_path, tmp_path / "gone"))
+    assert done.returncode == 0 and "can't be reached" in done.stdout

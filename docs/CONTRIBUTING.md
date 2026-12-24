@@ -23,7 +23,8 @@ every commit. Without `core.hooksPath` they silently do nothing, so set it in
 every clone and every worktree.
 
 To try a change the way it will run in production, rebuild the container:
-`tools/redeploy.sh`.
+`tools/redeploy.sh`. It first brings the UI kit up to date from Hyprapp, when that is checked out
+beside this repository ([The UI kit](DESIGN.md#the-ui-kit)).
 
 ## Checks
 

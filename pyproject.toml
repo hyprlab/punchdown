@@ -12,6 +12,10 @@ target-version = "py312"
 line-length = 110
 extend-exclude = ["claude-memory-hylki"]
 
+[tool.ruff.format]
+# Shared by every Hyprlab project and formatted where it is kept.
+exclude = ["tools/check-docs.py"]
+
 [tool.ruff.lint]
 # pyflakes, pycodestyle, isort, bugbear, pyupgrade, simplify, mccabe
 select = ["F", "E", "W", "I", "B", "UP", "SIM", "C90"]
@@ -28,6 +32,8 @@ max-line-length = 120
 # SVG path data reads better as one line per icon.
 "punchdown/icons.py" = ["E501"]
 "punchdown/icons_kinds.py" = ["E501"]
+# Shared by every Hyprlab project and changed where it is kept, not here.
+"tools/check-docs.py" = ["C901"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10
@@ -54,6 +60,7 @@ sh = 300
 [tool.punchdown.checks.exceptions]
 # "path" (over its line budget), "path:function" (over a function budget) or
 # "path:duplicates" (left out of the duplicate search) = "why".
+"tools/check-docs.py:check_release_notes" = "shared by every Hyprlab project, and changed where it is kept"
 
 [tool.coverage.run]
 source = ["punchdown"]

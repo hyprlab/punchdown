@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Rebuild the local container from the working tree and restart it, so a
 # change can be tried in the running app. This is the test loop after every
-# change; it publishes nothing.
+# change; it publishes nothing. The UI kit is brought up to date first.
 #
 #   tools/redeploy.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+tools/pull-kit.sh || echo "The UI kit needs a look (above). Building with it as it is here." >&2
 docker compose up -d --build
 port=$(docker compose port "$(docker compose config --services | head -1)" 8000 | cut -d: -f2)
 for _ in $(seq 1 30); do
