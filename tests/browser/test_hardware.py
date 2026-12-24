@@ -140,7 +140,7 @@ def test_what_runs_on_it(page, api):
     form = page.locator('#panel [data-form="asset"]')
     expect(form.locator('[data-chips="host_id"] .chipin')).to_have_text("pve1")
     form.locator(".chipin").get_by_role("button", name="Remove pve1").click()
-    expect(form.locator(".chipin")).to_have_count(0)
+    expect(form.locator('[data-chips="host_id"] .chipin')).to_have_count(0)
     assert server
 
 

@@ -47,6 +47,11 @@ class Kind:
         return f"kind-{self.key}"
 
     @property
+    def tag(self) -> str:
+        """What a new one is tagged with, until the person takes it off."""
+        return "" if self.key.startswith("other_") else self.key.replace("_", "-")
+
+    @property
     def groups(self) -> list[tuple[str, list[Field]]]:
         """The fields under their headings, in the order they first appear."""
         found: dict[str, list[Field]] = {}

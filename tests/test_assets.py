@@ -1,6 +1,8 @@
 """Hardware and software: the lists, the form and what it refuses, the page
 with everything about it, and the sign-ins."""
 
+import re
+
 import pytest
 
 from punchdown.catalog import KINDS, find_kind
@@ -259,3 +261,31 @@ def test_a_purpose_of_ones_own_is_kept(client, post, admin):
     assert 'value="Virtual machines, VM Hypervisor"' in client.get(f"/assets/{asset}/form").get_data(
         as_text=True
     )
+
+
+def chosen_tags(client, url):
+    return re.findall(r'chipin" data-value="([^"]+)"', client.get(url).get_data(as_text=True))
+
+
+def test_something_new_is_tagged_with_its_kind(client, post, admin):
+    assert chosen_tags(client, "/assets/form?kind=server") == ["server"]
+    assert chosen_tags(client, "/assets/form?kind=access_point") == ["access-point"]
+    assert chosen_tags(client, "/assets/form?kind=other_hardware") == []
+    # Only offered: one taken off stays off.
+    asset = add(post, "pve1", tags=["rack"])
+    assert chosen_tags(client, f"/assets/{asset}/form") == ["rack"]
+
+
+def test_the_tag_of_its_kind_follows_the_kind(client, post, admin):
+    asset = add(post, "box", tags=["rack", "server"])
+    assert chosen_tags(client, f"/assets/{asset}/form?kind=nas") == ["rack", "nas"]
+    assert chosen_tags(client, f"/assets/{asset}/form?kind=other_hardware") == ["rack"]
+    plain = add(post, "other", tags=["rack"])
+    assert chosen_tags(client, f"/assets/{plain}/form?kind=nas") == ["rack"]
+
+
+def test_adding_several_tags_each(client, post, admin):
+    row = post("/guide", {"kind": "switch", "name": "sw-core"}).get_json()
+    assert chosen_tags(client, f"/assets/{row['id']}/form") == ["switch"]
+    row = post("/guide", {"kind": "other_software", "name": "thing"}).get_json()
+    assert chosen_tags(client, f"/assets/{row['id']}/form") == []

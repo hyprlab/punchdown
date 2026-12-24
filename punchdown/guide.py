@@ -5,7 +5,7 @@ only for what is quick to give; the rest is on the thing's own form."""
 from flask import Blueprint, jsonify, url_for
 from flask_login import login_required
 
-from . import asset_form, numbering, saving, shell
+from . import asset_form, numbering, saving, shell, tagging
 from .catalog import FAMILIES, KINDS, of_family
 from .library import Asset
 from .models import db
@@ -47,6 +47,7 @@ def add():
     """One row at a time, so a mistake in one doesn't hold up the others. A
     row is saved as it is finished, and answers with its place."""
     asset = _asset(json_body())
+    tagging.tag_asset(asset, [asset.spec.tag] if asset.spec.tag else [])
     saving.saved(asset)
     return jsonify(
         ok=True,

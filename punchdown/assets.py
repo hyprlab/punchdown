@@ -111,7 +111,7 @@ def new_form():
     kind = _kind_or_404(request.args.get("kind"))
     host = Asset.live().filter_by(id=request.args.get("host", type=int)).first()
     blank = Asset(kind=kind.key, name=request.args.get("name", "")[:200], version=0, host=None)
-    return _form(blank, kind, {}, [], host)
+    return _form(blank, kind, {}, [], host, [kind.tag] if kind.tag else [])
 
 
 @bp.get("/assets/<int:record_id>/form")
@@ -121,13 +121,21 @@ def form(record_id):
     with the values carried over; nothing changes until it is saved."""
     asset = saving.find("asset", record_id)
     kind = _kind_or_404(request.args.get("kind") or asset.kind)
-    values, extras = asset.details, asset.extras
+    values, extras, tags = asset.details, asset.extras, [tag.name for tag in asset.tags]
     if kind.key != asset.kind:
         values, extras = asset_form.carried(asset, kind)
-    return _form(asset, kind, values, extras, asset.live_host)
+        tags = _retagged(tags, asset.spec.tag, kind.tag)
+    return _form(asset, kind, values, extras, asset.live_host, tags)
 
 
-def _form(asset: Asset, kind: Kind, values: dict, extras: list, host: Asset | None) -> str:
+def _retagged(tags: list[str], old: str, new: str) -> list[str]:
+    """The tag of the old kind made that of the new one, if it is still there."""
+    if old not in tags:
+        return tags
+    return [tag for tag in dict.fromkeys(new if tag == old else tag for tag in tags) if tag]
+
+
+def _form(asset: Asset, kind: Kind, values: dict, extras: list, host: Asset | None, tags: list) -> str:
     library = offers.Library(but=asset.id)
     return render_template(
         "panels/asset.html",
@@ -139,7 +147,7 @@ def _form(asset: Asset, kind: Kind, values: dict, extras: list, host: Asset | No
         host=host,
         interfaces=asset.interfaces or [],
         logins=[(c, vault.peek(c.username)) for c in asset.credentials],
-        tags=[tag.name for tag in asset.tags],
+        tags=tags,
         offers=offers.for_asset(kind, library),
         domains=library.domains(),
         web_port=offers.web_port(kind),

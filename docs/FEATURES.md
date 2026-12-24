@@ -54,6 +54,7 @@ running it.
 
 - A document can be about several pieces of hardware and software, and shows on the page of each.
 - `[[Links]]` to any record or heading, suggested while typing, that follow a rename.
+- New hardware and software starts with a tag for its kind, such as `server` or `access-point`.
 - Tags in a field or in the text as `#tag`, nested as `#network/vlan`. A tag's page
   shows everything with it and the tags it goes with; renaming one changes it everywhere.
 - Every page lists what links to it, and a document the others most like it.
