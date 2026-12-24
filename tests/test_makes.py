@@ -128,9 +128,3 @@ def test_a_hostname_is_saved_clean(client, post, admin):
     assert 'value="living-room"' in client.get("/assets/form?kind=iot&name=Living+room").get_data(
         as_text=True
     )
-
-
-def test_one_added_in_the_guide_has_its_hostname(client, post, admin):
-    made = post("/guide", {"kind": "camera", "name": "Front Door"}).get_json()
-    assert "front-door" in client.get(f"/assets/{made['id']}").get_data(as_text=True)
-    assert post("/guide", {"kind": "patch_panel", "name": "Panel A"}).status_code == 200

@@ -282,10 +282,3 @@ def test_the_tag_of_its_kind_follows_the_kind(client, post, admin):
     assert chosen_tags(client, f"/assets/{asset}/form?kind=other_hardware") == ["rack"]
     plain = add(post, "other", tags=["rack"])
     assert chosen_tags(client, f"/assets/{plain}/form?kind=nas") == ["rack"]
-
-
-def test_adding_several_tags_each(client, post, admin):
-    row = post("/guide", {"kind": "switch", "name": "sw-core"}).get_json()
-    assert chosen_tags(client, f"/assets/{row['id']}/form") == ["switch"]
-    row = post("/guide", {"kind": "other_software", "name": "thing"}).get_json()
-    assert chosen_tags(client, f"/assets/{row['id']}/form") == []

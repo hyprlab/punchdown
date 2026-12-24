@@ -34,7 +34,6 @@ EDITOR_POSTS = [
     "/tags/rename",
     "/tags/delete",
     "/files",
-    "/guide",
 ]
 
 # ———— admin required ————

@@ -5,7 +5,7 @@
   {% if current_user.may_edit %}
   <p class="empty-text">Add the hardware and software you run, then write documents and connect them to it.</p>
   <div class="starts">
-    <a class="start" href="{{ url_for('guide.page') }}">{{ icon("hardware") }}<strong>Add what you have</strong><span>Pick from a list, a row for each</span></a>
+    <button type="button" class="start" data-panel="{{ url_for('assets.choose') }}">{{ icon("hardware") }}<strong>Add what you have</strong><span>Hardware or software, from a list</span></button>
     <button type="button" class="start" data-panel="{{ url_for('documents.form') }}">{{ icon("document") }}<strong>Write a document</strong><span>Markdown, from blank or a starter</span></button>
   </div>
   {% if current_user.is_admin %}<p class="empty-text">Coming from Hyprvolt? <a class="link" href="{{ url_for('imports.page') }}">Import your library</a>.</p>{% endif %}

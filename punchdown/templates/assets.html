@@ -32,7 +32,6 @@
   {% if current_user.may_edit %}
   <div class="empty-actions">
     <button class="btn btn--primary" data-panel="{{ url_for('assets.choose', family=family) }}">Add {{ family }}</button>
-    <a class="btn" href="{{ url_for('guide.page') }}">Add several at once</a>
   </div>
   {% endif %}
 </div>

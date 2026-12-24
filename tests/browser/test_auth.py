@@ -48,9 +48,13 @@ def test_the_setup_wizard(new_page, server):
     expect(step).to_have_class("wiz-step is-active")
     expect(step.get_by_role("link", name="Import from Hyprvolt")).to_be_visible()
     step.get_by_role("link", name="Add hardware and software").click()
-    expect(page).to_have_url(server.url + "/guide")
+    expect(page.locator('#panel [data-form="kinds"]')).to_be_visible()
+    expect(page).to_have_url(server.url + "/hardware")
+    page.keyboard.press("Escape")
+    page.reload()  # it was asked for once
     expect(page.locator("#user-name")).to_have_text("Ada")
     page.wait_for_load_state()  # its scripts have run
+    expect(page.locator('#panel [data-form="kinds"]')).to_have_count(0)
     page.get_by_role("button", name="Settings").click()
     page.locator('.settings-navitem[data-section="admin"]').click()
     expect(page.locator("#reg-open")).not_to_be_checked()

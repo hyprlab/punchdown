@@ -1,11 +1,11 @@
 """What can be documented, and what to ask about each.
 
 A Kind is one sort of hardware or software (a server, a VLAN) with the fields
-worth filling in for it. The form, the page, the search text and the setup
-guide all follow this catalog, so a new kind or field is one entry in
-hardware.py or software.py and nothing else. Values are stored as JSON under
-the field's key: a field dropped from the catalog keeps its data, and one that
-changes kind is carried over (asset_form.py).
+worth filling in for it. The form, the page and the search text all follow this
+catalog, so a new kind or field is one entry in hardware.py or software.py and
+nothing else. Values are stored as JSON under the field's key: a field dropped
+from the catalog keeps its data, and one that changes kind is carried over
+(asset_form.py).
 """
 
 from .base import HARDWARE, SOFTWARE, Field, Kind

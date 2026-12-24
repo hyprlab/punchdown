@@ -167,42 +167,6 @@ def test_documents_about_it(page, api):
     expect(documents.locator(".row-title")).to_have_count(2)
 
 
-def test_adding_several_at_once(page, server):
-    page.goto("/guide")
-    page.locator('.guide-kind[data-kind="server"]').click()
-    row = page.locator(".guide-row")
-    expect(row.get_by_label("Server name")).to_be_focused()
-    page.keyboard.type("pve1")
-    row.get_by_label("IP address").fill("10.0.20.5")
-    page.keyboard.press("Enter")
-    expect(page.locator(".guide-done a")).to_have_text("pve1")
-    # What was just added can be what the next one runs on.
-    page.locator('.guide-kind[data-kind="service"]').click()
-    row.get_by_role("button", name="Add").click()
-    expect(row.locator(".form-error")).to_be_visible()
-    row.get_by_label("Service name").fill("Jellyfin")
-    row.get_by_label("Runs on").select_option(label="pve1")
-    row.get_by_role("button", name="Add").click()
-    expect(page.locator(".guide-done a")).to_have_text(["pve1", "Jellyfin"])
-    page.locator('.guide-kind[data-kind="switch"]').click()
-    row.get_by_role("button", name="Remove this row").click()
-    expect(row).to_have_count(0)
-    page.get_by_role("link", name="Done").click()
-    expect(page).to_have_url(server.url + "/hardware")
-
-
-def test_a_row_not_saved_is_not_lost_by_leaving(page):
-    page.goto("/guide")
-    page.locator('.guide-kind[data-kind="server"]').click()
-    page.keyboard.type("pve1")
-    asked = []
-    page.on("dialog", lambda dialog: (asked.append(dialog.type), dialog.dismiss()))
-    page.get_by_role("link", name="Done").click()
-    page.wait_for_timeout(300)
-    assert asked == ["beforeunload"]
-    expect(page.get_by_label("Server name")).to_have_value("pve1")
-
-
 def test_its_label(page, api):
     asset = api.asset("pve1", interfaces=[{"ip": "10.0.20.5"}], details={"serial": "7XK2"})
     page.goto(f"/assets/{asset}")

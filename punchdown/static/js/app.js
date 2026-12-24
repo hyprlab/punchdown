@@ -23,7 +23,6 @@ import "./copy.js";
 import "./document-page.js";
 import "./attach.js";
 import "./tags.js";
-import "./guide.js";
 import "./import.js";
 import "./keys.js";
 import "./pull-to-refresh.js";

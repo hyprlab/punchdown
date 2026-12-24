@@ -193,7 +193,6 @@ SCREENS = {
     "tag": ("/tags/runbook", None),
     "trash": ("/trash", None),
     "labels": ("/labels", None),
-    "guide": ("/guide", None),
     "import": ("/import", None),
 }
 # On every size, and only on the desktop.

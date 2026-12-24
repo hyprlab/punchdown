@@ -9,8 +9,8 @@ from punchdown.models import db
 
 @pytest.fixture()
 def add(app, post, admin):
-    def add(kind="server", url="/assets", **data):
-        made = post(url, {"name": "Thing", "kind": kind, **data})
+    def add(kind="server", **data):
+        made = post("/assets", {"name": "Thing", "kind": kind, **data})
         assert made.status_code == 200, made.get_json()
         with app.app_context():
             return db.session.get(Asset, made.get_json()["id"]).details.get("asset_tag")
@@ -24,7 +24,7 @@ def scheme(prefix="PD-", number=1000, digits=4) -> dict:
 
 def test_new_hardware_counts_up_from_1000(client, add):
     assert "PD-1000 when saved" in client.get("/assets/form?kind=server").get_data(as_text=True)
-    assert [add(), add("switch"), add(url="/guide")] == ["PD-1000", "PD-1001", "PD-1002"]
+    assert [add(), add("switch"), add("nas")] == ["PD-1000", "PD-1001", "PD-1002"]
     assert "PD-1003 when saved" in client.get("/assets/form?kind=nas").get_data(as_text=True)
 
 

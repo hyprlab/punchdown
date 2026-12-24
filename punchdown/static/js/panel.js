@@ -187,8 +187,13 @@ export function reopenPanel() {
   if (last && entry?.type === "reload" && last.path === location.pathname) openPanel(last.url, { slide: false });
   else remembered(null);
   // A link to something not written yet, followed without the script.
-  const asked = new URLSearchParams(location.search).get("new");
-  if (asked) openPanel(`/docs/form?title=${encodeURIComponent(asked)}`);
+  const asked = new URLSearchParams(location.search);
+  if (asked.get("new")) openPanel(`/docs/form?title=${encodeURIComponent(asked.get("new"))}`);
+  // From the end of the setup. Only once: not again on a reload.
+  if (asked.has("add")) {
+    history.replaceState(history.state, "", location.pathname);
+    document.getElementById("add-asset")?.click();
+  }
 }
 
 if (panel) {

@@ -22,7 +22,6 @@ All notable changes to Punchdown are documented here. The format follows
 - Search on every screen, with results while typing and filters by type, kind, tag and what a document is about
 - 4 × 1 inch labels with a QR code, as a PDF or printed from the browser
 - Importing a Hyprvolt backup or export, with a check first of what it would bring
-- A page for adding many things at once, offered at the end of the setup
 - A trash that keeps deleted records for 30 days
 - Accounts that only read, which never see sign-ins
 

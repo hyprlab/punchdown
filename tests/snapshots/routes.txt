@@ -43,8 +43,6 @@
 /files POST files.upload
 /files/<token>/<path:name> GET files.show
 /files/photo POST files.photo
-/guide GET guide.page
-/guide POST guide.add
 /hardware GET assets.hardware
 /healthz GET health.healthz
 /icons.svg GET site.icons

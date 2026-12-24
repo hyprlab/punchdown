@@ -43,8 +43,6 @@ running it.
 - What runs on what: a server's page lists its virtual machines and services, and the
   documents about them.
 - Changing a record's kind keeps everything it has.
-- A page for adding many things at once, a row for each, which is also the last step
-  of the setup.
 
 ## Documents
 

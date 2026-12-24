@@ -24,7 +24,6 @@ punchdown/
   hostname.py      a name as a hostname
   assets.py        hardware and software: lists, pages, forms, sign-ins
   asset_form.py    reading and checking what that form sends
-  guide.py         adding several things at once
   saving.py        what every change ends with: version, links, search index, tags
   records.py       pin, trash, restore, remove for good
   markdown.py      Markdown to HTML; markdown_rules.py has this app's own syntax
@@ -90,7 +89,7 @@ question.
 
 | A change | Goes in |
 | --- | --- |
-| A route | The blueprint for its concern: `documents.py`, `assets.py`, `records.py` (what both have), `tags.py`, `find.py`, `guide.py`, `labels.py`, `files.py`, `imports.py`, `account.py`, `admin.py`, `auth.py`, `setup.py`, `turnstile.py`, `updates.py`, `health.py`. A new blueprint joins `BLUEPRINTS` in `__init__.py`; a new route, `tests/snapshots/routes.txt` |
+| A route | The blueprint for its concern: `documents.py`, `assets.py`, `records.py` (what both have), `tags.py`, `find.py`, `labels.py`, `files.py`, `imports.py`, `account.py`, `admin.py`, `auth.py`, `setup.py`, `turnstile.py`, `updates.py`, `health.py`. A new blueprint joins `BLUEPRINTS` in `__init__.py`; a new route, `tests/snapshots/routes.txt` |
 | A model, processor or graphics card to choose | `catalog/models/`, one a line under its `[Maker]`; `catalog/makes.py` searches them |
 | How a name becomes a hostname | `hostname.py` and, while typing, `hostname.js` |
 | What a field offers to pick | `catalog/popular.py`; from the rest of the form, `derive.js` and `DERIVED` in `offers.py` |

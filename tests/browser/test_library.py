@@ -13,8 +13,9 @@ def test_the_first_screen_of_an_empty_library(page):
     page.get_by_role("button", name="Write a document").click()
     expect(page.locator('#panel [data-form="document"]')).to_be_visible()
     page.goto("/")
-    page.get_by_role("link", name="Add what you have").click()
-    expect(page.locator(".page-title")).to_have_text("Add what you have")
+    page.get_by_role("button", name="Add what you have").click()
+    expect(page.locator('#panel [data-form="kinds"]')).to_be_visible()
+    expect(page).to_have_url(re.compile(r"/$"))
 
 
 def test_cards_and_list_views(page, api):
