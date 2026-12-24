@@ -127,6 +127,7 @@ KINDS = [
         "Access point",
         "Access points",
         "Wi-Fi",
+        HOSTNAME,
         ADMIN_URL,
         UPLINK,
         Field("ssids", "Networks (SSIDs)", "lines", NETWORK, placeholder="Home (VLAN 1)\nIoT (VLAN 30)"),
@@ -145,6 +146,7 @@ KINDS = [
         "Modem",
         "Modems",
         "Where the internet comes in",
+        HOSTNAME,
         ADMIN_URL,
         Field("isp", "Provider", group=NETWORK),
         Field("account", "Account or circuit ID", group=NETWORK, own=True),
@@ -172,6 +174,7 @@ KINDS = [
         "UPS",
         "UPSes",
         "Battery backup",
+        HOSTNAME,
         ADMIN_URL,
         Field("va", "Capacity", "number", SPECS, unit="VA"),
         Field("watts", "Rated output", "number", SPECS, unit="W"),
@@ -185,6 +188,7 @@ KINDS = [
         "PDU",
         "PDUs",
         "Rack power strip",
+        HOSTNAME,
         ADMIN_URL,
         Field("outlets", "Outlets", "number", SPECS),
         Field("type", "Type", "select", SPECS, ("Basic", "Metered", "Switched")),
@@ -206,6 +210,7 @@ KINDS = [
         "Camera",
         "Cameras",
         "IP camera or doorbell",
+        HOSTNAME,
         ADMIN_URL,
         Field(
             "stream", "Stream address", group=NETWORK, placeholder="rtsp://10.0.30.12:554/stream1", own=True
@@ -220,6 +225,7 @@ KINDS = [
         "Smart home device",
         "Smart home devices",
         "Hubs, plugs, sensors",
+        HOSTNAME,
         ADMIN_URL,
         Field(
             "protocol",

@@ -9,7 +9,8 @@ HARDWARE, SOFTWARE = "hardware", "software"
 class Field:
     """One thing to ask. type: text, number, date, url, select (only what is
     in options), choices (any number of things to tick), lines (a text of
-    several lines), drives (rows, drives.py) or map (rows, maps.py). What a
+    several lines), drives (rows, drives.py), map (rows, maps.py) or hostname
+    (beside the name in the form, and made from it: hostname.js). What a
     text, number or choices field offers to pick is in offers.py."""
 
     key: str
@@ -68,12 +69,12 @@ STATUS = Field("status", "Status", "select", "Overview", ("In use", "Spare", "Pl
 PURPOSE = Field("purpose", "What it is for", "choices", "Overview")
 OVERVIEW = (STATUS, PURPOSE)
 
-HOSTNAME = Field("hostname", "Hostname", group=NETWORK, placeholder="pve1.home.arpa")
+HOSTNAME = Field("hostname", "Hostname", "hostname", NETWORK)
 ADMIN_URL = Field("url", "Admin page", "url", NETWORK, placeholder="https://10.0.1.5:8006")
 SSH = Field("ssh", "SSH", group=NETWORK, placeholder="root@10.0.1.5")
 
 OS = Field("os", "Operating system", group=SPECS, placeholder="Debian 13")
-CPU = Field("cpu", "CPU", group=SPECS, placeholder="Intel i5-12500T")
+CPU = Field("cpu", "CPU", group=SPECS, placeholder="Intel Core i5-12500T")
 RAM = Field("ram", "Memory", "number", SPECS, unit="GB")
 GPU = Field("gpu", "GPU", group=SPECS)
 STORAGE = Field("storage", "Storage", "drives", SPECS)

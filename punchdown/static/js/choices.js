@@ -4,6 +4,7 @@
  * isn't on the list is the person's own, ticked below it. */
 import { chipItems, setUpChips, tagName, tickChips } from "./chips.js";
 import { derived } from "./derive.js";
+import { fillMaker, makerFor, setUpSearch } from "./model-search.js";
 
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 const boxesIn = (pop) => [...pop.querySelectorAll("input[type=checkbox]")];
@@ -24,16 +25,36 @@ export function showChoice(field) {
   button.setAttribute("aria-label", value ? `${button.dataset.label}: ${value}` : button.dataset.label);
 }
 
-function addBox(pop, group, { value, label }, checked) {
+function addBox(pop, group, { value, label, hint, maker }, checked) {
   const row = pop.querySelector("template").content.firstElementChild.cloneNode(true);
+  const box = row.querySelector("input");
   row.querySelector("span").textContent = label;
-  Object.assign(row.querySelector("input"), { value, checked });
+  Object.assign(box, { value, checked });
+  if (maker) box.dataset.maker = maker;
+  if (hint) row.append(Object.assign(document.createElement("small"), { textContent: hint }));
   group.append(row);
 }
 
-function filter(pop) {
+function filter(form, pop) {
   const words = typedIn(pop).value.toLowerCase().trim();
-  pop.querySelectorAll(".choices-list .menuopt").forEach((row) => { row.hidden = !row.textContent.toLowerCase().includes(words); });
+  const maker = makerFor(form, pop);
+  const others = (row) => maker && !same(row.querySelector("input").dataset.maker ?? maker, maker);
+  pop.querySelectorAll(".choices-list .menuopt").forEach((row) => { row.hidden = !row.textContent.toLowerCase().includes(words) || others(row); });
+}
+
+// What the server found, but for what is on the list already.
+function showFound(pop, { options, more }) {
+  const group = pop.querySelector("[data-found]");
+  group.querySelectorAll("label").forEach((row) => row.remove());
+  for (const option of options) {
+    const box = boxesIn(pop).find((other) => same(other.value, option.value));
+    if (box) box.parentElement.hidden = false;
+    else addBox(pop, group, option, false);
+  }
+  const rest = pop.querySelector("[data-more]");
+  rest.hidden = !more;
+  rest.textContent = `${more.toLocaleString()} more. Keep typing to narrow them down.`;
+  pop.dataset.best = options[0]?.value ?? "";
 }
 
 function showDerived(form, pop) {
@@ -48,7 +69,7 @@ function load(form, pop, field) {
   pop.querySelector(".choices-own").replaceChildren();
   typedIn(pop).value = "";
   showDerived(form, pop);
-  filter(pop);
+  filter(form, pop);
   const chosen = isChips(field) ? chipItems(field) : parts(pop, field.querySelector("input").value).map((text) => ({ value: text, label: text }));
   const boxes = boxesIn(pop);
   boxes.forEach((box) => { box.checked = chosen.some((item) => same(item.value, box.value)); });
@@ -74,12 +95,12 @@ function keepOnly(pop, name) {
 }
 
 // True when what was typed is now ticked.
-function addTyped(pop, field) {
+function addTyped(form, pop, field) {
   const typed = typedIn(pop);
   if (!pop.querySelector("[data-choice-add]")) return false; // only what is listed
   const names = parts(pop, typed.value).map((name) => (isChips(field) ? tagName(name) : name));
   typed.value = "";
-  filter(pop);
+  filter(form, pop);
   for (const name of names) {
     const box = boxesIn(pop).find((other) => same(other.value, name));
     if (box) box.checked = true;
@@ -97,8 +118,13 @@ function isNew(pop) {
   return boxesIn(pop).some((box) => same(box.value, typed)) || !pop.querySelector(".choices-list .menuopt:not([hidden])");
 }
 
-function onEnter(pop, field) {
-  if (addTyped(pop, field)) {
+async function onEnter(form, pop, field, find) {
+  if (find && typedIn(pop).value.trim()) {
+    await find(typedIn(pop).value.trim());
+    const best = boxesIn(pop).find((box) => box.value === pop.dataset.best);
+    if (best) { best.click(); return; }
+  }
+  if (addTyped(form, pop, field)) {
     if (single(pop)) pop.hidePopover();
   } else if (typedIn(pop).value) {
     pop.querySelector(".menuopt:not([hidden]) input")?.click(); // the first one found
@@ -107,6 +133,7 @@ function onEnter(pop, field) {
 
 function setUpPopover(form, pop) {
   let field = form.querySelector(`[popovertarget="${pop.id}"]`)?.parentElement;
+  const find = pop.dataset.search && setUpSearch(form, pop, (found) => { filter(form, pop); showFound(pop, found); });
   form.addEventListener("click", (event) => {
     const button = event.target.closest(`[popovertarget="${pop.id}"]`);
     if (!button) return;
@@ -117,8 +144,12 @@ function setUpPopover(form, pop) {
     if (other) pop.showPopover();
   }, true);
   pop.addEventListener("beforetoggle", (event) => {
-    if (event.newState === "open") load(form, pop, field);
-    else if (isNew(pop)) addTyped(pop, field); // typed, and then clicked away
+    if (event.newState !== "open") {
+      if (isNew(pop)) addTyped(form, pop, field); // typed, and then clicked away
+      return;
+    }
+    load(form, pop, field);
+    find?.("");
   });
   pop.addEventListener("toggle", (event) => {
     if (event.newState !== "open") return;
@@ -127,21 +158,26 @@ function setUpPopover(form, pop) {
     else if (field.contains(document.activeElement)) document.activeElement.blur();
   });
   pop.addEventListener("input", ({ target }) => {
-    if (target === typedIn(pop)) { filter(pop); return; }
+    if (target === typedIn(pop)) {
+      filter(form, pop);
+      find?.(target.value.trim());
+      return;
+    }
     typedIn(pop).value = ""; // it has been found
-    filter(pop);
+    filter(form, pop);
+    if (target.checked) fillMaker(form, target.dataset.maker, showChoice);
     if (single(pop) && target.checked) keepOnly(pop, target.value);
     store(pop, field);
     if (single(pop)) pop.hidePopover();
   });
   pop.querySelector("[data-choice-add]")?.addEventListener("click", () => {
-    if (addTyped(pop, field) && single(pop)) pop.hidePopover();
+    if (addTyped(form, pop, field) && single(pop)) pop.hidePopover();
     else typedIn(pop).focus();
   });
   pop.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" || event.target !== typedIn(pop)) return;
     event.preventDefault();
-    onEnter(pop, field);
+    onEnter(form, pop, field, find);
   });
 }
 

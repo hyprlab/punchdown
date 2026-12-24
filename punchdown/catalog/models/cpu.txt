@@ -1,0 +1,4045 @@
+[Allwinner]
+A20
+A64
+A733
+D1
+H3
+H5
+H6
+H616
+H618
+H700
+T527
+[AMD]
+3015Ce
+3015e
+3020e
+A4 PRO-3350B
+A4 PRO-4350B
+A4 PRO-7300B
+A4 PRO-8350B
+A4-1200
+A4-1250
+A4-3300
+A4-3300M
+A4-3305M
+A4-3310MX
+A4-3320M
+A4-3330MX
+A4-3400
+A4-3420
+A4-4000
+A4-4020
+A4-4300M
+A4-4355M
+A4-5000
+A4-5050
+A4-5100
+A4-5150M
+A4-5300
+A4-5300B
+A4-6210
+A4-6250J
+A4-6300
+A4-6300B
+A4-6320
+A4-7210
+A4-7300
+A4-9120
+A4-9120C
+A4-9120e
+A4-9125
+A6 PRO-7050B
+A6 PRO-7350B
+A6 PRO-7400B
+A6 PRO-8500B
+A6 PRO-8530B
+A6 PRO-8550B
+A6 PRO-8570
+A6 PRO-8570E
+A6 PRO-9500
+A6 PRO-9500B
+A6 PRO-9500E
+A6-1450
+A6-3400M
+A6-3410MX
+A6-3420M
+A6-3430MX
+A6-3500
+A6-3600
+A6-3620
+A6-3650
+A6-3670
+A6-3670K
+A6-4400M
+A6-4455M
+A6-5200
+A6-5350M
+A6-5357M
+A6-5400B
+A6-5400K
+A6-6310
+A6-6400B
+A6-6400K
+A6-6420K
+A6-7000
+A6-7310
+A6-7400K
+A6-7470K
+A6-7480
+A6-8500P
+A6-9200
+A6-9210
+A6-9220
+A6-9220C
+A6-9220e
+A6-9225
+A6-9230
+A6-9400
+A6-9500
+A6-9500E
+A8 PRO-7150B
+A8 PRO-7600B
+A8 PRO-8600B
+A8 PRO-8650B
+A8 PRO-9600
+A8-3500M
+A8-3510MX
+A8-3520M
+A8-3530MX
+A8-3800
+A8-3820
+A8-3850
+A8-3870
+A8-3870K
+A8-4500M
+A8-4555M
+A8-5500
+A8-5500B
+A8-5545M
+A8-5550M
+A8-5557M
+A8-5600K
+A8-6410
+A8-6500
+A8-6500B
+A8-6600K
+A8-7050
+A8-7100
+A8-7200P
+A8-7410
+A8-7500
+A8-7600
+A8-7650K
+A8-7670K
+A8-7680
+A8-8600P
+A8-9600
+A9-9400
+A9-9410
+A9-9420
+A9-9420e
+A9-9425
+A9-9430
+A9-9820
+A10 PRO-7350B
+A10 PRO-7800B
+A10 PRO-7850B
+A10 PRO-8700B
+A10 PRO-8730B
+A10 PRO-8750B
+A10 PRO-8770
+A10 PRO-8770E
+A10 PRO-9700
+A10 PRO-9700B
+A10 PRO-9700E
+A10-4600M
+A10-4655M
+A10-5700
+A10-5745M
+A10-5750M
+A10-5757M
+A10-5800B
+A10-5800K
+A10-6700
+A10-6700T
+A10-6790K
+A10-6800B
+A10-6800K
+A10-7300
+A10-7400P
+A10-7700K
+A10-7800
+A10-7850K
+A10-7860K
+A10-7870K
+A10-7890K
+A10-8700P
+A10-8750
+A10-8850
+A10-9600P
+A10-9620P
+A10-9630P
+A10-9700
+A10-9700E
+A12 PRO-8800B
+A12 PRO-8830B
+A12 PRO-8870
+A12 PRO-8870E
+A12 PRO-9800B
+A12 PRO-9800E
+A12-9700P
+A12-9720P
+A12-9730P
+A12-9800
+A12-9800E
+Athlon 64 4000+
+Athlon 64 X2 3600+
+Athlon 64 X2 3800+
+Athlon 64 X2 4000+
+Athlon 64 X2 4200+
+Athlon 64 X2 4400+
+Athlon 64 X2 4600+
+Athlon 64 X2 4800+
+Athlon 64 X2 5000+
+Athlon 64 X2 5200+
+Athlon 64 X2 5400+
+Athlon 64 X2 5600+
+Athlon 64 X2 5800+
+Athlon 64 X2 6000+
+Athlon 64 X2 6400+
+Athlon 64 X2 Mobile TK53
+Athlon 64 X2 Mobile TK55
+Athlon 64 X2 Mobile TK57
+Athlon 64 X2 TK-55
+Athlon 200GE
+Athlon 220GE
+Athlon 240GE
+Athlon 300GE
+Athlon 300U
+Athlon 3000G
+Athlon 5150
+Athlon 5350
+Athlon 5370
+Athlon 7450
+Athlon 7550
+Athlon 7750
+Athlon 7850
+Athlon Gold 3150C
+Athlon Gold 3150U
+Athlon Gold 7220U
+Athlon II N330
+Athlon II N350
+Athlon II Neo K125
+Athlon II Neo K325
+Athlon II Neo K345
+Athlon II Neo N36L
+Athlon II P320
+Athlon II P340
+Athlon II P360
+Athlon II X2 210e
+Athlon II X2 215
+Athlon II X2 220
+Athlon II X2 225
+Athlon II X2 235e
+Athlon II X2 240
+Athlon II X2 240e
+Athlon II X2 245
+Athlon II X2 245e
+Athlon II X2 250
+Athlon II X2 250e
+Athlon II X2 255
+Athlon II X2 260
+Athlon II X2 265
+Athlon II X2 270
+Athlon II X2 280
+Athlon II X2 4400e
+Athlon II X2 4450e
+Athlon II X2 B22
+Athlon II X2 B24
+Athlon II X2 B26
+Athlon II X2 B28
+Athlon II X3 400e
+Athlon II X3 405e
+Athlon II X3 415e
+Athlon II X3 420e
+Athlon II X3 425
+Athlon II X3 425e
+Athlon II X3 435
+Athlon II X3 440
+Athlon II X3 445
+Athlon II X3 450
+Athlon II X3 455
+Athlon II X3 460
+Athlon II X4 559
+Athlon II X4 600e
+Athlon II X4 605e
+Athlon II X4 610e
+Athlon II X4 615e
+Athlon II X4 620
+Athlon II X4 620e
+Athlon II X4 630
+Athlon II X4 631
+Athlon II X4 635
+Athlon II X4 638
+Athlon II X4 640
+Athlon II X4 641
+Athlon II X4 645
+Athlon II X4 650
+Athlon II X4 651
+Athlon II X4 651K
+Athlon LE-1600
+Athlon LE-1620
+Athlon LE-1640
+Athlon LE-1660
+Athlon Neo MV-40
+Athlon PRO 200GE
+Athlon PRO 300GE
+Athlon PRO 300U
+Athlon PRO 3045B
+Athlon Silver 3050e
+Athlon Silver 3050U
+Athlon Silver 7120U
+Athlon TF-20
+Athlon X2 370K
+Athlon X3 450
+Athlon X4 620
+Athlon X4 640
+Athlon X4 730
+Athlon X4 740
+Athlon X4 750
+Athlon X4 750K
+Athlon X4 760K
+Athlon X4 830
+Athlon X4 840
+Athlon X4 845
+Athlon X4 850
+Athlon X4 860K
+Athlon X4 870K
+Athlon X4 880K
+Athlon X4 940
+Athlon X4 950
+Athlon X4 970
+C-30
+C-50
+C-60
+C-70
+E1-1200
+E1-1500
+E1-2100
+E1-2500
+E1-6010
+E1-6015
+E1-7010
+E2-1800
+E2-2000
+E2-3000
+E2-3000M
+E2-3200
+E2-3800
+E2-6110
+E2-7015
+E2-7110
+E2-9000
+E2-9000e
+E2-9010
+E-240
+E-300
+E-350
+E-350D
+E-450
+EPYC 7B12
+EPYC 7B13
+EPYC 7C13
+EPYC 7D12
+EPYC 7F32
+EPYC 7F52
+EPYC 7F72
+EPYC 7H12
+EPYC 7J13
+EPYC 7K62
+EPYC 7R12
+EPYC 7R13
+EPYC 7R32
+EPYC 7T83
+EPYC 7V12
+EPYC 7V13
+EPYC 7Y43
+EPYC 9B14
+EPYC 9B45
+EPYC 9J14
+EPYC 9T24
+EPYC 9V33X
+EPYC 72F3
+EPYC 73F3
+EPYC 74F3
+EPYC 75F3
+EPYC 3101
+EPYC 3151
+EPYC 3201
+EPYC 3251
+EPYC 3255
+EPYC 3351
+EPYC 3451
+EPYC 4124P
+EPYC 4244P
+EPYC 4245P
+EPYC 4344P
+EPYC 4345P
+EPYC 4364P
+EPYC 4464P
+EPYC 4465P
+EPYC 4484PX
+EPYC 4545P
+EPYC 4564P
+EPYC 4565P
+EPYC 4584PX
+EPYC 4585PX
+EPYC 7203
+EPYC 7203P
+EPYC 7232P
+EPYC 7251
+EPYC 7252
+EPYC 7261
+EPYC 7262
+EPYC 7272
+EPYC 7281
+EPYC 7282
+EPYC 7301
+EPYC 7302
+EPYC 7302P
+EPYC 7303
+EPYC 7303P
+EPYC 7313
+EPYC 7313P
+EPYC 7343
+EPYC 7351
+EPYC 7351P
+EPYC 7352
+EPYC 7371
+EPYC 7373X
+EPYC 7401
+EPYC 7401P
+EPYC 7402
+EPYC 7402P
+EPYC 7413
+EPYC 7443
+EPYC 7443P
+EPYC 7451
+EPYC 7452
+EPYC 7453
+EPYC 7473X
+EPYC 7501
+EPYC 7502
+EPYC 7502P
+EPYC 7513
+EPYC 7532
+EPYC 7542
+EPYC 7543
+EPYC 7543P
+EPYC 7551
+EPYC 7551P
+EPYC 7552
+EPYC 7571
+EPYC 7573X
+EPYC 7601
+EPYC 7642
+EPYC 7643
+EPYC 7643P
+EPYC 7662
+EPYC 7663
+EPYC 7663P
+EPYC 7702
+EPYC 7702P
+EPYC 7713
+EPYC 7713P
+EPYC 7742
+EPYC 7763
+EPYC 7773X
+EPYC 8024P
+EPYC 8024PN
+EPYC 8124P
+EPYC 8124PN
+EPYC 8224P
+EPYC 8224PN
+EPYC 8324P
+EPYC 8324PN
+EPYC 8434P
+EPYC 8434PN
+EPYC 8534P
+EPYC 8534PN
+EPYC 9015
+EPYC 9115
+EPYC 9124
+EPYC 9135
+EPYC 9174F
+EPYC 9175F
+EPYC 9184X
+EPYC 9224
+EPYC 9254
+EPYC 9255
+EPYC 9274F
+EPYC 9275F
+EPYC 9334
+EPYC 9335
+EPYC 9354
+EPYC 9354P
+EPYC 9355
+EPYC 9355P
+EPYC 9365
+EPYC 9374F
+EPYC 9375F
+EPYC 9384X
+EPYC 9454
+EPYC 9454P
+EPYC 9455
+EPYC 9455P
+EPYC 9474F
+EPYC 9475F
+EPYC 9534
+EPYC 9535
+EPYC 9554
+EPYC 9554P
+EPYC 9555
+EPYC 9555P
+EPYC 9565
+EPYC 9575F
+EPYC 9634
+EPYC 9645
+EPYC 9654
+EPYC 9654P
+EPYC 9655
+EPYC 9655P
+EPYC 9684X
+EPYC 9734
+EPYC 9745
+EPYC 9754
+EPYC 9754S
+EPYC 9755
+EPYC 9825
+EPYC 9845
+EPYC 9965
+FX-670K
+FX-770K
+FX-4100
+FX-4130
+FX-4150
+FX-4170
+FX-4200
+FX-4300
+FX-4320
+FX-4330
+FX-4350
+FX-6100
+FX-6120
+FX-6200
+FX-6300
+FX-6330
+FX-6350
+FX-7500
+FX-7600P
+FX-8100
+FX-8110
+FX-8120
+FX-8140
+FX-8150
+FX-8300
+FX-8310
+FX-8320
+FX-8320E
+FX-8350
+FX-8370
+FX-8370E
+FX-8800P
+FX-9370
+FX-9590
+FX-9800P
+FX-9830P
+GX-210HA
+GX-210JA
+GX-212JC
+GX-212ZC
+GX-215JJ
+GX-217GA
+GX-218GL
+GX-222GC
+GX-224IJ
+GX-412HC
+GX-412TC
+GX-415GA
+GX-416RA
+GX-420CA
+GX-420GI
+GX-420MC
+GX-424CC
+Opteron 1352
+Opteron 1354
+Opteron 1356
+Opteron 1381
+Opteron 1385
+Opteron 1389
+Opteron 2210
+Opteron 2212
+Opteron 2214
+Opteron 2216
+Opteron 2218
+Opteron 2220
+Opteron 2222
+Opteron 2344 HE
+Opteron 2346 HE
+Opteron 2350
+Opteron 2352
+Opteron 2354
+Opteron 2356
+Opteron 2358 SE
+Opteron 2373 EE
+Opteron 2374 HE
+Opteron 2376
+Opteron 2378
+Opteron 2380
+Opteron 2382
+Opteron 2384
+Opteron 2386 SE
+Opteron 2387
+Opteron 2389
+Opteron 2393 SE
+Opteron 3250 HE
+Opteron 3260 HE
+Opteron 3280
+Opteron 3320 EE
+Opteron 3350 HE
+Opteron 3365
+Opteron 3380
+Opteron 4122
+Opteron 4130
+Opteron 4133
+Opteron 4162 EE
+Opteron 4164 EE
+Opteron 4170 HE
+Opteron 4171 HE
+Opteron 4174
+Opteron 4174 HE
+Opteron 4176 HE
+Opteron 4180
+Opteron 4184
+Opteron 4226
+Opteron 4228 HE
+Opteron 4234
+Opteron 4238
+Opteron 4240
+Opteron 4254
+Opteron 4256 EE
+Opteron 4274
+Opteron 4274 HE
+Opteron 4276
+Opteron 4276 HE
+Opteron 4280
+Opteron 4284
+Opteron 4310 EE
+Opteron 4332 HE
+Opteron 4334
+Opteron 4340
+Opteron 4365
+Opteron 4365 EE
+Opteron 4376 HE
+Opteron 4386
+Opteron 6124 HE
+Opteron 6128
+Opteron 6128 HE
+Opteron 6132 HE
+Opteron 6134
+Opteron 6136
+Opteron 6140
+Opteron 6164 HE
+Opteron 6168
+Opteron 6172
+Opteron 6174
+Opteron 6176
+Opteron 6176 SE
+Opteron 6180 SE
+Opteron 6204
+Opteron 6212
+Opteron 6220
+Opteron 6234
+Opteron 6238
+Opteron 6262 HE
+Opteron 6272
+Opteron 6274
+Opteron 6275
+Opteron 6276
+Opteron 6278
+Opteron 6282
+Opteron 6282 SE
+Opteron 6284 SE
+Opteron 6308
+Opteron 6320
+Opteron 6328
+Opteron 6338P
+Opteron 6344
+Opteron 6348
+Opteron 6366 HE
+Opteron 6370P
+Opteron 6376
+Opteron 6378
+Opteron 6380
+Opteron 6386
+Opteron 6386 SE
+Opteron 8212
+Opteron 8214
+Opteron 8216
+Opteron 8218
+Opteron 8220
+Opteron 8222
+Opteron 8350
+Opteron 8354
+Opteron 8356
+Opteron 8378
+Opteron 8380
+Opteron 8382
+Opteron 8384
+Opteron 8389
+Opteron 8393 SE
+Opteron 8425 HE
+Opteron 8431
+Opteron 8435
+Opteron 8439 SE
+Opteron A1120
+Opteron A1150
+Opteron A1170
+Opteron X1150
+Opteron X2150
+Opteron X3216
+Opteron X3418
+Opteron X3421
+Phenom 8250e
+Phenom 8400
+Phenom 8450
+Phenom 8550
+Phenom 8600
+Phenom 8600B
+Phenom 8650
+Phenom 8750
+Phenom 8750B
+Phenom 8850
+Phenom 8850B
+Phenom 9100e
+Phenom 9150e
+Phenom 9350e
+Phenom 9450e
+Phenom 9500
+Phenom 9550
+Phenom 9600
+Phenom 9600B
+Phenom 9650
+Phenom 9750
+Phenom 9750B
+Phenom 9850
+Phenom 9950
+Phenom II N620
+Phenom II N640
+Phenom II N660
+Phenom II N830
+Phenom II N850
+Phenom II N870
+Phenom II N930
+Phenom II N950
+Phenom II N970
+Phenom II P650
+Phenom II P820
+Phenom II P840
+Phenom II P860
+Phenom II P920
+Phenom II P960
+Phenom II X2 511
+Phenom II X2 521
+Phenom II X2 545
+Phenom II X2 550
+Phenom II X2 555
+Phenom II X2 560
+Phenom II X2 565
+Phenom II X2 570
+Phenom II X3 700e
+Phenom II X3 705e
+Phenom II X3 710
+Phenom II X3 715
+Phenom II X3 720
+Phenom II X3 740
+Phenom II X4 805
+Phenom II X4 810
+Phenom II X4 820
+Phenom II X4 830
+Phenom II X4 840
+Phenom II X4 840T
+Phenom II X4 850
+Phenom II X4 900e
+Phenom II X4 905e
+Phenom II X4 910
+Phenom II X4 910e
+Phenom II X4 920
+Phenom II X4 925
+Phenom II X4 940
+Phenom II X4 945
+Phenom II X4 955
+Phenom II X4 960T
+Phenom II X4 965
+Phenom II X4 970
+Phenom II X4 975
+Phenom II X4 980
+Phenom II X6 1035T
+Phenom II X6 1045T
+Phenom II X6 1055T
+Phenom II X6 1065T
+Phenom II X6 1075T
+Phenom II X6 1090T
+Phenom II X6 1100T
+Ryzen 3 210
+Ryzen 3 1200
+Ryzen 3 1300X
+Ryzen 3 2200G
+Ryzen 3 2200GE
+Ryzen 3 2200U
+Ryzen 3 2300U
+Ryzen 3 2300X
+Ryzen 3 3100
+Ryzen 3 3200G
+Ryzen 3 3200GE
+Ryzen 3 3200U
+Ryzen 3 3250C
+Ryzen 3 3250U
+Ryzen 3 3300U
+Ryzen 3 3300X
+Ryzen 3 3350U
+Ryzen 3 4100
+Ryzen 3 4300G
+Ryzen 3 4300GE
+Ryzen 3 4300U
+Ryzen 3 5300G
+Ryzen 3 5300GE
+Ryzen 3 5300U
+Ryzen 3 5400U
+Ryzen 3 5425U
+Ryzen 3 7320C
+Ryzen 3 7320U
+Ryzen 3 7330U
+Ryzen 3 7335U
+Ryzen 3 7440U
+Ryzen 3 8300G
+Ryzen 3 8300GE
+Ryzen 3 PRO 1200
+Ryzen 3 PRO 1300
+Ryzen 3 PRO 2100GE
+Ryzen 3 PRO 2200G
+Ryzen 3 PRO 2200GE
+Ryzen 3 PRO 2300U
+Ryzen 3 PRO 3200G
+Ryzen 3 PRO 3200GE
+Ryzen 3 PRO 3300U
+Ryzen 3 PRO 4350G
+Ryzen 3 PRO 4350GE
+Ryzen 3 PRO 4450U
+Ryzen 3 PRO 5350G
+Ryzen 3 PRO 5350GE
+Ryzen 3 PRO 5450U
+Ryzen 3 PRO 5475U
+Ryzen 3 PRO 7330U
+Ryzen 3 PRO 8300GE
+Ryzen 5 220
+Ryzen 5 240
+Ryzen 5 1400
+Ryzen 5 1500X
+Ryzen 5 1600
+Ryzen 5 1600 AF
+Ryzen 5 1600X
+Ryzen 5 2400G
+Ryzen 5 2400GE
+Ryzen 5 2500U
+Ryzen 5 2500X
+Ryzen 5 2600
+Ryzen 5 2600E
+Ryzen 5 2600H
+Ryzen 5 2600X
+Ryzen 5 3350G
+Ryzen 5 3350GE
+Ryzen 5 3400G
+Ryzen 5 3400GE
+Ryzen 5 3450U
+Ryzen 5 3500
+Ryzen 5 3500C
+Ryzen 5 3500U
+Ryzen 5 3500X
+Ryzen 5 3550H
+Ryzen 5 3550U
+Ryzen 5 3600
+Ryzen 5 3600X
+Ryzen 5 3600XT
+Ryzen 5 4400G
+Ryzen 5 4500
+Ryzen 5 4500U
+Ryzen 5 4600G
+Ryzen 5 4600GE
+Ryzen 5 4600H
+Ryzen 5 4600HS
+Ryzen 5 4600HSS
+Ryzen 5 4600U
+Ryzen 5 4680U
+Ryzen 5 5500
+Ryzen 5 5500F
+Ryzen 5 5500GT
+Ryzen 5 5500H
+Ryzen 5 5500U
+Ryzen 5 5500X3D
+Ryzen 5 5560U
+Ryzen 5 5600
+Ryzen 5 5600F
+Ryzen 5 5600G
+Ryzen 5 5600GE
+Ryzen 5 5600GT
+Ryzen 5 5600H
+Ryzen 5 5600HS
+Ryzen 5 5600T
+Ryzen 5 5600U
+Ryzen 5 5600X
+Ryzen 5 5600X3D
+Ryzen 5 5600XT
+Ryzen 5 5625U
+Ryzen 5 6600H
+Ryzen 5 6600HS
+Ryzen 5 6600U
+Ryzen 5 7235HS
+Ryzen 5 7400F
+Ryzen 5 7430U
+Ryzen 5 7500F
+Ryzen 5 7500X3D
+Ryzen 5 7520C
+Ryzen 5 7520U
+Ryzen 5 7530U
+Ryzen 5 7533HS
+Ryzen 5 7535H
+Ryzen 5 7535HS
+Ryzen 5 7535U
+Ryzen 5 7540U
+Ryzen 5 7545U
+Ryzen 5 7600
+Ryzen 5 7600X
+Ryzen 5 7600X3D
+Ryzen 5 7640HS
+Ryzen 5 7640U
+Ryzen 5 7645HX
+Ryzen 5 8400F
+Ryzen 5 8500G
+Ryzen 5 8500GE
+Ryzen 5 8540U
+Ryzen 5 8600G
+Ryzen 5 8640HS
+Ryzen 5 8640U
+Ryzen 5 8645HS
+Ryzen 5 9500F
+Ryzen 5 9600
+Ryzen 5 9600X
+Ryzen 5 PRO 215
+Ryzen 5 PRO 230
+Ryzen 5 PRO 1500
+Ryzen 5 PRO 1600
+Ryzen 5 PRO 2400G
+Ryzen 5 PRO 2400GE
+Ryzen 5 PRO 2500U
+Ryzen 5 PRO 2600
+Ryzen 5 PRO 3350G
+Ryzen 5 PRO 3350GE
+Ryzen 5 PRO 3400G
+Ryzen 5 PRO 3400GE
+Ryzen 5 PRO 3500U
+Ryzen 5 PRO 3600
+Ryzen 5 PRO 4400G
+Ryzen 5 PRO 4650G
+Ryzen 5 PRO 4650GE
+Ryzen 5 PRO 4650U
+Ryzen 5 PRO 4655G
+Ryzen 5 PRO 5645
+Ryzen 5 PRO 5650G
+Ryzen 5 PRO 5650GE
+Ryzen 5 PRO 5650U
+Ryzen 5 PRO 5655G
+Ryzen 5 PRO 5675U
+Ryzen 5 PRO 6650H
+Ryzen 5 PRO 6650U
+Ryzen 5 PRO 7530U
+Ryzen 5 PRO 7535U
+Ryzen 5 PRO 7540U
+Ryzen 5 PRO 7545U
+Ryzen 5 PRO 7640HS
+Ryzen 5 PRO 7645
+Ryzen 5 PRO 8500G
+Ryzen 5 PRO 8500GE
+Ryzen 5 PRO 8540U
+Ryzen 5 PRO 8600G
+Ryzen 5 PRO 8600GE
+Ryzen 5 PRO 8640HS
+Ryzen 7 170
+Ryzen 7 250
+Ryzen 7 255
+Ryzen 7 260
+Ryzen 7 1700
+Ryzen 7 1700X
+Ryzen 7 1800X
+Ryzen 7 2700
+Ryzen 7 2700E
+Ryzen 7 2700U
+Ryzen 7 2700X
+Ryzen 7 2800H
+Ryzen 7 3700C
+Ryzen 7 3700U
+Ryzen 7 3700X
+Ryzen 7 3750H
+Ryzen 7 3780U
+Ryzen 7 3800X
+Ryzen 7 3800XT
+Ryzen 7 4700G
+Ryzen 7 4700GE
+Ryzen 7 4700U
+Ryzen 7 4800H
+Ryzen 7 4800HS
+Ryzen 7 4800HSS
+Ryzen 7 4800U
+Ryzen 7 4980U
+Ryzen 7 5700
+Ryzen 7 5700G
+Ryzen 7 5700GE
+Ryzen 7 5700U
+Ryzen 7 5700X
+Ryzen 7 5700X3D
+Ryzen 7 5800
+Ryzen 7 5800H
+Ryzen 7 5800HS
+Ryzen 7 5800U
+Ryzen 7 5800X
+Ryzen 7 5800X3D
+Ryzen 7 5800XT
+Ryzen 7 5825U
+Ryzen 7 6800H
+Ryzen 7 6800HS
+Ryzen 7 6800U
+Ryzen 7 7435H
+Ryzen 7 7435HS
+Ryzen 7 7445HS
+Ryzen 7 7700
+Ryzen 7 7700X
+Ryzen 7 7700X3D
+Ryzen 7 7730U
+Ryzen 7 7735H
+Ryzen 7 7735HS
+Ryzen 7 7735U
+Ryzen 7 7736U
+Ryzen 7 7745HX
+Ryzen 7 7800X3D
+Ryzen 7 7840H
+Ryzen 7 7840HS
+Ryzen 7 7840HX
+Ryzen 7 7840S
+Ryzen 7 7840U
+Ryzen 7 8700F
+Ryzen 7 8700G
+Ryzen 7 8745H
+Ryzen 7 8745HS
+Ryzen 7 8745HX
+Ryzen 7 8840HS
+Ryzen 7 8840HX
+Ryzen 7 8840U
+Ryzen 7 8845H
+Ryzen 7 8845HS
+Ryzen 7 9700F
+Ryzen 7 9700X
+Ryzen 7 9800X3D
+Ryzen 7 9850X3D
+Ryzen 7 PRO 250
+Ryzen 7 PRO 1700
+Ryzen 7 PRO 1700X
+Ryzen 7 PRO 2700
+Ryzen 7 PRO 2700U
+Ryzen 7 PRO 2700X
+Ryzen 7 PRO 3700
+Ryzen 7 PRO 3700U
+Ryzen 7 PRO 4750G
+Ryzen 7 PRO 4750GE
+Ryzen 7 PRO 4750U
+Ryzen 7 PRO 5750G
+Ryzen 7 PRO 5750GE
+Ryzen 7 PRO 5845
+Ryzen 7 PRO 5850U
+Ryzen 7 PRO 5875U
+Ryzen 7 PRO 6850H
+Ryzen 7 PRO 6850HS
+Ryzen 7 PRO 6850U
+Ryzen 7 PRO 6860Z
+Ryzen 7 PRO 7730U
+Ryzen 7 PRO 7745
+Ryzen 7 PRO 7840HS
+Ryzen 7 PRO 7840U
+Ryzen 7 PRO 8700G
+Ryzen 7 PRO 8700GE
+Ryzen 7 PRO 8840HS
+Ryzen 7 PRO 8840U
+Ryzen 7 PRO 8845HS
+Ryzen 9 270
+Ryzen 9 3900
+Ryzen 9 3900X
+Ryzen 9 3900XT
+Ryzen 9 3950X
+Ryzen 9 4900H
+Ryzen 9 4900HS
+Ryzen 9 4900HSS
+Ryzen 9 5900
+Ryzen 9 5900HS
+Ryzen 9 5900HX
+Ryzen 9 5900X
+Ryzen 9 5900XT
+Ryzen 9 5950X
+Ryzen 9 5980HS
+Ryzen 9 5980HX
+Ryzen 9 6900HS
+Ryzen 9 6900HX
+Ryzen 9 6980HS
+Ryzen 9 6980HX
+Ryzen 9 7845HX
+Ryzen 9 7900
+Ryzen 9 7900X
+Ryzen 9 7900X3D
+Ryzen 9 7940H
+Ryzen 9 7940HS
+Ryzen 9 7940HX
+Ryzen 9 7945HX
+Ryzen 9 7945HX3D
+Ryzen 9 7950X
+Ryzen 9 7950X3D
+Ryzen 9 8940HX
+Ryzen 9 8945H
+Ryzen 9 8945HS
+Ryzen 9 8945HX
+Ryzen 9 9850HX
+Ryzen 9 9900X
+Ryzen 9 9900X3D
+Ryzen 9 9950X
+Ryzen 9 9950X3D
+Ryzen 9 9950X3D2
+Ryzen 9 9955HX
+Ryzen 9 9955HX3D
+Ryzen 9 PRO 3900
+Ryzen 9 PRO 5945
+Ryzen 9 PRO 6950H
+Ryzen 9 PRO 6950HS
+Ryzen 9 PRO 7940HS
+Ryzen 9 PRO 7945
+Ryzen 9 PRO 8945HS
+Ryzen AI 5 330
+Ryzen AI 5 340
+Ryzen AI 5 430
+Ryzen AI 5 H 340
+Ryzen AI 5 PRO 340
+Ryzen AI 7 350
+Ryzen AI 7 445
+Ryzen AI 7 450
+Ryzen AI 7 H 350
+Ryzen AI 7 PRO 350
+Ryzen AI 7 PRO 360
+Ryzen AI 7 PRO 450
+Ryzen AI 9 365
+Ryzen AI 9 465
+Ryzen AI 9 H 365
+Ryzen AI 9 H 465
+Ryzen AI 9 HX 370
+Ryzen AI 9 HX 375
+Ryzen AI 9 HX 470
+Ryzen AI 9 HX PRO 370
+Ryzen AI 9 HX PRO 375
+Ryzen AI Max 385
+Ryzen AI Max 390
+Ryzen AI Max PRO 380
+Ryzen AI Max PRO 385
+Ryzen AI Max PRO 390
+Ryzen AI Max PRO 485
+Ryzen AI Max PRO 490
+Ryzen AI Max+ 388
+Ryzen AI Max+ 392
+Ryzen AI Max+ 395
+Ryzen AI Max+ PRO 395
+Ryzen AI Max+ PRO 495
+Ryzen Embedded R1102G
+Ryzen Embedded R1305G
+Ryzen Embedded R1505G
+Ryzen Embedded R1600
+Ryzen Embedded R1606G
+Ryzen Embedded R2312
+Ryzen Embedded R2314
+Ryzen Embedded R2514
+Ryzen Embedded R2544
+Ryzen Embedded V3C14
+Ryzen Embedded V3C16
+Ryzen Embedded V3C18I
+Ryzen Embedded V3C44
+Ryzen Embedded V3C48
+Ryzen Embedded V1202B
+Ryzen Embedded V1404I
+Ryzen Embedded V1500B
+Ryzen Embedded V1605B
+Ryzen Embedded V1756B
+Ryzen Embedded V1780B
+Ryzen Embedded V1807B
+Ryzen Embedded V2516
+Ryzen Embedded V2546
+Ryzen Embedded V2718
+Ryzen Embedded V2748
+Ryzen Threadripper 1900X
+Ryzen Threadripper 1920X
+Ryzen Threadripper 1950X
+Ryzen Threadripper 2920X
+Ryzen Threadripper 2950X
+Ryzen Threadripper 2970WX
+Ryzen Threadripper 2990WX
+Ryzen Threadripper 3960X
+Ryzen Threadripper 3970X
+Ryzen Threadripper 3990X
+Ryzen Threadripper 7960X
+Ryzen Threadripper 7970X
+Ryzen Threadripper 7980X
+Ryzen Threadripper 9960X
+Ryzen Threadripper 9970X
+Ryzen Threadripper 9980X
+Ryzen Threadripper PRO 3945WX
+Ryzen Threadripper PRO 3955WX
+Ryzen Threadripper PRO 3975WX
+Ryzen Threadripper PRO 3995WX
+Ryzen Threadripper PRO 5945WX
+Ryzen Threadripper PRO 5955WX
+Ryzen Threadripper PRO 5965WX
+Ryzen Threadripper PRO 5975WX
+Ryzen Threadripper PRO 5995WX
+Ryzen Threadripper PRO 7945WX
+Ryzen Threadripper PRO 7955WX
+Ryzen Threadripper PRO 7965WX
+Ryzen Threadripper PRO 7975WX
+Ryzen Threadripper PRO 7985WX
+Ryzen Threadripper PRO 7995WX
+Ryzen Threadripper PRO 9945WX
+Ryzen Threadripper PRO 9955WX
+Ryzen Threadripper PRO 9965WX
+Ryzen Threadripper PRO 9975WX
+Ryzen Threadripper PRO 9985WX
+Ryzen Threadripper PRO 9995WX
+Ryzen Z1
+Ryzen Z1 Extreme
+Ryzen Z2
+Ryzen Z2 A
+Ryzen Z2 Extreme
+Ryzen Z2 Go
+Sempron 130
+Sempron 140
+Sempron 145
+Sempron 150
+Sempron 2650
+Sempron 3850
+Sempron LE-1100
+Sempron LE-1150
+Sempron LE-1200
+Sempron LE-1250
+Sempron LE-1300
+Sempron M100
+Sempron M120
+Sempron SI-40
+Sempron SI-42
+Sempron X2 190
+Turion II N530
+Turion II N550
+Turion II Neo N40L
+Turion II Neo N54L
+Turion II P520
+Turion II P540
+Turion II P560
+Z-01
+[Amlogic]
+A311D
+A311D2
+S905
+S905X
+S905X2
+S905X3
+S905X4
+S905Y4
+S912
+S922X
+[Ampere]
+Altra Max M96-28
+Altra Max M96-30
+Altra Max M128-26
+Altra Max M128-28
+Altra Max M128-30
+Altra Q32-17
+Altra Q64-22
+Altra Q64-26
+Altra Q64-30
+Altra Q80-26
+Altra Q80-28
+Altra Q80-30
+Altra Q80-33
+AmpereOne A128-34X
+AmpereOne A160-28X
+AmpereOne A192-26X
+AmpereOne A192-32X
+eMAG 8180
+[Annapurna Labs]
+AL-212
+AL-314
+AL-324
+AL-524
+[Apple]
+A18 Pro
+M1
+M1 Max
+M1 Pro
+M1 Ultra
+M2
+M2 Max
+M2 Pro
+M2 Ultra
+M3
+M3 Max
+M3 Pro
+M3 Ultra
+M4
+M4 Max
+M4 Pro
+M5
+M5 Max
+M5 Pro
+M5 Ultra
+M6
+[Broadcom]
+BCM2710A1
+BCM2711
+BCM2712
+BCM2835
+BCM2836
+BCM2837
+[IBM]
+POWER7
+POWER8
+POWER9
+Power10
+Power11
+[Intel]
+Atom 230
+Atom 330
+Atom C2308
+Atom C2338
+Atom C2350
+Atom C2358
+Atom C2508
+Atom C2518
+Atom C2530
+Atom C2538
+Atom C2550
+Atom C2558
+Atom C2718
+Atom C2730
+Atom C2738
+Atom C2750
+Atom C2758
+Atom C3308
+Atom C3336
+Atom C3338
+Atom C3338R
+Atom C3436L
+Atom C3508
+Atom C3538
+Atom C3558
+Atom C3558R
+Atom C3708
+Atom C3750
+Atom C3758
+Atom C3758R
+Atom C3808
+Atom C3830
+Atom C3850
+Atom C3858
+Atom C3950
+Atom C3955
+Atom C3958
+Atom C5115
+Atom C5125
+Atom C5310
+Atom C5315
+Atom C5320
+Atom C5325
+Atom D410
+Atom D425
+Atom D510
+Atom D525
+Atom D2500
+Atom D2550
+Atom D2560
+Atom D2700
+Atom E3805
+Atom E3815
+Atom E3825
+Atom E3826
+Atom E3827
+Atom E3845
+Atom E3930
+Atom E3940
+Atom E3950
+Atom N270
+Atom N280
+Atom N435
+Atom N450
+Atom N455
+Atom N470
+Atom N475
+Atom N550
+Atom N570
+Atom N2100
+Atom N2600
+Atom N2800
+Atom P5342
+Atom T5700
+Atom x5-E8000
+Atom x5-Z8300
+Atom x5-Z8330
+Atom x5-Z8350
+Atom x5-Z8500
+Atom x5-Z8550
+Atom x7-211E
+Atom x7-213E
+Atom x7-425E
+Atom x7-433RE
+Atom x7-835RE
+Atom x7-E3940
+Atom x7-E3950
+Atom x7-Z8700
+Atom x7-Z8750
+Atom Z520
+Atom Z530
+Atom Z540
+Atom Z550
+Atom Z670
+Atom Z3735D
+Atom Z3735F
+Atom Z3735G
+Atom Z3736F
+Atom Z3736G
+Atom Z3740
+Atom Z3740D
+Atom Z3745
+Atom Z3745D
+Atom Z3770
+Atom Z3775
+Atom Z3795
+Celeron 215
+Celeron 220
+Celeron 420
+Celeron 430
+Celeron 440
+Celeron 450
+Celeron 530
+Celeron 540
+Celeron 550
+Celeron 560
+Celeron 570
+Celeron 723
+Celeron 743
+Celeron 847
+Celeron 847E
+Celeron 857
+Celeron 867
+Celeron 877
+Celeron 887
+Celeron 900
+Celeron 925
+Celeron 1000M
+Celeron 1005M
+Celeron 1007U
+Celeron 1017U
+Celeron 1019Y
+Celeron 1037U
+Celeron 2950M
+Celeron 2955U
+Celeron 2957U
+Celeron 2961Y
+Celeron 2970M
+Celeron 2981U
+Celeron 2990U
+Celeron 3205U
+Celeron 3215U
+Celeron 3755U
+Celeron 3765U
+Celeron 3855U
+Celeron 3865U
+Celeron 3867U
+Celeron 3955U
+Celeron 3965U
+Celeron 3965Y
+Celeron 4205U
+Celeron 4305U
+Celeron 4305UE
+Celeron 5205U
+Celeron 6305
+Celeron 6305E
+Celeron 7305
+Celeron 7305E
+Celeron B800
+Celeron B810
+Celeron B815
+Celeron B820
+Celeron B830
+Celeron B840
+Celeron E1200
+Celeron E1400
+Celeron E1500
+Celeron E3200
+Celeron E3300
+Celeron E3400
+Celeron E3500
+Celeron G440
+Celeron G460
+Celeron G465
+Celeron G470
+Celeron G530
+Celeron G530T
+Celeron G540
+Celeron G550
+Celeron G555
+Celeron G1610
+Celeron G1610T
+Celeron G1620
+Celeron G1620T
+Celeron G1630
+Celeron G1820
+Celeron G1820T
+Celeron G1820TE
+Celeron G1830
+Celeron G1840
+Celeron G1840T
+Celeron G1850
+Celeron G3900
+Celeron G3900T
+Celeron G3920
+Celeron G3930
+Celeron G3930T
+Celeron G3950
+Celeron G4900
+Celeron G4900T
+Celeron G4920
+Celeron G4930
+Celeron G4930T
+Celeron G4950
+Celeron G5900
+Celeron G5900T
+Celeron G5905
+Celeron G5905T
+Celeron G5920
+Celeron G5925
+Celeron G6900
+Celeron G6900T
+Celeron J1750
+Celeron J1800
+Celeron J1850
+Celeron J1900
+Celeron J3060
+Celeron J3160
+Celeron J3355
+Celeron J3455
+Celeron J3455E
+Celeron J4005
+Celeron J4025
+Celeron J4105
+Celeron J4115
+Celeron J4125
+Celeron J6412
+Celeron J6413
+Celeron M 520
+Celeron M 530
+Celeron M 723
+Celeron N2805
+Celeron N2806
+Celeron N2807
+Celeron N2808
+Celeron N2810
+Celeron N2815
+Celeron N2820
+Celeron N2830
+Celeron N2840
+Celeron N2910
+Celeron N2920
+Celeron N2930
+Celeron N2940
+Celeron N3000
+Celeron N3010
+Celeron N3050
+Celeron N3060
+Celeron N3150
+Celeron N3160
+Celeron N3350
+Celeron N3450
+Celeron N4000
+Celeron N4000C
+Celeron N4020
+Celeron N4020C
+Celeron N4100
+Celeron N4120
+Celeron N4500
+Celeron N4505
+Celeron N5095
+Celeron N5095A
+Celeron N5100
+Celeron N5105
+Celeron N6210
+Celeron N6211
+Celeron P4500
+Celeron P4600
+Celeron U1800
+Celeron U3400
+Celeron U3600
+Core 2 Duo E4300
+Core 2 Duo E4400
+Core 2 Duo E4500
+Core 2 Duo E4600
+Core 2 Duo E4700
+Core 2 Duo E6300
+Core 2 Duo E6320
+Core 2 Duo E6400
+Core 2 Duo E6420
+Core 2 Duo E6540
+Core 2 Duo E6550
+Core 2 Duo E6600
+Core 2 Duo E6700
+Core 2 Duo E6750
+Core 2 Duo E6850
+Core 2 Duo E7200
+Core 2 Duo E7300
+Core 2 Duo E7400
+Core 2 Duo E7500
+Core 2 Duo E7600
+Core 2 Duo E8135
+Core 2 Duo E8190
+Core 2 Duo E8200
+Core 2 Duo E8235
+Core 2 Duo E8300
+Core 2 Duo E8335
+Core 2 Duo E8400
+Core 2 Duo E8435
+Core 2 Duo E8500
+Core 2 Duo E8600
+Core 2 Duo L7100
+Core 2 Duo L7300
+Core 2 Duo L7500
+Core 2 Duo L7700
+Core 2 Duo L9300
+Core 2 Duo L9400
+Core 2 Duo L9600
+Core 2 Duo P7350
+Core 2 Duo P7370
+Core 2 Duo P7450
+Core 2 Duo P7500
+Core 2 Duo P7550
+Core 2 Duo P7570
+Core 2 Duo P7700
+Core 2 Duo P8400
+Core 2 Duo P8600
+Core 2 Duo P8700
+Core 2 Duo P8800
+Core 2 Duo P9300
+Core 2 Duo P9500
+Core 2 Duo P9600
+Core 2 Duo P9700
+Core 2 Duo T5200
+Core 2 Duo T5250
+Core 2 Duo T5270
+Core 2 Duo T5300
+Core 2 Duo T5450
+Core 2 Duo T5470
+Core 2 Duo T5500
+Core 2 Duo T5550
+Core 2 Duo T5600
+Core 2 Duo T5670
+Core 2 Duo T5750
+Core 2 Duo T5800
+Core 2 Duo T5850
+Core 2 Duo T5870
+Core 2 Duo T5900
+Core 2 Duo T6400
+Core 2 Duo T6500
+Core 2 Duo T6570
+Core 2 Duo T6600
+Core 2 Duo T6670
+Core 2 Duo T7100
+Core 2 Duo T7200
+Core 2 Duo T7250
+Core 2 Duo T7300
+Core 2 Duo T7400
+Core 2 Duo T7500
+Core 2 Duo T7600
+Core 2 Duo T7700
+Core 2 Duo T7800
+Core 2 Duo T8100
+Core 2 Duo T8300
+Core 2 Duo T9300
+Core 2 Duo T9400
+Core 2 Duo T9500
+Core 2 Duo T9550
+Core 2 Duo T9600
+Core 2 Duo T9800
+Core 2 Duo T9900
+Core 2 Duo U7500
+Core 2 Duo U7600
+Core 2 Duo U7700
+Core 2 Duo U9300
+Core 2 Duo U9400
+Core 2 Duo U9600
+Core 2 Extreme QX6700
+Core 2 Extreme QX6800
+Core 2 Extreme QX6850
+Core 2 Extreme QX9650
+Core 2 Extreme QX9770
+Core 2 Extreme QX9775
+Core 2 Extreme X6800
+Core 2 Extreme X7900
+Core 2 Extreme X9100
+Core 2 Extreme X9650
+Core 2 Quad Q6600
+Core 2 Quad Q6700
+Core 2 Quad Q6800
+Core 2 Quad Q6850
+Core 2 Quad Q8200
+Core 2 Quad Q8200S
+Core 2 Quad Q8300
+Core 2 Quad Q8400
+Core 2 Quad Q8400S
+Core 2 Quad Q9000
+Core 2 Quad Q9100
+Core 2 Quad Q9300
+Core 2 Quad Q9400
+Core 2 Quad Q9400S
+Core 2 Quad Q9450
+Core 2 Quad Q9500
+Core 2 Quad Q9505
+Core 2 Quad Q9505S
+Core 2 Quad Q9550
+Core 2 Quad Q9550S
+Core 2 Quad Q9650
+Core 2 Solo U3500
+Core 3 100U
+Core 3 304
+Core 3 N350
+Core 3 N355
+Core 5 120U
+Core 5 205H
+Core 5 210H
+Core 5 220H
+Core 5 220U
+Core 5 315
+Core 5 320
+Core 7 150U
+Core 7 240H
+Core 7 245HX
+Core 7 250H
+Core 7 250U
+Core 7 251E
+Core 7 350
+Core 9 270H
+Core Duo L2300
+Core Duo L2400
+Core Duo T2050
+Core Duo T2250
+Core Duo T2300
+Core Duo T2350
+Core Duo T2400
+Core Duo T2410
+Core Duo T2450
+Core Duo T2500
+Core Duo T2600
+Core Duo U2300
+Core Duo U2400
+Core Duo U2500
+Core Duo U2700
+Core i3-330M
+Core i3-330UM
+Core i3-350M
+Core i3-370M
+Core i3-380M
+Core i3-380UM
+Core i3-390M
+Core i3-530
+Core i3-540
+Core i3-550
+Core i3-560
+Core i3-1000NG4
+Core i3-1005G1
+Core i3-1110G4
+Core i3-1115G4
+Core i3-1115G4E
+Core i3-1125G4
+Core i3-1210U
+Core i3-1215U
+Core i3-1215UE
+Core i3-1220P
+Core i3-1305U
+Core i3-1315U
+Core i3-2100
+Core i3-2100T
+Core i3-2105
+Core i3-2120
+Core i3-2120T
+Core i3-2125
+Core i3-2130
+Core i3-2310M
+Core i3-2312M
+Core i3-2328M
+Core i3-2330M
+Core i3-2348M
+Core i3-2350M
+Core i3-2357M
+Core i3-2365M
+Core i3-2367M
+Core i3-2370M
+Core i3-2375M
+Core i3-2377M
+Core i3-3110M
+Core i3-3120M
+Core i3-3130M
+Core i3-3210
+Core i3-3217U
+Core i3-3220
+Core i3-3220T
+Core i3-3225
+Core i3-3227U
+Core i3-3229Y
+Core i3-3240
+Core i3-3240T
+Core i3-3245
+Core i3-3250
+Core i3-3250T
+Core i3-4000M
+Core i3-4005U
+Core i3-4010U
+Core i3-4010Y
+Core i3-4012Y
+Core i3-4020Y
+Core i3-4025U
+Core i3-4030U
+Core i3-4030Y
+Core i3-4100M
+Core i3-4110U
+Core i3-4130
+Core i3-4130T
+Core i3-4150
+Core i3-4150T
+Core i3-4158U
+Core i3-4160
+Core i3-4160T
+Core i3-4170
+Core i3-4170T
+Core i3-4330
+Core i3-4330T
+Core i3-4340
+Core i3-4350
+Core i3-4350T
+Core i3-4360
+Core i3-4360T
+Core i3-4370
+Core i3-4370T
+Core i3-5005U
+Core i3-5010U
+Core i3-5015U
+Core i3-5020U
+Core i3-5157U
+Core i3-6006U
+Core i3-6098P
+Core i3-6100
+Core i3-6100H
+Core i3-6100T
+Core i3-6100TE
+Core i3-6100U
+Core i3-6157U
+Core i3-6167U
+Core i3-6300
+Core i3-6300T
+Core i3-6320
+Core i3-7020U
+Core i3-7100
+Core i3-7100H
+Core i3-7100T
+Core i3-7100U
+Core i3-7101E
+Core i3-7130U
+Core i3-7167U
+Core i3-7300
+Core i3-7300T
+Core i3-7320
+Core i3-7350K
+Core i3-8100
+Core i3-8100B
+Core i3-8100F
+Core i3-8100T
+Core i3-8109U
+Core i3-8121U
+Core i3-8130U
+Core i3-8140U
+Core i3-8145U
+Core i3-8145UC
+Core i3-8145UE
+Core i3-8300
+Core i3-8300T
+Core i3-8350K
+Core i3-9100
+Core i3-9100F
+Core i3-9100T
+Core i3-9100TE
+Core i3-9300
+Core i3-9300T
+Core i3-9320
+Core i3-9350K
+Core i3-9350KF
+Core i3-10100
+Core i3-10100F
+Core i3-10100T
+Core i3-10100Y
+Core i3-10105
+Core i3-10105F
+Core i3-10105T
+Core i3-10110U
+Core i3-10300
+Core i3-10300T
+Core i3-10305
+Core i3-10305T
+Core i3-10320
+Core i3-10325
+Core i3-12100
+Core i3-12100F
+Core i3-12100T
+Core i3-12300
+Core i3-12300T
+Core i3-13100
+Core i3-13100F
+Core i3-13100T
+Core i3-14100
+Core i3-14100F
+Core i3-14100T
+Core i3-N300
+Core i3-N305
+Core i5-430M
+Core i5-430UM
+Core i5-450M
+Core i5-460M
+Core i5-470UM
+Core i5-480M
+Core i5-520M
+Core i5-520UM
+Core i5-540M
+Core i5-540UM
+Core i5-560M
+Core i5-580M
+Core i5-650
+Core i5-655K
+Core i5-660
+Core i5-661
+Core i5-670
+Core i5-680
+Core i5-750
+Core i5-750S
+Core i5-760
+Core i5-1030NG7
+Core i5-1035G1
+Core i5-1035G4
+Core i5-1035G7
+Core i5-1038NG7
+Core i5-1130G7
+Core i5-1135G7
+Core i5-1140G7
+Core i5-1145G7
+Core i5-1145G7E
+Core i5-1155G7
+Core i5-1230U
+Core i5-1235U
+Core i5-1240P
+Core i5-1240U
+Core i5-1245U
+Core i5-1245UE
+Core i5-1250P
+Core i5-1334U
+Core i5-1335U
+Core i5-1340P
+Core i5-1345U
+Core i5-1350P
+Core i5-2300
+Core i5-2310
+Core i5-2320
+Core i5-2380P
+Core i5-2390T
+Core i5-2400
+Core i5-2400S
+Core i5-2405S
+Core i5-2410M
+Core i5-2415M
+Core i5-2430M
+Core i5-2435M
+Core i5-2450M
+Core i5-2450P
+Core i5-2467M
+Core i5-2500
+Core i5-2500K
+Core i5-2500S
+Core i5-2500T
+Core i5-2520M
+Core i5-2537M
+Core i5-2540M
+Core i5-2550K
+Core i5-2557M
+Core i5-3210M
+Core i5-3230M
+Core i5-3317U
+Core i5-3320M
+Core i5-3330
+Core i5-3330S
+Core i5-3335S
+Core i5-3337U
+Core i5-3339Y
+Core i5-3340
+Core i5-3340M
+Core i5-3340S
+Core i5-3350P
+Core i5-3360M
+Core i5-3380M
+Core i5-3427U
+Core i5-3437U
+Core i5-3439Y
+Core i5-3450
+Core i5-3450S
+Core i5-3470
+Core i5-3470S
+Core i5-3470T
+Core i5-3475S
+Core i5-3550
+Core i5-3550S
+Core i5-3570
+Core i5-3570K
+Core i5-3570S
+Core i5-3570T
+Core i5-3610ME
+Core i5-4200H
+Core i5-4200M
+Core i5-4200U
+Core i5-4200Y
+Core i5-4202Y
+Core i5-4210H
+Core i5-4210M
+Core i5-4210U
+Core i5-4210Y
+Core i5-4220Y
+Core i5-4230U
+Core i5-4250U
+Core i5-4258U
+Core i5-4260U
+Core i5-4278U
+Core i5-4288U
+Core i5-4300M
+Core i5-4300U
+Core i5-4300Y
+Core i5-4302Y
+Core i5-4308U
+Core i5-4310M
+Core i5-4310U
+Core i5-4330M
+Core i5-4340M
+Core i5-4350U
+Core i5-4400E
+Core i5-4430
+Core i5-4430S
+Core i5-4440
+Core i5-4440S
+Core i5-4460
+Core i5-4460S
+Core i5-4460T
+Core i5-4570
+Core i5-4570R
+Core i5-4570S
+Core i5-4570T
+Core i5-4570TE
+Core i5-4590
+Core i5-4590S
+Core i5-4590T
+Core i5-4670
+Core i5-4670K
+Core i5-4670R
+Core i5-4670S
+Core i5-4670T
+Core i5-4690
+Core i5-4690K
+Core i5-4690S
+Core i5-4690T
+Core i5-5200U
+Core i5-5250U
+Core i5-5257U
+Core i5-5287U
+Core i5-5300U
+Core i5-5350U
+Core i5-5575R
+Core i5-5675C
+Core i5-5675R
+Core i5-6198DU
+Core i5-6200U
+Core i5-6260U
+Core i5-6267U
+Core i5-6287U
+Core i5-6300HQ
+Core i5-6300U
+Core i5-6360U
+Core i5-6400
+Core i5-6400T
+Core i5-6402P
+Core i5-6440HQ
+Core i5-6442EQ
+Core i5-6500
+Core i5-6500T
+Core i5-6500TE
+Core i5-6600
+Core i5-6600K
+Core i5-6600T
+Core i5-7200U
+Core i5-7260U
+Core i5-7267U
+Core i5-7287U
+Core i5-7300HQ
+Core i5-7300U
+Core i5-7360U
+Core i5-7400
+Core i5-7400T
+Core i5-7440EQ
+Core i5-7440HQ
+Core i5-7442EQ
+Core i5-7500
+Core i5-7500T
+Core i5-7600
+Core i5-7600K
+Core i5-7600T
+Core i5-7640X
+Core i5-8200Y
+Core i5-8210Y
+Core i5-8250U
+Core i5-8257U
+Core i5-8259U
+Core i5-8260U
+Core i5-8265U
+Core i5-8265UC
+Core i5-8269U
+Core i5-8279U
+Core i5-8300H
+Core i5-8305G
+Core i5-8350U
+Core i5-8365U
+Core i5-8365UE
+Core i5-8400
+Core i5-8400H
+Core i5-8400T
+Core i5-8500
+Core i5-8500B
+Core i5-8500T
+Core i5-8600
+Core i5-8600K
+Core i5-8600T
+Core i5-9300H
+Core i5-9300HF
+Core i5-9400
+Core i5-9400F
+Core i5-9400H
+Core i5-9400T
+Core i5-9500
+Core i5-9500E
+Core i5-9500F
+Core i5-9500T
+Core i5-9500TE
+Core i5-9600
+Core i5-9600K
+Core i5-9600KF
+Core i5-9600T
+Core i5-10200H
+Core i5-10210U
+Core i5-10210Y
+Core i5-10300H
+Core i5-10310U
+Core i5-10400
+Core i5-10400F
+Core i5-10400H
+Core i5-10400T
+Core i5-10500
+Core i5-10500E
+Core i5-10500H
+Core i5-10500T
+Core i5-10500TE
+Core i5-10505
+Core i5-10600
+Core i5-10600K
+Core i5-10600KF
+Core i5-10600T
+Core i5-11260H
+Core i5-11300H
+Core i5-11320H
+Core i5-11400
+Core i5-11400F
+Core i5-11400H
+Core i5-11400T
+Core i5-11500
+Core i5-11500B
+Core i5-11500H
+Core i5-11500T
+Core i5-11600
+Core i5-11600K
+Core i5-11600KF
+Core i5-11600T
+Core i5-12400
+Core i5-12400F
+Core i5-12400T
+Core i5-12450H
+Core i5-12450HX
+Core i5-12490F
+Core i5-12500
+Core i5-12500E
+Core i5-12500H
+Core i5-12500T
+Core i5-12500TE
+Core i5-12600
+Core i5-12600H
+Core i5-12600HX
+Core i5-12600K
+Core i5-12600KF
+Core i5-12600T
+Core i5-13400
+Core i5-13400F
+Core i5-13400T
+Core i5-13420H
+Core i5-13450HX
+Core i5-13490F
+Core i5-13500
+Core i5-13500H
+Core i5-13500HX
+Core i5-13500T
+Core i5-13600
+Core i5-13600H
+Core i5-13600HX
+Core i5-13600K
+Core i5-13600KF
+Core i5-13600T
+Core i5-14400
+Core i5-14400F
+Core i5-14400T
+Core i5-14450HX
+Core i5-14490F
+Core i5-14500
+Core i5-14500HX
+Core i5-14500T
+Core i5-14600
+Core i5-14600K
+Core i5-14600KF
+Core i5-14600T
+Core i7-620LM
+Core i7-620M
+Core i7-620UM
+Core i7-640LM
+Core i7-640M
+Core i7-640UM
+Core i7-660UM
+Core i7-680UM
+Core i7-720QM
+Core i7-740QM
+Core i7-820QM
+Core i7-840QM
+Core i7-860
+Core i7-860S
+Core i7-870
+Core i7-870S
+Core i7-875K
+Core i7-880
+Core i7-920
+Core i7-920XM
+Core i7-930
+Core i7-940
+Core i7-940XM
+Core i7-950
+Core i7-960
+Core i7-965
+Core i7-970
+Core i7-975
+Core i7-980
+Core i7-980X
+Core i7-990X
+Core i7-1060NG7
+Core i7-1065G7
+Core i7-1068NG7
+Core i7-1160G7
+Core i7-1165G7
+Core i7-1180G7
+Core i7-1185G7
+Core i7-1185G7E
+Core i7-1186GRE
+Core i7-1195G7
+Core i7-1250U
+Core i7-1255U
+Core i7-1260P
+Core i7-1260U
+Core i7-1265U
+Core i7-1270P
+Core i7-1280P
+Core i7-1355U
+Core i7-1360P
+Core i7-1365U
+Core i7-1370P
+Core i7-2600
+Core i7-2600K
+Core i7-2600S
+Core i7-2610UE
+Core i7-2617M
+Core i7-2620M
+Core i7-2630QM
+Core i7-2635QM
+Core i7-2637M
+Core i7-2640M
+Core i7-2655LE
+Core i7-2670QM
+Core i7-2675QM
+Core i7-2677M
+Core i7-2700K
+Core i7-2720QM
+Core i7-2760QM
+Core i7-2820QM
+Core i7-2860QM
+Core i7-2920XM
+Core i7-2960XM
+Core i7-3517U
+Core i7-3517UE
+Core i7-3520M
+Core i7-3537U
+Core i7-3540M
+Core i7-3610QE
+Core i7-3610QM
+Core i7-3612QE
+Core i7-3612QM
+Core i7-3615QE
+Core i7-3615QM
+Core i7-3630QM
+Core i7-3632QM
+Core i7-3635QM
+Core i7-3667U
+Core i7-3687U
+Core i7-3689Y
+Core i7-3720QM
+Core i7-3740QM
+Core i7-3770
+Core i7-3770K
+Core i7-3770S
+Core i7-3770T
+Core i7-3820
+Core i7-3820QM
+Core i7-3840QM
+Core i7-3920XM
+Core i7-3930K
+Core i7-3940XM
+Core i7-3960X
+Core i7-3970X
+Core i7-4500U
+Core i7-4510U
+Core i7-4550U
+Core i7-4558U
+Core i7-4578U
+Core i7-4600M
+Core i7-4600U
+Core i7-4610M
+Core i7-4610Y
+Core i7-4650U
+Core i7-4700EQ
+Core i7-4700HQ
+Core i7-4700MQ
+Core i7-4702HQ
+Core i7-4702MQ
+Core i7-4710HQ
+Core i7-4710MQ
+Core i7-4712HQ
+Core i7-4712MQ
+Core i7-4720HQ
+Core i7-4750HQ
+Core i7-4760HQ
+Core i7-4765T
+Core i7-4770
+Core i7-4770HQ
+Core i7-4770K
+Core i7-4770R
+Core i7-4770S
+Core i7-4770T
+Core i7-4770TE
+Core i7-4771
+Core i7-4785T
+Core i7-4790
+Core i7-4790K
+Core i7-4790S
+Core i7-4790T
+Core i7-4800MQ
+Core i7-4810MQ
+Core i7-4820K
+Core i7-4850HQ
+Core i7-4860EQ
+Core i7-4860HQ
+Core i7-4870HQ
+Core i7-4900MQ
+Core i7-4910MQ
+Core i7-4930K
+Core i7-4930MX
+Core i7-4940MX
+Core i7-4960HQ
+Core i7-4960X
+Core i7-4980HQ
+Core i7-5500U
+Core i7-5557U
+Core i7-5600U
+Core i7-5650U
+Core i7-5700EQ
+Core i7-5700HQ
+Core i7-5775C
+Core i7-5775R
+Core i7-5820K
+Core i7-5930K
+Core i7-5960X
+Core i7-6498DU
+Core i7-6500U
+Core i7-6560U
+Core i7-6567U
+Core i7-6600U
+Core i7-6650U
+Core i7-6660U
+Core i7-6700
+Core i7-6700HQ
+Core i7-6700K
+Core i7-6700T
+Core i7-6700TE
+Core i7-6770HQ
+Core i7-6785R
+Core i7-6800K
+Core i7-6820EQ
+Core i7-6820HK
+Core i7-6820HQ
+Core i7-6850K
+Core i7-6900K
+Core i7-6920HQ
+Core i7-6950X
+Core i7-7500U
+Core i7-7560U
+Core i7-7567U
+Core i7-7600U
+Core i7-7660U
+Core i7-7700
+Core i7-7700HQ
+Core i7-7700K
+Core i7-7700T
+Core i7-7740X
+Core i7-7800X
+Core i7-7820EQ
+Core i7-7820HK
+Core i7-7820HQ
+Core i7-7820X
+Core i7-7900X
+Core i7-7920HQ
+Core i7-8086K
+Core i7-8500Y
+Core i7-8550U
+Core i7-8557U
+Core i7-8559U
+Core i7-8565U
+Core i7-8569U
+Core i7-8650U
+Core i7-8665U
+Core i7-8670
+Core i7-8700
+Core i7-8700B
+Core i7-8700K
+Core i7-8700T
+Core i7-8705G
+Core i7-8706G
+Core i7-8709G
+Core i7-8750H
+Core i7-8809G
+Core i7-8850H
+Core i7-9700
+Core i7-9700E
+Core i7-9700F
+Core i7-9700K
+Core i7-9700KF
+Core i7-9700T
+Core i7-9700TE
+Core i7-9750H
+Core i7-9750HF
+Core i7-9800X
+Core i7-9850H
+Core i7-9850HE
+Core i7-10510U
+Core i7-10510Y
+Core i7-10610U
+Core i7-10700
+Core i7-10700E
+Core i7-10700F
+Core i7-10700K
+Core i7-10700KF
+Core i7-10700T
+Core i7-10700TE
+Core i7-10710U
+Core i7-10750H
+Core i7-10810U
+Core i7-10850H
+Core i7-10870H
+Core i7-10875H
+Core i7-11370H
+Core i7-11375H
+Core i7-11390H
+Core i7-11600H
+Core i7-11700
+Core i7-11700B
+Core i7-11700F
+Core i7-11700K
+Core i7-11700KF
+Core i7-11700T
+Core i7-11800H
+Core i7-11850H
+Core i7-11850HE
+Core i7-12650H
+Core i7-12650HX
+Core i7-12700
+Core i7-12700E
+Core i7-12700F
+Core i7-12700H
+Core i7-12700K
+Core i7-12700KF
+Core i7-12700T
+Core i7-12700TE
+Core i7-12800H
+Core i7-12800HL
+Core i7-12800HX
+Core i7-12850HX
+Core i7-13620H
+Core i7-13645HX
+Core i7-13650HX
+Core i7-13700
+Core i7-13700E
+Core i7-13700F
+Core i7-13700H
+Core i7-13700HX
+Core i7-13700K
+Core i7-13700KF
+Core i7-13700T
+Core i7-13700TE
+Core i7-13705H
+Core i7-13790F
+Core i7-13800H
+Core i7-13850HX
+Core i7-14650HX
+Core i7-14700
+Core i7-14700F
+Core i7-14700HX
+Core i7-14700K
+Core i7-14700KF
+Core i7-14700T
+Core i7-14790F
+Core i9-7900X
+Core i9-7920X
+Core i9-7940X
+Core i9-7960X
+Core i9-7980XE
+Core i9-8950HK
+Core i9-9820X
+Core i9-9880H
+Core i9-9900
+Core i9-9900F
+Core i9-9900K
+Core i9-9900KF
+Core i9-9900KS
+Core i9-9900T
+Core i9-9900X
+Core i9-9920X
+Core i9-9940X
+Core i9-9960X
+Core i9-9980HK
+Core i9-9980XE
+Core i9-9990XE
+Core i9-10850K
+Core i9-10880H
+Core i9-10885H
+Core i9-10900
+Core i9-10900E
+Core i9-10900F
+Core i9-10900K
+Core i9-10900KF
+Core i9-10900T
+Core i9-10900X
+Core i9-10910
+Core i9-10920X
+Core i9-10940X
+Core i9-10980HK
+Core i9-10980XE
+Core i9-11900
+Core i9-11900F
+Core i9-11900H
+Core i9-11900K
+Core i9-11900KB
+Core i9-11900KF
+Core i9-11900T
+Core i9-11950H
+Core i9-11980HK
+Core i9-12900
+Core i9-12900E
+Core i9-12900F
+Core i9-12900H
+Core i9-12900HK
+Core i9-12900HX
+Core i9-12900K
+Core i9-12900KF
+Core i9-12900KS
+Core i9-12900T
+Core i9-12950HX
+Core i9-13900
+Core i9-13900E
+Core i9-13900F
+Core i9-13900H
+Core i9-13900HK
+Core i9-13900HX
+Core i9-13900K
+Core i9-13900KF
+Core i9-13900KS
+Core i9-13900T
+Core i9-13905H
+Core i9-13950HX
+Core i9-13980HX
+Core i9-14900
+Core i9-14900F
+Core i9-14900HX
+Core i9-14900K
+Core i9-14900KF
+Core i9-14900KS
+Core i9-14900T
+Core m3-6Y30
+Core m3-7Y30
+Core m3-7Y32
+Core m3-8100Y
+Core m5-6Y54
+Core m5-6Y57
+Core m7-6Y75
+Core M-5Y10c
+Core M-5Y31
+Core M-5Y51
+Core M-5Y71
+Core Ultra 5 115U
+Core Ultra 5 125H
+Core Ultra 5 125U
+Core Ultra 5 134U
+Core Ultra 5 135H
+Core Ultra 5 135U
+Core Ultra 5 225
+Core Ultra 5 225F
+Core Ultra 5 225H
+Core Ultra 5 225T
+Core Ultra 5 225U
+Core Ultra 5 226V
+Core Ultra 5 228V
+Core Ultra 5 230F
+Core Ultra 5 235
+Core Ultra 5 235H
+Core Ultra 5 235HX
+Core Ultra 5 235T
+Core Ultra 5 235U
+Core Ultra 5 236V
+Core Ultra 5 238V
+Core Ultra 5 245
+Core Ultra 5 245HX
+Core Ultra 5 245K
+Core Ultra 5 245KF
+Core Ultra 5 245T
+Core Ultra 5 250K Plus
+Core Ultra 5 250KF Plus
+Core Ultra 5 322
+Core Ultra 5 325
+Core Ultra 5 335
+Core Ultra 5 336H
+Core Ultra 5 338H
+Core Ultra 7 155H
+Core Ultra 7 155U
+Core Ultra 7 165H
+Core Ultra 7 165U
+Core Ultra 7 251HX
+Core Ultra 7 255H
+Core Ultra 7 255HX
+Core Ultra 7 255U
+Core Ultra 7 256V
+Core Ultra 7 258V
+Core Ultra 7 260K
+Core Ultra 7 265
+Core Ultra 7 265F
+Core Ultra 7 265H
+Core Ultra 7 265HX
+Core Ultra 7 265K
+Core Ultra 7 265KF
+Core Ultra 7 265T
+Core Ultra 7 265U
+Core Ultra 7 266V
+Core Ultra 7 268V
+Core Ultra 7 270HX Plus
+Core Ultra 7 270K Plus
+Core Ultra 7 355
+Core Ultra 7 356H
+Core Ultra 7 365
+Core Ultra 7 366H
+Core Ultra 9 185H
+Core Ultra 9 275HX
+Core Ultra 9 285
+Core Ultra 9 285H
+Core Ultra 9 285HX
+Core Ultra 9 285K
+Core Ultra 9 285T
+Core Ultra 9 288V
+Core Ultra 9 290HX Plus
+Core Ultra 9 386H
+Core Ultra X7 358H
+Core Ultra X7 368H
+Core Ultra X9 378H
+Core Ultra X9 388H
+Itanium 9320
+Itanium 9340
+Itanium 9350
+Itanium 9540
+Itanium 9560
+Itanium 9740
+Itanium 9760
+N50
+N95
+N97
+N100
+N150
+N200
+N250
+Pentium 967
+Pentium 977
+Pentium 987
+Pentium 997
+Pentium 2020M
+Pentium 2030M
+Pentium 2117U
+Pentium 2127U
+Pentium 2129Y
+Pentium 3550M
+Pentium 3556U
+Pentium 3558U
+Pentium 3560M
+Pentium 3805U
+Pentium 3825U
+Pentium 4405U
+Pentium 4405Y
+Pentium 4410Y
+Pentium 4415U
+Pentium 4415Y
+Pentium 4417U
+Pentium 4425Y
+Pentium 5405U
+Pentium 6405U
+Pentium 6805
+Pentium A1018
+Pentium B940
+Pentium B950
+Pentium B960
+Pentium B970
+Pentium B980
+Pentium D1508
+Pentium E2140
+Pentium E2160
+Pentium E2180
+Pentium E2200
+Pentium E2220
+Pentium E5200
+Pentium E5300
+Pentium E5400
+Pentium E5500
+Pentium E5700
+Pentium E5800
+Pentium E6300
+Pentium E6600
+Pentium E6700
+Pentium G620
+Pentium G620T
+Pentium G630
+Pentium G630T
+Pentium G640
+Pentium G640T
+Pentium G645
+Pentium G645T
+Pentium G840
+Pentium G850
+Pentium G860
+Pentium G870
+Pentium G2010
+Pentium G2020
+Pentium G2020T
+Pentium G2030
+Pentium G2030T
+Pentium G2120
+Pentium G2130
+Pentium G2140
+Pentium G3220
+Pentium G3220T
+Pentium G3240
+Pentium G3240T
+Pentium G3250
+Pentium G3250T
+Pentium G3258
+Pentium G3260
+Pentium G3260T
+Pentium G3320TE
+Pentium G3420
+Pentium G3430
+Pentium G3440
+Pentium G3450
+Pentium G3460
+Pentium G3460T
+Pentium G3470
+Pentium G4400
+Pentium G4400T
+Pentium G4500
+Pentium G4500T
+Pentium G4520
+Pentium G4560
+Pentium G4560T
+Pentium G4600
+Pentium G4600T
+Pentium G4620
+Pentium G6950
+Pentium G6960
+Pentium Gold 7505
+Pentium Gold 8505
+Pentium Gold G5400
+Pentium Gold G5400T
+Pentium Gold G5420
+Pentium Gold G5420T
+Pentium Gold G5500
+Pentium Gold G5500T
+Pentium Gold G5600
+Pentium Gold G5600F
+Pentium Gold G5620
+Pentium Gold G6400
+Pentium Gold G6400T
+Pentium Gold G6405
+Pentium Gold G6405T
+Pentium Gold G6500
+Pentium Gold G6500T
+Pentium Gold G6505
+Pentium Gold G6505T
+Pentium Gold G6600
+Pentium Gold G6605
+Pentium Gold G7400
+Pentium Gold G7400T
+Pentium J2850
+Pentium J2900
+Pentium J3710
+Pentium J4205
+Pentium J6426
+Pentium N3510
+Pentium N3520
+Pentium N3530
+Pentium N3540
+Pentium N3700
+Pentium N3710
+Pentium N4200
+Pentium N6415
+Pentium P6000
+Pentium P6100
+Pentium P6200
+Pentium P6300
+Pentium Silver J5005
+Pentium Silver J5040
+Pentium Silver N5000
+Pentium Silver N5030
+Pentium Silver N6000
+Pentium Silver N6005
+Pentium T2060
+Pentium T2080
+Pentium T2130
+Pentium T2310
+Pentium T2330
+Pentium T2370
+Pentium T2390
+Pentium T3200
+Pentium T3400
+Pentium T4300
+Pentium U5400
+Processor 300
+Processor 300T
+Processor U300
+Xeon 3040
+Xeon 3050
+Xeon 3060
+Xeon 3065
+Xeon 3070
+Xeon 3075
+Xeon 3085
+Xeon 5110
+Xeon 5120
+Xeon 5130
+Xeon 5140
+Xeon 5150
+Xeon 5160
+Xeon 6315P
+Xeon 6325P
+Xeon 6333P
+Xeon 6337P
+Xeon 6349P
+Xeon 6353P
+Xeon 6357P
+Xeon 6369P
+Xeon 6505P
+Xeon 6507P
+Xeon 6511P
+Xeon 6515P
+Xeon 6517P
+Xeon 6520P
+Xeon 6521P
+Xeon 6527P
+Xeon 6530P
+Xeon 6710E
+Xeon 6714P
+Xeon 6724P
+Xeon 6728P
+Xeon 6730P
+Xeon 6731E
+Xeon 6731P
+Xeon 6732P
+Xeon 6736P
+Xeon 6737P
+Xeon 6740E
+Xeon 6740P
+Xeon 6741P
+Xeon 6745P
+Xeon 6746E
+Xeon 6747P
+Xeon 6748P
+Xeon 6756E
+Xeon 6760P
+Xeon 6761P
+Xeon 6766E
+Xeon 6767P
+Xeon 6768P
+Xeon 6774P
+Xeon 6776P
+Xeon 6780E
+Xeon 6781P
+Xeon 6787P
+Xeon 6788P
+Xeon 6952P
+Xeon 6960P
+Xeon 6962P
+Xeon 6972P
+Xeon 6975P
+Xeon 6978P
+Xeon 6979P
+Xeon 6980P
+Xeon 6985P
+Xeon Bronze 3104
+Xeon Bronze 3106
+Xeon Bronze 3204
+Xeon Bronze 3206R
+Xeon Bronze 3408U
+Xeon Bronze 3508U
+Xeon D-1513N
+Xeon D-1518
+Xeon D-1520
+Xeon D-1521
+Xeon D-1527
+Xeon D-1528
+Xeon D-1531
+Xeon D-1537
+Xeon D-1539
+Xeon D-1540
+Xeon D-1541
+Xeon D-1548
+Xeon D-1557
+Xeon D-1559
+Xeon D-1567
+Xeon D-1571
+Xeon D-1577
+Xeon D-1581
+Xeon D-1587
+Xeon D-1602
+Xeon D-1612
+Xeon D-1622
+Xeon D-1623N
+Xeon D-1627
+Xeon D-1632
+Xeon D-1633N
+Xeon D-1637
+Xeon D-1649N
+Xeon D-1653N
+Xeon D-1702
+Xeon D-1712TR
+Xeon D-1713NT
+Xeon D-1715TER
+Xeon D-1718T
+Xeon D-1722NE
+Xeon D-1726
+Xeon D-1732TE
+Xeon D-1733NT
+Xeon D-1734NT
+Xeon D-1735TR
+Xeon D-1736
+Xeon D-1736NT
+Xeon D-1739
+Xeon D-1746TER
+Xeon D-1747NTE
+Xeon D-1748TE
+Xeon D-1749NT
+Xeon D-2123IT
+Xeon D-2141I
+Xeon D-2142IT
+Xeon D-2143IT
+Xeon D-2145NT
+Xeon D-2146NT
+Xeon D-2161I
+Xeon D-2163IT
+Xeon D-2166NT
+Xeon D-2173IT
+Xeon D-2177NT
+Xeon D-2183IT
+Xeon D-2187NT
+Xeon D-2712T
+Xeon D-2733NT
+Xeon D-2738
+Xeon D-2752NTE
+Xeon D-2752TER
+Xeon D-2753NT
+Xeon D-2766NT
+Xeon D-2775TE
+Xeon D-2776NT
+Xeon D-2779
+Xeon D-2786NTE
+Xeon D-2795NT
+Xeon D-2796NT
+Xeon D-2796TE
+Xeon D-2798NT
+Xeon D-2799
+Xeon E3-1220
+Xeon E3-1220 v2
+Xeon E3-1220 v3
+Xeon E3-1220 v5
+Xeon E3-1220 v6
+Xeon E3-1220L
+Xeon E3-1220L v2
+Xeon E3-1220L v3
+Xeon E3-1225
+Xeon E3-1225 v2
+Xeon E3-1225 v3
+Xeon E3-1225 v5
+Xeon E3-1225 v6
+Xeon E3-1226 v3
+Xeon E3-1230
+Xeon E3-1230 v2
+Xeon E3-1230 v3
+Xeon E3-1230 v5
+Xeon E3-1230 v6
+Xeon E3-1230L v3
+Xeon E3-1231 v3
+Xeon E3-1235
+Xeon E3-1235L v5
+Xeon E3-1240
+Xeon E3-1240 v2
+Xeon E3-1240 v3
+Xeon E3-1240 v5
+Xeon E3-1240 v6
+Xeon E3-1240L v3
+Xeon E3-1240L v5
+Xeon E3-1241 v3
+Xeon E3-1245
+Xeon E3-1245 v2
+Xeon E3-1245 v3
+Xeon E3-1245 v5
+Xeon E3-1245 v6
+Xeon E3-1246 v3
+Xeon E3-1258L v4
+Xeon E3-1260L
+Xeon E3-1260L v5
+Xeon E3-1265L v2
+Xeon E3-1265L v3
+Xeon E3-1265L v4
+Xeon E3-1268L v3
+Xeon E3-1268L v5
+Xeon E3-1270
+Xeon E3-1270 v2
+Xeon E3-1270 v3
+Xeon E3-1270 v5
+Xeon E3-1270 v6
+Xeon E3-1270L v4
+Xeon E3-1271 v3
+Xeon E3-1275
+Xeon E3-1275 v2
+Xeon E3-1275 v3
+Xeon E3-1275 v5
+Xeon E3-1275 v6
+Xeon E3-1275L v3
+Xeon E3-1276 v3
+Xeon E3-1278L v4
+Xeon E3-1280
+Xeon E3-1280 v2
+Xeon E3-1280 v3
+Xeon E3-1280 v5
+Xeon E3-1280 v6
+Xeon E3-1281 v3
+Xeon E3-1283L v4
+Xeon E3-1285 v3
+Xeon E3-1285 v4
+Xeon E3-1285 v6
+Xeon E3-1285L v3
+Xeon E3-1285L v4
+Xeon E3-1286 v3
+Xeon E3-1286L v3
+Xeon E3-1290
+Xeon E3-1290 v2
+Xeon E3-1501L v6
+Xeon E3-1501M v6
+Xeon E3-1505L v5
+Xeon E3-1505L v6
+Xeon E3-1505M v5
+Xeon E3-1505M v6
+Xeon E3-1515M v5
+Xeon E3-1535M v5
+Xeon E3-1535M v6
+Xeon E3-1545M v5
+Xeon E3-1558L v5
+Xeon E3-1565L v5
+Xeon E3-1575M v5
+Xeon E3-1578L v5
+Xeon E3-1585 v5
+Xeon E3-1585L v5
+Xeon E5-1408L v3
+Xeon E5-1410
+Xeon E5-1410 v2
+Xeon E5-1428L
+Xeon E5-1428L v2
+Xeon E5-1428L v3
+Xeon E5-1603
+Xeon E5-1603 v3
+Xeon E5-1603 v4
+Xeon E5-1607
+Xeon E5-1607 v2
+Xeon E5-1607 v3
+Xeon E5-1607 v4
+Xeon E5-1620
+Xeon E5-1620 v2
+Xeon E5-1620 v3
+Xeon E5-1620 v4
+Xeon E5-1630 v3
+Xeon E5-1630 v4
+Xeon E5-1650
+Xeon E5-1650 v2
+Xeon E5-1650 v3
+Xeon E5-1650 v4
+Xeon E5-1660
+Xeon E5-1660 v2
+Xeon E5-1660 v3
+Xeon E5-1660 v4
+Xeon E5-1680
+Xeon E5-1680 v2
+Xeon E5-1680 v3
+Xeon E5-1680 v4
+Xeon E5-2403
+Xeon E5-2403 v2
+Xeon E5-2407
+Xeon E5-2407 v2
+Xeon E5-2408L v3
+Xeon E5-2418L
+Xeon E5-2418L v2
+Xeon E5-2418L v3
+Xeon E5-2420
+Xeon E5-2420 v2
+Xeon E5-2428L
+Xeon E5-2428L v2
+Xeon E5-2428L v3
+Xeon E5-2430
+Xeon E5-2430 v2
+Xeon E5-2430L
+Xeon E5-2430L v2
+Xeon E5-2438L v3
+Xeon E5-2440
+Xeon E5-2440 v2
+Xeon E5-2448L
+Xeon E5-2448L v2
+Xeon E5-2450
+Xeon E5-2450 v2
+Xeon E5-2450L
+Xeon E5-2450L v2
+Xeon E5-2470
+Xeon E5-2470 v2
+Xeon E5-2603
+Xeon E5-2603 v2
+Xeon E5-2603 v3
+Xeon E5-2603 v4
+Xeon E5-2608L v3
+Xeon E5-2608L v4
+Xeon E5-2609
+Xeon E5-2609 v2
+Xeon E5-2609 v3
+Xeon E5-2609 v4
+Xeon E5-2618L v2
+Xeon E5-2618L v3
+Xeon E5-2618L v4
+Xeon E5-2620
+Xeon E5-2620 v2
+Xeon E5-2620 v3
+Xeon E5-2620 v4
+Xeon E5-2623 v3
+Xeon E5-2623 v4
+Xeon E5-2628L
+Xeon E5-2628L v2
+Xeon E5-2628L v3
+Xeon E5-2628L v4
+Xeon E5-2630
+Xeon E5-2630 v2
+Xeon E5-2630 v3
+Xeon E5-2630 v4
+Xeon E5-2630L
+Xeon E5-2630L v2
+Xeon E5-2630L v3
+Xeon E5-2630L v4
+Xeon E5-2637
+Xeon E5-2637 v2
+Xeon E5-2637 v3
+Xeon E5-2637 v4
+Xeon E5-2640
+Xeon E5-2640 v2
+Xeon E5-2640 v3
+Xeon E5-2640 v4
+Xeon E5-2643
+Xeon E5-2643 v2
+Xeon E5-2643 v3
+Xeon E5-2643 v4
+Xeon E5-2648L
+Xeon E5-2648L v2
+Xeon E5-2648L v3
+Xeon E5-2648L v4
+Xeon E5-2650
+Xeon E5-2650 v2
+Xeon E5-2650 v3
+Xeon E5-2650 v4
+Xeon E5-2650L
+Xeon E5-2650L v2
+Xeon E5-2650L v3
+Xeon E5-2650L v4
+Xeon E5-2651 v2
+Xeon E5-2658
+Xeon E5-2658 v2
+Xeon E5-2658 v3
+Xeon E5-2658 v4
+Xeon E5-2658A v3
+Xeon E5-2660
+Xeon E5-2660 v2
+Xeon E5-2660 v3
+Xeon E5-2660 v4
+Xeon E5-2665
+Xeon E5-2666 v3
+Xeon E5-2666 v4
+Xeon E5-2667
+Xeon E5-2667 v2
+Xeon E5-2667 v3
+Xeon E5-2667 v4
+Xeon E5-2670
+Xeon E5-2670 v2
+Xeon E5-2670 v3
+Xeon E5-2673 v2
+Xeon E5-2673 v3
+Xeon E5-2673 v4
+Xeon E5-2676 v3
+Xeon E5-2678 v3
+Xeon E5-2679 v4
+Xeon E5-2680
+Xeon E5-2680 v2
+Xeon E5-2680 v3
+Xeon E5-2680 v4
+Xeon E5-2682 v4
+Xeon E5-2683 v3
+Xeon E5-2683 v4
+Xeon E5-2685 v3
+Xeon E5-2686 v3
+Xeon E5-2686 v4
+Xeon E5-2687W
+Xeon E5-2687W v2
+Xeon E5-2687W v3
+Xeon E5-2687W v4
+Xeon E5-2689
+Xeon E5-2689 v4
+Xeon E5-2690
+Xeon E5-2690 v2
+Xeon E5-2690 v3
+Xeon E5-2690 v4
+Xeon E5-2692 v2
+Xeon E5-2695 v2
+Xeon E5-2695 v3
+Xeon E5-2695 v4
+Xeon E5-2696 v2
+Xeon E5-2696 v3
+Xeon E5-2696 v4
+Xeon E5-2697 v2
+Xeon E5-2697 v3
+Xeon E5-2697 v4
+Xeon E5-2697A v4
+Xeon E5-2698 v3
+Xeon E5-2698 v4
+Xeon E5-2698A v3
+Xeon E5-2699 v3
+Xeon E5-2699 v4
+Xeon E5-2699A v4
+Xeon E5-2699C v4
+Xeon E5-4603
+Xeon E5-4603 v2
+Xeon E5-4607
+Xeon E5-4607 v2
+Xeon E5-4610
+Xeon E5-4610 v2
+Xeon E5-4610 v3
+Xeon E5-4610 v4
+Xeon E5-4617
+Xeon E5-4620
+Xeon E5-4620 v2
+Xeon E5-4620 v3
+Xeon E5-4620 v4
+Xeon E5-4624L v2
+Xeon E5-4627 v2
+Xeon E5-4627 v3
+Xeon E5-4627 v4
+Xeon E5-4628L v4
+Xeon E5-4640
+Xeon E5-4640 v2
+Xeon E5-4640 v3
+Xeon E5-4640 v4
+Xeon E5-4648 v3
+Xeon E5-4650
+Xeon E5-4650 v2
+Xeon E5-4650 v3
+Xeon E5-4650 v4
+Xeon E5-4650L
+Xeon E5-4655 v3
+Xeon E5-4655 v4
+Xeon E5-4657L v2
+Xeon E5-4660 v3
+Xeon E5-4660 v4
+Xeon E5-4667 v3
+Xeon E5-4667 v4
+Xeon E5-4669 v3
+Xeon E5-4669 v4
+Xeon E7-2803
+Xeon E7-2820
+Xeon E7-2830
+Xeon E7-2850
+Xeon E7-2850 v2
+Xeon E7-2860
+Xeon E7-2870
+Xeon E7-2870 v2
+Xeon E7-2880 v2
+Xeon E7-2890 v2
+Xeon E7-4807
+Xeon E7-4809 v2
+Xeon E7-4809 v3
+Xeon E7-4809 v4
+Xeon E7-4820
+Xeon E7-4820 v2
+Xeon E7-4820 v3
+Xeon E7-4820 v4
+Xeon E7-4830
+Xeon E7-4830 v2
+Xeon E7-4830 v3
+Xeon E7-4830 v4
+Xeon E7-4850
+Xeon E7-4850 v2
+Xeon E7-4850 v3
+Xeon E7-4850 v4
+Xeon E7-4860
+Xeon E7-4860 v2
+Xeon E7-4870
+Xeon E7-4870 v2
+Xeon E7-4880 v2
+Xeon E7-4890 v2
+Xeon E7-8830
+Xeon E7-8837
+Xeon E7-8850
+Xeon E7-8850 v2
+Xeon E7-8855 v4
+Xeon E7-8857 v2
+Xeon E7-8860
+Xeon E7-8860 v3
+Xeon E7-8860 v4
+Xeon E7-8867 v3
+Xeon E7-8867 v4
+Xeon E7-8867L
+Xeon E7-8870
+Xeon E7-8870 v3
+Xeon E7-8870 v4
+Xeon E7-8880 v2
+Xeon E7-8880 v3
+Xeon E7-8880 v4
+Xeon E7-8880L v2
+Xeon E7-8880L v3
+Xeon E7-8890 v2
+Xeon E7-8890 v3
+Xeon E7-8890 v4
+Xeon E7-8891 v2
+Xeon E7-8891 v3
+Xeon E7-8891 v4
+Xeon E7-8893 v2
+Xeon E7-8893 v3
+Xeon E7-8893 v4
+Xeon E7-8894 v4
+Xeon E3110
+Xeon E3120
+Xeon E5205
+Xeon E5310
+Xeon E5320
+Xeon E5335
+Xeon E5345
+Xeon E5405
+Xeon E5410
+Xeon E5420
+Xeon E5430
+Xeon E5440
+Xeon E5450
+Xeon E5462
+Xeon E5472
+Xeon E5502
+Xeon E5503
+Xeon E5504
+Xeon E5506
+Xeon E5507
+Xeon E5520
+Xeon E5530
+Xeon E5540
+Xeon E5603
+Xeon E5606
+Xeon E5607
+Xeon E5620
+Xeon E5630
+Xeon E5640
+Xeon E5645
+Xeon E5649
+Xeon E6510
+Xeon E6540
+Xeon E7310
+Xeon E7320
+Xeon E7330
+Xeon E7340
+Xeon E7420
+Xeon E7430
+Xeon E7440
+Xeon E7450
+Xeon E7520
+Xeon E7530
+Xeon E7540
+Xeon E-2104G
+Xeon E-2124
+Xeon E-2124G
+Xeon E-2126G
+Xeon E-2134
+Xeon E-2136
+Xeon E-2144G
+Xeon E-2146G
+Xeon E-2174G
+Xeon E-2176G
+Xeon E-2176M
+Xeon E-2186G
+Xeon E-2186M
+Xeon E-2224
+Xeon E-2224G
+Xeon E-2226G
+Xeon E-2234
+Xeon E-2236
+Xeon E-2244G
+Xeon E-2246G
+Xeon E-2274G
+Xeon E-2276G
+Xeon E-2276M
+Xeon E-2278G
+Xeon E-2278GE
+Xeon E-2286G
+Xeon E-2286M
+Xeon E-2288G
+Xeon E-2314
+Xeon E-2324G
+Xeon E-2334
+Xeon E-2336
+Xeon E-2356G
+Xeon E-2374G
+Xeon E-2378
+Xeon E-2378G
+Xeon E-2386G
+Xeon E-2388G
+Xeon E-2414
+Xeon E-2434
+Xeon E-2436
+Xeon E-2456
+Xeon E-2468
+Xeon E-2478
+Xeon E-2486
+Xeon E-2488
+Xeon Gold 5115
+Xeon Gold 5117
+Xeon Gold 5118
+Xeon Gold 5119T
+Xeon Gold 5120
+Xeon Gold 5120T
+Xeon Gold 5122
+Xeon Gold 5215
+Xeon Gold 5215L
+Xeon Gold 5215M
+Xeon Gold 5216W
+Xeon Gold 5217
+Xeon Gold 5218
+Xeon Gold 5218B
+Xeon Gold 5218N
+Xeon Gold 5218R
+Xeon Gold 5218T
+Xeon Gold 5220
+Xeon Gold 5220R
+Xeon Gold 5220S
+Xeon Gold 5220T
+Xeon Gold 5222
+Xeon Gold 5315Y
+Xeon Gold 5317
+Xeon Gold 5317H
+Xeon Gold 5318H
+Xeon Gold 5318N
+Xeon Gold 5318S
+Xeon Gold 5318Y
+Xeon Gold 5320
+Xeon Gold 5320H
+Xeon Gold 5320T
+Xeon Gold 5403N
+Xeon Gold 5411N
+Xeon Gold 5412U
+Xeon Gold 5415+
+Xeon Gold 5416S
+Xeon Gold 5418N
+Xeon Gold 5418Y
+Xeon Gold 5420+
+Xeon Gold 5423N
+Xeon Gold 5433N
+Xeon Gold 5512U
+Xeon Gold 5515+
+Xeon Gold 5520+
+Xeon Gold 6122
+Xeon Gold 6126
+Xeon Gold 6126F
+Xeon Gold 6126T
+Xeon Gold 6128
+Xeon Gold 6130
+Xeon Gold 6130F
+Xeon Gold 6130T
+Xeon Gold 6132
+Xeon Gold 6133
+Xeon Gold 6134
+Xeon Gold 6134M
+Xeon Gold 6136
+Xeon Gold 6138
+Xeon Gold 6138F
+Xeon Gold 6138T
+Xeon Gold 6139
+Xeon Gold 6140
+Xeon Gold 6140M
+Xeon Gold 6142
+Xeon Gold 6142F
+Xeon Gold 6142M
+Xeon Gold 6144
+Xeon Gold 6146
+Xeon Gold 6148
+Xeon Gold 6148F
+Xeon Gold 6150
+Xeon Gold 6152
+Xeon Gold 6154
+Xeon Gold 6208U
+Xeon Gold 6209U
+Xeon Gold 6210U
+Xeon Gold 6212U
+Xeon Gold 6222V
+Xeon Gold 6226
+Xeon Gold 6226R
+Xeon Gold 6230
+Xeon Gold 6230N
+Xeon Gold 6230R
+Xeon Gold 6230T
+Xeon Gold 6234
+Xeon Gold 6238
+Xeon Gold 6238L
+Xeon Gold 6238R
+Xeon Gold 6238T
+Xeon Gold 6240
+Xeon Gold 6240L
+Xeon Gold 6240R
+Xeon Gold 6240Y
+Xeon Gold 6242
+Xeon Gold 6242R
+Xeon Gold 6244
+Xeon Gold 6246
+Xeon Gold 6246R
+Xeon Gold 6248
+Xeon Gold 6248R
+Xeon Gold 6250
+Xeon Gold 6250L
+Xeon Gold 6252
+Xeon Gold 6252N
+Xeon Gold 6254
+Xeon Gold 6256
+Xeon Gold 6258R
+Xeon Gold 6262V
+Xeon Gold 6263CY
+Xeon Gold 6271C
+Xeon Gold 6278C
+Xeon Gold 6312U
+Xeon Gold 6314U
+Xeon Gold 6326
+Xeon Gold 6328H
+Xeon Gold 6328HL
+Xeon Gold 6330
+Xeon Gold 6330H
+Xeon Gold 6330N
+Xeon Gold 6334
+Xeon Gold 6336Y
+Xeon Gold 6338
+Xeon Gold 6338N
+Xeon Gold 6338T
+Xeon Gold 6342
+Xeon Gold 6346
+Xeon Gold 6348
+Xeon Gold 6348H
+Xeon Gold 6354
+Xeon Gold 6403N
+Xeon Gold 6414U
+Xeon Gold 6416H
+Xeon Gold 6418H
+Xeon Gold 6421N
+Xeon Gold 6423N
+Xeon Gold 6426Y
+Xeon Gold 6428N
+Xeon Gold 6430
+Xeon Gold 6433N
+Xeon Gold 6434
+Xeon Gold 6434H
+Xeon Gold 6438M
+Xeon Gold 6438N
+Xeon Gold 6438Y+
+Xeon Gold 6442Y
+Xeon Gold 6443N
+Xeon Gold 6444Y
+Xeon Gold 6448H
+Xeon Gold 6448Y
+Xeon Gold 6454S
+Xeon Gold 6458Q
+Xeon Gold 6459C
+Xeon Gold 6526Y
+Xeon Gold 6530
+Xeon Gold 6534
+Xeon Gold 6538N
+Xeon Gold 6538Y+
+Xeon Gold 6542Y
+Xeon Gold 6544Y
+Xeon Gold 6548N
+Xeon Gold 6548Y+
+Xeon Gold 6554S
+Xeon Gold 6558Q
+Xeon L3110
+Xeon L3360
+Xeon L3406
+Xeon L3426
+Xeon L5215
+Xeon L5240
+Xeon L5310
+Xeon L5320
+Xeon L5335
+Xeon L5408
+Xeon L5410
+Xeon L5420
+Xeon L5430
+Xeon L5506
+Xeon L5520
+Xeon L5530
+Xeon L5609
+Xeon L5618
+Xeon L5630
+Xeon L5638
+Xeon L5640
+Xeon L7545
+Xeon L7555
+Xeon L8867
+Xeon Phi 7210
+Xeon Phi 7230
+Xeon Phi 7250
+Xeon Phi 7290
+Xeon Platinum 8124M
+Xeon Platinum 8151
+Xeon Platinum 8153
+Xeon Platinum 8156
+Xeon Platinum 8158
+Xeon Platinum 8160
+Xeon Platinum 8160F
+Xeon Platinum 8160M
+Xeon Platinum 8160T
+Xeon Platinum 8163
+Xeon Platinum 8164
+Xeon Platinum 8168
+Xeon Platinum 8170
+Xeon Platinum 8170M
+Xeon Platinum 8171M
+Xeon Platinum 8173M
+Xeon Platinum 8175M
+Xeon Platinum 8176
+Xeon Platinum 8176F
+Xeon Platinum 8176M
+Xeon Platinum 8180
+Xeon Platinum 8180M
+Xeon Platinum 8222L
+Xeon Platinum 8249C
+Xeon Platinum 8253
+Xeon Platinum 8255C
+Xeon Platinum 8256
+Xeon Platinum 8259CL
+Xeon Platinum 8260
+Xeon Platinum 8260L
+Xeon Platinum 8260M
+Xeon Platinum 8260Y
+Xeon Platinum 8268
+Xeon Platinum 8269CY
+Xeon Platinum 8270
+Xeon Platinum 8272CL
+Xeon Platinum 8273CL
+Xeon Platinum 8275CL
+Xeon Platinum 8276
+Xeon Platinum 8276L
+Xeon Platinum 8279W
+Xeon Platinum 8280
+Xeon Platinum 8280L
+Xeon Platinum 8280M
+Xeon Platinum 8351N
+Xeon Platinum 8352M
+Xeon Platinum 8352S
+Xeon Platinum 8352V
+Xeon Platinum 8352Y
+Xeon Platinum 8353H
+Xeon Platinum 8354H
+Xeon Platinum 8356H
+Xeon Platinum 8358
+Xeon Platinum 8358P
+Xeon Platinum 8360H
+Xeon Platinum 8360HL
+Xeon Platinum 8360Y
+Xeon Platinum 8362
+Xeon Platinum 8368
+Xeon Platinum 8368Q
+Xeon Platinum 8369B
+Xeon Platinum 8369HC
+Xeon Platinum 8370C
+Xeon Platinum 8374B
+Xeon Platinum 8375C
+Xeon Platinum 8376H
+Xeon Platinum 8380
+Xeon Platinum 8380H
+Xeon Platinum 8380HL
+Xeon Platinum 8444H
+Xeon Platinum 8450H
+Xeon Platinum 8452Y
+Xeon Platinum 8454H
+Xeon Platinum 8458P
+Xeon Platinum 8460H
+Xeon Platinum 8460Y+
+Xeon Platinum 8461V
+Xeon Platinum 8462Y+
+Xeon Platinum 8468
+Xeon Platinum 8468H
+Xeon Platinum 8468V
+Xeon Platinum 8470
+Xeon Platinum 8470N
+Xeon Platinum 8470Q
+Xeon Platinum 8471N
+Xeon Platinum 8473C
+Xeon Platinum 8476C
+Xeon Platinum 8480+
+Xeon Platinum 8480C
+Xeon Platinum 8481C
+Xeon Platinum 8488C
+Xeon Platinum 8490H
+Xeon Platinum 8558
+Xeon Platinum 8558P
+Xeon Platinum 8558U
+Xeon Platinum 8559C
+Xeon Platinum 8562Y+
+Xeon Platinum 8568Y+
+Xeon Platinum 8570
+Xeon Platinum 8571N
+Xeon Platinum 8580
+Xeon Platinum 8581V
+Xeon Platinum 8592+
+Xeon Platinum 8592V
+Xeon Platinum 8593Q
+Xeon Platinum 9221
+Xeon Platinum 9222
+Xeon Platinum 9242
+Xeon Platinum 9282
+Xeon Silver 4108
+Xeon Silver 4109T
+Xeon Silver 4110
+Xeon Silver 4112
+Xeon Silver 4114
+Xeon Silver 4114T
+Xeon Silver 4116
+Xeon Silver 4116T
+Xeon Silver 4208
+Xeon Silver 4209T
+Xeon Silver 4210
+Xeon Silver 4210R
+Xeon Silver 4210T
+Xeon Silver 4214
+Xeon Silver 4214R
+Xeon Silver 4214Y
+Xeon Silver 4215
+Xeon Silver 4215R
+Xeon Silver 4216
+Xeon Silver 4309Y
+Xeon Silver 4310
+Xeon Silver 4310T
+Xeon Silver 4314
+Xeon Silver 4316
+Xeon Silver 4410T
+Xeon Silver 4410Y
+Xeon Silver 4416+
+Xeon Silver 4509Y
+Xeon Silver 4510
+Xeon Silver 4510T
+Xeon Silver 4514Y
+Xeon Silver 4516Y+
+Xeon w3-2423
+Xeon w3-2425
+Xeon w3-2435
+Xeon w3-2525
+Xeon w3-2535
+Xeon w5-2445
+Xeon w5-2455X
+Xeon w5-2465X
+Xeon w5-2545
+Xeon w5-2555X
+Xeon w5-2565X
+Xeon w5-3423
+Xeon w5-3425
+Xeon w5-3433
+Xeon w5-3435X
+Xeon w5-3525
+Xeon w5-3535X
+Xeon w7-2475X
+Xeon w7-2495X
+Xeon w7-2575X
+Xeon w7-2595X
+Xeon w7-3445
+Xeon w7-3455
+Xeon w7-3465X
+Xeon w7-3545
+Xeon w7-3555
+Xeon w7-3565X
+Xeon w9-3475X
+Xeon w9-3495X
+Xeon w9-3575X
+Xeon w9-3595X
+Xeon W3503
+Xeon W3505
+Xeon W3520
+Xeon W3530
+Xeon W3540
+Xeon W3550
+Xeon W3565
+Xeon W3570
+Xeon W3580
+Xeon W3670
+Xeon W3680
+Xeon W3690
+Xeon W5580
+Xeon W5590
+Xeon W-1250
+Xeon W-1250E
+Xeon W-1250P
+Xeon W-1250TE
+Xeon W-1270
+Xeon W-1270E
+Xeon W-1270P
+Xeon W-1270TE
+Xeon W-1290
+Xeon W-1290E
+Xeon W-1290P
+Xeon W-1290T
+Xeon W-1290TE
+Xeon W-1350
+Xeon W-1350P
+Xeon W-1370
+Xeon W-1370P
+Xeon W-1390
+Xeon W-1390P
+Xeon W-1390T
+Xeon W-2102
+Xeon W-2104
+Xeon W-2123
+Xeon W-2125
+Xeon W-2133
+Xeon W-2135
+Xeon W-2140B
+Xeon W-2145
+Xeon W-2150B
+Xeon W-2155
+Xeon W-2170B
+Xeon W-2175
+Xeon W-2191B
+Xeon W-2195
+Xeon W-2223
+Xeon W-2225
+Xeon W-2235
+Xeon W-2245
+Xeon W-2255
+Xeon W-2265
+Xeon W-2275
+Xeon W-2295
+Xeon W-2295A
+Xeon W-3175X
+Xeon W-3223
+Xeon W-3225
+Xeon W-3235
+Xeon W-3245
+Xeon W-3245M
+Xeon W-3265
+Xeon W-3265M
+Xeon W-3275
+Xeon W-3275M
+Xeon W-3323
+Xeon W-3335
+Xeon W-3345
+Xeon W-3365
+Xeon W-3375
+Xeon W-10855M
+Xeon W-10885M
+Xeon W-11855M
+Xeon W-11865MRE
+Xeon W-11955M
+Xeon X3210
+Xeon X3220
+Xeon X3230
+Xeon X3320
+Xeon X3323
+Xeon X3330
+Xeon X3350
+Xeon X3360
+Xeon X3363
+Xeon X3370
+Xeon X3380
+Xeon X3430
+Xeon X3440
+Xeon X3450
+Xeon X3460
+Xeon X3470
+Xeon X3480
+Xeon X5260
+Xeon X5270
+Xeon X5272
+Xeon X5355
+Xeon X5365
+Xeon X5450
+Xeon X5460
+Xeon X5470
+Xeon X5472
+Xeon X5482
+Xeon X5492
+Xeon X5550
+Xeon X5560
+Xeon X5570
+Xeon X5647
+Xeon X5650
+Xeon X5660
+Xeon X5667
+Xeon X5670
+Xeon X5672
+Xeon X5675
+Xeon X5677
+Xeon X5679
+Xeon X5680
+Xeon X5687
+Xeon X5690
+Xeon X6550
+Xeon X7350
+Xeon X7460
+Xeon X7542
+Xeon X7550
+Xeon X7560
+[Marvell]
+ARMADA 370
+ARMADA 375
+ARMADA 385
+ARMADA 388
+ARMADA 3720
+ARMADA 7040
+ARMADA 8040
+Kirkwood 88F6281
+Kirkwood 88F6282
+[MediaTek]
+Kompanio 520
+Kompanio 1200
+MT7621
+MT7622
+MT7981B
+MT7986A
+MT7988A
+[NVIDIA]
+Grace
+Orin
+Tegra K1
+Tegra X1
+Tegra X2
+Xavier
+[NXP]
+i.MX 6
+i.MX 8M
+LS1028A
+LS1046A
+LX2160A
+[Qualcomm]
+Microsoft SQ1
+Microsoft SQ2
+Microsoft SQ3
+Snapdragon 7c
+Snapdragon 8cx Gen 2
+Snapdragon 8cx Gen 3
+Snapdragon X
+Snapdragon X2 Elite
+Snapdragon X2 Elite Extreme
+Snapdragon X Elite
+Snapdragon X Plus
+[Realtek]
+RTD1293
+RTD1295
+RTD1296
+RTD1619B
+[Rockchip]
+RK3288
+RK3328
+RK3399
+RK3399Pro
+RK3528
+RK3566
+RK3568
+RK3576
+RK3582
+RK3588
+RK3588S
+[StarFive]
+JH7100
+JH7110
+[VIA]
+C7
+Eden X4
+Nano U3500
+Nano X2
+[Zhaoxin]
+KX-6640MA
+KX-7000
+KX-U6780A

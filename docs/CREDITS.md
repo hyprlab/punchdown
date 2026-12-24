@@ -23,4 +23,11 @@ No outside contributions yet.
 - Icons to choose from are searched for in [Iconify](https://iconify.design) and
   [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons). They belong to their
   authors, under each set's own license, and the logos to their owners.
+- The lists of hardware in `punchdown/catalog/models/` draw on the computers seen by
+  [Linux Hardware](https://linux-hardware.org) (CC BY 4.0; names tidied and merged), the
+  [NetBox device type library](https://github.com/netbox-community/devicetype-library) (CC0),
+  [Blender Open Data](https://opendata.blender.org) (CC0), the
+  [PCI ID list](https://pci-ids.ucw.cz) (BSD),
+  [zigbee-herdsman-converters](https://github.com/Koenkk/zigbee-herdsman-converters) (MIT) and
+  [Z-Wave JS](https://github.com/zwave-js/zwave-js) (MIT). The names belong to their owners.
 - [cryptography](https://cryptography.io) (Apache 2.0 or BSD) encrypts the passwords.

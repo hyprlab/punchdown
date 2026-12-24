@@ -1,0 +1,6688 @@
+[Acer]
+AO521
+AO531h
+AO532h
+AO533
+AO722
+AO725
+AO751h
+AO756
+AOA110
+AOA150
+AOD255
+AOD255E
+AOD257
+AOD260
+AOD270
+AOHAPPY
+AOHAPPY2
+Aspire 1410
+Aspire 1551
+Aspire 1640Z
+Aspire 1650
+Aspire 1690
+Aspire 1810TZ
+Aspire 1830T
+Aspire 2920
+Aspire 2930Z
+Aspire 3000
+Aspire 3050
+Aspire 3100
+Aspire 3410
+Aspire 3610
+Aspire 3680
+Aspire 3690
+Aspire 3810T
+Aspire 3810TZ
+Aspire 3820
+Aspire 3830T
+Aspire 3830TG
+Aspire 4315
+Aspire 4349
+Aspire 4720G
+Aspire 4720Z
+Aspire 4732Z
+Aspire 4736
+Aspire 4736Z
+Aspire 4738
+Aspire 4738Z
+Aspire 4739
+Aspire 4740
+Aspire 4741
+Aspire 4750
+Aspire 4752
+Aspire 4810T
+Aspire 4820T
+Aspire 4820TG
+Aspire 4830T
+Aspire 4830TG
+Aspire 4920
+Aspire 4930
+Aspire 5050
+Aspire 5100
+Aspire 5110
+Aspire 5250
+Aspire 5251
+Aspire 5253
+Aspire 5253G
+Aspire 5310
+Aspire 5315
+Aspire 5332
+Aspire 5333
+Aspire 5334
+Aspire 5336
+Aspire 5349
+Aspire 5517
+Aspire 5520
+Aspire 5530
+Aspire 5532
+Aspire 5536
+Aspire 5538
+Aspire 5538G
+Aspire 5541
+Aspire 5542
+Aspire 5551G
+Aspire 5552
+Aspire 5552G
+Aspire 5553G
+Aspire 5560
+Aspire 5570Z
+Aspire 5600
+Aspire 5610
+Aspire 5610Z
+Aspire 5630
+Aspire 5680
+Aspire 5710
+Aspire 5710Z
+Aspire 5715Z
+Aspire 5720
+Aspire 5720G
+Aspire 5720Z
+Aspire 5730
+Aspire 5732Z
+Aspire 5733
+Aspire 5733Z
+Aspire 5734Z
+Aspire 5735
+Aspire 5736Z
+Aspire 5737Z
+Aspire 5738
+Aspire 5739G
+Aspire 5740
+Aspire 5741
+Aspire 5741G
+Aspire 5741Z
+Aspire 5741ZG
+Aspire 5742
+Aspire 5742G
+Aspire 5742Z
+Aspire 5745
+Aspire 5745G
+Aspire 5749
+Aspire 5749Z
+Aspire 5750
+Aspire 5750G
+Aspire 5750Z
+Aspire 5750ZG
+Aspire 5755G
+Aspire 5810T
+Aspire 5820TG
+Aspire 5830TG
+Aspire 5920
+Aspire 5920G
+Aspire 5930
+Aspire 5935
+Aspire 5943G
+Aspire 5951G
+Aspire 6530G
+Aspire 6920
+Aspire 6930
+Aspire 6930G
+Aspire 6935
+Aspire 7000
+Aspire 7110
+Aspire 7220
+Aspire 7250
+Aspire 7250G
+Aspire 7520
+Aspire 7530G
+Aspire 7535
+Aspire 7540
+Aspire 7551
+Aspire 7552
+Aspire 7560
+Aspire 7560G
+Aspire 7715Z
+Aspire 7720
+Aspire 7720Z
+Aspire 7730G
+Aspire 7730Z
+Aspire 7735
+Aspire 7736
+Aspire 7738
+Aspire 7739G
+Aspire 7739ZG
+Aspire 7740
+Aspire 7741
+Aspire 7745G
+Aspire 7750
+Aspire 7750G
+Aspire 7750ZG
+Aspire 8730
+Aspire 8735
+Aspire 8920
+Aspire 8930
+Aspire 8935G
+Aspire 8940G
+Aspire 8942G
+Aspire 8943G
+Aspire 8950G
+Aspire 9410
+Aspire 9420
+Aspire 9810
+Aspire A3SP14-31PT
+Aspire A15-41M
+Aspire A114-31
+Aspire A114-32
+Aspire A114-33
+Aspire A115-31
+Aspire A115-32
+Aspire A314-22
+Aspire A314-23P
+Aspire A314-32
+Aspire A314-35
+Aspire A315-21
+Aspire A315-21G
+Aspire A315-22
+Aspire A315-23
+Aspire A315-23G
+Aspire A315-24P
+Aspire A315-24PT
+Aspire A315-31
+Aspire A315-32
+Aspire A315-33
+Aspire A315-34
+Aspire A315-35
+Aspire A315-41
+Aspire A315-41G
+Aspire A315-42
+Aspire A315-42G
+Aspire A315-43
+Aspire A315-44P
+Aspire A315-51
+Aspire A315-53
+Aspire A315-53G
+Aspire A315-54
+Aspire A315-54K
+Aspire A315-55G
+Aspire A315-55KG
+Aspire A315-56
+Aspire A315-57G
+Aspire A315-58
+Aspire A315-58G
+Aspire A315-59
+Aspire A315-510P
+Aspire A317-32
+Aspire A317-33
+Aspire A317-51G
+Aspire A317-51K
+Aspire A317-52
+Aspire A317-53
+Aspire A317-54
+Aspire A514-53
+Aspire A514-54
+Aspire A514-54G
+Aspire A514-55
+Aspire A515-41G
+Aspire A515-43
+Aspire A515-44
+Aspire A515-44G
+Aspire A515-45
+Aspire A515-45G
+Aspire A515-46
+Aspire A515-47
+Aspire A515-48M
+Aspire A515-51
+Aspire A515-51G
+Aspire A515-52
+Aspire A515-52G
+Aspire A515-54
+Aspire A515-54G
+Aspire A515-55
+Aspire A515-55G
+Aspire A515-56
+Aspire A515-56G
+Aspire A515-57
+Aspire A515-57G
+Aspire A515-57T
+Aspire A515-58M
+Aspire A515-58P
+Aspire A517-51
+Aspire A517-51G
+Aspire A517-52
+Aspire A517-52G
+Aspire A517-53
+Aspire A517-53G
+Aspire A715-41G
+Aspire A715-42G
+Aspire A715-51G
+Aspire A715-71G
+Aspire A715-72G
+Aspire A715-74G
+Aspire A715-75G
+Aspire A715-76G
+Aspire A717-71G
+Aspire A717-72G
+Aspire AG14-31P
+Aspire AL14-31P
+Aspire AV14-51
+Aspire AV15-51
+Aspire AV15-52
+Aspire AV15-53P
+Aspire E1-421
+Aspire E1-422
+Aspire E1-471
+Aspire E1-521
+Aspire E1-522
+Aspire E1-530
+Aspire E1-530G
+Aspire E1-531
+Aspire E1-531G
+Aspire E1-532
+Aspire E1-532G
+Aspire E1-532P
+Aspire E1-570
+Aspire E1-570G
+Aspire E1-571
+Aspire E1-571G
+Aspire E1-572
+Aspire E1-572G
+Aspire E1-731
+Aspire E1-771
+Aspire E1-772
+Aspire E1-772G
+Aspire E3-111
+Aspire E3-112
+Aspire E3-112M
+Aspire E5-411
+Aspire E5-432
+Aspire E5-471
+Aspire E5-471G
+Aspire E5-473G
+Aspire E5-475
+Aspire E5-475G
+Aspire E5-476G
+Aspire E5-511
+Aspire E5-511G
+Aspire E5-521
+Aspire E5-521G
+Aspire E5-522
+Aspire E5-522G
+Aspire E5-523
+Aspire E5-523G
+Aspire E5-531G
+Aspire E5-532
+Aspire E5-532G
+Aspire E5-551
+Aspire E5-551G
+Aspire E5-553
+Aspire E5-553G
+Aspire E5-571
+Aspire E5-571G
+Aspire E5-571P
+Aspire E5-572G
+Aspire E5-573
+Aspire E5-573G
+Aspire E5-574
+Aspire E5-574G
+Aspire E5-575
+Aspire E5-575G
+Aspire E5-575T
+Aspire E5-576
+Aspire E5-576G
+Aspire E5-721
+Aspire E5-722
+Aspire E5-731G
+Aspire E5-771
+Aspire E5-771G
+Aspire E5-772
+Aspire E5-772G
+Aspire E5-773
+Aspire E5-773G
+Aspire E5-774
+Aspire E5-774G
+Aspire ES1-111
+Aspire ES1-111M
+Aspire ES1-131
+Aspire ES1-132
+Aspire ES1-311
+Aspire ES1-331
+Aspire ES1-332
+Aspire ES1-411
+Aspire ES1-431
+Aspire ES1-432
+Aspire ES1-511
+Aspire ES1-512
+Aspire ES1-520
+Aspire ES1-521
+Aspire ES1-522
+Aspire ES1-523
+Aspire ES1-524
+Aspire ES1-531
+Aspire ES1-532G
+Aspire ES1-533
+Aspire ES1-571
+Aspire ES1-572
+Aspire ES1-711
+Aspire ES1-731
+Aspire ES1-731G
+Aspire ES1-732
+Aspire F5-571
+Aspire F5-571G
+Aspire F5-572G
+Aspire F5-573
+Aspire F5-573G
+Aspire F5-771G
+Aspire Lite AL15-41
+Aspire Lite AL15-52
+Aspire M3-481
+Aspire M3-581T
+Aspire M3-581TG
+Aspire M5-481PT
+Aspire M5-481T
+Aspire M5-581T
+Aspire M5-583P
+Aspire one
+Aspire one 1-131
+Aspire one 1-431
+Aspire One 522
+Aspire One 721
+Aspire One 753
+Aspire P3-171
+Aspire R3-131T
+Aspire R3-431T
+Aspire R3-471T
+Aspire R3-471TG
+Aspire R5-471T
+Aspire R7-371T
+Aspire R7-571G
+Aspire S3
+Aspire S3-391
+Aspire S5-371
+Aspire S7-191
+Aspire S7-391
+Aspire SW3-013
+Aspire SW3-016
+Aspire SW5-011
+Aspire SW5-012
+Aspire SW5-015
+Aspire V3-112P
+Aspire V3-331
+Aspire V3-371
+Aspire V3-372
+Aspire V3-471
+Aspire V3-531G
+Aspire V3-551
+Aspire V3-551G
+Aspire V3-571
+Aspire V3-571G
+Aspire V3-572
+Aspire V3-572G
+Aspire V3-572P
+Aspire V3-572PG
+Aspire V3-574
+Aspire V3-574G
+Aspire V3-731
+Aspire V3-771
+Aspire V3-772
+Aspire V3-772G
+Aspire V5-121
+Aspire V5-122
+Aspire V5-122P
+Aspire V5-123
+Aspire V5-431
+Aspire V5-471
+Aspire V5-471G
+Aspire V5-471P
+Aspire V5-471PG
+Aspire V5-531
+Aspire V5-531G
+Aspire V5-551G
+Aspire V5-552
+Aspire V5-552G
+Aspire V5-552P
+Aspire V5-552PG
+Aspire V5-561G
+Aspire V5-571
+Aspire V5-571G
+Aspire V5-571P
+Aspire V5-571PG
+Aspire V5-572G
+Aspire V5-572P
+Aspire V5-572PG
+Aspire V5-573G
+Aspire V5-591G
+Aspire V7-482PG
+Aspire VN7-571G
+Aspire VN7-572G
+Aspire VN7-591G
+Aspire VN7-592G
+Aspire VN7-593G
+Aspire VN7-791
+Aspire VN7-791G
+Aspire VN7-792G
+Aspire VN7-793G
+Aspire VX5-591G
+Aspire xxxx
+ConceptD CN715-71
+Extensa 215-22
+Extensa 215-23
+Extensa 215-32
+Extensa 215-33
+Extensa 215-51
+Extensa 215-51G
+Extensa 215-51K
+Extensa 215-52
+Extensa 215-55
+Extensa 2508
+Extensa 2509
+Extensa 2510
+Extensa 2510G
+Extensa 2511G
+Extensa 2519
+Extensa 2520
+Extensa 2520G
+Extensa 2530
+Extensa 2540
+Extensa 4220
+Extensa 4230
+Extensa 4630Z
+Extensa 5210
+Extensa 5220
+Extensa 5230
+Extensa 5235
+Extensa 5620
+Extensa 5630
+Extensa 5635
+Extensa 5635Z
+Extensa 5635ZG
+Extensa 7620
+Extensa 7630EZ
+Ferrari One 200
+Nitro AN16-41
+Nitro AN17-41
+Nitro AN515-31
+Nitro AN515-41
+Nitro AN515-42
+Nitro AN515-43
+Nitro AN515-44
+Nitro AN515-45
+Nitro AN515-46
+Nitro AN515-47
+Nitro AN515-51
+Nitro AN515-52
+Nitro AN515-53
+Nitro AN515-54
+Nitro AN515-55
+Nitro AN515-56
+Nitro AN515-57
+Nitro AN515-58
+Nitro AN517-41
+Nitro AN517-42
+Nitro AN517-51
+Nitro AN517-52
+Nitro AN517-54
+Nitro AN517-55
+Nitro AN715-51
+Nitro AN715-52
+Nitro ANV15-41
+Nitro ANV15-51
+Nitro NP515-51
+One 14 Z8-415
+One S1002
+One S1003
+One Z1402
+Predator G3-571
+Predator G3-572
+Predator G9-593
+Predator G9-791
+Predator G9-792
+Predator G9-793
+Predator PH16-71
+Predator PH18-71
+Predator PH315-51
+Predator PH315-52
+Predator PH315-53
+Predator PH315-54
+Predator PH315-55
+Predator PH317-52
+Predator PH317-53
+Predator PH317-54
+Predator PH317-56
+Predator PH517-51
+Predator PH517-61
+Predator PHN16-71
+Predator PHN18-71
+Predator PT314-51s
+Predator PT315-51
+Predator PT316-51s
+Predator PT515-51
+Predator PT516-52s
+Spin SP111-31
+Spin SP111-32N
+Spin SP111-33
+Spin SP111-34N
+Spin SP313-51N
+Spin SP314-21
+Spin SP314-51
+Spin SP314-54N
+Spin SP315-51
+Spin SP513-51
+Spin SP513-52N
+Spin SP513-53N
+Spin SP513-54N
+Spin SP514-51N
+Swift SF14-71T
+Swift SF113-31
+Swift SF114-31
+Swift SF114-32
+Swift SF114-33
+Swift SF114-34
+Swift SF313-51
+Swift SF313-52
+Swift SF313-52G
+Swift SF313-53
+Swift SF314-41
+Swift SF314-41G
+Swift SF314-42
+Swift SF314-43
+Swift SF314-51
+Swift SF314-52
+Swift SF314-52G
+Swift SF314-54
+Swift SF314-54G
+Swift SF314-55G
+Swift SF314-56
+Swift SF314-56G
+Swift SF314-57
+Swift SF314-57G
+Swift SF314-58
+Swift SF314-58G
+Swift SF314-59
+Swift SF314-71
+Swift SF314-510G
+Swift SF314-511
+Swift SF314-512
+Swift SF315-41
+Swift SF315-41G
+Swift SF315-51G
+Swift SF315-52
+Swift SF315-52G
+Swift SF316-51
+Swift SF514-51
+Swift SF514-52T
+Swift SF514-53T
+Swift SF514-54GT
+Swift SF514-54T
+Swift SF514-55T
+Swift SF514-55TA
+Swift SF514-56T
+Swift SF515-51T
+Swift SF713-51
+Swift SFA16-41
+Swift SFE16-42
+Swift SFE16-43
+Swift SFG14-41
+Swift SFG14-42
+Swift SFG14-63
+Swift SFG14-71
+Swift SFG14-72
+Swift SFG16-71
+Swift SFX14-41G
+Swift SFX14-51G
+Swift SFX16-52G
+Swift SFX16-61G
+Switch SA5-271
+Switch SW312-31
+Switch SW512-52
+TravelMate8472TG
+TravelMate 2410
+TravelMate 2480
+TravelMate 2490
+TravelMate 3270
+TravelMate 4070
+TravelMate 4150
+TravelMate 4220
+TravelMate 4230
+TravelMate 5310
+TravelMate 5320
+TravelMate 5335
+TravelMate 5360
+TravelMate 5620
+TravelMate 5720
+TravelMate 5730
+TravelMate 5735Z
+TravelMate 5740
+TravelMate 5744
+TravelMate 5744Z
+TravelMate 5760
+TravelMate 5760G
+TravelMate 6292
+TravelMate 6460
+TravelMate 6592
+TravelMate 6593
+TravelMate 7730
+TravelMate 7750
+TravelMate 7750G
+TravelMate 8371
+TravelMate 8372
+TravelMate 8571
+TravelMate 8572G
+TravelMate 8572T
+TravelMate B113
+TravelMate B115-M
+TravelMate B117-M
+TravelMate B118-M
+TravelMate B311-31
+TravelMate P214-52
+TravelMate P214-53
+TravelMate P215-41-G2
+TravelMate P215-52
+TravelMate P215-52G
+TravelMate P215-53
+TravelMate P238-M
+TravelMate P243
+TravelMate P246-MG
+TravelMate P249-G2-M
+TravelMate P253
+TravelMate P256-M
+TravelMate P256-MG
+TravelMate P257-M
+TravelMate P259-G2-M
+TravelMate P259-M
+TravelMate P259-MG
+TravelMate P276-MG
+TravelMate P277-MG
+TravelMate P414-51
+TravelMate P614-51T-G2
+TravelMate P633-M
+TravelMate P645-S
+TravelMate P648-M
+TravelMate P2410-G2-M
+TravelMate Spin B118-G2-RN
+TravelMate Spin B118-RN
+TravelMate Spin P414RN-41
+TravelMate Spin P414RN-52
+TravelMate Spin P414RN-54
+TravelMate Spin P614RN-52
+TravelMate X349-G2-M
+TravelMate X514-51
+TravelMate X3410-MG
+[Apple]
+iBook G4
+MacBook (12-inch 2017)
+MacBook (12-inch Early 2015)
+MacBook (12-inch Early 2016)
+MacBook (13-inch 2006)
+MacBook (13-inch Early 2008)
+MacBook (13-inch Early 2009)
+MacBook (13-inch Late 2006)
+MacBook (13-inch Late 2007)
+MacBook (13-inch Late 2008 Aluminum)
+MacBook (13-inch Late 2009)
+MacBook (13-inch Mid 2007)
+MacBook (13-inch Mid 2010)
+MacBook Air (11-inch Early 2014)
+MacBook Air (11-inch Early 2015)
+MacBook Air (11-inch Late 2010)
+MacBook Air (11-inch Mid 2011)
+MacBook Air (11-inch Mid 2012)
+MacBook Air (11-inch Mid 2013)
+MacBook Air (13-inch 2008)
+MacBook Air (13-inch 2017)
+MacBook Air (13-inch 2018)
+MacBook Air (13-inch 2019)
+MacBook Air (13-inch Early 2014)
+MacBook Air (13-inch Early 2015)
+MacBook Air (13-inch Early 2020)
+MacBook Air (13-inch Late 2008)
+MacBook Air (13-inch Late 2010)
+MacBook Air (13-inch M1 2020)
+MacBook Air (13-inch M2 2022)
+MacBook Air (13-inch M3 2024)
+MacBook Air (13-inch M4 2025)
+MacBook Air (13-inch Mid 2009)
+MacBook Air (13-inch Mid 2011)
+MacBook Air (13-inch Mid 2012)
+MacBook Air (13-inch Mid 2013)
+MacBook Air (15-inch M2 2023)
+MacBook Air (15-inch M3 2024)
+MacBook Air (15-inch M4 2025)
+MacBook Pro (13-inch 2016)
+MacBook Pro (13-inch 2017)
+MacBook Pro (13-inch 2018)
+MacBook Pro (13-inch 2019)
+MacBook Pro (13-inch 2020)
+MacBook Pro (13-inch Early 2011)
+MacBook Pro (13-inch Late 2011)
+MacBook Pro (13-inch M1 2020)
+MacBook Pro (13-inch M2 2022)
+MacBook Pro (13-inch Mid 2009)
+MacBook Pro (13-inch Mid 2010)
+MacBook Pro (13-inch Mid 2012)
+MacBook Pro (14-inch 2021)
+MacBook Pro (14-inch 2023)
+MacBook Pro (14-inch 2024)
+MacBook Pro (14-inch M5 2025)
+MacBook Pro (14-inch Nov 2023)
+MacBook Pro (15-inch 2006)
+MacBook Pro (15-inch 2016)
+MacBook Pro (15-inch 2017)
+MacBook Pro (15-inch 2018)
+MacBook Pro (15-inch 2019)
+MacBook Pro (15-inch Early 2008)
+MacBook Pro (15-inch Early 2011)
+MacBook Pro (15-inch Late 2006)
+MacBook Pro (15-inch Late 2008)
+MacBook Pro (15-inch Late 2011)
+MacBook Pro (15-inch Mid 2007)
+MacBook Pro (15-inch Mid 2009)
+MacBook Pro (15-inch Mid 2010)
+MacBook Pro (15-inch Mid 2012)
+MacBook Pro (16-inch 2019)
+MacBook Pro (16-inch 2021)
+MacBook Pro (16-inch 2023)
+MacBook Pro (16-inch 2024)
+MacBook Pro (16-inch Nov 2023)
+MacBook Pro (17-inch 2006)
+MacBook Pro (17-inch Early 2008)
+MacBook Pro (17-inch Early 2009)
+MacBook Pro (17-inch Early 2011)
+MacBook Pro (17-inch Late 2006)
+MacBook Pro (17-inch Late 2011)
+MacBook Pro (17-inch Mid 2007)
+MacBook Pro (17-inch Mid 2009)
+MacBook Pro (17-inch Mid 2010)
+MacBook Pro (Retina 13-inch Early 2013)
+MacBook Pro (Retina 13-inch Early 2015)
+MacBook Pro (Retina 13-inch Late 2012)
+MacBook Pro (Retina 13-inch Late 2013)
+MacBook Pro (Retina 13-inch Mid 2014)
+MacBook Pro (Retina 15-inch Early 2013)
+MacBook Pro (Retina 15-inch Late 2013)
+MacBook Pro (Retina 15-inch Mid 2012)
+MacBook Pro (Retina 15-inch Mid 2014)
+MacBook Pro (Retina 15-inch Mid 2015)
+PowerBook G4
+[ASUS]
+900AX
+900HA
+1000H
+1000HE
+1001HA
+1001P
+1001PX
+1001PXD
+1003HAG
+1005HA
+1005P
+1005PE
+1005PX
+1005PXD
+1008P
+1011CX
+1011PX
+1015B
+1015BX
+1015BXO
+1015CX
+1015P
+1015PE
+1015PEM
+1015PN
+1015PX
+1016P
+1018P
+1025C
+1025CE
+1101HA
+1201HA
+1201N
+1201PN
+1215B
+1215N
+1215P
+1225B
+1225C
+B53S
+B121
+B400A
+B400VC
+B9440UA
+BU201LA
+BU401LG
+BU403UA
+E200HA
+E202SA
+E203NA
+E203NAS
+E205SA
+E402BA
+E402MA
+E402NA
+E402SA
+E403NA
+E403SA
+E502NA
+E502SA
+EB1033
+EB1503
+EP121
+F50SL
+F80L
+F83VD
+FX503VD
+FX503VM
+G50V
+G53JW
+G53SW
+G53SX
+G55VW
+G56JK
+G56JR
+G60JX
+G71GX
+G71V
+G75VW
+G75VX
+G501JW
+G501VW
+G550JK
+G551JM
+G551JW
+G750JH
+G750JM
+G750JS
+G750JW
+G750JX
+G750JZ
+G750JZA
+G751JM
+G751JT
+G751JY
+G752VL
+G752VM
+G752VS
+G752VSK
+G752VT
+G752VY
+G771JM
+G771JW
+GL502VM
+GL502VMK
+GL502VMZ
+GL502VS
+GL502VSK
+GL502VT
+GL503VD
+GL503VS
+GL552JX
+GL552VW
+GL552VX
+GL553VD
+GL553VE
+GL553VW
+GL702VM
+GL702VMK
+GL702ZC
+GL703VD
+GL703VM
+GL752VW
+GL753VD
+GL753VE
+GX501VIK
+K40AB
+K40AD
+K40AF
+K40IJ
+K40IN
+K42F
+K42JY
+K43E
+K43SD
+K43SJ
+K43SV
+K43TA
+K43TK
+K45A
+K45DR
+K45VD
+K45VM
+K46CA
+K46CB
+K46CM
+K50AB
+K50AD
+K50AF
+K50C
+K50ID
+K50IE
+K50IJ
+K50IN
+K50IP
+K51AC
+K51AE
+K52F
+K52JB
+K52JK
+K52JT
+K52JU
+K52JV
+K52N
+K53BE
+K53BR
+K53BY
+K53E
+K53SC
+K53SD
+K53SJ
+K53SK
+K53SM
+K53SV
+K53TA
+K53TK
+K53U
+K53Z
+K54C
+K54HR
+K54L
+K54LY
+K55A
+K55DR
+K55N
+K55VD
+K55VJ
+K55VM
+K56CA
+K56CB
+K56CM
+K60IJ
+K61IC
+K70AB
+K70AD
+K70IC
+K70ID
+K70IJ
+K70IO
+K72F
+K72JT
+K73BR
+K73BY
+K73E
+K73SD
+K73SJ
+K73SV
+K73TA
+K73TK
+K75DE
+K75VJ
+K75VM
+K84C
+K84L
+K84LY
+K93SM
+K93SV
+K95VB
+K95VJ
+K95VM
+K401UB
+K501LB
+K501LX
+K501UQ
+K501UW
+K501UX
+K501UXM
+M50SA
+M50SV
+N43SL
+N43SN
+N46VM
+N46VZ
+N53SM
+N53SN
+N53SV
+N53TK
+N55SF
+N55SL
+N56JN
+N56JR
+N56JRH
+N56VB
+N56VJ
+N56VM
+N56VV
+N56VZ
+N73JQ
+N73SM
+N73SV
+N75SF
+N76VB
+N76VJ
+N76VZ
+N501JW
+N501VW
+N550JK
+N550JV
+N550JX
+N551JB
+N551JK
+N551JM
+N551JQ
+N551JW
+N551JX
+N551VW
+N552VW
+N552VX
+N750JK
+N750JV
+N751JK
+N751JX
+N752VX
+P50IJ
+P52F
+P53E
+P53SJ
+P55VA
+P81IJ
+P453UA
+P552LA
+P553UA
+P553UJ
+P751JA
+P751JF
+P2440UQ
+P2540UA
+ProArt P16
+ProArt PX13
+ProArt Studiobook
+PU301LA
+Q304UAK
+Q324UAK
+Q325UA
+Q325UAR
+Q500A
+Q502LA
+Q504UA
+Q504UAK
+Q505UAR
+Q524UQ
+Q524UQK
+Q525UAR
+Q550LF
+Q551LN
+ROG Ally
+ROG Flow X13
+ROG Flow X16
+ROG Flow Z13
+ROG Strix
+ROG Zephyrus
+ROG Zephyrus Duo 15 SE
+ROG Zephyrus Duo 16
+ROG Zephyrus G14
+ROG Zephyrus G14 GA401IV
+ROG Zephyrus G15
+ROG Zephyrus G16
+ROG Zephyrus M15
+ROG Zephyrus M16
+ROG Zephyrus S17
+S300CA
+S301LA
+S301LP
+S400CA
+S451LB
+S500CA
+S550CA
+S550CB
+S550CM
+S551LB
+S551LN
+T100HAN
+T100TA
+T100TAF
+T100TAL
+T100TAM
+T100TAS
+T101HA
+T101MT
+T102HA
+T103HAF
+T200TA
+T200TAC
+T300CHI
+T300FA
+T303UA
+T305CA
+TP201SA
+TP300LA
+TP300LAB
+TP300LD
+TP300LDB
+TP401CA
+TP401NA
+TP401NAS
+TP410UA
+TP410UR
+TP500LA
+TP500LAG
+TP500LN
+TP501UA
+TP550LA
+TP550LAB
+TUF Gaming
+TUF Gaming FX505DU
+TUF Gaming FX505GE
+TX201LA
+TX300CA
+U24E
+U31SD
+U31SG
+U32U
+U35JC
+U36JC
+U36SD
+U36SG
+U38N
+U41JF
+U41SV
+U47A
+U52F
+U56E
+UL20A
+UL20FT
+UL30A
+UL30VT
+UL80VT
+UX21E
+UX31A
+UX31E
+UX31LA
+UX32A
+UX32LA
+UX32LN
+UX32VD
+UX51VZA
+UX301LA
+UX301LAA
+UX302LG
+UX303LA
+UX303LAB
+UX303LB
+UX303LN
+UX303UA
+UX303UB
+UX305CA
+UX305FA
+UX305LA
+UX305UA
+UX310UA
+UX310UAK
+UX310UQ
+UX310UQK
+UX330UA
+UX330UAK
+UX330UAR
+UX331UA
+UX331UN
+UX360CAK
+UX360UAK
+UX370UAF
+UX370UAR
+UX410UAK
+UX410UAR
+UX410UQK
+UX430UA
+UX430UAR
+UX430UNR
+UX430UQ
+UX461UA
+UX461UN
+UX490UA
+UX490UAR
+UX510UXK
+UX530UX
+UX550VD
+UX550VE
+VivoBook
+VivoBook 12
+VivoBook 14
+VivoBook 14 E406SA
+VivoBook 14 E406SAS
+VivoBook 14 X407MA
+VivoBook 14 X407UA
+VivoBook 14 X407UAR
+VivoBook 14 X407UF
+VivoBook 14 X441UAR
+VivoBook 15
+VivoBook 15 ASUS Laptop X570UD
+VivoBook 15 X507UAR
+VivoBook 15 X507UBR
+VivoBook 15 X507UF
+VivoBook 15 X540BA
+VivoBook 15 X540UAR
+VivoBook 15 X540UB
+VivoBook 15 X540UBR
+VivoBook 15 X542UF
+VivoBook 15 X560UD
+VivoBook 17
+Vivobook ASUSLaptop
+VivoBook E14
+VivoBook E14 E402WA
+VivoBook E14 E402WAS
+Vivobook Go
+VivoBook M3401QC
+VivoBook M5602RA
+VivoBook M7600QE
+VivoBook S13
+VivoBook S13 X330UA
+VivoBook S14 X411UF
+VivoBook S14 X430UA
+VivoBook S14 X430UN
+VivoBook S15 X510UF
+VivoBook S15 X530UA
+VivoBook S15 X530UF
+Vivobook Slate
+VivoBook TP412FA
+VivoBook X403FA
+VivoBook X412UA
+VivoBook X509MA
+VivoBook X509UA
+VivoBook X510UFO
+VivoBook X512FAC
+VivoBook X513UA
+VivoBook X515EA
+X45C
+X45U
+X51L
+X51R
+X51RL
+X55A
+X55C
+X55CR
+X55SV
+X55U
+X55VD
+X55VDR
+X58C
+X58L
+X71Q
+X71SL
+X75A
+X75VB
+X75VC
+X75VCP
+X75VD
+X101CH
+X101H
+X102BA
+X200CA
+X200LA
+X200MA
+X201EP
+X201EV
+X202E
+X202EP
+X202EV
+X205TA
+X205TAW
+X302LA
+X302LJ
+X401U
+X402CA
+X405UA
+X406UAR
+X411UA
+X411UN
+X411UQ
+X441BA
+X441NA
+X441SA
+X442URR
+X450CA
+X450CC
+X450CP
+X450LA
+X450LCP
+X450LD
+X451MA
+X453MA
+X453SA
+X455LA
+X455LD
+X455LF
+X455LJ
+X455YA
+X456UQ
+X456UQK
+X456URK
+X501A
+X501U
+X502CA
+X505BA
+X505BP
+X507UA
+X507UB
+X510UA
+X510UAR
+X510UNR
+X510UQ
+X510UQR
+X510UR
+X510URR
+X540LA
+X540LJ
+X540NA
+X540NV
+X540SA
+X540SAA
+X540SC
+X540UA
+X540UP
+X540YA
+X541NA
+X541NC
+X541SA
+X541SC
+X541UA
+X541UAK
+X541UJ
+X541UV
+X541UVK
+X542UA
+X542UAR
+X542UN
+X542UQ
+X542UR
+X542URR
+X550CA
+X550CC
+X550CL
+X550DP
+X550EA
+X550EP
+X550JD
+X550JF
+X550JK
+X550JX
+X550LA
+X550LB
+X550LC
+X550LD
+X550LN
+X550MD
+X550MJ
+X550VB
+X550VC
+X550VL
+X550VX
+X550VXK
+X550WA
+X550ZA
+X550ZE
+X551CA
+X551CAP
+X551MA
+X553MA
+X553SA
+X555BP
+X555DA
+X555DG
+X555LA
+X555LAB
+X555LB
+X555LD
+X555LF
+X555LJ
+X555LN
+X555LNB
+X555LPB
+X555QA
+X555QG
+X555SJ
+X555UA
+X555UB
+X555UJ
+X555YA
+X555YI
+X556UAK
+X556UB
+X556UF
+X556UJ
+X556UQ
+X556UQK
+X556UR
+X556URK
+X556UV
+X580VD
+X580VN
+X705UAR
+X705UDR
+X705UNR
+X750JB
+X750JN
+X750LA
+X750LN
+X751BP
+X751LA
+X751LAB
+X751LB
+X751LD
+X751LJ
+X751LK
+X751LN
+X751LX
+X751MA
+X751MD
+X751NA
+X751NV
+X751SA
+X751SJ
+X756UAK
+X756UQ
+X756UQK
+X756UV
+X756UXK
+Z450LA
+Z450UAK
+Z550SA
+ZenBook
+ZenBook 13
+ZenBook 13 UX331UAL
+Zenbook 15
+Zenbook Flip
+ZenBook Pro 15
+ZenBook Pro Duo
+Zenbook S 13
+ZenBook S UX391UA
+Zenbook UN5401RA
+ZenBook UX431FA
+ZenBook UX431FN
+ZenBook UX462DA
+Zenbook UX3402ZA
+[AYANEO]
+2
+2S
+3
+Air
+Air 1S
+Air Plus
+Air Pro
+Flip DS
+Flip KB
+Geek
+Geek 1S
+Kun
+Next
+Slide
+[CHUWI]
+AeroBook
+AeroBook Pro
+CoreBook
+CoreBook Pro
+CoreBook X
+CoreBook XPro
+FreeBook
+GemiBook
+GemiBook Plus
+GemiBook Pro
+GemiBook XPro
+Hero Book
+HeroBook Air
+HeroBook Pro
+HeroBox Pro
+Hi10 Go
+Hi10 pro tablet
+Hi10 X
+Hi13
+LapBook Pro
+LapBook SE
+LarkBook
+MiniBook X
+NA123
+UBook
+UBook Pro
+UBook X
+UBook XPro
+X312B
+[Clevo]
+M7x0K
+M7x0S
+M720R
+M770SUA
+M815P
+M1110M
+NL41MU2
+P15xEMx
+P150HMx
+P170EM
+P170HMx
+W2xxHSQ
+W25xHPx
+W55xEU
+W150ER
+W150HRM
+W210CUQ
+W240BU
+W270HU
+[Compaq]
+Evo N600c
+Presario 21
+Presario CQ-17
+Presario CQ-21
+Presario CQ-23
+Presario CQ-25
+Presario CQ-31
+Presario CQ-32
+[Dell]
+Alienware 13
+Alienware 13 R2
+Alienware 13 R3
+Alienware 14
+Alienware 15
+Alienware 15 R2
+Alienware 15 R3
+Alienware 15 R4
+Alienware 17
+Alienware 17 R2
+Alienware 17 R3
+Alienware 17 R4
+Alienware 17 R5
+Alienware 18
+Alienware Area-51m
+Alienware Area-51m R2
+Alienware M11x
+Alienware M11x R2
+Alienware M11xR3
+Alienware M14xR1
+Alienware M14xR2
+Alienware m15
+Alienware m15 R2
+Alienware m15 R3
+Alienware m15 R4
+Alienware m15 R6
+Alienware m15 R7
+Alienware m15 R7 AMD
+Alienware m15 Ryzen Ed. R5
+Alienware M15x
+Alienware m16 R1
+Alienware m16 R1 AMD
+Alienware m16 R2
+Alienware m17
+Alienware m17 R3
+Alienware m17 R4
+Alienware m17 R5 AMD
+Alienware M17x
+Alienware M17xR3
+Alienware M17xR4
+Alienware m18 R1
+Alienware m18 R1 AMD
+Alienware m18 R2
+Alienware M18xR1
+Alienware M18xR2
+Alienware x14
+Alienware x15 R1
+Alienware x15 R2
+Alienware x16 R1
+Alienware x16 R2
+Alienware x17 R1
+Alienware x17 R2
+G3 3500
+G3 3579
+G3 3590
+G3 3779
+G5 5500
+G5 5505
+G5 5587
+G5 5590
+G7 7500
+G7 7588
+G7 7590
+G7 7700
+G7 7790
+G15 5510
+G15 5511
+G15 5515
+G15 5520
+G15 5525
+G15 5530
+G15 5535
+G16 7620
+G16 7630
+Inspiron 11 - 3147
+Inspiron 11 - 3148
+Inspiron 11-3157
+Inspiron 11-3162
+Inspiron 11-3168
+Inspiron 13 5310
+Inspiron 13 5320
+Inspiron 13 5330
+Inspiron 13-5368
+Inspiron 13-5378
+Inspiron 13-7353
+Inspiron 13-7359
+Inspiron 13-7368
+Inspiron 13-7378
+Inspiron 14 5401
+Inspiron 14 5408
+Inspiron 14 5410
+Inspiron 14 5410 2-in-1
+Inspiron 14 5418
+Inspiron 14 5420
+Inspiron 14 5425
+Inspiron 14 5430
+Inspiron 14 5435
+Inspiron 14 7420 2-in-1
+Inspiron 14 7425 2-in-1
+Inspiron 14 7430 2-in-1
+Inspiron 14 7435 2-in-1
+Inspiron 14 7440 2-in-1
+Inspiron 14 Plus 7420
+Inspiron 14 Plus 7430
+Inspiron 14 Plus 7440
+Inspiron 14-3452
+Inspiron 14-3462
+Inspiron 14-3467
+Inspiron 15 3510
+Inspiron 15 3511
+Inspiron 15 3515
+Inspiron 15 3520
+Inspiron 15 3521
+Inspiron 15 3525
+Inspiron 15 3530
+Inspiron 15 3535
+Inspiron 15 5501
+Inspiron 15 5510
+Inspiron 15 5518
+Inspiron 15 7000 Gaming
+Inspiron 15 7510
+Inspiron 15-3552
+Inspiron 15-3565
+Inspiron 15-3567
+Inspiron 15-3573
+Inspiron 15-5568
+Inspiron 15-5578
+Inspiron 15-7568
+Inspiron 15-7569
+Inspiron 15-7579
+Inspiron 16 5620
+Inspiron 16 5625
+Inspiron 16 5630
+Inspiron 16 5635
+Inspiron 16 5645
+Inspiron 16 7610
+Inspiron 16 7620 2-in-1
+Inspiron 16 7630 2-in-1
+Inspiron 16 7635 2-in-1
+Inspiron 16 7640 2-in-1
+Inspiron 16 Plus 7620
+Inspiron 16 Plus 7630
+Inspiron 17 7000 Series 7737
+Inspiron 17 7000 Series 7746
+Inspiron 17-7778
+Inspiron 17-7779
+Inspiron 510m
+Inspiron 600m
+Inspiron 700m
+Inspiron 910
+Inspiron 1010
+Inspiron 1011
+Inspiron 1012
+Inspiron 1018
+Inspiron 1090
+Inspiron 1100
+Inspiron 1110
+Inspiron 1120
+Inspiron 1121
+Inspiron 1150
+Inspiron 1200
+Inspiron 1210
+Inspiron 1318
+Inspiron 1420
+Inspiron 1428
+Inspiron 1440
+Inspiron 1464
+Inspiron 1501
+Inspiron 1520
+Inspiron 1521
+Inspiron 1525
+Inspiron 1545
+Inspiron 1564
+Inspiron 1720
+Inspiron 1750
+Inspiron 1764
+Inspiron 3135
+Inspiron 3137
+Inspiron 3180
+Inspiron 3185
+Inspiron 3420
+Inspiron 3421
+Inspiron 3437
+Inspiron 3442
+Inspiron 3443
+Inspiron 3451
+Inspiron 3458
+Inspiron 3459
+Inspiron 3468
+Inspiron 3476
+Inspiron 3480
+Inspiron 3481
+Inspiron 3482
+Inspiron 3493
+Inspiron 3501
+Inspiron 3502
+Inspiron 3505
+Inspiron 3520
+Inspiron 3521
+Inspiron 3531
+Inspiron 3537
+Inspiron 3541
+Inspiron 3542
+Inspiron 3543
+Inspiron 3551
+Inspiron 3558
+Inspiron 3559
+Inspiron 3576
+Inspiron 3580
+Inspiron 3581
+Inspiron 3582
+Inspiron 3583
+Inspiron 3584
+Inspiron 3585
+Inspiron 3590
+Inspiron 3593
+Inspiron 3595
+Inspiron 3721
+Inspiron 3737
+Inspiron 3780
+Inspiron 3781
+Inspiron 3785
+Inspiron 3790
+Inspiron 3793
+Inspiron 5100
+Inspiron 5301
+Inspiron 5323
+Inspiron 5370
+Inspiron 5379
+Inspiron 5391
+Inspiron 5400 2n1
+Inspiron 5402
+Inspiron 5405
+Inspiron 5406 2n1
+Inspiron 5409
+Inspiron 5415
+Inspiron 5420
+Inspiron 5421
+Inspiron 5423
+Inspiron 5437
+Inspiron 5442
+Inspiron 5447
+Inspiron 5448
+Inspiron 5452
+Inspiron 5457
+Inspiron 5458
+Inspiron 5458on
+Inspiron 5459
+Inspiron 5468
+Inspiron 5480
+Inspiron 5481
+Inspiron 5482
+Inspiron 5485
+Inspiron 5485 2n1
+Inspiron 5488
+Inspiron 5490
+Inspiron 5491 2n1
+Inspiron 5493
+Inspiron 5502
+Inspiron 5505
+Inspiron 5515
+Inspiron 5520
+Inspiron 5521
+Inspiron 5523
+Inspiron 5535
+Inspiron 5537
+Inspiron 5542
+Inspiron 5545
+Inspiron 5547
+Inspiron 5548
+Inspiron 5551
+Inspiron 5555
+Inspiron 5557
+Inspiron 5558
+Inspiron 5559
+Inspiron 5565
+Inspiron 5566
+Inspiron 5567
+Inspiron 5570
+Inspiron 5575
+Inspiron 5576
+Inspiron 5577
+Inspiron 5579
+Inspiron 5580
+Inspiron 5583
+Inspiron 5584
+Inspiron 5585
+Inspiron 5590
+Inspiron 5593
+Inspiron 5720
+Inspiron 5721
+Inspiron 5735
+Inspiron 5737
+Inspiron 5748
+Inspiron 5749
+Inspiron 5755
+Inspiron 5758
+Inspiron 5759
+Inspiron 5765
+Inspiron 5767
+Inspiron 5770
+Inspiron 5775
+Inspiron 6000
+Inspiron 7300 2n1
+Inspiron 7306 2n1
+Inspiron 7347
+Inspiron 7348
+Inspiron 7352
+Inspiron 7370
+Inspiron 7373
+Inspiron 7375
+Inspiron 7380
+Inspiron 7386
+Inspiron 7390 2n1
+Inspiron 7391
+Inspiron 7391 2n1
+Inspiron 7400
+Inspiron 7405 2n1
+Inspiron 7415 2-in-1
+Inspiron 7420
+Inspiron 7437
+Inspiron 7447
+Inspiron 7460
+Inspiron 7472
+Inspiron 7490
+Inspiron 7500 2n1 Black
+Inspiron 7500 2n1 Silver
+Inspiron 7501
+Inspiron 7506 2n1
+Inspiron 7520
+Inspiron 7537
+Inspiron 7547
+Inspiron 7548
+Inspiron 7558
+Inspiron 7559
+Inspiron 7560
+Inspiron 7566
+Inspiron 7570
+Inspiron 7572
+Inspiron 7573
+Inspiron 7577
+Inspiron 7580
+Inspiron 7586
+Inspiron 7590
+Inspiron 7590 2n1
+Inspiron 7591
+Inspiron 7591 2n1
+Inspiron 7706 2n1
+Inspiron 7720
+Inspiron 7737
+Inspiron 7773
+Inspiron 7786
+Inspiron 7791 2n1
+Inspiron 8600
+Inspiron M301Z
+Inspiron M5010
+Inspiron M5030
+Inspiron M5040
+Inspiron M5110
+Inspiron ME051
+Inspiron MM061
+Inspiron MP061
+Inspiron MXC061
+Inspiron N311z
+Inspiron N411Z
+Inspiron N4010
+Inspiron N4030
+Inspiron N4050
+Inspiron N4110
+Inspiron N5010
+Inspiron N5030
+Inspiron N5040
+Inspiron N5050
+Inspiron N5110
+Inspiron N7010
+Inspiron N7110
+Latitude 12 Rugged Extreme
+Latitude 12 Rugged Tablet 7202
+Latitude 13
+Latitude 14 Rugged
+Latitude 110L
+Latitude 120L
+Latitude 131L
+Latitude 2100
+Latitude 2110
+Latitude 2120
+Latitude 3120
+Latitude 3140
+Latitude 3180
+Latitude 3189
+Latitude 3190
+Latitude 3190 2-in-1
+Latitude 3300
+Latitude 3301
+Latitude 3310
+Latitude 3310 2-in-1
+Latitude 3320
+Latitude 3330
+Latitude 3340
+Latitude 3350
+Latitude 3380
+Latitude 3390 2-in-1
+Latitude 3400
+Latitude 3410
+Latitude 3420
+Latitude 3430
+Latitude 3440
+Latitude 3450
+Latitude 3460
+Latitude 3470
+Latitude 3480
+Latitude 3490
+Latitude 3500
+Latitude 3510
+Latitude 3520
+Latitude 3540
+Latitude 3550
+Latitude 3570
+Latitude 3580
+Latitude 3590
+Latitude 5175
+Latitude 5179
+Latitude 5280
+Latitude 5285
+Latitude 5289
+Latitude 5290
+Latitude 5290 2-in-1
+Latitude 5300
+Latitude 5300 2-in-1
+Latitude 5310
+Latitude 5310 2-in-1
+Latitude 5320
+Latitude 5330
+Latitude 5340
+Latitude 5350
+Latitude 5400
+Latitude 5401
+Latitude 5410
+Latitude 5411
+Latitude 5414
+Latitude 5420
+Latitude 5420 Rugged
+Latitude 5421
+Latitude 5424 Rugged
+Latitude 5430
+Latitude 5430 Rugged
+Latitude 5431
+Latitude 5440
+Latitude 5450
+Latitude 5480
+Latitude 5490
+Latitude 5491
+Latitude 5495
+Latitude 5500
+Latitude 5501
+Latitude 5510
+Latitude 5511
+Latitude 5520
+Latitude 5521
+Latitude 5530
+Latitude 5531
+Latitude 5540
+Latitude 5550
+Latitude 5580
+Latitude 5590
+Latitude 5591
+Latitude 6430U
+Latitude 7200 2-in-1
+Latitude 7210 2-in-1
+Latitude 7212 Rugged Extreme Tablet
+Latitude 7220 Rugged Extreme Tablet
+Latitude 7230 Rugged Extreme Tablet
+Latitude 7275
+Latitude 7280
+Latitude 7285
+Latitude 7290
+Latitude 7300
+Latitude 7310
+Latitude 7320
+Latitude 7320 Detachable
+Latitude 7330
+Latitude 7330 Rugged Extreme
+Latitude 7340
+Latitude 7350
+Latitude 7370
+Latitude 7380
+Latitude 7390
+Latitude 7390 2-in-1
+Latitude 7400
+Latitude 7400 2-in-1
+Latitude 7410
+Latitude 7414
+Latitude 7420
+Latitude 7424 Rugged Extreme
+Latitude 7430
+Latitude 7440
+Latitude 7450
+Latitude 7480
+Latitude 7490
+Latitude 7520
+Latitude 7530
+Latitude 7640
+Latitude 7650
+Latitude 9330
+Latitude 9410
+Latitude 9420
+Latitude 9430
+Latitude 9440 2-in-1
+Latitude 9450 2-in-1
+Latitude 9510
+Latitude 9520
+Latitude C810
+Latitude D400
+Latitude D410
+Latitude D420
+Latitude D430
+Latitude D500
+Latitude D505
+Latitude D520
+Latitude D530
+Latitude D531
+Latitude D600
+Latitude D610
+Latitude D620
+Latitude D630
+Latitude D630C
+Latitude D631
+Latitude D800
+Latitude D810
+Latitude D820
+Latitude D830
+Latitude E4200
+Latitude E4300
+Latitude E4310
+Latitude E5250
+Latitude E5270
+Latitude E5400
+Latitude E5410
+Latitude E5420
+Latitude E5420m
+Latitude E5430 non-vPro
+Latitude E5430 vPro
+Latitude E5440
+Latitude E5450
+Latitude E5470
+Latitude E5500
+Latitude E5510
+Latitude E5520
+Latitude E5520m
+Latitude E5530 non-vPro
+Latitude E5530 vPro
+Latitude E5540
+Latitude E5550
+Latitude E5570
+Latitude E6220
+Latitude E6230
+Latitude E6320
+Latitude E6330
+Latitude E6400
+Latitude E6410
+Latitude E6420
+Latitude E6430
+Latitude E6430s
+Latitude E6440
+Latitude E6500
+Latitude E6510
+Latitude E6520
+Latitude E6530
+Latitude E6540
+Latitude E7240
+Latitude E7250
+Latitude E7270
+Latitude E7440
+Latitude E7450
+Latitude E7470
+Latitude X1
+Latitude XT
+Latitude XT2
+Latitude XT3
+Precision 14 5470
+Precision 3480
+Precision 3490
+Precision 3510
+Precision 3520
+Precision 3530
+Precision 3540
+Precision 3541
+Precision 3550
+Precision 3551
+Precision 3560
+Precision 3561
+Precision 3570
+Precision 3571
+Precision 3580
+Precision 3581
+Precision 3590
+Precision 3591
+Precision 5470
+Precision 5480
+Precision 5490
+Precision 5510
+Precision 5520
+Precision 5530
+Precision 5530 2-in-1
+Precision 5540
+Precision 5550
+Precision 5560
+Precision 5570
+Precision 5680
+Precision 5690
+Precision 5750
+Precision 5760
+Precision 5770
+Precision 7510
+Precision 7520
+Precision 7530
+Precision 7540
+Precision 7550
+Precision 7560
+Precision 7670
+Precision 7680
+Precision 7710
+Precision 7720
+Precision 7730
+Precision 7740
+Precision 7750
+Precision 7760
+Precision 7770
+Precision 7780
+Precision M70
+Precision M90
+Precision M2300
+Precision M2400
+Precision M2800
+Precision M3800
+Precision M4300
+Precision M4400
+Precision M4500
+Precision M4600
+Precision M4700
+Precision M4800
+Precision M6300
+Precision M6400
+Precision M6500
+Precision M6600
+Precision M6700
+Precision M6800
+Pro Rugged 14 RB14250
+Studio 1450
+Studio 1458
+Studio 1535
+Studio 1537
+Studio 1555
+Studio 1557
+Studio 1558
+Studio 1569
+Studio 1735
+Studio 1737
+Studio 1747
+Studio 1749
+Studio XPS 1340
+Studio XPS 1640
+Studio XPS 1645
+Studio XPS 1647
+Vostro1710
+Vostro 13 5310
+Vostro 14 3435
+Vostro 14 5401
+Vostro 14 5410
+Vostro 14-3468
+Vostro 14-5459
+Vostro 14-5480
+Vostro 15 3510
+Vostro 15 3515
+Vostro 15 3530
+Vostro 15 3535
+Vostro 15 5501
+Vostro 15 5510
+Vostro 15 7510
+Vostro 15-3565
+Vostro 15-3568
+Vostro 16 5630
+Vostro 1000
+Vostro 1014
+Vostro 1015
+Vostro 1220
+Vostro 1310
+Vostro 1320
+Vostro 1400
+Vostro 1440
+Vostro 1450
+Vostro 1500
+Vostro 1510
+Vostro 1520
+Vostro 1540
+Vostro 1700
+Vostro 1720
+Vostro 2420
+Vostro 2421
+Vostro 2520
+Vostro 2521
+Vostro 3300
+Vostro 3350
+Vostro 3360
+Vostro 3400
+Vostro 3401
+Vostro 3405
+Vostro 3420
+Vostro 3445
+Vostro 3446
+Vostro 3450
+Vostro 3458
+Vostro 3460
+Vostro 3478
+Vostro 3480
+Vostro 3481
+Vostro 3491
+Vostro 3500
+Vostro 3501
+Vostro 3520
+Vostro 3525
+Vostro 3546
+Vostro 3549
+Vostro 3550
+Vostro 3555
+Vostro 3558
+Vostro 3559
+Vostro 3560
+Vostro 3578
+Vostro 3580
+Vostro 3581
+Vostro 3583
+Vostro 3584
+Vostro 3590
+Vostro 3700
+Vostro 3750
+Vostro 5301
+Vostro 5320
+Vostro 5370
+Vostro 5391
+Vostro 5402
+Vostro 5415
+Vostro 5460
+Vostro 5468
+Vostro 5470
+Vostro 5471
+Vostro 5481
+Vostro 5490
+Vostro 5502
+Vostro 5515
+Vostro 5568
+Vostro 5581
+Vostro 5590
+Vostro 5620
+Vostro 5625
+Vostro 7500
+Vostro 7580
+Vostro 7590
+Vostro 7620
+Vostro A840
+Vostro A860
+Vostro V13
+Vostro V130
+Vostro V131
+XPS 11 9P33
+XPS 12 9Q23
+XPS 12-9Q33
+XPS 13 7390
+XPS 13 7390 2-in-1
+XPS 13 9300
+XPS 13 9305
+XPS 13 9310
+XPS 13 9310 2-in-1
+XPS 13 9315 2-in-1
+XPS 13 9333
+XPS 13 9340
+XPS 13 9343
+XPS 13 9350
+XPS 13 9360
+XPS 13 9365
+XPS 13 9370
+XPS 13 9380
+XPS 14 9440
+XPS 15 7590
+XPS 15 9500
+XPS 15 9510
+XPS 15 9520
+XPS 15 9530
+XPS 15 9550
+XPS 15 9560
+XPS 15 9570
+XPS 15 9575
+XPS 15Z
+XPS 16 9640
+XPS 17 9700
+XPS 17 9710
+XPS 17 9720
+XPS 17 9730
+XPS 9315
+XPS 9320
+XPS L321X
+XPS L322X
+XPS L401X
+XPS L412Z
+XPS L421X
+XPS L501X
+XPS L502X
+XPS L521X
+XPS L701X
+XPS L702X
+XPS M1330
+XPS M1530
+XPS MXC062
+[Dynabook]
+PORTEGE X30L-J
+PORTEGE X30L-K
+PORTEGE X50-G
+Satellite Pro C40-G-109
+Satellite Pro C50-J
+TECRA A50-J
+[Eluktronics]
+MAG-15 2070
+MAG-15u
+MAX-17
+[eMachines]
+D440
+D520
+D620
+D640
+E430
+E510
+E520
+E525
+E527
+E620
+E625
+E627
+E720
+E725
+E727
+eM250
+eM350
+eM355
+eMachiens G443
+eMD443
+eMD528
+eME442
+eME528
+eME529
+eME640
+eME640G
+eME642G
+eME644
+eME644G
+eME728
+eME730
+eME730G
+eME732
+eME732G
+eME732Z
+eME732ZG
+eMG620
+G525
+G627
+G640
+G725
+G730
+[Framework]
+Laptop
+Laptop 12
+Laptop 13
+Laptop 13 (AMD Ryzen 7040)
+Laptop 13 (AMD Ryzen AI 300)
+Laptop 13 (Intel 11th Gen)
+Laptop 13 (Intel 12th Gen)
+Laptop 13 (Intel 13th Gen)
+Laptop 13 (Intel Core Ultra Series 1)
+Laptop 16
+Laptop 16 (AMD Ryzen 7040)
+Laptop 16 (AMD Ryzen AI 300)
+Laptop Chromebook Edition
+[Fujitsu]
+AMILO A1645
+AMILO A1650G
+AMILO A Series
+AMILO L Series
+AMILO La1703
+AMILO Li1705
+AMILO Li3710
+AMILO Li3910
+AMILO Li 1718
+AMILO Li 1818
+AMILO Li 2727
+AMILO Li 2735
+AMILO M1437 Series
+AMILO M1451G Series
+AMILO M3438 Series
+AMILO Notebook Pa 3553
+AMILO Notebook Xa 3530
+AMILO Pa 1510
+AMILO Pa 2510
+AMILO Pi 1505
+AMILO Pi 2512
+AMILO Pi 2515
+AMILO Pi 2530
+AMILO Pi 2540
+AMILO Pi 2550
+AMILO Pi 3540
+AMILO Pi 3560
+AMILO Pi 3625
+AMILO Pro Edition V3405
+AMILO Pro Edition V3505
+AMILO Pro Edition V3545
+AMILO Pro Series V3525
+AMILO Pro Series V8210
+AMILO PRO V2030
+AMILO PRO V2035
+AMILO Pro V2040
+AMILO Pro V2045
+AMILO Pro V2060
+AMILO Pro V2085
+AMILO Pro V3205
+AMILO PRO V3515
+AMILO Si 1520
+AMILO Si 2636
+AMILO Ui 3520
+AMILO Xa 1526
+AMILO Xa 2528
+AMILO Xi 1546
+AMILO Xi 2528
+AMILO Xi 2550
+AMILO Xi 3650
+AMILO Xi 3670
+CELSIUS H270
+CELSIUS H700
+CELSIUS H710
+CELSIUS H720
+CELSIUS H730
+CELSIUS H760
+CELSIUS H780
+CELSIUS H920
+CELSIUS H7510
+LIFEBOOK A357
+LIFEBOOK A359
+LIFEBOOK A512
+LIFEBOOK A514
+LIFEBOOK A530
+LIFEBOOK A531
+LIFEBOOK A532
+LIFEBOOK A544
+LIFEBOOK A555
+LIFEBOOK A555-G
+LIFEBOOK A556
+LIFEBOOK A556-G
+LIFEBOOK A557
+LIFEBOOK A3510
+LIFEBOOK A3511
+LIFEBOOK AH502
+LIFEBOOK AH512
+LIFEBOOK AH530
+LIFEBOOK AH530-HD6
+LIFEBOOK AH531
+LIFEBOOK AH531-GFO
+LIFEBOOK AH532
+LIFEBOOK AH532-G21
+LIFEBOOK AH532-G52
+LIFEBOOK AH544
+LIFEBOOK AH552-SL
+LIFEBOOK AH562
+LIFEBOOK E449
+LIFEBOOK E459
+LIFEBOOK E544
+LIFEBOOK E548
+LIFEBOOK E554
+LIFEBOOK E556
+LIFEBOOK E557
+LIFEBOOK E558
+LIFEBOOK E559
+LIFEBOOK E733
+LIFEBOOK E734
+LIFEBOOK E736
+LIFEBOOK E743
+LIFEBOOK E744
+LIFEBOOK E746
+LIFEBOOK E751
+LIFEBOOK E752
+LIFEBOOK E753
+LIFEBOOK E754
+LIFEBOOK E756
+LIFEBOOK E780
+LIFEBOOK E782
+LIFEBOOK E4512
+LIFEBOOK E5410
+LIFEBOOK E5412
+LIFEBOOK E5510
+LIFEBOOK E5511
+LIFEBOOK E5512
+LIFEBOOK E5512A
+LIFEBOOK E8010
+LIFEBOOK E8210
+LIFEBOOK E8310
+LIFEBOOK E8410
+LIFEBOOK E8420
+LIFEBOOK E Series
+LIFEBOOK LH530
+LIFEBOOK LH531
+LIFEBOOK LH532
+LIFEBOOK N532
+LIFEBOOK N6460
+LIFEBOOK N6470
+LIFEBOOK NH532
+LIFEBOOK NH570
+LIFEBOOK NH751
+LIFEBOOK P701
+LIFEBOOK P702
+LIFEBOOK P728
+LIFEBOOK P770
+LIFEBOOK P771
+LIFEBOOK P1610
+LIFEBOOK P7010
+LIFEBOOK P8010
+LIFEBOOK S710
+LIFEBOOK S751
+LIFEBOOK S752
+LIFEBOOK S760
+LIFEBOOK S761
+LIFEBOOK S762
+LIFEBOOK S781
+LIFEBOOK S782
+LIFEBOOK S792
+LIFEBOOK S904
+LIFEBOOK S935
+LIFEBOOK S936
+LIFEBOOK S937
+LIFEBOOK S6410
+LIFEBOOK S6420
+LIFEBOOK S7020
+LIFEBOOK S7110
+LIFEBOOK S7210
+LIFEBOOK S7220
+LIFEBOOK SH561
+LIFEBOOK T725
+LIFEBOOK T730
+LIFEBOOK T731
+LIFEBOOK T732
+LIFEBOOK T734
+LIFEBOOK T900
+LIFEBOOK T901
+LIFEBOOK T902
+LIFEBOOK T904
+LIFEBOOK T935
+LIFEBOOK T936
+LIFEBOOK T937
+LIFEBOOK T938
+LIFEBOOK T939
+LIFEBOOK T1010
+LIFEBOOK T4215
+LIFEBOOK T5010
+LIFEBOOK U727
+LIFEBOOK U728
+LIFEBOOK U729
+LIFEBOOK U745
+LIFEBOOK U747
+LIFEBOOK U748
+LIFEBOOK U749
+LIFEBOOK U758
+LIFEBOOK U759
+LIFEBOOK U772
+LIFEBOOK U904
+LIFEBOOK U937
+LIFEBOOK U938
+LIFEBOOK U939X
+LIFEBOOK U2010
+LIFEBOOK U7310
+LIFEBOOK U7311
+LIFEBOOK U7312
+LIFEBOOK U7313
+LIFEBOOK U7410
+LIFEBOOK U7411
+LIFEBOOK U7412
+LIFEBOOK U7413
+LIFEBOOK U7510
+LIFEBOOK U7511
+LIFEBOOK U7512
+LIFEBOOK U7613
+LIFEBOOK U9310
+LIFEBOOK U9310X
+LIFEBOOK U9311A
+LIFEBOOK U9311X
+LIFEBOOK U9312
+LIFEBOOK U9312X
+LIFEBOOK UH552
+LIFEBOOK UH572
+LIFEBOOK V1020
+STYLISTIC Q508
+STYLISTIC Q555
+STYLISTIC Q584
+STYLISTIC Q702
+STYLISTIC Q704
+STYLISTIC ST5112
+STYLISTIC ST6012
+[Gateway]
+M-7315U
+NE56R
+NE71B
+NE570
+NV53A
+NV55C
+NV57H
+[Gigabyte]
+A5 K1
+A7 K1
+AERO 15 Classic-SA
+AERO 15 KB
+AERO 15 KC
+AERO 15 KD
+AERO 15 XD
+AERO 15 YC
+AERO 15 YD
+AERO 15-SA
+AERO 15-WA
+AERO 15-X9
+AERO 15WV8
+AERO 15XV8
+AERO 16 KE5
+AERO 16 OLED BSF
+AERO 16 XE4
+AERO 16 XE5
+AERO 17 KC
+AERO 17 XD
+AERO 17 XE5
+AERO 17-SA
+AERO 17-YA
+AORUS 5 KB
+AORUS 5 KE
+AORUS 5 SE
+AORUS 7A K1
+AORUS 15 BMF
+AORUS 15 XE4
+AORUS 15G KB
+AORUS 15G KC
+AORUS 15G XB
+AORUS 15G XC
+AORUS 15P KD
+AORUS 15P YD
+AORUS 15X ASF
+AORUS 16X 9KG
+AORUS 16X ASG
+AORUS 17 KE4
+AORUS 17 XE4
+AORUS 17 YE5
+AORUS 17G KB
+AORUS 17G KD
+AORUS 17G XC
+AORUS 17H BXF
+AORUS 17X AXF
+G5 GD
+G5 GE
+G5 KC
+G5 KD
+G5 KE
+G5 KF
+G5 MD
+G5 ME
+G5 MF
+G6 KF
+G7 GE
+P15F v3
+P15FV5
+P15FV7
+P17FR5
+P35V3
+P35V5
+P35V7
+P55V5
+P55V6
+P57V6
+P64V7
+P65
+P65Q
+U2152
+U2442
+[Google]
+Chromebook Pixel (2013)
+Chromebook Pixel (2015)
+Cr-48
+Pixel Slate
+Pixelbook
+Pixelbook Go
+[GPD]
+Duo
+G1618-03
+G1619-01
+G1619-04
+G1621-02
+MicroPC
+MicroPC 2
+P2 MAX
+P3 MAX
+Pocket
+Pocket 2
+Pocket 3
+Pocket 4
+Win
+Win 2
+Win 3
+Win 4
+Win 5
+Win Max
+Win Max 2
+Win Mini
+[HONOR]
+MagicBook 14
+MagicBook 15
+MagicBook 16
+MagicBook Art 14
+MagicBook Pro
+MagicBook Pro 14
+MagicBook Pro 16
+MagicBook V 14
+MagicBook View 14
+MagicBook X 14
+MagicBook X 15
+MagicBook X 16
+[HP]
+215 G1
+240 G1
+240 G2
+240 G3
+240 G4
+240 G6
+240 G7
+240 G8
+240 G9
+245 G1
+245 G2
+245 G3
+245 G4
+245 G5
+245 G6
+245 G7
+245 G8
+245 G9
+245 G10
+246
+246 G3
+246 G5
+246 G6
+247 G8
+248 G1
+250 G1
+250 G2
+250 G3
+250 G4
+250 G5
+250 G6
+250 G7
+250 G8
+250 G9
+250 G10
+255 G1
+255 G2
+255 G3
+255 G4
+255 G5
+255 G6
+255 G7
+255 G8
+255 G9
+255 G10
+340 G1
+340 G2
+340 G5
+348 G3
+348 G4
+348 G5
+350 G1
+350 G2
+355 G2
+420
+430
+431
+435
+450
+455
+470 G7
+470 G8
+470 G9
+470 G10
+510
+530
+540
+550
+620
+625
+630
+635
+650
+655
+840 G6
+1000
+2000
+2133
+2140
+2230s
+3115m
+6360t
+8460p
+8540w
+Compaq 15
+Compaq 435
+Compaq 510
+Compaq 515
+Compaq 610
+Compaq 615
+Compaq 620
+Compaq 621
+Compaq 2510p
+Compaq 2710p
+Compaq 6440b
+Compaq 6510b
+Compaq 6530b
+Compaq 6710b
+Compaq 6710s
+Compaq 6715b
+Compaq 6715s
+Compaq 6720s
+Compaq 6730b
+Compaq 6730s
+Compaq 6735b
+Compaq 6735s
+Compaq 6820s
+Compaq 6830s
+Compaq 6910p
+Compaq 8460p USAO
+Compaq 8510p
+Compaq 8510w
+Compaq 8710p
+Compaq 8710w
+Compaq CQ45
+Compaq CQ58
+Compaq Mini
+Compaq Mini 110c-1100
+Compaq Mini 311-1000
+Compaq Mini 311-1100
+Compaq Mini CQ10-100
+Compaq Mini CQ10-400
+Compaq Mini CQ10-500
+Compaq Mini CQ10-600
+Compaq nc2400
+Compaq nc4200
+Compaq nc4400
+Compaq nc6120
+Compaq nc6220
+Compaq nc6230
+Compaq nc6320
+Compaq nc6400
+Compaq nc8430
+Compaq nw8440
+Compaq nw9440
+Compaq nx6110
+Compaq nx6120
+Compaq nx6125
+Compaq nx6310
+Compaq nx6325
+Compaq nx7300
+Compaq nx7400
+Compaq nx8220
+Compaq nx9020
+Compaq nx9110
+Compaq nx9420
+Compaq Presario A900
+Compaq Presario C700
+Compaq Presario C768
+Compaq Presario CQ40
+Compaq Presario CQ41
+Compaq Presario CQ42
+Compaq Presario CQ45
+Compaq Presario CQ50
+Compaq Presario CQ60
+Compaq Presario CQ61
+Compaq Presario CQ70
+Compaq Presario CQ71
+Compaq Presario F700
+Compaq tc4400
+Dragonfly G4
+Dragonfly Pro
+Dragonfly Pro ONE
+Elite Dragonfly
+Elite Dragonfly G2
+Elite Dragonfly G3
+Elite Dragonfly Max
+Elite x2 1011 G1
+Elite x2 1012 G1
+Elite x2 1012 G2
+Elite x2 1013 G3
+Elite x2 G4
+Elite x2 G8
+Elite x360 830 G9 2-in-1
+Elite x360 830 G11 2-in-1
+Elite x360 1040 G10 2-in-1
+EliteBook 630 G10
+EliteBook 640 G9
+EliteBook 640 G10
+EliteBook 640 G11
+EliteBook 645 G9
+EliteBook 645 G10
+EliteBook 645 G11
+EliteBook 650 G9
+EliteBook 650 G10
+EliteBook 655 G9
+EliteBook 655 G10
+EliteBook 660 G11
+EliteBook 720 G1
+EliteBook 720 G2
+EliteBook 725 G2
+EliteBook 725 G3
+EliteBook 725 G4
+EliteBook 735 G5
+EliteBook 735 G6
+EliteBook 740 G1
+EliteBook 745 G2
+EliteBook 745 G3
+EliteBook 745 G4
+EliteBook 745 G5
+EliteBook 745 G6
+EliteBook 755 G2
+EliteBook 755 G5
+EliteBook 820 G1
+EliteBook 820 G2
+EliteBook 820 G3
+EliteBook 820 G4
+EliteBook 830 G5
+EliteBook 830 G6
+EliteBook 830 G7
+EliteBook 830 G8
+EliteBook 830 G10
+EliteBook 835 G7
+EliteBook 835 G8
+EliteBook 835 G9
+EliteBook 835 G10
+EliteBook 840 Aero G8
+EliteBook 840 G1
+EliteBook 840 G2
+EliteBook 840 G3
+EliteBook 840 G4
+EliteBook 840 G5
+EliteBook 840 G5 HC
+EliteBook 840 G6
+EliteBook 840 G7
+EliteBook 840 G8
+EliteBook 840 G9
+EliteBook 840 G10
+EliteBook 840 G11
+EliteBook 840r G4
+EliteBook 845 G7
+EliteBook 845 G8
+EliteBook 845 G9
+EliteBook 845 G10
+EliteBook 845 G11
+EliteBook 850 G1
+EliteBook 850 G2
+EliteBook 850 G3
+EliteBook 850 G4
+EliteBook 850 G5
+EliteBook 850 G6
+EliteBook 850 G7
+EliteBook 850 G8
+EliteBook 855 G7
+EliteBook 855 G8
+EliteBook 860 G9
+EliteBook 860 G10
+EliteBook 860 G11
+EliteBook 865 G9
+EliteBook 865 G10
+EliteBook 865 G11
+EliteBook 1030 G1
+EliteBook 1040 G4
+EliteBook 1040 G9
+EliteBook 1040 G10
+EliteBook 1050 G1
+EliteBook 2170p
+EliteBook 2530p
+EliteBook 2540p
+EliteBook 2560p
+EliteBook 2570p
+EliteBook 2730p
+EliteBook 2740p
+EliteBook 2760p
+EliteBook 6930p
+EliteBook 8440p
+EliteBook 8460p
+EliteBook 8460w
+EliteBook 8470p
+EliteBook 8470w
+EliteBook 8530p
+EliteBook 8530w
+EliteBook 8540p
+EliteBook 8540w
+EliteBook 8560p
+EliteBook 8560w
+EliteBook 8570p
+EliteBook 8570w
+EliteBook 8730w
+EliteBook 8740w
+EliteBook 8760w
+EliteBook 8770w
+EliteBook Folio 1020 G1
+EliteBook Folio 1020 G1 SE
+EliteBook Folio 1040 G1
+EliteBook Folio 1040 G2
+EliteBook Folio 1040 G3
+EliteBook Folio 9470m
+EliteBook Folio 9480m
+EliteBook Folio G1
+EliteBook Revolve 810
+EliteBook Revolve 810 G1
+EliteBook Revolve 810 G2
+EliteBook Revolve 810 G3
+EliteBook x360 830 G5
+EliteBook x360 830 G6
+EliteBook x360 830 G7
+EliteBook x360 830 G8
+EliteBook x360 1020 G2
+EliteBook x360 1030 G2
+EliteBook x360 1030 G3
+EliteBook x360 1030 G4
+EliteBook x360 1030 G7
+EliteBook x360 1030 G8
+EliteBook x360 1040 G5
+EliteBook x360 1040 G6
+EliteBook x360 1040 G7
+EliteBook x360 1040 G8
+ElitePad 1000 G2
+ENVY
+ENVY 4
+ENVY 6
+ENVY 14
+ENVY 14 Sleekbook
+ENVY 15
+ENVY 15 x360
+ENVY 17
+ENVY 17 Leap Motion SE NB
+ENVY dv6
+ENVY dv7
+ENVY m4
+ENVY m6
+ENVY m6 Sleekbook
+ENVY m7
+ENVY Pro 4-b000
+ENVY Rove 20 Mobile AiO
+ENVY Sleekbook 4
+ENVY Sleekbook 6
+ENVY Spectre XT
+ENVY TouchSmart Sleekbook 4
+ENVY TS 14 Sleekbook
+ENVY TS 15
+ENVY TS 17
+ENVY TS m6 Sleekbook
+ENVY TS m7
+ENVY TS Sleekbook 4
+ENVY x360
+ENVY x360 2-in-1
+ENVY x360 13
+ENVY x360 Convert13
+ENVY x360 m
+ENVY x360 m6
+G42
+G50
+G56
+G60
+G61
+G62
+G70
+G71
+G72
+G5000
+G6000
+G7000
+HDX18
+HDX 16
+HDX PREMIUM
+Laptop 14
+Laptop 14-bp0xxx
+Laptop 14-bp1xxx
+Laptop 14-bs0xxx
+Laptop 14-bs1xxx
+Laptop 14-bw0xxx
+Laptop 14q
+Laptop 14q-bu1xx
+Laptop 14s
+Laptop 14z-cm000
+Laptop 14z-dk100
+Laptop 14z-em000
+Laptop 15
+Laptop 15-bs0xxx
+Laptop 15-bs1xxx
+Laptop 15-bs2xxx
+Laptop 15-bw0xxx
+Laptop 15-ra0xxx
+Laptop 15-rb0xxx
+Laptop 15g
+Laptop 15g-br1xx
+Laptop 15q
+Laptop 15q-bu0xx
+Laptop 15q-bu1xx
+Laptop 15s
+Laptop 15t-dy100
+Laptop 15t-dy200
+Laptop 15z
+Laptop 15z-fc000
+Laptop 17
+Laptop 17-ak0xxx
+Laptop 17-bs0xxx
+Laptop 17-bs1xxx
+Laptop 17t-by000
+Laptop 17t-cn200
+Laptop 17z-ca100
+Laptop 17z-ca300
+Laptop 17z-cp300
+Mini
+Mini 110-1000
+Mini 110-1100
+Mini 110-3000
+Mini 110-3100
+Mini 110-3500
+Mini 110-3700
+Mini 110-3800
+Mini 110-4100
+Mini 210-1000
+Mini 210-1100
+Mini 210-2000
+Mini 210-2100
+Mini 210-3000
+Mini 311-1000
+Mini 311-1100
+Mini 2102
+Mini 5101
+Mini 5102
+Mini 5103
+Mini China Mobile Edition
+nx9010
+OMEN
+OMEN by
+OMEN by 16
+OMEN by Gaming
+OMEN by HP
+OMEN by Transcend Gaming
+OMEN Gaming
+OMEN Laptop 15-en1001np Renew
+OMEN Transcend Gaming
+OMEN X by
+OMEN X by HP
+OmniBook
+OmniBook Ultra
+OmniBook Ultra Flip
+Pavilion
+Pavilion 10 TS
+Pavilion 11
+Pavilion 11 x360
+Pavilion 13
+Pavilion 13 Aero
+Pavilion 13 x2
+Pavilion 13 x360
+Pavilion 14
+Pavilion 15
+Pavilion 17
+Pavilion AB7
+Pavilion Aero
+Pavilion dm1
+Pavilion dm3
+Pavilion dm4
+Pavilion dv2
+Pavilion dv3
+Pavilion dv4
+Pavilion dv5
+Pavilion dv6
+Pavilion dv7
+Pavilion dv8
+Pavilion dv1000
+Pavilion dv2000
+Pavilion dv2500
+Pavilion dv2600
+Pavilion dv2700
+Pavilion dv4000
+Pavilion dv5000
+Pavilion dv6000
+Pavilion dv6500
+Pavilion dv6600
+Pavilion dv6700
+Pavilion dv8000
+Pavilion dv9000
+Pavilion dv9500
+Pavilion dv9700
+Pavilion dx6500
+Pavilion g4
+Pavilion G4-2265BR NB
+Pavilion g6
+Pavilion g7
+Pavilion Gaming
+Pavilion m6
+Pavilion mini210
+Pavilion Plus
+Pavilion Power
+Pavilion Sleekbook 14
+Pavilion Sleekbook 15
+Pavilion TS 11
+Pavilion TS 14
+Pavilion TS 15
+Pavilion TS Sleekbook 14
+Pavilion TS Sleekbook 15
+Pavilion tx1000
+Pavilion tx2000
+Pavilion tx2500
+Pavilion x2 Detachable
+Pavilion x360
+Pavilion x360 2-in-1
+Pavilion x360 11
+Pavilion x360 14
+Pavilion x360 14 G1
+Pavilion x360 15
+Pavilion x360 m3
+Pavilion zd8000
+Pavilion zx5000
+Presario A900
+Presario C500
+Presario C700
+Presario CQ42
+Presario CQ43
+Presario CQ45
+Presario CQ56
+Presario CQ57
+Presario CQ58
+Presario CQ61
+Presario CQ62
+Presario R4100
+Presario V2000
+Presario V3000
+Presario V3700
+Presario V4000
+Presario V5000
+Presario V6000
+Presario V6500
+Pro x2 612 G1
+Pro x2 612 G2
+ProBook 11 G2
+ProBook 430 G1
+ProBook 430 G2
+ProBook 430 G3
+ProBook 430 G4
+ProBook 430 G5
+ProBook 430 G6
+ProBook 430 G7
+ProBook 430 G8
+ProBook 440 G0
+ProBook 440 G1
+ProBook 440 G2
+ProBook 440 G3
+ProBook 440 G4
+ProBook 440 G5
+ProBook 440 G6
+ProBook 440 G7
+ProBook 440 G8
+ProBook 440 G9
+ProBook 440 G10
+ProBook 440 G11
+ProBook 445 G1
+ProBook 445 G6
+ProBook 445 G7
+ProBook 445 G8
+ProBook 445 G9
+ProBook 445 G10
+ProBook 445 G11
+ProBook 445R G6
+ProBook 450 G0
+ProBook 450 G1
+ProBook 450 G2
+ProBook 450 G3
+ProBook 450 G4
+ProBook 450 G5
+ProBook 450 G6
+ProBook 450 G7
+ProBook 450 G8
+ProBook 450 G9
+ProBook 450 G10
+ProBook 455 G1
+ProBook 455 G2
+ProBook 455 G3
+ProBook 455 G4
+ProBook 455 G5
+ProBook 455 G6
+ProBook 455 G7
+ProBook 455 G8
+ProBook 455 G9
+ProBook 455 G10
+ProBook 455R G6
+ProBook 470 G0
+ProBook 470 G1
+ProBook 470 G2
+ProBook 470 G3
+ProBook 470 G4
+ProBook 470 G5
+ProBook 630 G8
+ProBook 635 Aero G7
+ProBook 635 Aero G8
+ProBook 640 G1
+ProBook 640 G2
+ProBook 640 G3
+ProBook 640 G4
+ProBook 640 G5
+ProBook 640 G8
+ProBook 645 G1
+ProBook 645 G2
+ProBook 645 G3
+ProBook 645 G4
+ProBook 650 G1
+ProBook 650 G2
+ProBook 650 G3
+ProBook 650 G4
+ProBook 650 G5
+ProBook 650 G8
+ProBook 655 G1
+ProBook 655 G2
+ProBook 655 G3
+ProBook 4310s
+ProBook 4320s
+ProBook 4330s
+ProBook 4340s
+ProBook 4415s
+ProBook 4420s
+ProBook 4430s
+ProBook 4440s
+ProBook 4441s
+ProBook 4445s
+ProBook 4510s
+ProBook 4515s
+ProBook 4520s
+ProBook 4525s
+ProBook 4530s
+ProBook 4535s
+ProBook 4540s
+ProBook 4545s
+ProBook 4710s
+ProBook 4720s
+ProBook 4730s
+ProBook 4740s
+ProBook 5310m
+ProBook 5320m
+ProBook 5330m
+ProBook 6360b
+ProBook 6440b
+ProBook 6450b
+ProBook 6455b
+ProBook 6460b
+ProBook 6465b
+ProBook 6470b
+ProBook 6475b
+ProBook 6540b
+ProBook 6545b
+ProBook 6550b
+ProBook 6555b
+ProBook 6560b
+ProBook 6565b
+ProBook 6570b
+ProBook x360 11 G1 EE
+ProBook x360 11 G3 EE
+ProBook x360 11 G5 EE
+ProBook x360 435 G7
+ProBook x360 435 G8
+ProBook x360 440 G1
+Spectre
+Spectre 13
+Spectre Folio
+Spectre Pro G1
+Spectre Pro x360 G1
+Spectre Pro x360 G2
+Spectre x2 Detachable
+Spectre x2 Detachable 12-c0XX
+Spectre x2 Pro
+Spectre x360
+Spectre x360 2-in-1
+Spectre x360 Conv 15
+Spectre XT
+SpectreXT Pro 13-b000
+Split 13 x2
+Stream
+Stream 7
+Stream 8
+Stream 11 Pro
+Stream 11 Pro G4 EE
+Stream x360
+Victus by
+Victus by Gaming
+Victus by HP
+ZBook 14
+ZBook 14 G2
+ZBook 14u G4
+ZBook 14u G5
+ZBook 14u G6
+ZBook 15
+ZBook 15 G2
+ZBook 15 G3
+ZBook 15 G4
+ZBook 15 G5
+ZBook 15 G6
+ZBook 15u G3
+ZBook 15u G4
+ZBook 15u G5
+ZBook 15u G6
+ZBook 15v G5
+ZBook 17
+ZBook 17 G2
+ZBook 17 G3
+ZBook 17 G4
+ZBook 17 G5
+ZBook 17 G6
+ZBook Create G7
+ZBook Firefly 14 G7
+ZBook Firefly 15 G7
+ZBook Firefly G8
+ZBook Firefly G9
+ZBook Firefly G10
+ZBook Firefly G10 A
+ZBook Fury 15 G7
+ZBook Fury 16 G9
+ZBook Fury 16 G10
+ZBook Fury 17 G7
+ZBook Fury G8
+ZBook Power G7
+ZBook Power G8
+ZBook Power G9
+ZBook Power G10
+ZBook Power G10 A
+ZBook Power G11 A
+ZBook Studio 15.6 Inch G8
+ZBook Studio G3
+ZBook Studio G4
+ZBook Studio G5
+ZBook Studio G7
+ZBook Studio G8
+ZBook Studio G9
+ZBook Studio G10
+ZBook Studio x360 G5
+ZBook x2 G4
+[Huawei]
+BDZ-WXX9
+BOD-WXX9
+BoDE-WXX9
+BOHB-WAX9
+BOHK-WAX9X
+BOHL-WXX9
+BOM-WXX9
+CREF-XX
+CREFG-XX
+CREM-WXX9
+DRC-WXX
+DRR-WXX
+EMD-WXX
+FLMH-XX
+FRD-WX9
+HBB-WX9
+HKD-WXX
+HKF-WXX
+HKFG-XX
+HLY-WX9XX
+HLYL-WXX9
+HN-WX9X
+HVY-WXX9
+KLVC-WXX9
+KLVD-WXX9
+KLVDZ-WXX9
+KLVF-XX
+KLVL-WXX9
+KLVL-WXXW
+KPL-W0X
+KPR-WX9
+KPRC-WX0
+MACH-WX9
+MACHC-WAX9
+MACHD-WXX9
+MACHR-WX9
+MateBook
+MateBook 13
+MateBook 13s
+MateBook 14
+MateBook 14s
+MateBook 16
+MateBook 16s
+MateBook B3-420
+MateBook B3-520
+MateBook D
+MateBook D 14
+MateBook D 15
+MateBook D 16
+MateBook E
+MateBook E Go
+MateBook X
+MateBook X Pro
+MCLF-XX
+MDF-XX
+MRGF-XX
+MRGFG-XX
+NBD-WXX9
+NbDE-WXX9
+NBLB-WAX9N
+NBLBZ-WAX9N
+NBLK-WAX9X
+NBLL-WXX9
+NBM-WXX9
+NDZ-WXX9
+RLEF-XX
+RLEFG-XX
+VGHH-XX
+VLT-WX0
+WRT-WX9
+WRTB-WXX9
+WRTD-WXX9
+[IBM]
+ThinkPad R50e 1842QDU
+ThinkPad R51 1836Q4U
+ThinkPad R52 1858W3Y
+ThinkPad T40 23736G4
+ThinkPad T40 237342G
+ThinkPad T41 2374K50
+ThinkPad T41 23731HG
+ThinkPad T41 23737JU
+ThinkPad T41p 2373GHG
+ThinkPad T42 2373CS8
+ThinkPad T42 2373K1U
+ThinkPad T42 2373V4F
+ThinkPad T42 2373W5N
+ThinkPad T42 2373ZXW
+ThinkPad T42 2374GB1
+ThinkPad T42 2378FVU
+ThinkPad T42 23736YG
+ThinkPad T42p 2373W6M
+ThinkPad T43 1875DMU
+ThinkPad T43 2668BU7
+ThinkPad T43 2668F7G
+ThinkPad T43 2668WEJ
+ThinkPad T43 2668Z3S
+ThinkPad T43 18714AG
+ThinkPad T43 26686ZG
+ThinkPad T43 26686ZU
+ThinkPad T43 26688AG
+ThinkPad T43 266846G
+ThinkPad T43 266872U
+ThinkPad T43p 2668H9K
+ThinkPad X21 2662M6U
+ThinkPad X31 2672JBU
+ThinkPad X31 2673PBU
+ThinkPad X32 2673M4G
+ThinkPad X40 2371LBG
+ThinkPad X41 2525FAG
+ThinkPad X41 2525WB1
+ThinkPad X41 Tablet 1869CNG
+ThinkPad Z60m 2529EQG
+ThinkPad Z60m 2529ERG
+[Lenovo]
+3000 C100 07612GU
+3000 C100 076124P
+3000 C200 8922AZG
+3000 C30010020
+3000 G410
+3000 G430
+3000 G430 4153-200
+3000 G530
+3000 G530 4151-200
+3000 G575
+3000 G770 PIWG1
+3000 N100 0768BNG
+3000 N100 0768FPG
+3000 N100 0768FRG
+3000 N100 07686VG
+3000 N100 076835U
+3000 N200
+3000 N200 0769AC5
+3000 N200 0769AL3
+3000 N200 0769ALU
+3000 N200 0769ARS
+3000 N200 0769AUU
+3000 N200 0769BAG
+3000 N200 0769BHG
+3000 N200 0769BLG
+3000 N200 0769DQJ
+3000 N200 0769EGG
+3000 N200 0769ESG
+3000 N500 42336DS
+3000 N500 423332G
+3000 N500 423338G
+3000 N500 423339G
+3000 N500 423374G
+3000 V100
+3000 V200
+B40-30
+B40-45
+B40-70
+B40-80
+B41-35
+B41-80
+B50-10
+B50-30
+B50-45
+B50-50
+B50-70
+B50-80
+B51-30
+B51-35
+B51-80
+B70-80
+B71-80
+B320-14IKB
+B330-15IKBR
+B450
+B450 1S16800336100N8
+B450 1S16800336100RT
+B450 1S16800336100TV
+B450 1S16800336200F7
+B450 1S16800368100G2
+B450 1S168003928000Z
+B450 1S1680033610187
+B475 Sabine
+B480
+B490
+B550
+B560
+B560 20078,3749
+B570
+B570 HuronRiver Platform
+B575
+B575 Brazos
+B580
+B590
+B5400
+E10-30
+E31-70
+E31-80
+E40-80
+E41-15 80U6
+E41-25
+E41-50
+E41-55
+E43
+E50-70
+E50-80 80J2
+E51-80
+E520-15IKB
+E4325
+Flex 2 Pro-15
+Flex 2-14
+Flex 2-14D
+Flex 2-15
+Flex 2-15D
+Flex 3-1120
+Flex 3-1470
+Flex 3-1480
+Flex 3-1580
+Flex 6-11IGM
+Flex 6-14ARR
+Flex 7 14IRU8
+G40-30
+G40-45
+G40-70
+G40-80
+G41-35
+G50-30
+G50-45
+G50-70
+G50-70m
+G50-80
+G50-80 Touch
+G51-35
+G70-35
+G70-70
+G70-80
+G400
+G405
+G410
+G450
+G455
+G460
+G470
+G475
+G480
+G485
+G500
+G500 VIWGP
+G505
+G510
+G550
+G555
+G560
+G565
+G570
+G570 PIWG1
+G575
+G580
+G580 ChiefRiver Platform
+G585
+G700
+G710
+G770
+G780
+IdeaPad3
+IdeaPad 1 11ADA05
+IdeaPad 1 11IGL05
+IdeaPad 1 14ADA05
+IdeaPad 1 14ADA7
+IdeaPad 1 14ALC7
+IdeaPad 1 14AMN7
+IdeaPad 1 14IAU7
+IdeaPad 1 14IGL05
+IdeaPad 1 14IGL7
+IdeaPad 1 15ADA7
+IdeaPad 1 15ALC7
+IdeaPad 1 15AMN7
+IdeaPad 1 15IAU7
+IdeaPad 1 15IGL7
+IdeaPad 1 15IJL7
+IdeaPad 3 14ABA7
+IdeaPad 3 14ADA05
+IdeaPad 3 14ALC6
+IdeaPad 3 14ARE05
+IdeaPad 3 14ARE05 U
+IdeaPad 3 14IAU7
+IdeaPad 3 14IGL05
+IdeaPad 3 14IIL05
+IdeaPad 3 14IML05
+IdeaPad 3 14ITL05
+IdeaPad 3 14ITL6
+IdeaPad 3 15ABA7
+IdeaPad 3 15ADA05
+IdeaPad 3 15ADA6
+IdeaPad 3 15ALC6
+IdeaPad 3 15ALC6 Ub
+IdeaPad 3 15ARE05
+IdeaPad 3 15IAU7
+IdeaPad 3 15IGL05
+IdeaPad 3 15IIL05
+IdeaPad 3 15IIL05 Ua
+IdeaPad 3 15IML05
+IdeaPad 3 15IML05 D1
+IdeaPad 3 15IML05 U
+IdeaPad 3 15ITL05
+IdeaPad 3 15ITL6
+IdeaPad 3 17ABA7
+IdeaPad 3 17ADA05
+IdeaPad 3 17ALC6
+IdeaPad 3 17ARE05
+IdeaPad 3 17IAU7
+IdeaPad 3 17IIL05
+IdeaPad 3 17IML05
+IdeaPad 3 17ITL6
+IdeaPad 5 2-in-1 14AHP9
+IdeaPad 5 2-in-1 14IRU9
+IdeaPad 5 2-in-1 16AHP9
+IdeaPad 5 2-in-1 16IRU9
+IdeaPad 5 14ABA7
+IdeaPad 5 14ALC05
+IdeaPad 5 14ARE05
+IdeaPad 5 14IAL7
+IdeaPad 5 14IIL05
+IdeaPad 5 14ITL05
+IdeaPad 5 15ABA7
+IdeaPad 5 15ALC05
+IdeaPad 5 15ARE05
+IdeaPad 5 15IAL7
+IdeaPad 5 15IIL05
+IdeaPad 5 15ITL05
+IdeaPad 5 15ITL05 Ua
+IdeaPad 5 Pro 14ACN6
+IdeaPad 5 Pro 14ARH7
+IdeaPad 5 Pro 14IAP7
+IdeaPad 5 Pro 14ITL6
+IdeaPad 5 Pro 16ACH6
+IdeaPad 5 Pro 16ARH7
+IdeaPad 5 Pro 16IAH7
+IdeaPad 5 Pro 16IHU6
+IdeaPad 100-14IBD
+IdeaPad 100-14IBY
+IdeaPad 100-15IBD
+IdeaPad 100-15IBY
+IdeaPad 100S-11IBY
+IdeaPad 100S-14IBR
+IdeaPad 110-14IBR
+IdeaPad 110-14ISK
+IdeaPad 110-15ACL
+IdeaPad 110-15AST
+IdeaPad 110-15IBR
+IdeaPad 110-15ISK
+IdeaPad 110-17ACL
+IdeaPad 110-17IKB
+IdeaPad 110-17ISK
+IdeaPad 110S-11IBR
+IdeaPad 120S-11IAP
+IdeaPad 120S-14IAP
+IdeaPad 130-14IKB
+IdeaPad 130-15AST
+IdeaPad 130-15IKB
+IdeaPad 130S-11IGM
+IdeaPad 300-14IBR
+IdeaPad 300-14ISK
+IdeaPad 300-15IBR
+IdeaPad 300-15ISK
+IdeaPad 300-17ISK
+IdeaPad 300S-11IBR
+IdeaPad 305-14IBD
+IdeaPad 305-15ABM
+IdeaPad 305-15IBD
+IdeaPad 305-15IHW
+IdeaPad 310
+IdeaPad 310-14ISK
+IdeaPad 310-15ABR
+IdeaPad 310-15IAP
+IdeaPad 310-15IKB
+IdeaPad 310-15ISK
+IdeaPad 310S-14AST
+IdeaPad 320-14AST
+IdeaPad 320-14IAP
+IdeaPad 320-14IKB
+IdeaPad 320-14ISK
+IdeaPad 320-15ABR
+IdeaPad 320-15AST
+IdeaPad 320-15IAP
+IdeaPad 320-15IKB
+IdeaPad 320-15IKB Touch
+IdeaPad 320-15ISK
+IdeaPad 320-17ABR
+IdeaPad 320-17AST
+IdeaPad 320-17IKB
+IdeaPad 320-17ISK
+IdeaPad 320S-13IKB
+IdeaPad 320S-14IKB
+IdeaPad 320S-15IKB
+IdeaPad 330-14AST
+IdeaPad 330-14IGM
+IdeaPad 330-15ARR
+IdeaPad 330-15AST
+IdeaPad 330-15ICH
+IdeaPad 330-15IGM
+IdeaPad 330-15IKB
+IdeaPad 330-15IKB Touch
+IdeaPad 330-17AST
+IdeaPad 330-17ICH
+IdeaPad 330-17IKB
+IdeaPad 330S-14AST
+IdeaPad 330S-14IKB
+IdeaPad 330S-14IKB U
+IdeaPad 330S-15ARR
+IdeaPad 330S-15AST
+IdeaPad 330S-15IKB
+IdeaPad 330S-15IKB GTX1050
+IdeaPad 500-14ISK
+IdeaPad 500-15ACZ
+IdeaPad 500-15ISK
+IdeaPad 500S-13ISK
+IdeaPad 500S-14ISK
+IdeaPad 510-15IKB
+IdeaPad 510-15ISK
+IdeaPad 510S-13IKB
+IdeaPad 510S-13ISK
+IdeaPad 510S-14IKB
+IdeaPad 510S-14ISK
+IdeaPad 520-15IKB
+IdeaPad 520S-14IKB
+IdeaPad 530S-14ARR
+IdeaPad 530S-14IKB
+IdeaPad 530S-15IKB
+IdeaPad 700-15ISK
+IdeaPad 700-17ISK
+IdeaPad 710S Plus
+IdeaPad 710S Plus-13IKB
+IdeaPad 710S Plus-13ISK
+IdeaPad 710S-13IKB
+IdeaPad 710S-13ISK
+IdeaPad 720-15IKB
+IdeaPad 720S-13ARR
+IdeaPad 720S-13IKB
+IdeaPad 720S-14IKB
+IdeaPad 720S-15IKB
+IdeaPad 730S-13IWL
+IdeaPad C340-14API
+IdeaPad C340-14IML
+IdeaPad C340-14IWL
+IdeaPad C340-15IIL
+IdeaPad C340-15IML
+IdeaPad C340-15IWL
+IdeaPad Creator 5 15IMH05
+IdeaPad Creator 5 16ACH6
+IdeaPad D330-10IGL
+IdeaPad D330-10IGM
+IdeaPad Duet 3 10IGL5
+IdeaPad Duet 3 10IGL5-LTE
+IdeaPad Duet 3 11IAN8
+IdeaPad Duet 5 12IAU7
+IdeaPad Flex 3 11ADA05
+IdeaPad Flex 3 11IGL05
+IdeaPad FLEX 4-1470
+IdeaPad FLEX 4-1480
+IdeaPad Flex 4-1570
+IdeaPad Flex 5
+IdeaPad Flex 5 14ABR8
+IdeaPad Flex 5 14ALC05
+IdeaPad Flex 5 14ALC7
+IdeaPad Flex 5 14ARE05
+IdeaPad Flex 5 14IAU7
+IdeaPad Flex 5 14IIL05
+IdeaPad Flex 5 14IRU8
+IdeaPad Flex 5 14ITL05
+IdeaPad Flex 5 15ALC05
+IdeaPad Flex 5 15IIL05
+IdeaPad Flex 5 15ITL05
+IdeaPad Flex 5 16ABR8
+IdeaPad Flex 5 16ALC7
+IdeaPad Flex 5 16IAU7
+IdeaPad Flex 5 16IRU8
+IdeaPad Flex 5-1470
+IdeaPad Flex 5-1570
+IdeaPad Flex 6-14ARR
+IdeaPad Flex 6-14IKB
+IdeaPad Flex 10
+IdeaPad Flex 14
+IdeaPad Flex 14D
+IdeaPad Flex 15
+IdeaPad Flex 15D
+IdeaPad Flex Pro-13IKB
+IdeaPad Flex-14API
+IdeaPad Flex-14IML
+IdeaPad FLEX-14IWL
+IdeaPad Flex-15IML
+IdeaPad Flex-15IWL
+IdeaPad G485 QAWGE
+IdeaPad G500
+IdeaPad Gaming3 15ARH05D
+IdeaPad Gaming 3 15ACH6
+IdeaPad Gaming 3 15ARH05
+IdeaPad Gaming 3 15ARH7
+IdeaPad Gaming 3 15IAH7
+IdeaPad Gaming 3 15IHU6
+IdeaPad Gaming 3 15IMH05
+IdeaPad Gaming 3 16ARH7
+IdeaPad Gaming 3 16IAH7
+IdeaPad Geming 3 15ARH05
+IdeaPad L3 15IML05
+IdeaPad L3 15ITL6
+IdeaPad L340-15API
+IdeaPad L340-15IRH Gaming
+IdeaPad L340-15IWL
+IdeaPad L340-17API
+IdeaPad L340-17IRH Gaming
+IdeaPad L340-17IWL
+IdeaPad MIIX 700-12ISK
+IdeaPad N580
+IdeaPad N581
+IdeaPad N585
+IdeaPad N586
+IdeaPad P400 Touch
+IdeaPad P500
+IdeaPad P500 Touch
+IdeaPad P580
+IdeaPad Pro 5 14AHP9
+IdeaPad Pro 5 14APH8
+IdeaPad Pro 5 14IMH9
+IdeaPad Pro 5 14IRH8
+IdeaPad Pro 5 16AHP9
+IdeaPad Pro 5 16APH8
+IdeaPad Pro 5 16ARP8
+IdeaPad Pro 5 16IMH9
+IdeaPad Pro 5 16IRH8
+IdeaPad S10-2
+IdeaPad S10-3t
+IdeaPad S12 20021,2959
+IdeaPad S20-30
+IdeaPad S100
+IdeaPad S110
+IdeaPad S130-11IGM
+IdeaPad S130-14IGM
+IdeaPad S145-14API
+IdeaPad S145-14AST
+IdeaPad S145-14IGM
+IdeaPad S145-14IIL
+IdeaPad S145-14IKB
+IdeaPad S145-14IWL
+IdeaPad S145-15API
+IdeaPad S145-15AST
+IdeaPad S145-15IGM
+IdeaPad S145-15IIL
+IdeaPad S145-15IKB
+IdeaPad S145-15IWL
+IdeaPad S205
+IdeaPad S205 Brazos
+IdeaPad S206
+IdeaPad S210
+IdeaPad S210 Touch
+IdeaPad S215
+IdeaPad S300
+IdeaPad S340-14API
+IdeaPad S340-14IIL
+IdeaPad S340-14IML
+IdeaPad S340-14IWL
+IdeaPad S340-15API
+IdeaPad S340-15APITouch
+IdeaPad S340-15IIL
+IdeaPad S340-15IML
+IdeaPad S340-15IWL
+IdeaPad S340-15IWLTouch
+IdeaPad S400
+IdeaPad S400 Touch VIUS3
+IdeaPad S400 VIUS3
+IdeaPad S400u
+IdeaPad S400U VIUS3
+IdeaPad S405
+IdeaPad S410
+IdeaPad S410p
+IdeaPad S415 Touch
+IdeaPad S510p
+IdeaPad S530 13IML
+IdeaPad S530-13IWL
+IdeaPad S540-13API
+IdeaPad S540-13ARE
+IdeaPad S540-13IML
+IdeaPad S540-13ITL
+IdeaPad S540-14API
+IdeaPad S540-14IML
+IdeaPad S540-14IML Touch
+IdeaPad S540-14IWL
+IdeaPad S540-15IML
+IdeaPad S540-15IWL
+IdeaPad S540-15IWL GTX
+IdeaPad S740-15IRH
+IdeaPad S740-15IRH Touch
+IdeaPad S940-14IWL
+IdeaPad Slim 1-11AST-05
+IdeaPad Slim 1-14AST-05
+IdeaPad Slim 3 14ABR8
+IdeaPad Slim 3 14AMN8
+IdeaPad Slim 3 14IAH8
+IdeaPad Slim 3 14IAN8
+IdeaPad Slim 3 15ABR8
+IdeaPad Slim 3 15AMN8
+IdeaPad Slim 3 15IAH8
+IdeaPad Slim 3 15IAN8
+IdeaPad Slim 3 15IRH8
+IdeaPad Slim 3 15IRU8
+IdeaPad Slim 3 16ABR8
+IdeaPad Slim 3 16IAH8
+IdeaPad Slim 3 16IRU8
+IdeaPad Slim 5 14ABR8
+IdeaPad Slim 5 14AHP9
+IdeaPad Slim 5 14IAH8
+IdeaPad Slim 5 14IMH9
+IdeaPad Slim 5 14IRL8
+IdeaPad Slim 5 15IRH9
+IdeaPad Slim 5 16ABR8
+IdeaPad Slim 5 16AHP9
+IdeaPad Slim 5 16IAH8
+IdeaPad Slim 5 16IMH9
+IdeaPad Slim 5 16IRL8
+IdeaPad Slim 7 14ARE05
+IdeaPad Slim 7 14IIL05
+IdeaPad Slim 7 14ITL05
+IdeaPad Slim 7 15IIL05
+IdeaPad Slim 7 Carbon 14ACN6
+IdeaPad Slim 7 Pro 14IHU5
+IdeaPad Slim 9 14ITL5
+IdeaPad U160
+IdeaPad U260
+IdeaPad U300s
+IdeaPad U310
+IdeaPad U310 Touch
+IdeaPad U330 Touch
+IdeaPad U330p
+IdeaPad U350
+IdeaPad U400
+IdeaPad U400 HuronRiver Platform
+IdeaPad U430 Touch
+IdeaPad U430p
+IdeaPad U450
+IdeaPad U455
+IdeaPad U510
+IdeaPad U530 Touch
+IdeaPad U550 20034,3749
+IdeaPad V560 20078,3749
+IdeaPad Y400
+IdeaPad Y410P
+IdeaPad Y430
+IdeaPad Y450
+IdeaPad Y460
+IdeaPad Y470
+IdeaPad Y500
+IdeaPad Y510
+IdeaPad Y510P
+IdeaPad Y530
+IdeaPad Y550
+IdeaPad Y550P
+IdeaPad Y560
+IdeaPad Y560p
+IdeaPad Y570
+IdeaPad Y580
+IdeaPad Y650
+IdeaPad Y700
+IdeaPad Y700-14ISK
+IdeaPad Y700-15ACZ
+IdeaPad Y700-15ISK
+IdeaPad Y700-17ISK
+IdeaPad Y900-17ISK
+IdeaPad Y910-17ISK
+IdeaPad Yoga 2-13
+IdeaPad Yoga 11S
+IdeaPad Yoga 13
+IdeaPad Z360
+IdeaPad Z370
+IdeaPad Z400 Touch
+IdeaPad Z400 Touch VIWZ1
+IdeaPad Z410
+IdeaPad Z460
+IdeaPad Z470
+IdeaPad Z480
+IdeaPad Z485
+IdeaPad Z500
+IdeaPad Z500 Touch
+IdeaPad Z510
+IdeaPad Z560
+IdeaPad Z565
+IdeaPad Z570
+IdeaPad Z570 HuronRiver Platform
+IdeaPad Z575 Sabine
+IdeaPad Z580
+IdeaPad Z585
+IdeaPadS540
+K14 G2 IRU
+K14 Gen 1
+K2450
+K4450
+Legion
+Legion 5
+Legion 5 15ACH6
+Legion 5 15ACH6A
+Legion 5 15ACH6H
+Legion 5 15ARH05
+Legion 5 15ARH05H
+Legion 5 15ARH7
+Legion 5 15ARH7H
+Legion 5 15IAH7
+Legion 5 15IAH7H
+Legion 5 15IMH
+Legion 5 15IMH05
+Legion 5 15IMH05C
+Legion 5 15IMH05H
+Legion 5 15IMH6
+Legion 5 15ITH6
+Legion 5 15ITH6H
+Legion 5 16IRX9
+Legion 5 17ACH6
+Legion 5 17ACH6H
+Legion 5 17ARH05H
+Legion 5 17IMH05
+Legion 5 17IMH05H
+Legion 5 Pro 16ACH6
+Legion 5 Pro 16ACH6H
+Legion 5 Pro 16ARH7H
+Legion 5 Pro 16IAH7
+Legion 5 Pro 16IAH7H
+Legion 5 Pro 16ITH6
+Legion 5 Pro 16ITH6H
+Legion 5P 15ARH05H
+Legion 5P 15IMH05
+Legion 5P 15IMH05H
+Legion 7 15IMH05
+Legion 7 15IMHg05
+Legion 7 16ACHg6
+Legion 7 16ARHA7
+Legion 7 16IAX7
+Legion 7 16IRX9
+Legion 7 16ITHg6
+Legion 9 16IRX8
+Legion 9 16IRX9
+Legion Go 8APU1
+Legion Pro 5 16ARX8
+Legion Pro 5 16IRX8
+Legion Pro 5 16IRX9
+Legion Pro 7 16ARX8H
+Legion Pro 7 16IRX8
+Legion Pro 7 16IRX8H
+Legion Pro 7 16IRX9H
+Legion R7000
+Legion R7000P2020H
+Legion R7000P APH8
+Legion R7000P ARH7
+Legion R9000K2021H
+Legion R9000P2021H
+Legion R9000P ARH7H
+Legion R9000P ARX8
+Legion R9000X
+Legion R9000X2021R
+Legion R9000X ARHA7
+Legion R70002020
+Legion R70002021
+Legion S7 15ACH6
+Legion S7 15ARH5
+Legion S7 15IMH5
+Legion S7 16ARHA7
+Legion S7 16IAH7
+Legion Slim 5 14APH8
+Legion Slim 5 16AHP9
+Legion Slim 5 16APH8
+Legion Slim 5 16IRH8
+Legion Slim 7 16APH8
+Legion Slim 7 16IRH8
+Legion Y530-15ICH
+Legion Y530-15ICH-1060
+Legion Y540-15IRH
+Legion Y540-15IRH Laptop
+Legion Y540-15IRH-PG0
+Legion Y540-17IRH
+Legion Y540-17IRH-PG0
+Legion Y545
+Legion Y730-15ICH
+Legion Y730-17ICH
+Legion Y740-15IRH
+Legion Y740-15IRHg
+Legion Y740-17IRHg
+Legion Y740S-15IMH
+Legion Y920-17IKB Laptop
+Legion Y7000
+Legion Y7000 2019
+Legion Y7000 2019 PG0
+Legion Y7000 2020H
+Legion Y7000P
+Legion Y7000P2020H
+Legion Y7000P IAH7
+Legion Y7000P IRH8
+Legion Y7000P-1060
+Legion Y9000K 2019 SE
+Legion Y9000P2021H
+Legion Y9000P IAH7H
+Legion Y9000P IRX8
+Legion Y9000P IRX9
+Legion Y9000X
+Legion Y9000X IAH7
+LOQ 15AHP9
+LOQ 15APH8
+LOQ 15ARP9
+LOQ 15IAX9
+LOQ 15IAX9I
+LOQ 15IRH8
+LOQ 15IRX9
+LOQ 16APH8
+LOQ 16IRH8
+N22
+N23
+S10-3
+S10-3c
+S20-30
+S20-30 Touch
+S40-70
+S130-11IGM
+S145-15API
+S206
+Slim 1-11AST-05
+Slim 7 14IAP7
+Slim 7 14IRP8
+Slim 7 16IAH7
+Slim 7 Carbon 13IAP7
+Slim 7 ProX 14ARH7
+Slim 9 14IAP7
+Slim Pro 7 14ARP8
+Slim Pro 9 14IRP8
+Slim Pro 9 16IRP8
+ThinkBook 13s G2 ARE
+ThinkBook 13s G2 ITL
+ThinkBook 13s G3 ACN
+ThinkBook 13s G4 ARB
+ThinkBook 13s G4 IAP
+ThinkBook 13s-IML
+ThinkBook 13s-IWL
+ThinkBook 13x G2 IAP
+ThinkBook 13x G4 IMH
+ThinkBook 13x ITG
+ThinkBook 14 2-in-1 G4 IML
+ThinkBook 14 G2 ARE
+ThinkBook 14 G2 ITL
+ThinkBook 14 G2 ITL Ub
+ThinkBook 14 G3 ACL
+ThinkBook 14 G4 ABA
+ThinkBook 14 G4 IAP
+ThinkBook 14 G4+ ARA
+ThinkBook 14 G4+ IAP
+ThinkBook 14 G5 ABP
+ThinkBook 14 G5+ APO
+ThinkBook 14 G5+ ARP
+ThinkBook 14 G6 ABP
+ThinkBook 14 G6 IRL
+ThinkBook 14 G6+ AHP
+ThinkBook 14 G6+ IMH
+ThinkBook 14 G7 IML
+ThinkBook 14 G7+ ASP
+ThinkBook 14-IIL
+ThinkBook 14-IML
+ThinkBook 14p Gen 2
+ThinkBook 14p Gen 3
+ThinkBook 14s G2 ITL
+ThinkBook 14s Yoga G2 IAP
+ThinkBook 14s Yoga G3 IRU
+ThinkBook 14s Yoga ITL
+ThinkBook 14s-IML
+ThinkBook 14s-IWL
+ThinkBook 15
+ThinkBook 15 G2 ARE
+ThinkBook 15 G2 ITL
+ThinkBook 15 G3 ACL
+ThinkBook 15 G3 ITL
+ThinkBook 15 G4 ABA
+ThinkBook 15 G4 IAP
+ThinkBook 15 G5 ABP
+ThinkBook 15-IIL
+ThinkBook 15-IML
+ThinkBook 15p
+ThinkBook 15p G2 ITH
+ThinkBook 15p Gen 2
+ThinkBook 15p IMH
+ThinkBook 16 G4+ ARA
+ThinkBook 16 G4+ IAP
+ThinkBook 16 G5+ APH
+ThinkBook 16 G5+ ARP
+ThinkBook 16 G5+ IRH
+ThinkBook 16 G6 ABP
+ThinkBook 16 G6 IRL
+ThinkBook 16 G6+ AHP
+ThinkBook 16 G6+ IMH
+ThinkBook 16 G7 AHP
+ThinkBook 16 G7 IML
+ThinkBook 16p G5 IRX
+ThinkBook 16p Gen 2
+ThinkBook 16p Gen 3
+ThinkBook 16p Gen 4
+ThinkBook Plus G2 ITG
+ThinkBook Plus G3 IAP
+ThinkBook X IMH
+ThinkPad 8
+ThinkPad 10
+ThinkPad 11e
+ThinkPad 11e 3rd Gen
+ThinkPad 11e 5th Gen
+ThinkPad 11e Yoga Gen 6
+ThinkPad 13
+ThinkPad 13 2nd Gen
+ThinkPad 25
+ThinkPad A275
+ThinkPad A285
+ThinkPad A475
+ThinkPad A485
+ThinkPad E14
+ThinkPad E14 Gen 1
+ThinkPad E14 Gen 2
+ThinkPad E14 Gen 3
+ThinkPad E14 Gen 4
+ThinkPad E14 Gen 5
+ThinkPad E14 Gen 6
+ThinkPad E14 Gen 7
+ThinkPad E15
+ThinkPad E15 Gen 1
+ThinkPad E15 Gen 2
+ThinkPad E15 Gen 3
+ThinkPad E15 Gen 4
+ThinkPad E16 Gen 1
+ThinkPad E16 Gen 2
+ThinkPad E16 Gen 3
+ThinkPad E16 Gen 4
+ThinkPad E130
+ThinkPad E420
+ThinkPad E425
+ThinkPad E450
+ThinkPad E450c
+ThinkPad E455
+ThinkPad E460
+ThinkPad E465
+ThinkPad E470
+ThinkPad E475
+ThinkPad E480
+ThinkPad E485
+ThinkPad E490
+ThinkPad E490s
+ThinkPad E495
+ThinkPad E520
+ThinkPad E525
+ThinkPad E550
+ThinkPad E555
+ThinkPad E560
+ThinkPad E565
+ThinkPad E570
+ThinkPad E575
+ThinkPad E580
+ThinkPad E585
+ThinkPad E590
+ThinkPad E595
+ThinkPad Edge 13IAL#
+ThinkPad Edge E120
+ThinkPad Edge E125
+ThinkPad Edge E130
+ThinkPad Edge E135
+ThinkPad Edge E145
+ThinkPad Edge E220s
+ThinkPad Edge E320
+ThinkPad Edge E325
+ThinkPad Edge E330
+ThinkPad Edge E335
+ThinkPad Edge E430
+ThinkPad Edge E430c
+ThinkPad Edge E431
+ThinkPad Edge E440
+ThinkPad Edge E445
+ThinkPad Edge E465
+ThinkPad Edge E530
+ThinkPad Edge E530c
+ThinkPad Edge E531
+ThinkPad Edge E535
+ThinkPad Edge E540
+ThinkPad Edge E545
+ThinkPad Edge S430
+ThinkPad Helix
+ThinkPad Helix 2nd
+ThinkPad L13
+ThinkPad L13 2-in-1 Gen 5
+ThinkPad L13 Gen 1
+ThinkPad L13 Gen 2
+ThinkPad L13 Gen 2a
+ThinkPad L13 Gen 3
+ThinkPad L13 Gen 3a
+ThinkPad L13 Gen 4
+ThinkPad L13 Yoga
+ThinkPad L13 Yoga Gen 1
+ThinkPad L13 Yoga Gen 2
+ThinkPad L13 Yoga Gen 2a
+ThinkPad L13 Yoga Gen 3
+ThinkPad L13 Yoga Gen 4
+ThinkPad L14 Gen 1
+ThinkPad L14 Gen 2
+ThinkPad L14 Gen 2a
+ThinkPad L14 Gen 3
+ThinkPad L14 Gen 4
+ThinkPad L14 Gen 5
+ThinkPad L15 Gen 1
+ThinkPad L15 Gen 2
+ThinkPad L15 Gen 2a
+ThinkPad L15 Gen 3
+ThinkPad L15 Gen 4
+ThinkPad L16 Gen 1
+ThinkPad L16 Gen 2
+ThinkPad L330
+ThinkPad L380
+ThinkPad L380 Yoga
+ThinkPad L390
+ThinkPad L390 Yoga
+ThinkPad L412
+ThinkPad L420
+ThinkPad L430
+ThinkPad L440
+ThinkPad L450
+ThinkPad L460
+ThinkPad L470
+ThinkPad L470 W10DG
+ThinkPad L480
+ThinkPad L490
+ThinkPad L510
+ThinkPad L512
+ThinkPad L520
+ThinkPad L530
+ThinkPad L540
+ThinkPad L560
+ThinkPad L570
+ThinkPad L570 W10DG
+ThinkPad L580
+ThinkPad L590
+ThinkPad Mini10
+ThinkPad neo 14
+ThinkPad P1
+ThinkPad P1 Gen 1
+ThinkPad P1 Gen 2
+ThinkPad P1 Gen 3
+ThinkPad P1 Gen 4
+ThinkPad P1 Gen 4i
+ThinkPad P1 Gen 5
+ThinkPad P1 Gen 6
+ThinkPad P1 Gen 7
+ThinkPad P1 Gen 8
+ThinkPad P14s Gen 1
+ThinkPad P14s Gen 2
+ThinkPad P14s Gen 2a
+ThinkPad P14s Gen 2i
+ThinkPad P14s Gen 3
+ThinkPad P14s Gen 4
+ThinkPad P14s Gen 5
+ThinkPad P14s Gen 5 AMD
+ThinkPad P15 Gen 1
+ThinkPad P15 Gen 2
+ThinkPad P15 Gen 2i
+ThinkPad P15s Gen 1
+ThinkPad P15s Gen 2
+ThinkPad P15s Gen 2i
+ThinkPad P15s Gen 3
+ThinkPad P15v Gen 1
+ThinkPad P15v Gen 2
+ThinkPad P15v Gen 2i
+ThinkPad P15v Gen 3
+ThinkPad P16 Gen 1
+ThinkPad P16 Gen 2
+ThinkPad P16 Gen 3
+ThinkPad P16s Gen 1
+ThinkPad P16s Gen 2
+ThinkPad P16s Gen 3
+ThinkPad P16v Gen 1
+ThinkPad P16v Gen 1 21FCP16vg1
+ThinkPad P16v Gen 2
+ThinkPad P16v Gen 3
+ThinkPad P17 Gen 1
+ThinkPad P17 Gen 2
+ThinkPad P17 Gen 2i
+ThinkPad P40 Yoga
+ThinkPad P43s
+ThinkPad P50
+ThinkPad P50s
+ThinkPad P51
+ThinkPad P51 W10DG
+ThinkPad P51s
+ThinkPad P51s W10DG
+ThinkPad P52
+ThinkPad P52s
+ThinkPad P53
+ThinkPad P53 MWS 15.6
+ThinkPad P53s
+ThinkPad P70
+ThinkPad P71
+ThinkPad P72
+ThinkPad P73
+ThinkPad qqqqS2E
+ThinkPad R60
+ThinkPad R60-R60i
+ThinkPad R60e-R60i
+ThinkPad R61
+ThinkPad R61 7735ah7
+ThinkPad R61e
+ThinkPad R400
+ThinkPad R500
+ThinkPad S1 Yoga
+ThinkPad S1 Yoga 12
+ThinkPad S2
+ThinkPad S2 3rd Gen
+ThinkPad S2 5th Gen
+ThinkPad S2 Gen 6
+ThinkPad S3 Yoga 14
+ThinkPad S3-S440
+ThinkPad S5 Yoga 15
+ThinkPad S5-S531
+ThinkPad S5-S540
+ThinkPad S430
+ThinkPad SL400
+ThinkPad SL410
+ThinkPad SL500
+ThinkPad SL510
+ThinkPad T14 Gen 1
+ThinkPad T14 Gen 2
+ThinkPad T14 Gen 2a
+ThinkPad T14 Gen 2i
+ThinkPad T14 Gen 3
+ThinkPad T14 Gen 4
+ThinkPad T14 Gen 5
+ThinkPad T14 Gen 6
+ThinkPad T14p Gen 1
+ThinkPad T14s
+ThinkPad T14s Gen 1
+ThinkPad T14s Gen 2
+ThinkPad T14s Gen 2a
+ThinkPad T14s Gen 2i
+ThinkPad T14s Gen 3
+ThinkPad T14s Gen 4
+ThinkPad T14s Gen 5
+ThinkPad T14s Gen 6
+ThinkPad T15 Gen 1
+ThinkPad T15 Gen 2
+ThinkPad T15 Gen 2i
+ThinkPad T15g Gen 1
+ThinkPad T15g Gen 2
+ThinkPad T15g Gen 2i
+ThinkPad T15p Gen 1
+ThinkPad T15p Gen 2
+ThinkPad T15p Gen 2i
+ThinkPad T15p Gen 3
+ThinkPad T16 Gen 1
+ThinkPad T16 Gen 2
+ThinkPad T16 Gen 3
+ThinkPad T16 Gen 4
+ThinkPad T16g Gen 3
+ThinkPad T40
+ThinkPad T41
+ThinkPad T42
+ThinkPad T43
+ThinkPad T60
+ThinkPad T60p
+ThinkPad T61
+ThinkPad T61p
+ThinkPad T400
+ThinkPad T400s
+ThinkPad T410
+ThinkPad T410s
+ThinkPad T420
+ThinkPad T420s
+ThinkPad T430
+ThinkPad T430s
+ThinkPad T430u
+ThinkPad T431s
+ThinkPad T440
+ThinkPad T440p
+ThinkPad T440s
+ThinkPad T450
+ThinkPad T450s
+ThinkPad T460
+ThinkPad T460p
+ThinkPad T460s
+ThinkPad T470
+ThinkPad T470 W10DG
+ThinkPad T470p
+ThinkPad T470s
+ThinkPad T470s W10DG
+ThinkPad T480
+ThinkPad T480s
+ThinkPad T490
+ThinkPad T490s
+ThinkPad T495
+ThinkPad T495s
+ThinkPad T500
+ThinkPad T510
+ThinkPad T520
+ThinkPad T530
+ThinkPad T540p
+ThinkPad T550
+ThinkPad T560
+ThinkPad T570
+ThinkPad T570 W10DG
+ThinkPad T580
+ThinkPad T590
+ThinkPad ThinkPad L14
+ThinkPad Twist
+ThinkPad W500
+ThinkPad W510
+ThinkPad W520
+ThinkPad W530
+ThinkPad W540
+ThinkPad W541
+ThinkPad W550s
+ThinkPad W700
+ThinkPad W701
+ThinkPad X1
+ThinkPad X1 2-in-1 Gen 9
+ThinkPad X1 2-in-1 Gen 10
+ThinkPad X1 Carbon
+ThinkPad X1 Carbon 2nd
+ThinkPad X1 Carbon 3rd
+ThinkPad X1 Carbon 4th
+ThinkPad X1 Carbon 5th
+ThinkPad X1 Carbon 6th
+ThinkPad X1 Carbon 7th
+ThinkPad X1 Carbon Gen 1
+ThinkPad X1 Carbon Gen 2
+ThinkPad X1 Carbon Gen 3
+ThinkPad X1 Carbon Gen 4
+ThinkPad X1 Carbon Gen 5
+ThinkPad X1 Carbon Gen 6
+ThinkPad X1 Carbon Gen 7
+ThinkPad X1 Carbon Gen 8
+ThinkPad X1 Carbon Gen 9
+ThinkPad X1 Carbon Gen 10
+ThinkPad X1 Carbon Gen 11
+ThinkPad X1 Carbon Gen 12
+ThinkPad X1 Carbon Gen 13
+ThinkPad X1 Extreme
+ThinkPad X1 Extreme 2nd
+ThinkPad X1 Extreme Gen2
+ThinkPad X1 Extreme Gen 1
+ThinkPad X1 Extreme Gen 3
+ThinkPad X1 Extreme Gen 4
+ThinkPad X1 Extreme Gen 4i
+ThinkPad X1 Extreme Gen 5
+ThinkPad X1 Fold
+ThinkPad X1 Fold 16 Gen 1
+ThinkPad X1 Nano Gen 1
+ThinkPad X1 Nano Gen 2
+ThinkPad X1 Nano Gen 3
+ThinkPad X1 Tablet
+ThinkPad X1 Tablet Gen 2
+ThinkPad X1 Tablet Gen 3
+ThinkPad X1 Titanium Gen 1
+ThinkPad X1 Yoga
+ThinkPad X1 Yoga 1st
+ThinkPad X1 Yoga 2nd
+ThinkPad X1 Yoga 3rd
+ThinkPad X1 Yoga 4th
+ThinkPad X1 Yoga Gen 1
+ThinkPad X1 Yoga Gen 2
+ThinkPad X1 Yoga Gen 3
+ThinkPad X1 Yoga Gen 4
+ThinkPad X1 Yoga Gen 5
+ThinkPad X1 Yoga Gen 6
+ThinkPad X1 Yoga Gen 7
+ThinkPad X1 Yoga Gen 8
+ThinkPad X1C 5th W10DG
+ThinkPad X12 Detachable
+ThinkPad X12 Detachable Gen 1
+ThinkPad X13 2-in-1 Gen 5
+ThinkPad X13 Gen 1
+ThinkPad X13 Gen 2
+ThinkPad X13 Gen 2a
+ThinkPad X13 Gen 2i
+ThinkPad X13 Gen 3
+ThinkPad X13 Gen 4
+ThinkPad X13 Gen 5
+ThinkPad X13 Gen 6
+ThinkPad X13 Yoga Gen 1
+ThinkPad X13 Yoga Gen 2
+ThinkPad X13 Yoga Gen 3
+ThinkPad X13 Yoga Gen 4
+ThinkPad X13s
+ThinkPad X13s Gen 1
+ThinkPad X60
+ThinkPad X60 Tablet
+ThinkPad X60s
+ThinkPad X61
+ThinkPad X61 Tablet
+ThinkPad X61s
+ThinkPad X100e
+ThinkPad X120e
+ThinkPad X121e
+ThinkPad X130e
+ThinkPad X131e
+ThinkPad X140e
+ThinkPad X200
+ThinkPad X200 Tablet
+ThinkPad X200s
+ThinkPad X200T
+ThinkPad X201
+ThinkPad X201 Tablet
+ThinkPad X201s
+ThinkPad X201T
+ThinkPad X220
+ThinkPad X220 Tablet
+ThinkPad X220i
+ThinkPad X230
+ThinkPad X230 Tablet
+ThinkPad X230s
+ThinkPad X230T
+ThinkPad X240
+ThinkPad X240 qqqq
+ThinkPad X240s
+ThinkPad X250
+ThinkPad X260
+ThinkPad X270
+ThinkPad X270 W10DG
+ThinkPad X280
+ThinkPad X300
+ThinkPad X301
+ThinkPad X380 Yoga
+ThinkPad X380 Yoga S1
+ThinkPad X390
+ThinkPad X390 Yoga
+ThinkPad X395
+ThinkPad Yoga 11e
+ThinkPad Yoga 11e 3rd Gen
+ThinkPad Yoga 11e 4th Gen
+ThinkPad Yoga 11e 5th Gen
+ThinkPad Yoga 14
+ThinkPad Yoga 260
+ThinkPad Yoga 370
+ThinkPad Yoga 460
+ThinkPad Z13 Gen 1
+ThinkPad Z13 Gen 2
+ThinkPad Z16 Gen 1
+ThinkPad Z16 Gen 2
+ThinkPad Z61e
+ThinkPad Z61m
+ThinkPad Z61p
+ThinkPad Z61t
+U31-70 80M5
+U41-70
+U310
+U410
+V10 ThinkPad X63
+V14 G1 IML
+V14 G2 ALC
+V14 G2 ITL
+V14 G2 ITL Ua
+V14 G3 IAP
+V14 G4 ABP
+V14 G5 IRL
+V14-ADA
+V14-ARE
+V14-IGL
+V14-IIL
+V14-IKB
+V14-IWL
+V15 G1 IML
+V15 G2 ALC
+V15 G2 ALC Ua
+V15 G2 IJL
+V15 G2 ITL
+V15 G2 ITL Ua
+V15 G3 ABA
+V15 G3 IAP
+V15 G3 IAP CTO
+V15 G4 ABP
+V15 G4 AMN
+V15 G4 IAH
+V15 G4 IRU
+V15-ADA
+V15-IGL
+V15-IIL
+V15-IWL
+V17 G2 ITL
+V17 G3 IAP
+V17 G4 IRU
+V17-IIL
+V110-14IAP
+V110-15AST
+V110-15IAP
+V110-15IKB
+V110-15ISK
+V110-17IKB
+V130-14IGM
+V130-14IKB
+V130-15IGM
+V130-15IKB
+V145-15AST
+V155-15API
+V155-15API R3 4G
+V310-14IKB
+V310-14ISK
+V310-15IKB
+V310-15ISK
+V320-17IKB
+V330
+V330-14ARR
+V330-14IKB
+V330-14ISK
+V330-15IKB
+V340-17IWL
+V370 HuronRiver Platform
+V470 HuronRiver Platform
+V510-14IKB
+V510-15IKB
+V560
+V560 20078,3749
+V570
+V570 HuronRiver Platform
+V580
+V720-14
+V3000
+XiaoXin Air 12
+XiaoXin Air 13 Pro 80W0
+XiaoXin Air 13IWL 81J8
+XiaoXin Air 15IKBR
+XiaoXin Chao7000-14IKBR
+XiaoXin-14API QC 2019
+XiaoXin-15ARE 2020
+XiaoXin-15IIL 2020
+XiaoXin-15IWL 2019
+XiaoXinAir 14+ ACN 2021 82L7
+XiaoXinAir 14ALC 2021
+XiaoXinAir 15ARE 2021
+XiaoXinAir 15ITL 2021
+XiaoXinAir-14API 2019
+XiaoXinAir-14ARE 2020
+XiaoXinDuet IAU7
+XiaoXinDuoduet IAU7
+XiaoXinPro 14 AHP9 83D3
+XiaoXinPro 14 APH8
+XiaoXinPro 14 IRH8
+XiaoXinPro 14ACH 2021
+XiaoXinPro 14IHU 2021
+XiaoXinPro 14ITL 2021
+XiaoXinPro 16 AHP9 83D5
+XiaoXinPro 16 APH8
+XiaoXinPro 16 ARH7
+XiaoXinPro 16 ARP8
+XiaoXinPro 16 IRH8
+XiaoXinPro 16ACH 2021 82L5
+XiaoXinPro-13ARE 2020
+XiaoXinPro-13IML 2019
+Y40-70
+Y50-70
+Y50-70 Touch
+Y70-70 Touch
+Y520-15IKB
+Y520-15IKBA
+Y520-15IKBM
+Y520-15IKBN
+Y530-15ICH
+Y720-15IKB
+Yoga710-14ISK
+Yoga710-15ISK
+Yoga 2 11
+Yoga 2 13
+Yoga 2 Pro
+Yoga 3 11
+Yoga 3 14
+Yoga 3 Pro
+Yoga 3 Pro-1370
+Yoga 6 13ABR8
+Yoga 6 13ALC6
+Yoga 6 13ALC7
+Yoga 6 13ARE05
+Yoga 6-13ALC6 Laptop
+Yoga 7 2-in-1 14AHP9
+Yoga 7 2-in-1 14IML9
+Yoga 7 2-in-1 16IML9
+Yoga 7 14ACN6
+Yoga 7 14ARB7
+Yoga 7 14ARP8
+Yoga 7 14IAL7
+Yoga 7 14IRL8
+Yoga 7 14ITL5
+Yoga 7 15ITL5
+Yoga 7 16ARP8
+Yoga 7 16IAH7
+Yoga 7 16IAP7
+Yoga 7 16IRL8
+Yoga 9 2-in-1 14IMH9
+Yoga 9 14IAP7
+Yoga 9 14IRP8
+Yoga 9 14ITL5
+Yoga 9 15IMH5
+Yoga 14cACN
+Yoga 14sACH
+Yoga 14sARE
+Yoga 14sARH
+Yoga 14sITL
+Yoga 300-11IBR
+Yoga 300-11IBY
+Yoga 310-11IAP
+Yoga 330-11IGM
+Yoga 500-14IBD
+Yoga 500-14IHW
+Yoga 500-14ISK
+Yoga 500-15IBD
+Yoga 510-14AST
+Yoga 510-14IKB
+Yoga 510-14ISK
+Yoga 510-15IKB
+Yoga 520-14IKB
+Yoga 530-14ARR
+Yoga 530-14IKB
+Yoga 700-11ISK
+Yoga 700-14ISK
+Yoga 710-11IKB
+Yoga 710-11ISK
+Yoga 710-14IKB
+Yoga 710-15IKB
+Yoga 720-12IKB
+Yoga 720-13IKB
+Yoga 720-15IKB
+Yoga 730-13IKB
+Yoga 730-13IWL
+Yoga 730-15IKB
+Yoga 730-15IWL
+Yoga 900-13ISK
+Yoga 900-13ISK2
+Yoga 900S-12ISK
+Yoga 910-13IKB
+Yoga 920-13IKB
+Yoga 920-13IKB Glass
+Yoga Book 9 13IRU8
+Yoga Book C930 ZA3S
+Yoga C630-13Q50
+Yoga C640-13IML
+Yoga C640-13IML LTE
+Yoga C740
+Yoga C740-14IML
+Yoga C740-15IML
+Yoga C930-13IKB
+Yoga C930-13IKB Glass
+Yoga C940-14IIL
+Yoga C940-15IRH
+Yoga Creator 7 15IMH05
+Yoga Duet 7 13IML05
+Yoga Duet 7 13ITL6
+Yoga Duet IML
+Yoga DuetITL
+Yoga Pro 7 14AHP9
+Yoga Pro 7 14APH8
+Yoga Pro 7 14ARP8
+Yoga Pro 7 14ASP9
+Yoga Pro 7 14IMH9
+Yoga Pro 7 14IRH8
+Yoga Pro 9 14IRP8
+Yoga Pro 9 16IMH9
+Yoga Pro 9 16IRP8
+Yoga Pro 14s ARH7
+Yoga Pro 14s ASP9
+Yoga Pro 14s IAH7
+Yoga S730-13IML
+Yoga S730-13IWL
+Yoga S740-14IIL
+Yoga S740-15IRH
+Yoga S940-14IIL
+Yoga S940-14IWL
+Yoga Slim 6 14APU8
+Yoga Slim 6 14IAP8
+Yoga Slim 6 14IRH8
+Yoga Slim 7 13ACN5
+Yoga Slim 7 13ITL5
+Yoga Slim 7 14APU8
+Yoga Slim 7 14ARE05
+Yoga Slim 7 14IIL05
+Yoga Slim 7 14IMH9
+Yoga Slim 7 14ITL05
+Yoga Slim 7 15IIL05
+Yoga Slim 7 15IMH05
+Yoga Slim 7 15ITL05
+Yoga Slim 7 Carbon 13ITL5
+Yoga Slim 7 Carbon 14ACN6
+Yoga Slim 7 Pro 14ACH5
+Yoga Slim 7 Pro 14ACH5 O
+Yoga Slim 7 Pro 14ACH5 OD
+Yoga Slim 7 Pro 14ARH7
+Yoga Slim 7 Pro 14IAH7
+Yoga Slim 7 Pro 14IAP7
+Yoga Slim 7 Pro 14IHU5
+Yoga Slim 7 Pro 14IHU5 O
+Yoga Slim 7 Pro 14ITL5
+Yoga Slim 7 Pro 16ACH6
+Yoga Slim 7 Pro 16ARH7
+Yoga Slim 7 Pro 16IAH7
+Yoga Slim 7 ProX 14ARH7
+Yoga Slim 7 ProX 14IAH7
+Yoga Slim 9 14IAP7
+Yoga Slim 9 14ITL5
+YogaAir 14s APU8
+Z40-70
+Z40-75
+Z41-70
+Z50-70
+Z50-75
+Z51-70
+Z70-80
+Z710
+[LG]
+gram 13U70Q
+gram 13ZD970
+gram 14T90N
+gram 14T90Q
+gram 14T90R
+gram 14T990
+gram 14Z90N
+gram 14Z90P
+gram 14Z90RS
+gram 14Z960
+gram 14Z980
+gram 14Z990
+gram 15U340
+gram 15Z90Q
+gram 15Z90R
+gram 15Z90RT
+gram 15Z90ST
+gram 15Z95N
+gram 15Z95P
+gram 15Z970
+gram 15Z980
+gram 15Z990
+gram 15Z995
+gram 15ZD90S
+gram 15ZD970
+gram 16T90P
+gram 16T90Q
+gram 16T90R
+gram 16U70Q
+gram 16Z90P
+gram 16Z90Q
+gram 16Z90R
+gram 16Z90S
+gram 16ZD90P
+gram 17Z90N
+gram 17Z90P
+gram 17Z90Q
+gram 17Z90R
+gram 17Z90S
+gram 17Z990
+gram 17ZD90P
+gram 17ZD90R
+[Malibal]
+Aon Max
+Aon S1
+[Medion]
+Akoya E1317T
+Akoya E1318T
+Akoya E4214
+Akoya E6239
+Akoya E6412T
+Akoya E6415
+Akoya E6416
+Akoya E6418
+Akoya E6424
+Akoya E7221
+Akoya E7226
+Akoya E7416
+Akoya E7416T
+Akoya E7420
+Akoya P2213T
+Akoya P2214T
+Akoya P6638
+Akoya P6656
+Akoya P7627
+Akoya P7628
+Akoya P7632
+Akoya P7818
+Akoya S4220
+Akoya S6213T
+Akoya S6214T
+Akoya THE TOUCH 10
+Erazer P6661
+Erazer P6679
+Erazer P7643
+Erazer X6603
+Erazer X7841
+Erazer X7843
+Erazer X7851
+Erazer X7855
+Erazer X7857
+[Microsoft]
+Surface 2
+Surface 3
+Surface Book
+Surface Book 2
+Surface Book 3
+Surface Go
+Surface Go 2
+Surface Go 3
+Surface Go 4
+Surface Laptop
+Surface Laptop 2
+Surface Laptop 3
+Surface Laptop 4
+Surface Laptop 5
+Surface Laptop 6
+Surface Laptop 7
+Surface Laptop 13-inch
+Surface Laptop Go
+Surface Laptop Go 2
+Surface Laptop Go 3
+Surface Laptop SE
+Surface Laptop Studio
+Surface Laptop Studio 2
+Surface Pro
+Surface Pro 2
+Surface Pro 3
+Surface Pro 4
+Surface Pro 5
+Surface Pro 6
+Surface Pro 7
+Surface Pro 7+
+Surface Pro 8
+Surface Pro 9
+Surface Pro 10
+Surface Pro 11
+Surface Pro 12-inch
+Surface Pro X
+Surface RT
+Surface with Windows 8 Pro
+Surface with Windows RT
+[MNT]
+Pocket Reform
+Reform
+Reform Next
+[MSI]
+Alpha 15 A3DD
+Alpha 15 A3DDK
+Alpha 15 A4DEK
+Alpha 15 B5EEK
+Alpha 17 B5EEK
+Alpha 17 C7VF
+Alpha 17 C7VG
+Bravo 15 A4DDR
+Bravo 15 B5DD
+Bravo 15 B5ED
+Bravo 15 C7VE
+Bravo 15 C7VF
+Bravo 17 A4DDK
+Bravo 17 A4DDR
+Bravo 17 C7VF
+CR61 2M-CX61 2OC-CX61 2OD
+CR61 3M
+CR70 2M-CX70 2OC-CX70 2OD
+CR500
+CR610
+CR610M
+CR620
+CR643
+CR650
+CR700
+Creator 15 A10SFS
+Creator 15 A10SGS
+Creator 15 A11UE
+Creator 17 A10SE
+Creator Z16 A11UE
+Creator Z16 A11UET
+Creator Z16 A12UET
+Creator Z16P B12UGST
+Creator Z17 A12UHST
+Crosshair 15 A11UEK
+CX61 0NC-CX61 0ND-CX61 0NF-CX61 0NE
+CX61 0OC-CX61 0OD-CX61 0OL
+CX61 2PC
+CX61 2QF
+CX62 6QD
+CX600
+CX700
+Cyborg 15 A12VE
+Cyborg 15 A12VF
+Cyborg 15 A13VE
+Delta 15 A5EFK
+ER710
+EX610
+EX620
+FX610MX
+GE60 0NC-GE60 0ND
+GE60 0NC/0ND
+GE60 2OC/2OD/2OE
+GE60 2PC
+GE60 2PE
+GE60 2PL
+GE60 2QE
+GE62 2QC
+GE62 2QD
+GE62 2QF
+GE62 6QC
+GE62 6QD
+GE62 7RE
+GE63 Raider RGB 8RE
+GE66 Raider 10SF
+GE66 Raider 10SFS
+GE66 Raider 11UE
+GE66 Raider 11UH
+GE70 0NC-GE70 0ND
+GE70 0NC/0ND
+GE70 2OC/2OD/2OE
+GE70 2OC/2OE
+GE70 2PC
+GE70 2PE
+GE70 2PL
+GE70 2QD
+GE70 2QE
+GE72 2QC
+GE72 2QD
+GE72 2QE
+GE72 6QC
+GE72 6QD
+GE72 6QF
+GE72 7RD
+GE72 7RE
+GE72MVR 7RG
+GE72VR 6RF
+GE72VR 7RF
+GE73 Raider RGB 8RF
+GE75 Raider 9SE
+GE75 Raider 10SE
+GE75 Raider 10SF
+GE75 Raider 10SFS
+GE76 Raider 10UH
+GE76 Raider 11UE
+GE76 Raider 11UH
+GE620-GE620DX-FX620DX-FX623
+GF63 8RC
+GF63 8RD
+GF63 Thin 8RCS
+GF63 Thin 8SC
+GF63 Thin 9RC
+GF63 Thin 9RCX
+GF63 Thin 9SC
+GF63 Thin 9SCSR
+GF63 Thin 9SCXR
+GF63 Thin 10SC
+GF63 Thin 10SCSR
+GF63 Thin 10SCXR
+GF63 Thin 11SC
+GF63 Thin 11UC
+GF63 Thin 11UD
+GF65 Thin 9SD
+GF65 Thin 9SE
+GF65 Thin 9SEXR
+GF65 Thin 10SDR
+GF65 Thin 10SER
+GF65 Thin 10UE
+GF72 8RD
+GF75 Thin 9SC
+GF75 Thin 9SCSR
+GF75 Thin 10SC
+GF75 Thin 10SCSXR
+GF75 Thin 10SCXR
+GF75 Thin 10SDR
+GF75 Thin 10SER
+GF75 Thin 10UE
+GF75 Thin 10UEK
+GL62 6QD
+GL62 6QF
+GL62 7QF
+GL62M 7RD
+GL62M 7RDX
+GL62M 7REX
+GL63 8RC
+GL63 8RD
+GL63 8RE
+GL63 8SD
+GL65 9SC
+GL65 9SD
+GL65 9SEK
+GL65 Leopard 10SCSR
+GL65 Leopard 10SDK
+GL65 Leopard 10SDR
+GL65 Leopard 10SFK
+GL65 Leopard 10SFKV
+GL72 7QF
+GL72M 7REX
+GL73 8RC
+GL73 8RD
+GL73 8RE
+GL75 9SD
+GL75 9SE
+GL75 Leopard 10SCSR
+GL75 Leopard 10SDK
+GL75 Leopard 10SFK
+GP60 2OD
+GP60 2PE
+GP60 2QE
+GP60 2QF
+GP62 2QE
+GP62 6QE
+GP62 6QF
+GP62 7QF
+GP62 7RD
+GP62M 7RDX
+GP62M 7REX
+GP62MVR 6RF
+GP63 Leopard 8RD
+GP63 Leopard 8RE
+GP65 Leopard 10SFK
+GP66 Leopard 10UG
+GP66 Leopard 11UG
+GP66 Leopard 11UH
+GP70 2OD
+GP70 2PE
+GP70 2QF
+GP72 2QE
+GP72 6QF
+GP72 7RDX
+GP72M 7RDX
+GP72M 7REX
+GP72MVR 7RFX
+GP73 Leopard 8RD
+GP73 Leopard 8RE
+GP75 Leopard 9SD
+GP75 Leopard 10SFK
+GP76 Leopard 10UE
+GP76 Leopard 11UG
+GS40 6QE Phantom
+GS43VR 7RE
+GS60 2PE
+GS60 6QE
+GS63 7RD
+GS63 7RE
+GS63 Stealth 8RE
+GS63VR 6RF
+GS63VR 7RF
+GS65 Stealth 9SE
+GS65 Stealth 9SF
+GS65 Stealth Thin 8RE
+GS65 Stealth Thin 8RF
+GS66 Stealth 10SE
+GS66 Stealth 10SF
+GS66 Stealth 10SFS
+GS66 Stealth 10UG
+GS70 2OD
+GS70 2PC Stealth
+GS73 Stealth 8RD
+GS75 Stealth 8SF
+GS75 Stealth 9SF
+GS76 Stealth 11UG
+GT60
+GT60 2OC-2OD
+GT62VR 7RE
+GT70
+GT70 0NC-GT70 0NC
+GT70 2OC-2OD
+GT70 2PC
+GT72 2QD
+GT72 2QE
+GT72 6QE
+GT72S 6QE
+GT73EVR 7RF
+GT75 Titan 8RG
+GT75VR 7RF
+GV62 7RD
+GV62 7RE
+GV62 8RD
+GV62 8RE
+GV72 7RD
+GV72 7RE
+GV72 8RD
+GX60 1AC
+GX60 1AC-GX60 3AE-GX60 3BE
+GX60 3CC
+GX70 3BE
+GX70 3CC
+GX610
+GX700
+GX780R-GT780R-GT780DXR-GT783R
+Katana 15 B12UDXK
+Katana 15 B12VGK
+Katana 15 B13VEK
+Katana 15 B13VFK
+Katana 15 B13VGK
+Katana 17 B12VFK
+Katana 17 B12VGK
+Katana 17 B13VFK
+Katana GF66 11SC
+Katana GF66 11UC
+Katana GF66 11UD
+Katana GF66 11UE
+Katana GF66 11UG
+Katana GF66 12UC
+Katana GF66 12UD
+Katana GF66 12UE
+Katana GF66 12UG
+Katana GF76 11SC
+Katana GF76 11UC
+Katana GF76 11UD
+Katana GF76 11UE
+Katana GF76 11UG
+Katana GF76 12UC
+Katana GF76 12UEK
+M670
+MEGA BOOK GX620
+MEGA BOOK M670
+MEGA BOOK S430
+Modern 14 A10M
+Modern 14 A10RAS
+Modern 14 A10RB
+Modern 14 B4MW
+Modern 14 B5M
+Modern 14 B10MW
+Modern 14 B10RBSW
+Modern 14 B11M
+Modern 14 B11MO
+Modern 14 B11MOL
+Modern 14 B11MOU
+Modern 14 C5M
+Modern 14 C7M
+Modern 14 C12M
+Modern 15 A5M
+Modern 15 A10M
+Modern 15 A10RBS
+Modern 15 A11M
+Modern 15 A11MU
+Modern 15 A11SBU
+Modern 15 B5M
+Modern 15 B7M
+Modern 15 B12M
+MS-7A34
+MS-7C37
+MS-16F1
+MS-16G1
+MS-16Y1
+MS-168A
+MS-168B
+MS-1244
+MS-1688
+MS-1727
+MS-1738
+MS-N0E1
+MS-N014
+MS-N031
+MS-N033
+MS-N051
+MS-N081
+P65 Creator 9SD
+P65 Creator 9SE
+P75 Creator 9SE
+PE60 6QE
+PE70 6QE
+PE70 7RD
+PE72 7RD
+PL62 7RC
+PR200
+PR210
+Prestige 13 AI Evo A1MG
+Prestige 13 AI+ Evo A2VMG
+Prestige 13Evo A13M
+Prestige 14 A10RB
+Prestige 14 A10SC
+Prestige 14 A11SCX
+Prestige 14 A12UC
+Prestige 14Evo A11M
+Prestige 14Evo A11MO
+Prestige 14Evo A12M
+Prestige 14Evo B13M
+Prestige 14H B12UCX
+Prestige 15 A10SC
+Prestige 15 A11SC
+Prestige 15 A11SCS
+Prestige 15 A11SCX
+Prestige 15 A12SC
+Prestige 15 A12UC
+Prestige 15 A12UD
+Prestige 16 AI Studio B1VFG
+Prestige 16Studio A13VF
+PS42 8M
+PS42 8RB
+PS42 Modern 8MO
+PS42 Modern 8RA
+PS63 Modern 8M
+PS63 Modern 8RC
+PS63 Modern 8RD
+PS63 Modern 8SC
+Pulse 15 B13VFK
+Pulse GL66 11UGK
+Pulse GL66 12UEK
+Pulse GL76 11UEK
+Pulse GL76 12UEK
+PX60 6QE
+Raider GE66 12UGS
+Raider GE76 12UE
+Raider GE76 12UGS
+S12T 3M-S12 3M
+Stealth 14Studio A13VE
+Stealth 14Studio A13VF
+Stealth 15M A11SDK
+Stealth 15M B12UE
+Stealth 16Studio A13VG
+Stealth GS66 12UGS
+Stealth GS66 12UH
+Stealth GS66 12UHS
+Stealth GS77 12UE
+Stealth GS77 12UGS
+Stealth GS77 12UH
+Stealth GS77 12UHS
+Summit E13FlipEvo A11MT
+Summit E13FlipEvo A12MT
+Summit E14Evo A12M
+Summit E16Flip A11UCT
+Summit E16Flip A12UCT
+Sword 15 A11UD
+Sword 15 A11UE
+Thin GF63 12HW
+Thin GF63 12UCX
+Thin GF63 12VE
+Titan GT77HX 13VH
+Titan GT77HX 13VI
+U90-U100
+U200
+U210
+U210-U210 Light
+U230
+U270 series
+U270DX
+U-100
+Vector GP66 12UGS
+Vector GP77 13VG
+VR201
+VR601
+VR610
+VR630
+X300-X340-X400 series
+X370
+[NovaCustom]
+NS51
+NUC Box
+NV41
+V54
+V56
+[Packard Bell]
+DOT S
+DOT SE
+DOTS2
+DOTS E2
+EasyNote ENLG71BM
+EasyNote ENLG81BA
+EasyNote ENTE70BH
+EasyNote ENTF71BM
+EasyNote ENTG71BM
+EasyNote ENTG81BA
+EasyNote LE69KB
+EasyNote LJ65
+EasyNote LJ71
+EasyNote LJ75
+EasyNote LM85
+EasyNote LM98
+EasyNote LS11HR
+EasyNote LV11HC
+EasyNote LX
+EasyNote MH35
+EasyNote MH36
+EasyNote MH45
+EasyNote ML65
+EasyNote MZ45
+EasyNote SL65
+EasyNote TE11BZ
+EasyNote TE11HC
+EasyNote TE69BM
+EasyNote TE69CX
+EasyNote TE69CXP
+EasyNote TE69HW
+EasyNote TE69KB
+EasyNote TH36
+EasyNote TJ65
+EasyNote TJ66
+EasyNote TJ71
+EasyNote TJ75
+EasyNote TK11BZ
+EasyNote TK36
+EasyNote TK37
+EasyNote TK81
+EasyNote TK85
+EasyNote TK87
+EasyNote TM85
+EasyNote TM86
+EasyNote TM98
+EasyNote TS11HR
+EasyNote TS11SB
+EasyNote TS13HR
+EasyNote TS44HR
+EasyNote TSX62HR
+EasyNote TSX66HR
+EasyNote TV11HC
+EasyNote TV43HC
+EasyNote TV44HC
+EasyNote TX86
+[Panasonic]
+Toughbook CF-19
+Toughbook CF-20
+Toughbook CF-30
+Toughbook CF-31
+Toughbook CF-33
+Toughbook CF-52
+Toughbook CF-53
+Toughbook CF-54
+Toughbook CF-AX2
+Toughbook CF-C1
+Toughbook CF-C2
+Toughbook CF-LX3
+Toughbook CF-LX5
+Toughbook CF-LX6
+Toughbook CF-MX4
+Toughbook CF-NX2
+Toughbook CF-R9
+Toughbook CF-RZ6
+Toughbook CF-S10
+Toughbook CF-SV7
+Toughbook CF-SV9
+Toughbook CF-SX2
+Toughbook CF-SX3
+Toughbook CF-SX4
+Toughbook CF-SZ5
+Toughbook CF-SZ6
+Toughbook CF-W8
+Toughbook CF-XZ6
+Toughbook FZ-40
+Toughbook FZ-55
+Toughbook FZ-B2
+Toughbook FZ-G1
+Toughbook FZ-M1
+[Pine64]
+Pinebook
+Pinebook Pro
+PineTab
+PineTab2
+PineTab-V
+[Purism]
+Librem 11
+Librem 13 v1
+Librem 13 v2
+Librem 13 v3
+Librem 13 v4
+Librem 14
+Librem 15 v3
+Librem 15 v4
+[Razer]
+Blade
+Blade 14
+Blade 15
+Blade 15 Advanced Model
+Blade 15 Base Model
+Blade 15 Mid 2019-Base
+Blade 15 Studio Edition
+Blade 16
+Blade 17
+Blade 18
+Blade Pro
+Blade Pro 17
+Blade Stealth
+Blade Stealth 13 Late 2019
+Book 13
+[Samsung]
+270E5G-270E5U
+270E5J-2570EJ
+270E5K
+270E5K-270E5Q-271E5K-2570EK
+275E4E-275E5E
+300E4A-300E5A-300E7A
+300E4A-300E5A-300E7A-3430EA-3530EA
+300E4C-300E5C-300E7C
+300E4Z-300E5Z-300E7Z
+300E5EV-300E4EV-270E5EV-270E4EV
+300E5EV-300E4EV-270E5EV-270E4EV-2470EV
+300E5EV-300E4EV-270E5EV-270E4EV-2470EV-2470EE
+300E5K-300E5Q
+300E5M-300E5L
+300V3A-300V4A-300V5A
+300V3A-300V4A-300V5A-200A4B-200A5B
+305E4A-305E5A-305E7A
+305E4Z-305E5Z-305E7Z
+305U1A
+305V4A-305V5A
+305V4A-305V5A-3415VA
+340XAA-350XAA-550XAA
+350U2A-350U2B-300U1A-351U2A-351U2B
+350U2A-350U2B-300U1A-351U2A-351U2B-301U1A
+350V5C-351V5C-3540VC-3440VC
+355V4C-356V4C-3445VC-3545VC
+370E4J-370E4Q
+370E4K
+400B2B-400B2B
+400B4B-400B5B-200B4B-200B5B
+450R4E-450R5E-450R4V-450R5V-4450RV
+500R4K-500R5H-5400RK-501R5H-5500RH-500R5S
+520U4C-520U4X
+530U3BI-530U4BI-530U4BH
+530U3C-530U4C
+530U3C-530U4C-532U3C
+530U4E-540U4E
+530XBB
+535U3C
+535U4C
+550P5C-550P7C
+550XBE-350XBE
+550XCJ-550XCR
+550XDA
+550XED
+600B4B-600B5B
+670Z5E
+700G7A
+700G7C
+700T
+700T1C
+700Z3A-700Z4A-700Z5A-700Z5B
+700Z3C-700Z5C
+730QAA
+730QCJ-730QCR
+730QDA
+730QED
+730QFG
+730U3E-740U3E
+750QFG
+750XDA
+750XED
+750XGK
+755XDA
+760XBE
+760XDA
+767XCL
+770Z5E-780Z5E
+800G5H-800G5S
+800G5M-800G5W
+850XBD
+870Z5E-880Z5E-680Z5E
+900X3C-900X3D-900X3E-900X4C-900X4D
+900X3C-900X3D-900X4C-900X4D
+900X3C-900X4C-900X4D
+900X3G
+900X3J
+900X3N
+900X5N
+900X5T
+905S3G-906S3G-915S3G
+905S3G-906S3G-915S3G-9305SG
+930MBE
+930QCG
+930QDB
+930QED
+935QDB
+935XDB
+940X3G-930X3G
+940X5N
+940XFG
+940XGK
+950QCG
+950QDB
+950QED
+950XCJ-951XCJ-950XCR
+950XDB-951XDB-950XDY
+950XED
+960QFG
+960QGK
+960XFG
+960XFH
+960XGK
+960XGL
+3570R-370R-470R-450R-510R
+3570R-370R-470R-450R-510R-4450RV
+Galaxy Book 12
+Galaxy TabPro S
+N100
+N100SP
+N102
+N102SP-N100SP-N101SP
+N128
+N130
+N145P-N250P-N260P
+N148P-N208P-N218P-NB28P
+N150-N210-N220
+N150P
+N150P-N210P-N220P
+N248P
+N250P
+N250P-N145P
+NC10
+NC10-N110
+NC110P-NC108P-NC111P
+NC210-NC110
+NF110-NF210-NF310
+NS310
+P28
+P29-28-26
+Q35-Q36
+Q210-P210
+Q310
+Q320-P320
+Q330
+Q430-Q530
+Q470C-500P4C
+QX310-QX410-QX510-SF310-SF410-SF510
+R19-R20-R21
+R20-P400
+R25P
+R40-R41
+R40P-R41P
+R55S
+R59P-R60P-R61P
+R410
+R410P
+R425-R525
+R425D-R525D
+R428-P428
+R430-P430
+R430-P430-R480
+R430-R480-R440
+R440
+R460
+R468-R418
+R469-P469
+R505
+R508
+R509
+R510-P510
+R517-R717
+R518
+R519-R719
+R520-R522-R620
+R528-R728
+R530-R730
+R530-R730-P530
+R530-R730-P590
+R530-R730-R540
+R540-R538-SA41-E452
+R540-R580-R780-SA41-E452
+R540-R580-R780-SA41-E452-E852
+R540-SA41-E452
+R560
+R580
+R580-R590
+R610
+R710
+R720
+R780
+R780-R778
+RC410-RC510-RC710
+RC420-RC520-RC720
+RC512
+RC530-RC730
+RF510-RF410-RF710
+RF511-RF411-RF711
+RF712
+RV408-RV508
+RV409-RV509-RV709
+RV410-RV510
+RV410-RV510-S3510-E3510
+RV411-RV511-E3511-S3511
+RV411-RV511-E3511-S3511-RV711
+RV411-RV511-E3511-S3511-RV711-E3411
+RV413-RV513
+RV413-RV513-E3413
+RV415
+RV415-RV515
+RV415-RV515-E3415
+RV418-RV518-RV718
+RV419-RV420
+RV420-RV520-RV720
+RV420-RV520-RV720-E3530-S3530
+RV420-RV520-RV720-E3530-S3530-E3420-E3520
+SF311-SF411-SF511
+SQ45-Q70C-P200
+SQ45S70S
+SR58P
+SR70S-SR71S
+SX20S
+X420-X520
+[Schenker]
+VIA 14 Pro
+VIA 15
+VIA 15 Pro
+VISION
+VISION 15
+WORK
+XMG CORE
+XMG CORE 15
+XMG EVO
+XMG FOCUS
+XMG FUSION 15
+XMG NEO
+XMG PRO
+[Slimbook]
+Elemental 14
+Elemental 15
+Evo 14
+Evo 15
+Excalibur
+Executive 14
+Executive 16
+Fedora Slimbook 14
+Fedora Slimbook 16
+Hero
+KDE Slimbook
+Pro
+ProX 14
+ProX 15
+Titan
+[Sony]
+VAIO SVE14
+VAIO SVE1112
+VAIO SVE1511
+VAIO SVE1512
+VAIO SVE1513
+VAIO SVE1711
+VAIO SVE1712
+VAIO SVE1713
+VAIO SVF1521
+VAIO SVP1321
+VAIO SVP1322
+VAIO SVS1311
+VAIO SVS1312
+VAIO SVS1511
+VAIO SVS1512
+VAIO SVT1313
+VAIO SVZ1311
+VAIO VGN-AR51
+VAIO VGN-AR71
+VAIO VGN-AW11
+VAIO VGN-CR12
+VAIO VGN-CR21
+VAIO VGN-CR22
+VAIO VGN-CR26
+VAIO VGN-CS24
+VAIO VGN-FE41
+VAIO VGN-FS11
+VAIO VGN-FW11
+VAIO VGN-FW17
+VAIO VGN-FW21
+VAIO VGN-FW23
+VAIO VGN-FW51
+VAIO VGN-FZ11
+VAIO VGN-FZ14
+VAIO VGN-FZ18
+VAIO VGN-FZ31
+VAIO VGN-NR11
+VAIO VGN-NR21
+VAIO VGN-NR31
+VAIO VGN-NR43
+VAIO VGN-NS31
+VAIO VGN-NW26
+VAIO VPCCA1
+VAIO VPCCA2
+VAIO VPCCW1
+VAIO VPCCW2
+VAIO VPCEA1
+VAIO VPCEA3
+VAIO VPCEA4
+VAIO VPCEB1
+VAIO VPCEB2
+VAIO VPCEB3
+VAIO VPCEB4
+VAIO VPCEE2
+VAIO VPCEE3
+VAIO VPCEG1
+VAIO VPCEH1
+VAIO VPCEH2
+VAIO VPCEH3
+VAIO VPCEH4
+VAIO VPCEJ1
+VAIO VPCEJ3
+VAIO VPCEL1
+VAIO VPCEL2
+VAIO VPCEL3
+VAIO VPCF11
+VAIO VPCF12
+VAIO VPCF13
+VAIO VPCF23
+VAIO VPCM12
+VAIO VPCP11
+VAIO VPCS11
+VAIO VPCS13
+VAIO VPCSA2
+VAIO VPCSA3
+VAIO VPCSB1
+VAIO VPCSB3
+VAIO VPCW21
+VAIO VPCX11
+VAIO VPCYB1
+VAIO VPCYB2
+VAIO VPCYB3
+VAIO VPCZ12
+VAIO VPCZ21
+[Star Labs]
+LabTop
+LabTop Mk III
+LabTop Mk IV
+Lite
+StarBook
+StarBook Horizon
+StarBook Mk V
+StarBook Mk VI
+StarBook Mk VII
+StarFighter
+StarLite
+StarLite Mk III
+StarLite Mk IV
+StarLite Mk V
+[System76]
+Adder WS
+Bonobo Extreme
+Bonobo WS
+Darter Pro
+Galago Pro
+Galago UltraPro
+Gazelle
+Gazelle Professional
+Kudu
+Kudu Professional
+Lemur
+Lemur Pro
+Lemur Ultra
+Oryx Pro
+Pangolin
+Pangolin Performance
+Serval
+Serval WS
+[Teclast]
+F6 Plus
+F6 Pro
+F7 Plus
+F7S
+F15
+F15 Plus
+F15Plus 2
+F15S
+X6 plus
+X80 Pro
+[Toshiba]
+dynabook B350-22A
+dynabook BX-33M
+dynabook BX-67TG
+dynabook CX-48F
+dynabook EX-35KWH
+dynabook R63-F
+dynabook R63-P
+dynabook R73-A
+dynabook R73-BN
+dynabook R73-J
+dynabook R73-Y
+dynabook R634-K
+dynabook R730-B
+dynabook R731-37EK
+dynabook R731-E
+dynabook R732-G
+dynabook R732-H
+dynabook R734-K
+dynabook R734-M
+dynabook RX3 SN240Y-3HD
+dynabook Satellite B350-B
+dynabook Satellite B453-L
+dynabook Satellite B552-G
+dynabook Satellite B552-H
+dynabook Satellite B554-M
+dynabook Satellite T87-87M
+dynabook Satellite T772-W6TG
+dynabook SS M42 210E-3W
+dynabook T75-RW
+dynabook T350-56ARK
+dynabook T451-46EW
+dynabook T552-36GB
+dynabook T552-36HR
+dynabook T653-46JR
+dynabook TV-68KBL
+EQUIUM A100
+EQUIUM A300D
+EQUIUM P200
+NB100
+NB205
+NB255
+NB300
+NB305
+NB505
+NB510
+NB520
+NB550D
+NB 105
+Portege M700
+Portege M780
+Portege M800
+Portege M805
+Portege R30-A
+Portege R30-C
+Portege R30-D
+Portege R500
+Portege R600
+Portege R700
+Portege R705
+Portege R830
+Portege R835
+Portege R930
+Portege R935
+Portege X20W-D
+Portege X20W-E
+Portege X30-D
+Portege X30-E
+Portege X30T-E
+Portege Z10t-A
+Portege Z15t-A
+Portege Z20T-B
+Portege Z20t-C
+Portege Z30-A
+Portege Z30-B
+Portege Z30-C
+Portege Z30-E
+Portege Z30t-A
+Portege Z30t-C
+Portege Z830
+Portege Z930
+Qosmio F20
+Qosmio F30-111
+Qosmio F50
+QOSMIO F60
+QOSMIO F750
+QOSMIO F755
+Qosmio G20
+QOSMIO G30
+Qosmio G40
+QOSMIO X70-A
+QOSMIO X70-B
+QOSMIO X75-A
+QOSMIO X300
+QOSMIO X505
+QOSMIO X770
+QOSMIO X775
+QOSMIO X875
+Satellite 1905
+Satellite 2410
+Satellite 2450
+Satellite 5200
+Satellite A100
+Satellite A105
+Satellite A110
+Satellite A135
+Satellite A200
+Satellite A205
+Satellite A210
+Satellite A215
+Satellite A300
+Satellite A300D
+Satellite A305
+Satellite A305D
+Satellite A350
+Satellite A350D
+Satellite A500
+Satellite A505
+Satellite A660
+Satellite A665
+Satellite A665D
+Satellite C40-C
+Satellite C40D-A
+Satellite C45-A
+Satellite C50
+Satellite C50-A
+Satellite C50-B
+Satellite C50D
+Satellite C50D-A
+Satellite C50D-B
+Satellite C50D-C
+Satellite C50t-B
+Satellite C55-A
+Satellite C55-B
+Satellite C55-C
+Satellite C55D-A
+Satellite C55D-B
+Satellite C55D-C
+Satellite C55Dt-A
+Satellite C55Dt-B
+Satellite C55t-A
+Satellite C55t-B
+Satellite C55t-C
+Satellite C70
+Satellite C70-A
+Satellite C70-B
+Satellite C70-C
+Satellite C70D-A
+Satellite C70D-B
+Satellite C75-A
+Satellite C75-B
+Satellite C75D-A
+Satellite C75D-B
+Satellite C75D-C
+Satellite C600
+Satellite C640
+Satellite C645
+Satellite C645D
+Satellite C650
+Satellite C650D
+Satellite C655
+Satellite C655D
+Satellite C660
+Satellite C660D
+Satellite C665
+Satellite C670
+Satellite C670D
+Satellite C675
+Satellite C800D
+Satellite C840
+Satellite C845
+Satellite C845D
+Satellite C850
+Satellite C850D
+Satellite C855
+Satellite C855D
+Satellite C870
+Satellite C870D
+Satellite C875
+Satellite C875D
+Satellite CL10-C
+Satellite CL10W-B
+Satellite CL15t-B
+Satellite CL45-C
+Satellite Click 10 LX5W-C-108
+Satellite Click Mini L9W-B
+Satellite Click W35Dt-A
+Satellite E45-B
+Satellite E45DW-C
+Satellite E45t-A
+Satellite E45t-B
+Satellite E45W-C
+Satellite E55-A
+Satellite E205
+Satellite E305
+Satellite L10
+Satellite L10W-B
+Satellite L15-B
+Satellite L15W-B
+Satellite L20
+Satellite L30
+Satellite L40
+Satellite L45
+Satellite L45-B
+Satellite L45Dt-B
+Satellite L50
+Satellite L50-A
+Satellite L50-B
+Satellite L50-C
+Satellite L50D-B
+Satellite L50D-C
+Satellite L50t-A
+Satellite L55-B
+Satellite L55-C
+Satellite L55D-B
+Satellite L55t-A
+Satellite L70-A
+Satellite L70-B
+Satellite L70-C
+Satellite L75-A
+Satellite L75-B
+Satellite L75D-A
+Satellite L100
+Satellite L300
+Satellite L300D
+Satellite L305
+Satellite L305D
+Satellite L350
+Satellite L350D
+Satellite L355
+Satellite L355D
+Satellite L450
+Satellite L450D
+Satellite L455
+Satellite L455D
+Satellite L500
+Satellite L500D
+Satellite L505
+Satellite L505D
+Satellite L510
+Satellite L515
+Satellite L550
+Satellite L555
+Satellite L630
+Satellite L635
+Satellite L640
+Satellite L645
+Satellite L645D
+Satellite L650
+Satellite L650D
+Satellite L655
+Satellite L655D
+Satellite L670
+Satellite L670D
+Satellite L675
+Satellite L675D
+Satellite L700
+Satellite L735
+Satellite L740
+Satellite L745
+Satellite L750
+Satellite L750D
+Satellite L755
+Satellite L755D
+Satellite L770D
+Satellite L775
+Satellite L775D
+Satellite L830
+Satellite L840
+Satellite L850
+Satellite L850D
+Satellite L855
+Satellite L855D
+Satellite L870
+Satellite L870D
+Satellite L875
+Satellite L875D
+Satellite M40X
+Satellite M50D-A
+Satellite M50Dt-A
+Satellite M55
+Satellite M60
+Satellite M70
+Satellite M100
+Satellite M105
+Satellite M300
+Satellite M305
+Satellite M505D
+Satellite M645
+Satellite M840
+Satellite NB10-A
+Satellite NB10t-A
+Satellite P50-A
+Satellite P50-B
+Satellite P50-C
+Satellite P50t-A
+Satellite P50t-B
+Satellite P55-A
+Satellite P55-B
+Satellite P55t-A
+Satellite P55t-B
+Satellite P55t-C
+Satellite P55W-C
+Satellite P70-A
+Satellite P70-B
+Satellite P75-A
+Satellite P100
+Satellite P105
+Satellite P200
+Satellite P200D
+Satellite P205
+Satellite P300
+Satellite P300D
+Satellite P305
+Satellite P500
+Satellite P505
+Satellite P745
+Satellite P745D
+Satellite P750
+Satellite P755
+Satellite P770
+Satellite P775
+Satellite P775D
+Satellite P845
+Satellite P845t
+Satellite P850
+Satellite P855
+Satellite P870
+Satellite P875
+Satellite Pro A50-C
+Satellite PRO A50-D
+Satellite Pro A100
+Satellite Pro A120
+Satellite Pro A200
+Satellite Pro A300
+Satellite Pro C50-A
+Satellite Pro C70-A
+Satellite Pro C70-B
+Satellite Pro C650
+Satellite Pro C660
+Satellite Pro C665
+Satellite PRO C850
+Satellite PRO C870
+Satellite Pro L50-A
+Satellite Pro L100
+Satellite Pro L300
+Satellite Pro L300D
+Satellite Pro L350
+Satellite Pro L450
+Satellite Pro L450D
+Satellite Pro L500
+Satellite Pro L500D
+Satellite Pro L510
+Satellite Pro L550
+Satellite Pro L630
+Satellite Pro L650
+Satellite Pro L670
+Satellite Pro L770
+Satellite Pro NB10-A
+Satellite Pro P200
+Satellite Pro P300
+Satellite Pro R50-B
+Satellite Pro R50-C
+Satellite Pro R850
+Satellite Pro S300
+Satellite Pro S500
+Satellite Pro T130
+Satellite Pro U200
+Satellite Pro U300
+Satellite Pro U400
+Satellite Pro U500
+Satellite R630
+Satellite R830
+Satellite R845
+Satellite R850
+Satellite R945
+Satellite Radius 12 P20W-C-106
+Satellite Radius P55W-B
+Satellite S40-B
+Satellite S40Dt-A
+Satellite S50-A
+Satellite S50-B
+Satellite S50D-A
+Satellite S50t-B
+Satellite S55-A
+Satellite S55-B
+Satellite S55-C
+Satellite S70-A
+Satellite S70-B
+Satellite S70t-A
+Satellite S70t-B
+Satellite S75-A
+Satellite S75-B
+Satellite S855
+Satellite S855D
+Satellite S875D
+Satellite T110
+Satellite T115D
+Satellite T130
+Satellite T135D
+Satellite T215D
+Satellite U200
+Satellite U300
+Satellite U400
+Satellite U500
+Satellite U505
+Satellite U800W
+Satellite U840
+Satellite U840W
+Satellite U845t
+Satellite U845W
+Satellite U900
+Satellite U920t
+Satellite U940
+Satellite X200
+Satellite X205
+Satellite Z30-B
+Satellite Z830
+Satellite-L845
+Tecra A2
+Tecra A3
+Tecra A3X
+Tecra A8
+Tecra A9
+Tecra A10
+Tecra A11
+Tecra A40-D
+Tecra A50-A
+Tecra A50-C
+Tecra M1
+Tecra M4
+Tecra M5
+Tecra M9
+Tecra M10
+Tecra M11
+Tecra R840
+Tecra R850
+Tecra R940
+Tecra R950
+Tecra S3
+Tecra S5
+Tecra S10
+Tecra S11
+Tecra W50-A
+Tecra X40-D
+Tecra X40-E
+Tecra Z40-A
+Tecra Z40-B
+Tecra Z40-C
+Tecra Z50-A
+Tecra Z50-C
+[TUXEDO]
+Aura 14 Gen3
+Aura 15 Gen1
+Aura 15 Gen2
+Book BA1510
+Book XA1510
+Book XC1711
+Book XP15-XP17 Gen12
+Book XP1511
+Book XUX7 Gen11
+Gemini Gen2
+InfinityBook Pro 14 Gen6
+InfinityBook Pro 15 v4
+InfinityBook Pro 15 v5
+InfinityBook Pro AMD Gen9
+InfinityBook Pro Gen7
+InfinityBook Pro Gen8
+InfinityBook Pro Intel Gen9
+InfinityBook S 14 Gen6
+InfinityBook S 14 v5
+InfinityBook S 15 Gen6
+InfinityBook S 15-17 Gen7
+InfinityBook S Gen8
+Polaris 15 AMD Gen1
+Polaris AMD Gen2
+Polaris AMD Gen3
+Polaris AMD Gen5
+Polaris Intel Gen3
+Pulse 14 Gen1
+Pulse 14 Gen3
+Pulse 14 Gen4
+Pulse 15 Gen1
+Pulse 15 Gen2
+Sirius 16 Gen1
+Sirius 16 Gen2
+Stellaris AMD Gen3
+Stellaris Intel Gen5
+Stellaris-Polaris AMD Gen4
+XMG FUSION 15
+[Valve]
+Galileo
+Jupiter
+Steam Deck LCD
+Steam Deck OLED
+[Xiaomi]
+A30
+A34S
+A35
+A35S
+Book Air 13 2022
+Book Pro 14 2022
+Book Pro 16 2022
+Mi Gaming Laptop 15.6
+Mi Laptop Air 12.5
+Mi Laptop Pro 15
+Mi Laptop Pro 15 2020
+Mi NoteBook 14
+Mi Notebook Air 12.5
+Mi Notebook Air 13.3
+Mi NoteBook Horizon Edition 14
+Mi NoteBook Pro
+Mi Notebook Pro 14
+Mi Notebook Pro 15.6
+Mi NoteBook Ultra
+NoteBook Pro
+Redmi Book Pro 14 2022
+Redmi Book Pro 15 2022
+Redmi G 2022
+RedmiBook 13
+RedmiBook 13 R
+RedmiBook 14
+RedmiBook 14 II
+RedmiBook 14-APCS
+RedmiBook 15
+RedmiBook 16
+RedmiBook Air 13
+RedmiBook Pro 14
+RedmiBook Pro 14S
+RedmiBook Pro 15
+RedmiBook Pro 15S
+RedmiBook Pro 16

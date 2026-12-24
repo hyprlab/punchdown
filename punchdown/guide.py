@@ -5,7 +5,7 @@ only for what is quick to give; the rest is on the thing's own form."""
 from flask import Blueprint, jsonify, url_for
 from flask_login import login_required
 
-from . import asset_form, numbering, saving, shell, tagging
+from . import asset_form, hostname, numbering, saving, shell, tagging
 from .catalog import FAMILIES, KINDS, of_family
 from .library import Asset
 from .models import db
@@ -27,10 +27,11 @@ def _asset(row: dict) -> Asset:
     kind = KINDS.get(str(row.get("kind")))
     if kind is None:
         refuse("Choose what kind of thing this is.")
-    url = str(row.get("url") or "").strip()
+    details = {"url": str(row.get("url") or "").strip(), "hostname": hostname.of(str(row.get("name") or ""))}
+    asked = {field.key for field in kind.fields}
     data = {
         "name": row.get("name"),
-        "details": {"url": url} if any(field.key == "url" for field in kind.fields) else {},
+        "details": {key: value for key, value in details.items() if key in asked},
         "interfaces": [{"name": "", "ip": row.get("ip"), "mac": ""}] if kind.network else [],
         "host_id": row.get("host_id"),
     }

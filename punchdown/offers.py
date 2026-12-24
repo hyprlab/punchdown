@@ -9,7 +9,7 @@ from collections.abc import Iterable
 from typing import NamedTuple
 
 from . import tagging
-from .catalog import FAMILIES, KINDS, Field, Kind
+from .catalog import FAMILIES, KINDS, Field, Kind, makes
 from .catalog.choices import DRIVE_TYPES, INTERFACES, OTHER, PURPOSES, SIGN_INS
 from .catalog.popular import RECORDS, WEB_PORTS, texts
 from .library import Asset, Credential
@@ -20,7 +20,7 @@ MOST_USED = 12
 # offered only to its own kind.
 SHARED = {"backup", "bought_from", "cpu", "dns", "gpu", "os", "schedule", "used_by", "vendor"}
 # Made in the browser from the name, the addresses and other fields.
-DERIVED = {"compose", "config", "data", "dhcp", "gateway", "hostname", "path", "ssh", "subnet", "url"}
+DERIVED = {"compose", "config", "data", "dhcp", "gateway", "path", "ssh", "subnet", "url"}
 DOMAINS = ("home.arpa", "lan", "local")
 
 
@@ -29,6 +29,7 @@ class Option(NamedTuple):
     label: str
     hint: str = ""
     icon: str = ""
+    maker: str = ""  # of a model
 
 
 class Group(NamedTuple):
@@ -44,6 +45,8 @@ class Offer(NamedTuple):
     single: bool = True
     derive: str = ""
     adds: bool = True  # whether something not listed can be added
+    kind: str = ""
+    known: int = 0  # how many more the server finds as one types (makes.py)
 
 
 class Library:
@@ -122,9 +125,30 @@ def _field(field: Field, kind: Kind, library: Library) -> Offer | None:
         ("Used before", [] if derive else library.used(field, kind)),
         ("Popular", popular),
     )
-    if not (groups or derive):
+    known = makes.count(kind.key, field.key)
+    if not (groups or derive or known):
         return None  # nothing to pick yet: typed the first time
-    return Offer(field.key, field.label, _in_order(groups, field), field.type != "choices", derive)
+    if known and field.key == "model":
+        groups = [Group(group.heading, [_made(option, kind) for option in group.options]) for group in groups]
+    single = field.type != "choices"
+    return Offer(field.key, field.label, _in_order(groups, field), single, derive, kind=kind.key, known=known)
+
+
+def _made(option: Option, kind: Kind) -> Option:
+    return option._replace(maker=makes.maker_of(kind.key, option.label))
+
+
+def found(kind: Kind, key: str, query: str, maker: str) -> dict:
+    """What the lists of makes and models have for what is typed."""
+    models, more = makes.search(kind.key, key, query, maker)
+    return {"options": [_found(model, key, maker)._asdict() for model in models], "more": more}
+
+
+def _found(model: makes.Model, key: str, maker: str) -> Option:
+    if key != "model":  # the maker alone, or both in one
+        return Option(model.whole, model.whole, model.hint)
+    of = "" if model.maker == maker else model.maker
+    return Option(model.name, model.name, ": ".join(filter(None, (of, model.hint))), maker=model.maker)
 
 
 def _in_order(groups: list[Group], field: Field) -> list[Group]:

@@ -30,6 +30,7 @@
 /assets/<int:record_id>/form GET assets.form
 /assets/<int:record_id>/logins/<int:login_id> POST assets.reveal
 /assets/form GET assets.new_form
+/assets/models/<kind>/<field> GET assets.models
 /assets/new GET assets.choose
 /docs POST documents.create
 /docs/<int:record_id> GET documents.page

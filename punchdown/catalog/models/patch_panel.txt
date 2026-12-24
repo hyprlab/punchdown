@@ -1,0 +1,526 @@
+[Belden]
+AX103114
+AX103115
+AX103253
+AX103255
+AX103259
+AX103260
+AX103262
+AX103270
+AX104313
+KeyConnect 24-port
+KeyConnect 48-port
+REVConnect 24-port
+RV6PPF1U24BK
+RV6PPF2U48BK
+[Black Box]
+CAT6A 24-port shielded
+JPM110A
+JPM112A
+JPM610A
+JPM612A
+JPM622A
+JPM624A
+JPM812A
+JPM814A
+JPM900A
+JPM910A
+[Cabeus]
+PL-24-Cat-5e-Dual-IDC
+[Cable Matters]
+12-port Cat6 mini patch panel
+24-port Cat6 feed-through
+24-port Cat6 patch panel
+24-port Cat6A shielded patch panel
+24-port keystone panel
+48-port Cat6 patch panel
+180030
+180036
+180037
+180043
+180048
+180052
+[CommScope]
+360-E-MOD-1U-24
+360-iP-1100-E-GS6-1U-24
+360-IPR-1100-E-GS6-1U-24
+AMP NETCONNECT Cat5e 24-port
+AMP NETCONNECT Cat6 24-port
+AMP NETCONNECT Cat6 48-port
+AMP NETCONNECT Cat6A 24-port
+CPP-SDDM-SL-1U-24
+CPPA-UDDM-M-2U-48
+FMS-K2BI-L1A1-48-SP
+MFPS-KHD-P-SIL1-048
+MFPS-KHD-P-SIL2-048
+SYSTIMAX 360 1100GS3-24
+SYSTIMAX 360 1100GS3-48
+SYSTIMAX 360 GigaSPEED X10D 24
+SYSTIMAX 360 GigaSPEED XL 24
+Uniprise M2000
+Uniprise M2400
+UNP610-24P
+UNP610-48P
+UNP-U-24P
+UNP-U-48P
+[ConnectCom]
+CCM Patchpanel 1HE SLITE HD Right
+[Corning]
+MAXCSV-02408-C001
+[DataTuff]
+24-port Cat6A
+48-port Cat6A
+[Datwyler]
+Patch Panel KS 24x Black
+Patch Panel KS 24x Light Grey
+Patch Panel KU 24x Black
+Patch Panel KU 24x Light Grey
+Patch Panel MGK 24x Light Grey
+Patch Panel MGK 24x Silver
+[deleyCON]
+Keystone panel 24-port
+Patch panel 12-port Cat6A
+Patch panel 16-port Cat6A
+Patch panel 24-port Cat6A
+[DeskPi]
+10-inch 12-port Cat6
+10-inch 12-port keystone
+RackMate 0.5U 12-port
+[Digitus]
+DN-91410
+DN-91411
+DN-91419
+DN-91420
+DN-91424
+DN-91524S
+DN-91524U
+DN-91608SM
+DN-91612S-SL-EA
+DN-91616S-EA
+DN-91624S
+DN-91624S-EA
+DN-91624U
+DN-91648S-EA
+[Dynamix]
+PP-C5E-24
+PP-C6-24
+PP-C6-48
+PP-C6A-24
+PP-UNI-24
+PP-UNI-48
+[Eaton]
+Tripp Lite N054-024
+Tripp Lite N252-048
+[Excel]
+100-459
+100-466
+100-475
+100-726
+100-730
+100-740
+200-460
+[Exegate]
+EPP3-10-12-8P8C-C6-110D
+EPP3-19-24-8P8C-C6-110D
+EPPW-12-8P8C-C5e-FR
+[FS]
+C6P-U24FT1U
+C6P-U48FT1U
+Cat5e 24-port
+Cat6 24-port
+Cat6 48-port
+Cat6A 24-port shielded
+Cat6A 48-port
+Feed-through 24-port Cat6
+Feed-through 48-port Cat6
+FHD 1U 96-fiber panel
+FHD 1U enclosure
+FHU 1U 48-port LC
+FHU-FPP48FLCSMF
+FMU-C182761M
+FMU-D402160M
+FMU-D402160M3
+FMU-MC082745
+FMU-MC084761EM3
+FMU-MD085360EM3
+Keystone 24-port blank
+Keystone 48-port blank
+[Generic]
+10-inch keystone panel 12-port
+10-inch patch panel 8-port
+10-inch patch panel 12-port
+66 block 50-pair
+110 block 50-pair
+110 block 100-pair
+Angled patch panel 24-port
+Angled patch panel 48-port
+BNC patch panel 16-port
+Cat5e patch panel 12-port
+Cat5e patch panel 24-port
+Cat5e patch panel 48-port
+Cat6 feed-through patch panel 12-port
+Cat6 feed-through patch panel 24-port
+Cat6 feed-through patch panel 48-port
+Cat6 patch panel 12-port
+Cat6 patch panel 16-port
+Cat6 patch panel 24-port
+Cat6 patch panel 24-port shielded
+Cat6 patch panel 48-port
+Cat6A feed-through patch panel 24-port
+Cat6A patch panel 12-port
+Cat6A patch panel 24-port
+Cat6A patch panel 24-port shielded
+Cat6A patch panel 48-port
+Cat7 patch panel 24-port
+Cat8 patch panel 24-port
+Coax patch panel F-type 12-port
+Coax patch panel F-type 16-port
+Coax patch panel F-type 24-port
+Fiber cassette panel 1U
+Fiber patch panel LC 12-port
+Fiber patch panel LC 24-port
+Fiber patch panel LC 48-port
+Fiber patch panel MPO
+Fiber patch panel SC 12-port
+Fiber patch panel SC 24-port
+Fiber patch panel ST 12-port
+HDMI keystone panel
+Keystone patch panel 12-port
+Keystone patch panel 16-port
+Keystone patch panel 24-port
+Keystone patch panel 24-port 0.5U
+Keystone patch panel 48-port 1U
+Keystone patch panel 48-port 2U
+Telephone patch panel 25-port
+Telephone patch panel 50-port
+Wall-mount patch panel 6-port
+Wall-mount patch panel 8-port
+Wall-mount patch panel 12-port
+[ghipsystems]
+GS5104-1271-EC
+GS5104-1351-EC
+GS5104-1471-EC
+GS5104-1471-EW
+GS5104-1551-EC
+GS5108-1271-0
+GS5108-1271-E
+GS5108-1471-0
+GS5108-1471-E
+GS5116-1271-0
+[Hubbell]
+HP624
+HP648
+NEXTSPEED Ascent 24-port
+P5E24U
+P5E48U
+P6E24U
+P6E48U
+UDX24E
+UDX48E
+UDXA24
+[ICC]
+IC107BP241
+IC107BP482
+ICMPP12V5E
+ICMPP12V60
+ICMPP24CP5E
+ICMPP24CP6
+ICMPP48CP5E
+ICMPP48CP6
+ICMPP0245E
+ICMPP0246A
+ICMPP0485E
+ICMPP02460
+ICMPP04860
+[Intellinet]
+513555
+513579
+560269
+560283
+720014
+720038
+720403
+720427
+720441
+720861
+720984
+720991
+[Iwillink]
+24-port Cat7
+24-port keystone Cat6
+24-port keystone Cat6A shielded
+[Legrand]
+LCS³ Cat 6 24-port
+LCS³ Cat 6A 24-port
+LCS³ Cat 6A 48-port
+LCS³ Cat 8 24-port
+LCS³ fiber drawer LC
+[Leviton]
+5G596-U24
+5G596-U48
+5W670-1MB
+6A587-U24
+6A587-U48
+41AW2-100
+69586-U24
+69586-U48
+69586-U96
+Cat6A eXtreme 24-port
+e2XHD 1U 48-port
+Opt-X 1000i
+Opt-X UHDX
+Opt-X Ultra 5R1UH-S03
+QuickPort 49255-H24
+QuickPort 49255-H48
+QuickPort 49255-L24
+QuickPort 49255-Q24
+QuickPort 49255-Q48
+QuickPort 49256-D24
+QuickPort 49256-D48
+QuickPort 49256-H48
+[LogiLink]
+NK4051
+NK4055
+NP0009
+NP0015
+NP0016A
+NP0017A
+NP0034
+NP0040
+NP0040A
+NP0041
+NP0048
+NP0049
+[Metz Connect]
+130855C-E
+130861-E
+130920-00-E
+C6Amodul 24-port
+Modul patch panel 24-port 1U
+[Monoprice]
+Cat5e 24-port
+Cat6 12-port mini
+Cat6 24-port
+Cat6 48-port
+Cat6A 24-port shielded
+Entegrade Cat6A 24-port
+Keystone 24-port
+SpaceSaver Cat6 24-port 0.5U
+[NavePoint]
+12-port Cat6 wall mount
+24-port Cat5e
+24-port Cat6
+24-port Cat6A
+24-port keystone
+48-port Cat5e
+48-port Cat6
+[Neutrik]
+NYS-SPP-L1
+NZP1RU-8
+NZP1RU-12
+NZP1RU-16
+NZP1RU-24
+[Ortronics]
+Clarity 6 24-port
+Clarity 6 48-port
+Clarity 6A 24-port
+PHD5E6U24
+PHD5E6U48
+PHD6A6U24
+PHD6A6U48
+PHD66U24
+PHD66U48
+[Panduit]
+Cat 6 Punchdown Patch Panel, 24 Ports, 1 RU, Black
+Cat 6 Punchdown Patch Panel, 48 Ports, 2 RU, Black
+Cat 6A Punchdown Patch Panel, 24 Ports, 1 RU, Black
+Cat 6A Punchdown Patch Panel, 48 Ports, 2 RU, Black
+CP16BLY
+CP24BLY
+CP24WSBLY
+CP48BLY
+CP48HDWSBLY
+CP48WSBLY
+CP72BLY
+CP72FMWBLY
+CPA24BLY
+CPA48BLY
+CPP24FMWBLY
+CPP24WBLY
+CPP48FMWBLY
+CPP48WBLY
+CPPA24FMWBLY
+CPPA48HDWBLY
+CPPL24WBLY
+CPPL48WBLY
+DP5e Flat Cat 5e Punchdown Patch Panel 24 Ports, 1RU, Black
+DP5e Flat Cat 5e Punchdown Patch Panel 48 Ports, 2RU, Black
+DP245E88TGY
+DP485E88TGY
+DP24584TGY
+DP24688TGY
+DP48584TGY
+DP48688TGY
+FRME1U
+FRME2U
+FRME4
+HD7FQ-ALL1U
+Mini-Com DIN Rail Patch Panel (8 Port)
+Mini-Com Flush Mount Angled Patch Panel (24 Port, 1RU)
+Mini-Com Flush Mount Angled Patch Panel (48 Port, 2RU)
+Mini-Com Flush Mount Angled Patch Panel (72 Port, 2RU)
+Mini-Com Flush Mount Patch Panel (24 Port, 1RU)
+Mini-Com Flush Mount Patch Panel (48 Port, 2RU)
+Mini-Com Flush Mount Patch Panel (72 Port, 2RU)
+Mini-Com High Density Angled Patch Panel (48 Port, 1RU)
+Mini-Com High Density Patch Panel (48 Port, 1RU)
+Mini-Com Shielded Angled Patch Panel (24 Port, 1RU)
+Mini-Com Shielded Angled Patch Panel (48 Port, 2RU)
+Mini-Com Shielded DIN Rail Patch Panel (8 Port)
+Mini-Com Shielded High Density Angled Patch Panel (48 Port, 1RU)
+Mini-Com Shielded High Density Patch Panel (48 Port, 1RU)
+Mini-Com Shielded Patch Panel (24 Port, 1RU)
+Mini-Com Shielded Patch Panel (48 Port, 2RU)
+NKFP24Y
+NKFP48Y
+NKFPA24Y
+NKPP24P
+NKPP24Y
+NKPP48P
+NKPP48Y
+NKPPA24Y
+NKPPA48Y
+NKPPG12WY
+NKPPG24Y
+QPP24BL
+UICMPP24BLY
+UICMPP48BLY
+[Rapink]
+16-port Cat6A
+24-port Cat6 keystone
+24-port Cat6A 10G
+24-port Cat7
+48-port Cat6
+[Rutenbeck]
+PP-Cat.6A 24-port
+UM-Cat.6A panel 24-port
+[Siemon]
+16-port Category 5e 1RU flat patch panel
+24-port Category 5e 1RU angled patch panel
+24-port Category 5e 1RU flat patch panel
+24-port Category 6 1RU angled patch panel
+24-port Category 6 1RU flat patch panel
+32-port Category 5e 2RU flat patch panel
+32-port Category 6 2RU flat patch panel
+48-port Category 5e 2RU angled patch panel
+48-port Category 5e 2RU flat patch panel
+48-port Category 6 2RU angled patch panel
+48-port Category 6 2RU flat patch panel
+96-port Category 5e 4RU flat patch panel
+96-port Category 6 4RU flat patch panel
+HD5-24
+HD5-48
+HD6-24
+HD6-48
+MAX panel 24-port
+MAX panel 48-port
+TERA-MAX 24-port
+VersaPOD
+Z-MAX 24-port
+Z-MAX 48-port
+[StarTech.com]
+C6PANEL12
+C6PANEL24
+C6PANEL48
+CAT6AWALLPANEL
+PANELHD12
+PANELHD24
+PANELUHD24
+PANELUHD48
+RKPP24V1
+RKPP24V2
+[Telcord]
+MP-4K-6RJ-BK
+OK-4K-6QLC_U-2MPO_U-MM504-BK
+[Telegärtner]
+AMJ-S panel 24-port
+MPP16-HS K Cat.6A
+MPP24-H Cat.5e
+MPP24-HS K Cat.6A
+[TRENDnet]
+TC-KP12
+TC-KP24
+TC-KP24S
+TC-KP48
+TC-P08C5E
+TC-P08C6
+TC-P12C5V
+TC-P12C6
+TC-P12C6V
+TC-P16C5E
+TC-P16C6
+TC-P24C5E
+TC-P24C6
+TC-P24C6A
+TC-P24C6AF
+TC-P24C6AHD
+TC-P24C6AS
+TC-P24C6S
+TC-P48C5E
+TC-P48C6
+TC-P48C6AS
+TC-PP24MA48
+[Tripp Lite]
+N48M-24L8L-10
+N050-012
+N050-P24
+N052-024
+N052-024-1U
+N052-024-EC
+N052-048
+N052-048-EC
+N054-024-RBGY
+N062-016-KJ
+N062-024-KJ-SH
+N250-012
+N250-P24
+N252-024
+N252-024-6A-SH
+N252-048
+N254-024
+N254-024-OF
+N254-024-SH-6A
+N254-048
+N484-01U
+NH05C5
+[trueCABLE]
+12-port Cat6 wall mount
+12-port keystone panel
+24-port Cat6 feed-through
+24-port Cat6 unshielded
+24-port Cat6A shielded
+24-port keystone panel
+48-port Cat6 unshielded
+48-port keystone panel
+[Ubiquiti]
+UACC-Rack-Panel-Patch-Blank-24
+UniFi 24-port Keystone Patch Panel
+UniFi Coupler Patch Panel 24
+UniFi Patch Panel 24
+UniFi Patch Panel 48
+[VCE]
+12-port Cat6
+24-port Cat6
+24-port Cat6A
+24-port keystone panel
+48-port Cat6
+[Vertical Cable]
+041-374/24
+042-374/48
+042-378/48
+043-376/24HD
+043-382/24HD
+043-384/48HD
+048-WM12
+[Wavenet]
+6EPP48-S

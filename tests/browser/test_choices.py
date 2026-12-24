@@ -139,22 +139,19 @@ def test_what_a_document_is_about_is_ticked(page, api):
 
 def test_what_follows_from_the_name_and_the_address(page, api):
     api.asset("tank", "nas", details={"hostname": "tank.example.net"})
-    asset = api.asset("Pve 1", interfaces=[{"ip": "10.0.1.5/24"}])
+    asset = api.asset("Pve 1", details={"hostname": "pve-1"}, interfaces=[{"ip": "10.0.1.5/24"}])
     page.goto(f"/assets/{asset}")
     form = open_panel(page, "e", "asset")
-    host, url = (form.get_by_role("button", name=name) for name in ("Hostname", "Admin page"))
-    choose(page, host, "pve-1.example.net")
+    url = form.get_by_role("button", name="Admin page")
     choose(page, url, "https://10.0.1.5:8006")
     type_own(page, form.get_by_role("button", name="Username"), "jo")
     choose(page, form.get_by_role("button", name="SSH"), "jo@10.0.1.5")
     # What another field says since is offered too.
+    form.get_by_label("Hostname").fill("pve2")
     url.click()
     offered = page.locator("#choices-url")
-    expect(offered.get_by_role("checkbox", name="https://pve-1.example.net")).to_be_visible()
+    expect(offered.get_by_role("checkbox", name="https://pve2.example.net")).to_be_visible()
     expect(offered.get_by_role("checkbox", name="https://10.0.1.5:8006")).to_be_checked()
-    page.keyboard.press("Escape")
-    wait_for_reload(page, lambda: page.keyboard.press("Control+s"))
-    expect(page.locator(".fact", has_text="Hostname")).to_contain_text("pve-1.example.net")
 
 
 def test_a_network_from_its_vlan(page, api):

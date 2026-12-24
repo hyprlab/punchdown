@@ -1,0 +1,2023 @@
+[ADATA XPG]
+Core Reactor 650W
+Core Reactor 750W
+Core Reactor 850W
+Core Reactor II 650W
+Core Reactor II 750W
+Core Reactor II 850W
+Core Reactor II 1000W
+Core Reactor II 1200W
+Core Reactor II VE 650W
+Core Reactor II VE 750W
+Core Reactor II VE 850W
+Cybercore 1000W
+Cybercore 1300W
+Cybercore II 1000W
+Cybercore II 1300W
+Fusion 1600W
+Kyber 550W
+Kyber 650W
+Kyber 750W
+Kyber 850W
+Probe 600W
+Probe 700W
+Pylon 450W
+Pylon 550W
+Pylon 650W
+Pylon 750W
+Pymcore 550W
+Pymcore 650W
+Pymcore 750W
+Pymcore 850W
+[Antec]
+Atom B550
+Atom B650
+Atom V450
+Atom V550
+Atom V650
+Basiq 350
+Basiq 500
+Basiq 550
+CSK 450
+CSK 550
+CSK 650
+CSK 750
+EarthWatts EA-380
+EarthWatts EA-430
+EarthWatts EA-500
+EarthWatts EA-650
+EarthWatts EA-750
+EarthWatts Gold Pro 550
+EarthWatts Gold Pro 650
+EarthWatts Gold Pro 750
+High Current Gamer Gold 650
+High Current Gamer Gold 750
+High Current Gamer Gold 850
+High Current Gamer Gold 1000
+High Current Gamer HCG-400
+High Current Gamer HCG-520
+High Current Gamer HCG-620
+High Current Gamer HCG-750
+High Current Gamer HCG-850
+High Current Gamer HCG-900
+High Current Gamer HCG-1000
+High Current Pro HCP-750
+High Current Pro HCP-850
+High Current Pro HCP-1000
+High Current Pro HCP-1200
+High Current Pro HCP-1300
+NeoECO 400C
+NeoECO 450C
+NeoECO 520C
+NeoECO 550C
+NeoECO 550M
+NeoECO 620C
+NeoECO 620M
+NeoECO 650C
+NeoECO 650M
+NeoECO 750M
+NeoECO Gold 550
+NeoECO Gold 650
+NeoECO Gold 750
+NeoECO Gold 850
+NeoECO Gold 1000
+NeoECO Gold 1300
+Signature 650
+Signature 850
+Signature Platinum 1000
+Signature Platinum 1300
+Signature Titanium 1000
+Signature Titanium 1300
+SmartPower 2.0 350
+SmartPower 2.0 400
+SmartPower 2.0 450
+SmartPower 2.0 500
+TruePower 430
+TruePower 480
+TruePower 550
+TruePower 650
+TruePower 750
+TruePower Classic 450
+TruePower Classic 550
+TruePower Classic 650
+TruePower Classic 750
+TruePower New TP-550
+TruePower New TP-650
+TruePower New TP-750
+VP350
+VP450
+VP500P
+VP600P
+VP700P
+[Apevia]
+Astro 600W
+Captain 500W
+Captain 600W
+Captain 700W
+Captain 800W
+Galaxy 550W
+Galaxy 650W
+Galaxy 750W
+ITX-PFC500
+Prestige 600W
+Prestige 800W
+Prestige 1000W
+SFX-AP500W
+Spirit 400W
+Spirit 500W
+Spirit 600W
+TFX-AP350W
+Venus 450W
+Venus 500W
+Venus 600W
+[Apexgaming]
+AG-550W
+AG-650W
+AG-750W
+AG-850W
+AG-1000W
+AI-550
+AI-650
+AI-750
+SF-550
+SF-650
+SF-750
+[ASUS]
+Prime 650W Gold
+Prime 750W Gold
+Prime 850W Gold
+Prime 1000W Gold
+Prime 1200W Gold
+Prime AP-550B
+Prime AP-650B
+Prime AP-750B
+Prime AP-850G
+ROG Loki SFX-L 750W
+ROG Loki SFX-L 850W
+ROG Loki SFX-L 1000W
+ROG Loki SFX-L 1200W
+ROG Strix 550W Gold
+ROG Strix 650W Gold
+ROG Strix 750W Gold
+ROG Strix 750W Gold Aura
+ROG Strix 850W Gold
+ROG Strix 850W Gold Aura
+ROG Strix 850W Platinum
+ROG Strix 1000W Gold
+ROG Strix 1000W Gold Aura
+ROG Strix 1000W Platinum
+ROG Strix 1200W Gold
+ROG Strix 1200W Gold Aura
+ROG Strix 1200W Platinum
+ROG Thor 850P
+ROG Thor 850P2
+ROG Thor 1000P2
+ROG Thor 1000P3
+ROG Thor 1200P
+ROG Thor 1200P2
+ROG Thor 1200P3
+ROG Thor 1600T
+ROG Thor 1600T3
+TUF Gaming 450W Bronze
+TUF Gaming 550W Bronze
+TUF Gaming 650W Bronze
+TUF Gaming 750W Bronze
+TUF Gaming 750W Gold
+TUF Gaming 850W Bronze
+TUF Gaming 850W Gold
+TUF Gaming 1000W Bronze
+TUF Gaming 1000W Gold
+TUF Gaming 1200W Gold
+[Athena Power]
+AP-MFATX25P8
+AP-P4ATX50F
+AP-RRU2ATX80
+AP-U1ATX30A
+AP-U1ATX40K
+AP-U1ATX50F8
+AP-U2ATX50F8
+[be quiet!]
+Dark Power 11 550W
+Dark Power 11 650W
+Dark Power 11 750W
+Dark Power 11 850W
+Dark Power 12 750W
+Dark Power 12 850W
+Dark Power 12 1000W
+Dark Power 13 750W
+Dark Power 13 850W
+Dark Power 13 1000W
+Dark Power 14 750W
+Dark Power 14 850W
+Dark Power 14 1000W
+Dark Power 14 1200W
+Dark Power Pro 10 750W
+Dark Power Pro 11 850W
+Dark Power Pro 11 1000W
+Dark Power Pro 11 1200W
+Dark Power Pro 12 1200W
+Dark Power Pro 12 1500W
+Dark Power Pro 13 1300W
+Dark Power Pro 13 1600W
+Power Zone 2 750W
+Power Zone 2 850W
+Power Zone 2 1000W
+Power Zone 2 1200W
+Pure Power 9 400W
+Pure Power 9 500W
+Pure Power 9 600W
+Pure Power 9 700W
+Pure Power 10 400W
+Pure Power 10 500W
+Pure Power 10 600W
+Pure Power 10 700W
+Pure Power 11 400W
+Pure Power 11 500W
+Pure Power 11 600W
+Pure Power 11 700W
+Pure Power 11 FM 550W
+Pure Power 11 FM 650W
+Pure Power 11 FM 750W
+Pure Power 11 FM 850W
+Pure Power 11 FM 1000W
+Pure Power 12 550W
+Pure Power 12 650W
+Pure Power 12 750W
+Pure Power 12 M 550W
+Pure Power 12 M 650W
+Pure Power 12 M 750W
+Pure Power 12 M 850W
+Pure Power 12 M 1000W
+Pure Power 12 M 1200W
+Pure Power 13 M 550W
+Pure Power 13 M 650W
+Pure Power 13 M 750W
+Pure Power 13 M 850W
+Pure Power 13 M 1000W
+SFX L Power 500W
+SFX L Power 600W
+SFX Power 2 300W
+SFX Power 2 400W
+SFX Power 3 300W
+SFX Power 3 450W
+Straight Power 10 500W
+Straight Power 10 600W
+Straight Power 10 700W
+Straight Power 11 450W
+Straight Power 11 550W
+Straight Power 11 650W
+Straight Power 11 750W
+Straight Power 11 850W
+Straight Power 11 1000W
+Straight Power 11 Platinum 550W
+Straight Power 11 Platinum 650W
+Straight Power 11 Platinum 750W
+Straight Power 11 Platinum 850W
+Straight Power 11 Platinum 1000W
+Straight Power 12 750W
+Straight Power 12 850W
+Straight Power 12 1000W
+Straight Power 12 1200W
+Straight Power 12 1500W
+System Power 8 400W
+System Power 9 400W
+System Power 9 500W
+System Power 9 600W
+System Power 9 700W
+System Power 10 450W
+System Power 10 550W
+System Power 10 650W
+System Power 10 750W
+System Power 10 850W
+System Power 11 450W
+System Power 11 550W
+System Power 11 650W
+System Power 11 750W
+TFX Power 2 300W
+TFX Power 3 300W
+[Cooler Master]
+Elite 400 V3
+Elite 450 V3
+Elite 500 V3
+Elite 600 V3
+Extreme Power Plus 460
+Extreme Power Plus 500
+Extreme Power Plus 600
+Extreme Power Plus 650
+Extreme Power Plus 700
+G450M
+G550M
+G600
+G650M
+G700
+G750M
+G800
+GX 450 Bronze
+GX 550 Bronze
+GX 650 Bronze
+GX 750 Bronze
+M2000 Platinum
+MWE 400 White
+MWE 450 Bronze V2
+MWE 450 White
+MWE 500 White
+MWE 550 Bronze V2
+MWE 550 White
+MWE 600 White
+MWE 650 Bronze V2
+MWE 650 White
+MWE 700 White
+MWE 750 Bronze V2
+MWE 750 White
+MWE 850 Bronze V2
+MWE Gold 550 V2
+MWE Gold 650 V2
+MWE Gold 750 V2
+MWE Gold 750 V3
+MWE Gold 850 V2
+MWE Gold 850 V3
+MWE Gold 1050 V2
+MWE Gold 1050 V3
+MWE Gold 1250 V2
+MWE Gold 1250 V3
+Real Power Pro 550
+Real Power Pro 650
+Real Power Pro 750
+Real Power Pro 850
+Real Power Pro 1000
+Real Power Pro 1250
+Silent Pro M500
+Silent Pro M600
+Silent Pro M700
+Silent Pro M850
+Silent Pro M1000
+V550
+V550 SFX Gold
+V650
+V650 SFX Gold
+V750
+V750 SFX Gold
+V850
+V850 SFX Gold
+V1000
+V1000 SFX Gold
+V1100 SFX Gold
+V1200
+V1300
+V1300 SFX Gold
+V SFX Platinum 850
+V SFX Platinum 1100
+V SFX Platinum 1300
+X Silent Edge Platinum 850
+XG 650 Platinum
+XG 750 Platinum
+XG 850 Platinum
+[Corsair]
+AX650
+AX750
+AX760
+AX760i
+AX850
+AX860
+AX860i
+AX1000
+AX1200
+AX1200i
+AX1500i
+AX1600i
+CS450M
+CS550M
+CS650M
+CS750M
+CS850M
+CV450
+CV550
+CV650
+CV750
+CX430
+CX430M
+CX450
+CX450M
+CX500
+CX500M
+CX550
+CX550F RGB
+CX550M
+CX600
+CX600M
+CX650
+CX650F RGB
+CX650M
+CX750
+CX750F RGB
+CX750M
+CX850M
+GS600
+GS700
+GS800
+HX520
+HX620
+HX650
+HX750
+HX750i
+HX850
+HX850i
+HX1000
+HX1000i
+HX1050
+HX1200
+HX1200i
+HX1500i
+RM450
+RM550
+RM550x
+RM650
+RM650e
+RM650i
+RM650x
+RM750
+RM750e
+RM750i
+RM750x
+RM750x Shift
+RM850
+RM850e
+RM850i
+RM850x
+RM850x Shift
+RM1000
+RM1000e
+RM1000i
+RM1000x
+RM1000x Shift
+RM1200e
+RM1200x
+RM1200x Shift
+SF450
+SF600
+SF750
+SF750L
+SF850
+SF850L
+SF1000
+SF1000L
+TX550M
+TX650
+TX650M
+TX750
+TX750M
+TX850
+TX850M
+TX950
+VS350
+VS400
+VS450
+VS500
+VS550
+VS600
+VS650
+VX450W
+VX550W
+WS3000
+[Cougar]
+Atlas 550W
+Atlas 650W
+Atlas 750W
+BXM 600W
+BXM 700W
+BXM 850W
+BXM 1000W
+CMX 550W
+CMX 700W
+CMX 850W
+CMX 1000W
+CMX 1200W
+GEX 650W
+GEX 750W
+GEX 850W
+GEX 1000W
+GEX 1050W
+GX-F 550W
+GX-F 650W
+GX-F 750W
+GX-F Aurum 550W
+GX-F Aurum 650W
+GX-F Aurum 750W
+LX 500W
+LX 600W
+LX 700W
+Polar 1050W
+Polar 1200W
+STC 500W
+STC 600W
+STC 700W
+STX 550W
+STX 650W
+STX 700W
+STX 750W
+VTC 400W
+VTC 500W
+VTC 600W
+VTE 400W
+VTE 500W
+VTE 600W
+VTE X2 600W
+VTE X2 750W
+[DeepCool]
+DA500
+DA600
+DA700
+DN450
+DN500
+DN550
+DN650
+DQ650-M
+DQ750-M
+DQ850-M
+GamerStorm PN850M
+PF350
+PF400
+PF450
+PF500
+PF550
+PF600
+PF650
+PF700
+PF750
+PK450D
+PK500D
+PK550D
+PK600D
+PK650D
+PK700D
+PK750D
+PK800D
+PK850D
+PL550D
+PL650D
+PL750D
+PL800D
+PM650D
+PM750D
+PM800D
+PM850D
+PN650D
+PN750D
+PN750M
+PN850D
+PN850M
+PN1000M
+PN1200M
+PQ550M
+PQ650G
+PQ650M
+PQ750G
+PQ750M
+PQ850G
+PQ850M
+PQ1000G
+PQ1000M
+PQG
+PX850G
+PX1000G
+PX1000P
+PX1200G
+PX1300P
+[Dell]
+200W power supply
+240W power supply
+255W power supply
+260W power supply
+265W power supply
+290W power supply
+300W power supply
+305W power supply
+330W power supply
+350W power supply
+365W power supply
+425W power supply
+460W power supply
+495W power supply
+500W power supply
+550W power supply
+600W power supply
+635W power supply
+685W power supply
+750W power supply
+800W power supply
+870W power supply
+875W power supply
+1000W power supply
+1100W power supply
+1300W power supply
+1400W power supply
+1600W power supply
+2000W power supply
+2400W power supply
+2800W power supply
+H255PD-00
+H265AM-00
+H305P-01
+H350PD-00
+H495ES
+H500E-01
+H550E
+H750E-S1
+H750EF-S1
+H1100E-S1
+[Delta Electronics]
+DPS-250AB-44B
+DPS-250AB-88B
+DPS-300AB-81A
+DPS-350AB-12A
+DPS-400AB-12B
+DPS-460FB
+DPS-460KB
+DPS-500AB-24C
+DPS-650AB-6A
+DPS-750RB-1A
+DPS-800GB-1A
+DPS-1000AB-3A
+DPS-1200FB-1A
+DPS-1200QB-1A
+DPS-GX850
+DPS-GX1000
+Vapor GX 750
+Vapor GX 850
+[Enermax]
+CyberBron 500W
+CyberBron 600W
+CyberBron 700W
+MarbleBron 550W
+MarbleBron 650W
+MarbleBron 750W
+MarbleBron 850W
+MaxTytan 750W
+MaxTytan 800W
+MaxTytan 1050W
+MaxTytan 1250W
+MODU82+ 425W
+MODU82+ 525W
+MODU82+ 625W
+MODU87+ 500W
+MODU87+ 600W
+MODU87+ 700W
+MODU87+ 800W
+NAXN 450W
+NAXN 500W
+NAXN 600W
+NAXN 700W
+Platimax 500W
+Platimax 600W
+Platimax 750W
+Platimax 850W
+Platimax 1000W
+Platimax 1200W
+Platimax 1500W
+Platimax D.F. 500W
+Platimax D.F. 600W
+Platimax D.F. 750W
+Platimax D.F. 850W
+Platimax D.F. 1050W
+Platimax D.F. 1200W
+PRO82+ 385W
+PRO82+ 425W
+PRO82+ 525W
+PRO82+ 625W
+PRO87+ 500W
+PRO87+ 600W
+Revolution D.F.2 850W
+Revolution D.F.2 1050W
+Revolution D.F.2 1200W
+Revolution D.F. 650W
+Revolution D.F. 750W
+Revolution D.F. 850W
+Revolution D.F. X 1050W
+Revolution D.F. X 1200W
+Revolution D.F. X 1650W
+Revolution SFX 550W
+Revolution SFX 650W
+Revolution X't 430W
+Revolution X't 530W
+Revolution X't 630W
+Revolution X't 730W
+Triathlor 385W
+Triathlor 450W
+Triathlor 550W
+Triathlor 650W
+Triathlor 700W
+Triathlor ECO 350W
+Triathlor ECO 450W
+Triathlor ECO 550W
+Triathlor ECO 650W
+Triathlor ECO 800W
+Triathlor ECO 1000W
+[EVGA]
+100-N1-0400-L1
+430 W1
+450 BQ
+450 BR
+450 GD
+500 B1
+500 BQ
+500 BR
+500 W1
+550 B5
+550 GD
+600 B1
+600 BP
+600 BQ
+600 BR
+600 GD
+600 N1
+600 W1
+650 B1
+650 B5
+650 GD
+700 B1
+700 BP
+700 BQ
+700 BR
+700 GD
+700 N1
+750 B1
+750 B5
+750 BQ
+800 BR
+800 N1
+850 B5
+850 BQ
+SuperNOVA 450 GM
+SuperNOVA 550 B3
+SuperNOVA 550 G2
+SuperNOVA 550 G3
+SuperNOVA 550 G5
+SuperNOVA 550 GA
+SuperNOVA 550 GM
+SuperNOVA 550 GT
+SuperNOVA 550 P2
+SuperNOVA 650 B3
+SuperNOVA 650 G1
+SuperNOVA 650 G1+
+SuperNOVA 650 G2
+SuperNOVA 650 G3
+SuperNOVA 650 G5
+SuperNOVA 650 G6
+SuperNOVA 650 G+
+SuperNOVA 650 GA
+SuperNOVA 650 GM
+SuperNOVA 650 GT
+SuperNOVA 650 P2
+SuperNOVA 650 P5
+SuperNOVA 650 P6
+SuperNOVA 750 B2
+SuperNOVA 750 B3
+SuperNOVA 750 G1
+SuperNOVA 750 G1+
+SuperNOVA 750 G2
+SuperNOVA 750 G3
+SuperNOVA 750 G5
+SuperNOVA 750 G6
+SuperNOVA 750 G+
+SuperNOVA 750 GA
+SuperNOVA 750 GM
+SuperNOVA 750 GT
+SuperNOVA 750 P2
+SuperNOVA 750 P5
+SuperNOVA 750 P6
+SuperNOVA 750 T2
+SuperNOVA 850 B2
+SuperNOVA 850 B3
+SuperNOVA 850 G2
+SuperNOVA 850 G3
+SuperNOVA 850 G5
+SuperNOVA 850 G6
+SuperNOVA 850 G7
+SuperNOVA 850 G+
+SuperNOVA 850 GA
+SuperNOVA 850 GM
+SuperNOVA 850 GT
+SuperNOVA 850 P2
+SuperNOVA 850 P5
+SuperNOVA 850 P6
+SuperNOVA 850 T2
+SuperNOVA 1000 G2
+SuperNOVA 1000 G3
+SuperNOVA 1000 G5
+SuperNOVA 1000 G6
+SuperNOVA 1000 G7
+SuperNOVA 1000 G+
+SuperNOVA 1000 GA
+SuperNOVA 1000 GT
+SuperNOVA 1000 P2
+SuperNOVA 1000 P5
+SuperNOVA 1000 P6
+SuperNOVA 1000 T2
+SuperNOVA 1200 P2
+SuperNOVA 1200 P3
+SuperNOVA 1300 G2
+SuperNOVA 1300 G+
+SuperNOVA 1300 GT
+SuperNOVA 1600 G2
+SuperNOVA 1600 G+
+SuperNOVA 1600 P2
+SuperNOVA 1600 T2
+[Fractal Design]
+Anode Bronze 450W
+Anode Bronze 550W
+Anode Bronze 650W
+Anode Bronze 750W
+Anode SFX Bronze 450W
+Edison M 450W
+Edison M 550W
+Edison M 650W
+Edison M 750W
+Integra M 450W
+Integra M 550W
+Integra M 650W
+Integra M 750W
+Integra R2 500W
+Integra R2 650W
+Integra R2 750W
+Ion 3 Gold 650W
+Ion 3 Gold 750W
+Ion 3 Gold 850W
+Ion 3 Gold 1000W
+Ion Gold 550W
+Ion Gold 650W
+Ion Gold 750W
+Ion Gold 850W
+Ion Platinum 750W
+Ion Platinum 850W
+Ion Platinum 1000W
+Ion SFX 2 Gold 650W
+Ion SFX 2 Gold 750W
+Ion SFX-L Gold 500W
+Ion SFX-L Gold 650W
+Ion+ 2 Platinum 560W
+Ion+ 2 Platinum 660W
+Ion+ 2 Platinum 760W
+Ion+ 2 Platinum 860W
+Ion+ Platinum 560W
+Ion+ Platinum 660W
+Ion+ Platinum 760W
+Ion+ Platinum 860W
+Newton R3 600W
+Newton R3 800W
+Newton R3 1000W
+Tesla R2 500W
+Tesla R2 650W
+Tesla R2 800W
+Tesla R2 1000W
+[FSP]
+Aurum 400W
+Aurum 500W
+Aurum 600W
+Aurum 700W
+Aurum 750W
+Aurum S 400W
+Aurum S 500W
+Aurum S 600W
+Aurum S 700W
+Cannon Pro 2000W
+Dagger 450W
+Dagger 500W
+Dagger 600W
+Dagger Pro 550W
+Dagger Pro 650W
+Dagger Pro 750W
+Dagger Pro 850W
+FSP250-50FEB
+FSP270-60LE
+FSP300-60GHS
+FSP350-60GHC
+FSP400-60GHN
+FSP400-70PFL
+FSP450-60GHS
+FSP500-50FSPT
+FSP500-60GHN
+FSP600-50FS
+FSP700-80PSA
+Hexa+ 400W
+Hexa+ 500W
+Hexa+ 600W
+Hydro G Pro 550W
+Hydro G Pro 650W
+Hydro G Pro 750W
+Hydro G Pro 850W
+Hydro G Pro 1000W
+Hydro G Pro 1200W
+Hydro GSM Lite Pro 550W
+Hydro GSM Lite Pro 650W
+Hydro GSM Lite Pro 750W
+Hydro GT Pro 850W
+Hydro GT Pro 1000W
+Hydro K Pro 550W
+Hydro K Pro 600W
+Hydro K Pro 650W
+Hydro K Pro 750W
+Hydro K Pro 850W
+Hydro M Pro 600W
+Hydro M Pro 700W
+Hydro M Pro 800W
+Hydro PTM Pro 550W
+Hydro PTM Pro 650W
+Hydro PTM Pro 750W
+Hydro PTM Pro 850W
+Hydro PTM Pro 1000W
+Hydro PTM Pro 1200W
+Hydro PTM X Pro 850W
+Hydro PTM X Pro 1000W
+Hydro PTM X Pro 1200W
+Hydro Ti Pro 850W
+Hydro Ti Pro 1000W
+Hyper K 500W
+Hyper K 600W
+Hyper K 700W
+Raider II 550W
+Raider II 650W
+Raider II 750W
+Twins 500W
+Twins 700W
+Twins Pro 700W
+Twins Pro 900W
+VITA GM 650W
+VITA GM 750W
+VITA GM 850W
+VITA GM 1000W
+[Gigabyte]
+AORUS Elite P850W Platinum
+AORUS Elite P1000W Platinum
+AORUS P750W Gold
+AORUS P850W Gold
+AORUS P1000W Gold
+AORUS P1200W Gold
+B700H
+G750H
+GE450
+GE550
+GE650
+P450B
+P550B
+P550SS
+P650B
+P650G
+P650SS
+P750BS
+P750GM
+P850GM
+P1000GM
+UD650GM PG5
+UD750GM PG5
+UD850GM PG5
+UD1000GM PG5
+UD1300GM PG5
+[HDPLEX]
+250W DC-ATX
+400W DC-ATX
+500W GaN AIO
+800W DC-ATX
+GaN 250W
+GaN 500W
+[HPE]
+180W power supply
+240W power supply
+250W power supply
+310W power supply
+320W power supply
+365W power supply
+400W power supply
+460W Common Slot
+460W Flex Slot
+500W Flex Slot
+500W power supply
+600W power supply
+700W power supply
+750W Common Slot
+750W Flex Slot
+800W Flex Slot
+800W power supply
+850W power supply
+1000W Flex Slot
+1125W power supply
+1200W Common Slot
+1200W Flex Slot
+1500W Flex Slot
+1600W Flex Slot
+1800W Flex Slot
+2200W Flex Slot
+[iStarUSA]
+IS-400S2UP
+IS-500S2UP
+IS-550R8P
+IS-650R8P
+IS-800S3UP
+TC-1U30PD8
+TC-1U35PD8
+TC-1U40PD8
+TC-2U40PD8
+TC-2U50PD8
+TC-500PD8
+TC-700PD8
+TC-800PD8
+[Lian Li]
+Edge EG 850W
+Edge EG 1000W
+Edge EG 1200W
+Edge EG 1300W
+Edge EP 850W
+Edge EP 1000W
+Edge EP 1200W
+Edge EP 1300W
+RB 550W Bronze
+RB 650W Bronze
+RB 750W Bronze
+RB 850W Bronze
+RS 850W
+RS 1000W
+RS 1200W
+SP750
+SP850
+SP850 V2
+SP1000P
+SX 850P
+SX 1000P
+SX 1200P
+[Lite-On]
+PS-2551-9D
+PS-3701-1L
+PS-4221-7H
+PS-4241-9HA
+PS-5251-08
+PS-5281-9HA
+PS-6301-6
+PS-6351-2
+PS-8361-01
+[Meanwell]
+DR-15-5
+DR-15-12
+DR-15-24
+DR-30-5
+DR-30-12
+DR-30-24
+DR-60-5
+DR-60-12
+DR-60-24
+DR-75-5
+DR-75-12
+DR-75-24
+DR-120-5
+DR-120-12
+DR-120-24
+DRC-40A
+DRC-40B
+DRC-60A
+DRC-60B
+DRC-100A
+DRC-100B
+GST60A12
+GST60A19
+GST60A24
+GST60A48
+GST90A12
+GST90A19
+GST90A24
+GST90A48
+GST120A12
+GST120A19
+GST120A24
+GST120A48
+GST160A12
+GST160A19
+GST160A24
+GST160A48
+GST220A12
+GST220A19
+GST220A24
+GST220A48
+GST280A12
+GST280A19
+GST280A24
+GST280A48
+HDR-15-5
+HDR-15-12
+HDR-15-24
+HDR-15-48
+HDR-30-5
+HDR-30-12
+HDR-30-24
+HDR-30-48
+HDR-60-5
+HDR-60-12
+HDR-60-24
+HDR-60-48
+HDR-100-5
+HDR-100-12
+HDR-100-24
+HDR-100-48
+HDR-150-5
+HDR-150-12
+HDR-150-24
+HDR-150-48
+HLG-40H-12
+HLG-40H-24
+HLG-40H-36
+HLG-40H-48
+HLG-60H-12
+HLG-60H-24
+HLG-60H-36
+HLG-60H-48
+HLG-80H-12
+HLG-80H-24
+HLG-80H-36
+HLG-80H-48
+HLG-100H-12
+HLG-100H-24
+HLG-100H-36
+HLG-100H-48
+HLG-120H-12
+HLG-120H-24
+HLG-120H-36
+HLG-120H-48
+HLG-150H-12
+HLG-150H-24
+HLG-150H-36
+HLG-150H-48
+HLG-185H-12
+HLG-185H-24
+HLG-185H-36
+HLG-185H-48
+HLG-240H-12
+HLG-240H-24
+HLG-240H-36
+HLG-240H-48
+HLG-320H-12
+HLG-320H-24
+HLG-320H-36
+HLG-320H-48
+HLG-480H-12
+HLG-480H-24
+HLG-480H-36
+HLG-480H-48
+HLG-600H-12
+HLG-600H-24
+HLG-600H-36
+HLG-600H-48
+LRS-35-5
+LRS-35-12
+LRS-35-24
+LRS-35-48
+LRS-50-5
+LRS-50-12
+LRS-50-24
+LRS-50-48
+LRS-75-5
+LRS-75-12
+LRS-75-24
+LRS-75-48
+LRS-100-5
+LRS-100-12
+LRS-100-24
+LRS-100-48
+LRS-150-5
+LRS-150-12
+LRS-150-24
+LRS-150-48
+LRS-200-5
+LRS-200-12
+LRS-200-24
+LRS-200-48
+LRS-350-5
+LRS-350-12
+LRS-350-24
+LRS-350-48
+LRS-450-5
+LRS-450-12
+LRS-450-24
+LRS-450-48
+LRS-600-5
+LRS-600-12
+LRS-600-24
+LRS-600-48
+MDR-10-5
+MDR-10-12
+MDR-10-24
+MDR-20-5
+MDR-20-12
+MDR-20-24
+MDR-40-5
+MDR-40-12
+MDR-40-24
+MDR-60-5
+MDR-60-12
+MDR-60-24
+MDR-100-5
+MDR-100-12
+MDR-100-24
+NDR-75-12
+NDR-75-24
+NDR-75-48
+NDR-120-12
+NDR-120-24
+NDR-120-48
+NDR-240-12
+NDR-240-24
+NDR-240-48
+NDR-480-12
+NDR-480-24
+NDR-480-48
+NDR-960-12
+NDR-960-24
+NDR-960-48
+PS-RCP
+RSP-100-5
+RSP-100-12
+RSP-100-24
+RSP-100-48
+RSP-150-5
+RSP-150-12
+RSP-150-24
+RSP-150-48
+RSP-200-5
+RSP-200-12
+RSP-200-24
+RSP-200-48
+RSP-320-5
+RSP-320-12
+RSP-320-24
+RSP-320-48
+RSP-500-5
+RSP-500-12
+RSP-500-24
+RSP-500-48
+RSP-750-5
+RSP-750-12
+RSP-750-24
+RSP-750-48
+RSP-1000-5
+RSP-1000-12
+RSP-1000-24
+RSP-1000-48
+RSP-1500-5
+RSP-1500-12
+RSP-1500-24
+RSP-1500-48
+RSP-2000-5
+RSP-2000-12
+RSP-2000-24
+RSP-2000-48
+RSP-3000-5
+RSP-3000-12
+RSP-3000-24
+RSP-3000-48
+SDR-75-24
+SDR-75-48
+SDR-120-24
+SDR-120-48
+SDR-240-24
+SDR-240-48
+SDR-480-24
+SDR-480-48
+SDR-960-24
+SDR-960-48
+UHP-200-12
+UHP-200-24
+UHP-200-48
+UHP-350-12
+UHP-350-24
+UHP-350-48
+UHP-500-12
+UHP-500-24
+UHP-500-48
+UHP-750-12
+UHP-750-24
+UHP-750-48
+UHP-1000-12
+UHP-1000-24
+UHP-1000-48
+UHP-1500-12
+UHP-1500-24
+UHP-1500-48
+UHP-2500-12
+UHP-2500-24
+UHP-2500-48
+XLG-100-12
+XLG-100-24
+XLG-150-12
+XLG-150-24
+XLG-240-12
+XLG-240-24
+[Mini-Box]
+DCDC-USB-200
+M3-ATX
+M4-ATX
+picoPSU-80
+picoPSU-90
+picoPSU-120
+picoPSU-120-WI-25
+picoPSU-150-XT
+picoPSU-160-XT
+[Montech]
+APX 550W
+APX 650W
+APX 750W
+AX 550W
+AX 650W
+Beta 2 550W
+Beta 2 650W
+Beta 550W Bronze
+Beta 650W Bronze
+Century 550W Gold
+Century 650W Gold
+Century 750W Gold
+Century 850W Gold
+Century II 850W
+Century II 1050W
+Century II 1200W
+Century Mini 650W SFX
+Century Mini 750W SFX
+Century Mini 850W SFX
+Century Mini 1000W SFX
+Gamma II 550W
+Gamma II 650W
+Gamma II 750W
+Titan Gold 750W
+Titan Gold 850W
+Titan Gold 1000W
+Titan Gold 1200W
+Titan Gold 1600W
+Titan Plus 850W
+Titan Plus 1000W
+[MSI]
+MAG A500DN
+MAG A500N-H
+MAG A550BN
+MAG A550GL
+MAG A600DN
+MAG A650BE
+MAG A650BN
+MAG A650GL
+MAG A650GLS
+MAG A750BE
+MAG A750BN
+MAG A750GL
+MAG A750GLS
+MAG A850GL
+MAG A850GLS
+MAG A1000GL
+MAG A1000GLS
+MAG A1250GL
+MEG Ai1000P
+MEG Ai1300P
+MEG Ai1600T
+MPG A650GF
+MPG A750G
+MPG A750GF
+MPG A750GS
+MPG A850G
+MPG A850GF
+MPG A850GS
+MPG A1000G
+MPG A1000GF
+MPG A1000GS
+MPG A1250GS
+[NZXT]
+C550 Bronze
+C550 Gold
+C650 Bronze
+C650 Gold
+C650 Gold ATX 3.1
+C750 Bronze
+C750 Gold
+C750 Gold ATX 3.1
+C850 Gold
+C850 Gold ATX 3.1
+C1000 Gold
+C1000 Gold ATX 3.1
+C1200 Gold
+C1200 Gold ATX 3.1
+C1500 Gold
+E500
+E650
+E850
+Hale82 V2 550W
+Hale82 V2 700W
+HALE82-N 650W
+HALE82-N 750W
+HALE82-N 850W
+Hale90 V2 850W
+Hale90 V2 1000W
+Hale90 V2 1200W
+S650 SFX Gold
+S750 SFX Gold
+S850 SFX Gold
+[OCZ]
+Fatal1ty 550W
+Fatal1ty 700W
+Fatal1ty 750W
+Fatal1ty 1000W
+GameXStream 600W
+GameXStream 700W
+GameXStream 850W
+GameXStream 1010W
+ModXStream Pro 400W
+ModXStream Pro 500W
+ModXStream Pro 600W
+ModXStream Pro 700W
+PowerStream 420W
+PowerStream 470W
+PowerStream 520W
+StealthXStream 400W
+StealthXStream 500W
+StealthXStream 600W
+StealthXStream 700W
+Z Series 550W
+Z Series 650W
+Z Series 750W
+Z Series 850W
+Z Series 1000W
+ZS 550W
+ZS 650W
+ZS 750W
+ZT 550W
+ZT 650W
+ZT 750W
+ZX 850W
+ZX 1000W
+ZX 1250W
+[PC Power & Cooling]
+Silencer 370W
+Silencer 420W
+Silencer 470W
+Silencer 500W
+Silencer 610W
+Silencer 750W
+Silencer 910W
+Silencer Mk II 500W
+Silencer Mk II 650W
+Silencer Mk II 750W
+Silencer Mk II 950W
+Silencer Mk III 400W
+Silencer Mk III 500W
+Silencer Mk III 600W
+Silencer Mk III 750W
+Silencer Mk III 850W
+Silencer Mk III 1200W
+Turbo-Cool 510W
+Turbo-Cool 850W
+Turbo-Cool 860W
+Turbo-Cool 1000W
+Turbo-Cool 1200W
+[Phanteks]
+AMP 550W
+AMP 650W
+AMP 750W
+AMP 850W
+AMP 1000W
+AMP GH 850W
+AMP GH 1000W
+AMP GH 1200W
+AMP v2 750W
+AMP v2 850W
+AMP v2 1000W
+Revolt 1000W
+Revolt 1200W
+Revolt 1600W
+Revolt 2200W
+Revolt Pro 850W
+Revolt Pro 1000W
+Revolt SFX 750W
+Revolt SFX 850W
+Revolt X 1000W
+Revolt X 1200W
+[PowerSpec]
+PS 450BSM
+PS 550GSM
+PS 650BSM
+PS 650GSM
+PS 750BSM
+PS 750GFM
+PS 850GFM
+PS 1000GFM
+PS 1050GFM
+[Rosewill]
+ARC 450W
+ARC 550W
+ARC 600W
+ARC 650W
+ARC 750W
+Capstone 450W
+Capstone 550W
+Capstone 650W
+Capstone 750W
+Capstone 1000W
+CMG 550W
+CMG 650W
+CMG 750W
+CMG 850W
+CMG 1000W
+CMG 1200W
+Glacier 500W
+Glacier 600W
+Glacier 700W
+Glacier 850W
+Glacier 1000W
+Green Series RG430
+Green Series RG530
+Green Series RG630
+Green Series RG700
+Hercules 1600W
+Hive 550W
+Hive 650W
+Hive 750W
+Hive 850W
+Hive 1000W
+Photon 550W
+Photon 650W
+Photon 750W
+Photon 850W
+Photon 1050W
+Photon 1200W
+Photon 1350W
+PMG 850W
+PMG 1000W
+PMG 1200W
+Quark 550W
+Quark 650W
+Quark 750W
+Quark 850W
+Quark 1000W
+Quark 1200W
+SMG 650W
+SMG 750W
+SMG 850W
+SMG 1000W
+Stallion RD400
+Stallion RD500
+Stallion RD600
+[Sapphire]
+FirePSU 750W
+FirePSU 850W
+FirePSU 1000W
+FirePSU 1200W
+NITRO+ 1000W
+NITRO+ 1200W
+[Seasonic]
+B12 BC-550
+B12 BC-650
+B12 BC-750
+B12 BC-850
+B12 BM-550
+B12 BM-650
+B12 BM-750
+B12 BM-850
+CORE GC-500
+CORE GC-550
+CORE GC-650
+CORE GM-500
+CORE GM-550
+CORE GM-650
+CORE GX-550
+CORE GX-650
+CORE GX-750
+CORE GX-850
+FOCUS GM-550
+FOCUS GM-650
+FOCUS GM-750
+FOCUS GM-850
+FOCUS GX-550
+FOCUS GX-650
+FOCUS GX-750
+FOCUS GX-850
+FOCUS GX-1000
+FOCUS Plus Gold 550
+FOCUS Plus Gold 650
+FOCUS Plus Gold 750
+FOCUS Plus Gold 850
+FOCUS Plus Gold 1000
+FOCUS Plus Platinum 550
+FOCUS Plus Platinum 650
+FOCUS Plus Platinum 750
+FOCUS Plus Platinum 850
+FOCUS PX-550
+FOCUS PX-650
+FOCUS PX-750
+FOCUS PX-850
+FOCUS SGX-500
+FOCUS SGX-650
+FOCUS SGX-750
+FOCUS SPX-650
+FOCUS SPX-750
+G-Series 360
+G-Series 450
+G-Series 550
+G-Series 650
+G-Series 750
+M12II 520
+M12II 620
+M12II 750
+M12II 850
+Platinum Series 400 Fanless
+Platinum Series 460 Fanless
+Platinum Series 520 Fanless
+Platinum Series 660
+Platinum Series 760
+Platinum Series 860
+Platinum Series 1000
+Platinum Series 1200
+PRIME Fanless PX-450
+PRIME Fanless PX-500
+PRIME Fanless TX-700
+PRIME GX-650
+PRIME GX-750
+PRIME GX-850
+PRIME GX-1000
+PRIME GX-1300
+PRIME PX-650
+PRIME PX-750
+PRIME PX-850
+PRIME PX-1000
+PRIME PX-1300
+PRIME PX-1600
+PRIME PX-2200
+PRIME Titanium Fanless 600
+PRIME TX-650
+PRIME TX-750
+PRIME TX-850
+PRIME TX-1000
+PRIME TX-1300
+PRIME TX-1600
+S12II 330
+S12II 380
+S12II 430
+S12II 520
+S12II 620
+S12III 450
+S12III 500
+S12III 550
+S12III 650
+SS-300ET
+SS-300TFX
+SS-350ET
+SS-350M1U
+SS-350TGM
+SS-400ET
+SS-400H2U
+SS-460H2U
+SS-500ET
+SS-500L2U
+SS-600H2U
+VERTEX GX-750
+VERTEX GX-850
+VERTEX GX-1000
+VERTEX GX-1200
+VERTEX PX-750
+VERTEX PX-850
+VERTEX PX-1000
+VERTEX PX-1200
+X-Series 560
+X-Series 650
+X-Series 750
+X-Series 850
+X-Series 1050
+X-Series 1250
+X-Series Fanless 400
+X-Series Fanless 460
+[Segotep]
+BM 550W
+BM 650W
+BM 750W
+BM 850W
+BM 1000W
+BM 1250W
+GM 650W
+GM 750W
+GM 850W
+GM 1000W
+GM 1250W
+GP 600G
+GP 700G
+GP 900G
+KL 650W
+KL 750W
+KL 850W
+KL 1000W
+KL 1250W
+[SilverStone]
+DA550 Gold
+DA650 Gold
+DA750 Gold
+DA850 Gold
+DA1000 Gold
+DA1200 Gold
+DA1650 Gold
+ET450-B
+ET500-B
+ET550-B
+ET550-G
+ET550-HG
+ET650-B
+ET650-G
+ET650-HG
+ET700-MG
+ET750-B
+ET750-G
+ET750-HG
+Extreme 500 Bronze
+Extreme 850R Platinum
+FX350-G
+FX500 Gold
+FX600 Platinum
+GM600-2UG
+GM800-2UG
+HELA 650R Platinum
+HELA 750R Platinum
+HELA 850 Platinum
+HELA 850R Platinum
+HELA 1200R Platinum
+HELA 1300R Platinum
+HELA 2050 Platinum
+HELA 2050R Platinum
+Nightjar NJ450-SXL
+Nightjar NJ520
+Nightjar NJ600
+Nightjar NJ700
+RM500
+SST-ST30SF
+SST-ST45SF
+SST-ST45SF-G
+SST-ST50F-ES230
+SST-ST55F-G
+SST-ST60F-PS
+SST-ST65F-PT
+SST-ST75F-PT
+SST-ST85F-GS
+SST-ST85F-PT
+SST-ST1000-P
+SST-ST1000-PTS
+SST-ST1200-PTS
+SST-ST1300-TI
+SST-ST1500
+SST-ST1500-GS
+SST-ST1500-TI
+SST-ST1800
+Strider 400W
+Strider 500W
+Strider 600W
+Strider 700W
+Strider 750W
+Strider 850W
+Strider 1000W
+Strider 1500W
+SX300-B
+SX450-B
+SX500-G
+SX500-LG
+SX600-G
+SX650-G
+SX700-G
+SX700-LPT
+SX750-PT
+SX800-LTI
+SX850-G
+SX1000-LPT
+SX1000R-PL
+SX1200-PL
+SX1300-CG
+TX300
+TX500 Gold
+TX700 Gold
+[Super Flower]
+Combat FG 650W
+Combat FG 750W
+Combat FG 850W
+Golden Green HX 350W
+Golden Green HX 450W
+Golden Green HX 550W
+Golden Green HX 650W
+Golden Green HX 750W
+Leadex Gold 550W
+Leadex Gold 650W
+Leadex Gold 750W
+Leadex Gold 850W
+Leadex Gold 1000W
+Leadex Gold 1300W
+Leadex Gold 1600W
+Leadex II Gold 650W
+Leadex II Gold 750W
+Leadex II Gold 850W
+Leadex II Gold 1000W
+Leadex II Gold 1200W
+Leadex III Gold 550W
+Leadex III Gold 650W
+Leadex III Gold 750W
+Leadex III Gold 850W
+Leadex Platinum 550W
+Leadex Platinum 650W
+Leadex Platinum 750W
+Leadex Platinum 850W
+Leadex Platinum 1000W
+Leadex Platinum 1200W
+Leadex Platinum 1600W
+Leadex Platinum 2000W
+Leadex Platinum SE 1000W
+Leadex Platinum SE 1200W
+Leadex SFX 650W
+Leadex SFX 750W
+Leadex SFX 850W
+Leadex Titanium 600W
+Leadex Titanium 650W
+Leadex Titanium 750W
+Leadex Titanium 850W
+Leadex Titanium 1000W
+Leadex Titanium 1600W
+Leadex V Gold Pro 850W
+Leadex V Gold Pro 1000W
+Leadex V Platinum Pro 850W
+Leadex V Platinum Pro 1000W
+Leadex V Platinum Pro 1200W
+Leadex VI Platinum Pro 850W
+Leadex VI Platinum Pro 1000W
+Leadex VI Platinum Pro 1200W
+Leadex VII XG 750W
+Leadex VII XG 850W
+Leadex VII XG 1000W
+Leadex VII XG 1200W
+Leadex VII XG 1300W
+Leadex VII XP 1000W
+Leadex VII XP 1200W
+Zillion FG 650W
+Zillion FG 750W
+Zillion FG 850W
+Zillion FG 1000W
+Zillion FG 1250W
+[Supermicro]
+PWS-1K02A-1R
+PWS-1K05A-1R
+PWS-1K21P-1R
+PWS-1K22A-1R
+PWS-1K28P-SQ
+PWS-1K41P-1R
+PWS-1K62A-1R
+PWS-1K81P-1R
+PWS-2K04A-1R
+PWS-2K08A-1R
+PWS-2K20A-1R
+PWS-2K60A-1R
+PWS-202-1H
+PWS-203-1H
+PWS-206B-1H
+PWS-281-1H
+PWS-341P-1H
+PWS-351-1H
+PWS-361-1H
+PWS-406P-1R
+PWS-441P-1H
+PWS-501P-1R
+PWS-502-PQ
+PWS-504P-1R
+PWS-505P-1H
+PWS-561-1H20
+PWS-563-1H
+PWS-601D-1R
+PWS-605P-1H
+PWS-606P-1R
+PWS-651-1R
+PWS-665-PQ
+PWS-668-PQ
+PWS-703P-1R
+PWS-704P-1R
+PWS-711-1R
+PWS-741P-1R
+PWS-751P-1R
+PWS-801-1R
+PWS-804P-1R
+PWS-865-PQ
+PWS-902-1R
+PWS-903-PQ
+PWS-920P-1R
+PWS-920P-SQ
+PWS-DF005-2F
+[Thermalright]
+SP750
+SP850
+SP1000
+TB500
+TB550
+TB650
+TB750
+TG550
+TG650
+TG750
+TG850
+TG1000
+TR-TG850
+TR-TG1000
+[Thermaltake]
+Berlin 630W
+Hamburg 530W
+Litepower 350W
+Litepower 450W
+Litepower 550W
+Litepower 650W
+Smart 430W
+Smart 500W
+Smart 600W
+Smart 700W
+Smart BM2 450W
+Smart BM2 550W
+Smart BM2 650W
+Smart BM2 750W
+Smart BM3 550W
+Smart BM3 650W
+Smart BM3 750W
+Smart BM3 850W
+Smart BX1 450W
+Smart BX1 550W
+Smart BX1 650W
+Smart BX1 750W
+Smart Pro RGB 650W
+Smart Pro RGB 750W
+Smart Pro RGB 850W
+Smart RGB 500W
+Smart RGB 600W
+Smart RGB 700W
+Toughpower 550W
+Toughpower 650W
+Toughpower 750W
+Toughpower 850W
+Toughpower 1000W
+Toughpower 1200W
+Toughpower 1500W
+Toughpower GF1 550W
+Toughpower GF1 650W
+Toughpower GF1 750W
+Toughpower GF1 850W
+Toughpower GF1 1000W
+Toughpower GF1 1200W
+Toughpower GF3 750W
+Toughpower GF3 850W
+Toughpower GF3 1000W
+Toughpower GF3 1200W
+Toughpower GF3 1350W
+Toughpower GF3 1650W
+Toughpower GF A3 650W
+Toughpower GF A3 750W
+Toughpower GF A3 850W
+Toughpower GF A3 1050W
+Toughpower GF A3 1200W
+Toughpower Grand 550W
+Toughpower Grand 650W
+Toughpower Grand 750W
+Toughpower Grand 850W
+Toughpower Grand 1050W
+Toughpower Grand 1200W
+Toughpower iRGB Plus 850W
+Toughpower iRGB Plus 1050W
+Toughpower iRGB Plus 1200W
+Toughpower iRGB Plus 1250W
+Toughpower PF1 450W
+Toughpower PF1 550W
+Toughpower PF1 650W
+Toughpower PF1 750W
+Toughpower PF1 850W
+Toughpower PF1 1050W
+Toughpower PF1 1200W
+Toughpower PF3 850W
+Toughpower PF3 1050W
+Toughpower PF3 1200W
+Toughpower SFX 450W
+Toughpower SFX 550W
+Toughpower SFX 650W
+Toughpower SFX 750W
+Toughpower SFX 850W
+Toughpower SFX 1000W
+Toughpower TF3 1550W
+TR2 430W
+TR2 500W
+TR2 600W
+TR2 700W
+TR2 800W
+[XFX]
+Core Edition PRO 450W
+Core Edition PRO 550W
+Core Edition PRO 650W
+Core Edition PRO 750W
+Core Edition PRO 850W
+Pro Series 550W
+Pro Series 650W
+Pro Series 750W
+Pro Series 850W
+Pro Series 1000W
+Pro Series 1250W
+TS Series 430W
+TS Series 550W
+TS Series 650W
+TS Series 750W
+XTR2 750W
+XTR2 850W
+XTR2 1000W
+XTR Gold 550W
+XTR Gold 650W
+XTR Gold 750W
+XTR Gold 850W

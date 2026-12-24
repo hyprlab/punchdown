@@ -4,7 +4,7 @@ this follow the one description."""
 
 import re
 
-from . import artwork, drives, files, maps, vault
+from . import artwork, drives, files, hostname, maps, vault
 from .catalog import KINDS, Field, Kind
 from .library import Asset, Credential
 from .validation import clean_text, refuse
@@ -66,6 +66,8 @@ def value(field: Field, raw) -> str:
     if field.type == "choices":  # what an older version kept on lines of its own
         return clean_text(", ".join(str(raw or "").splitlines()), 2000, field.label)
     text = clean_text(raw, 500, field.label)
+    if field.type == "hostname":
+        return hostname.clean(text)
     problem = PROBLEMS.get(field.type, lambda _field, _text: "")(field, text) if text else ""
     if problem:
         refuse(f"{field.label}: {problem}")

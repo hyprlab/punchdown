@@ -11,6 +11,8 @@ All notable changes to Punchdown are documented here. The format follows
 - Asset tags given to new hardware, PD-1000 and up, with a prefix and numbering of your own in Settings
 - Storage as a row for each sort of drive
 - Lists to pick from in nearly every field of the forms: popular choices, what is already in the library, every tag and record, and addresses made from the name and IP, each with room for your own
+- Lists of about 60,000 models of hardware, processors, graphics cards and systems from the last 20 years, searched as you type; a model chosen fills in who makes it
+- A hostname beside the name that follows it as you type, in lower case with hyphens
 - A tag for its kind on everything new, such as `server`, to keep or take off
 - An icon of your own on hardware and software, from the logos of thousands of apps, Material, Font Awesome, all of Iconify or an upload, with the logos that match a name offered in the form
 - A photo of each piece of hardware or software

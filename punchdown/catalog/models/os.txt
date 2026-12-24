@@ -1,0 +1,389 @@
+Proxmox VE 9
+Proxmox VE 8
+Proxmox VE 7
+Proxmox VE 6
+Proxmox VE 5
+Proxmox Backup Server 4
+Proxmox Backup Server 3
+Proxmox Backup Server 2
+Proxmox Mail Gateway 8
+Proxmox Datacenter Manager
+Debian 13
+Debian 12
+Debian 11
+Debian 10
+Debian 9
+Debian 8
+Debian 7
+Debian testing
+Debian unstable
+Ubuntu 26.04
+Ubuntu 25.10
+Ubuntu 25.04
+Ubuntu 24.10
+Ubuntu 24.04
+Ubuntu 23.10
+Ubuntu 22.04
+Ubuntu 20.04
+Ubuntu 18.04
+Ubuntu 16.04
+Ubuntu 14.04
+Ubuntu Server 26.04
+Ubuntu Server 24.04
+Ubuntu Server 22.04
+Ubuntu Server 20.04
+Ubuntu Server 18.04
+Ubuntu Server 16.04
+Ubuntu Core 24
+Ubuntu Core 22
+Ubuntu Core 20
+Kubuntu 26.04
+Kubuntu 24.04
+Kubuntu 22.04
+Xubuntu 26.04
+Xubuntu 24.04
+Xubuntu 22.04
+Lubuntu 26.04
+Lubuntu 24.04
+Lubuntu 22.04
+Ubuntu MATE 24.04
+Ubuntu MATE 22.04
+Ubuntu Budgie 24.04
+Ubuntu Studio 24.04
+Linux Mint 22.3
+Linux Mint 22.2
+Linux Mint 22.1
+Linux Mint 22
+Linux Mint 21.3
+Linux Mint 21
+Linux Mint 20
+Linux Mint Debian Edition 7
+Linux Mint Debian Edition 6
+Pop!_OS 24.04
+Pop!_OS 22.04
+Fedora
+Fedora Workstation 44
+Fedora Workstation 43
+Fedora Workstation 42
+Fedora Workstation 41
+Fedora Workstation 40
+Fedora KDE 44
+Fedora KDE 43
+Fedora KDE 42
+Fedora Server
+Fedora Server 44
+Fedora Server 43
+Fedora Server 42
+Fedora Server 41
+Fedora CoreOS
+Fedora IoT
+Fedora Silverblue
+Fedora Kinoite
+Bazzite
+Bluefin
+Aurora
+Nobara 43
+Nobara 42
+Nobara 41
+Rocky Linux 10
+Rocky Linux 9
+Rocky Linux 8
+AlmaLinux 10
+AlmaLinux 9
+AlmaLinux 8
+Oracle Linux 10
+Oracle Linux 9
+Oracle Linux 8
+Oracle Linux 7
+Red Hat Enterprise Linux 10
+Red Hat Enterprise Linux 9
+Red Hat Enterprise Linux 8
+Red Hat Enterprise Linux 7
+Red Hat Enterprise Linux 6
+CentOS Stream 10
+CentOS Stream 9
+CentOS Stream 8
+CentOS 8
+CentOS 7
+CentOS 6
+Amazon Linux 2023
+Amazon Linux 2
+openSUSE Tumbleweed
+openSUSE Leap 16.0
+openSUSE Leap 15.6
+openSUSE Leap 15.5
+openSUSE MicroOS
+openSUSE Aeon
+SUSE Linux Enterprise Server 16
+SUSE Linux Enterprise Server 15
+SUSE Linux Enterprise Server 12
+Arch Linux
+Arch Linux ARM
+Manjaro
+EndeavourOS
+CachyOS
+Garuda Linux
+Artix Linux
+ArcoLinux
+Omarchy
+NixOS
+NixOS 26.05
+NixOS 25.11
+NixOS 25.05
+NixOS 24.11
+Gentoo
+Void Linux
+Slackware 15.0
+Alpine Linux
+Alpine Linux 3.23
+Alpine Linux 3.22
+Alpine Linux 3.21
+Alpine Linux 3.20
+Kali Linux
+Parrot OS
+Tails
+Qubes OS 4.3
+Qubes OS 4.2
+Whonix
+Zorin OS 18
+Zorin OS 17
+Zorin OS 16
+elementary OS 8
+elementary OS 7
+MX Linux 25
+MX Linux 23
+antiX
+Puppy Linux
+Tiny Core Linux
+Solus
+KDE neon
+Deepin 25
+Deepin 23
+PikaOS
+Vanilla OS 2
+SteamOS 3
+ChimeraOS
+Batocera
+RetroPie
+Recalbox
+Lakka
+LibreELEC 13
+LibreELEC 12
+LibreELEC 11
+OSMC
+CoreELEC
+Raspberry Pi OS
+Raspberry Pi OS Lite
+Raspberry Pi OS 64-bit
+Raspberry Pi OS Lite 64-bit
+Raspbian
+DietPi
+Armbian
+Ubuntu Server for Raspberry Pi
+Home Assistant OS
+Home Assistant Supervised
+Umbrel
+CasaOS
+ZimaOS
+Runtipi
+YunoHost
+Cosmos
+StartOS
+HexOS
+Unraid
+Unraid 7
+Unraid 6
+TrueNAS SCALE
+TrueNAS SCALE 25.10
+TrueNAS SCALE 25.04
+TrueNAS SCALE 24.10
+TrueNAS SCALE 24.04
+TrueNAS SCALE 23.10
+TrueNAS CORE
+TrueNAS CORE 13
+FreeNAS 11
+OpenMediaVault
+OpenMediaVault 8
+OpenMediaVault 7
+OpenMediaVault 6
+OpenMediaVault 5
+XigmaNAS
+Rockstor
+EasyNAS
+Synology DSM
+Synology DSM 7.3
+Synology DSM 7.2
+Synology DSM 7.1
+Synology DSM 7.0
+Synology DSM 6.2
+Xpenology
+QNAP QTS
+QNAP QTS 5.2
+QNAP QTS 5.1
+QNAP QTS 5.0
+QNAP QTS 4.5
+QNAP QuTS hero
+Asustor ADM
+Asustor ADM 5.0
+Asustor ADM 4.3
+TerraMaster TOS
+TerraMaster TOS 6
+TerraMaster TOS 5
+UGOS Pro
+WD My Cloud OS 5
+ReadyNAS OS 6
+Talos Linux
+Flatcar Container Linux
+Bottlerocket
+RancherOS
+k3OS
+Harvester
+Photon OS 5
+Photon OS 4
+Windows 11 Home
+Windows 11 Pro
+Windows 11 Enterprise
+Windows 11 IoT Enterprise LTSC
+Windows 11
+Windows 10
+Windows 10 Home
+Windows 10 Pro
+Windows 10 Enterprise
+Windows 10 Enterprise LTSC
+Windows 8.1
+Windows 8
+Windows 7
+Windows Vista
+Windows XP
+Windows 2000
+Windows Server 2025
+Windows Server 2022
+Windows Server 2019
+Windows Server 2016
+Windows Server 2012 R2
+Windows Server 2012
+Windows Server 2008 R2
+Windows Server 2008
+Windows Server 2003 R2
+Windows Server 2003
+Windows Server 2025 Core
+Windows Server 2022 Core
+Hyper-V Server 2019
+Hyper-V Server 2016
+Azure Stack HCI
+Windows Home Server 2011
+Windows Home Server
+VMware ESXi 9
+VMware ESXi 8
+VMware ESXi 7
+VMware ESXi 6.7
+VMware ESXi 6.5
+VMware ESXi 6.0
+VMware ESXi 5.5
+XCP-ng
+XCP-ng 8.3
+XCP-ng 8.2
+Citrix Hypervisor 8.2
+XenServer 8
+oVirt Node
+Nutanix AHV
+SmartOS
+Incus OS
+FreeBSD
+FreeBSD 15
+FreeBSD 14
+FreeBSD 13
+FreeBSD 12
+OpenBSD
+OpenBSD 7.8
+OpenBSD 7.7
+OpenBSD 7.6
+NetBSD 10
+DragonFly BSD
+GhostBSD
+HardenedBSD
+OmniOS
+OpenIndiana
+Oracle Solaris 11.4
+Oracle Solaris 11
+Oracle Solaris 10
+Haiku
+ReactOS
+FreeDOS
+macOS
+macOS Tahoe 26
+macOS Sequoia 15
+macOS Sonoma 14
+macOS Ventura 13
+macOS Monterey 12
+macOS Big Sur 11
+macOS Catalina 10.15
+macOS Mojave 10.14
+macOS High Sierra 10.13
+macOS Sierra 10.12
+OS X El Capitan 10.11
+OS X Yosemite 10.10
+OS X Mavericks 10.9
+OS X Mountain Lion 10.8
+OS X Lion 10.7
+OS X Snow Leopard 10.6
+macOS Server
+ChromeOS
+ChromeOS Flex
+ThinLinc
+Android
+Android 16
+Android 15
+Android 14
+Android 13
+Android TV
+Google TV
+LineageOS
+GrapheneOS
+iPadOS
+OPNsense
+pfSense CE
+pfSense Plus
+VyOS
+OpenWrt
+RouterOS 7
+IPFire
+ClearOS
+Zentyal
+Univention Corporate Server
+NethServer
+Sangoma FreePBX
+3CX
+Volumio
+moOde audio
+piCorePlayer
+HiFiBerryOS
+OctoPi
+MainsailOS
+FluiddPi
+Klipper
+PiKVM OS
+Pi-hole on Raspberry Pi OS
+Jetson Linux (JetPack) 7
+Jetson Linux (JetPack) 6
+Jetson Linux (JetPack) 5
+Jetson Linux (JetPack) 4
+Yocto
+Buildroot
+Ubuntu Touch
+postmarketOS
+Mobian
+AIX 7.3
+IBM i 7.5
+HP-UX 11i v3
+z/OS
+Plan 9
+Synology DSM 7
+LibreELEC
+Linux Mint
+Ubuntu
+Debian
+Rocky Linux
+AlmaLinux
+Ubuntu Server
+Windows Server

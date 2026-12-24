@@ -1,17 +1,19 @@
-/* What a field most likely says, made from the rest of the form: a hostname
- * from the name, an admin page from the address, a gateway from the subnet. */
+/* What a field most likely says, made from the rest of the form: an admin
+ * page from the address, a gateway from the subnet, a folder from the name. */
+import { hostnameOf } from "./hostname.js";
+
 const V4 = /^\d+\.\d+\.\d+\.\d+/;
 
 function facts(form, pop) {
   const value = (name) => form.querySelector(`[name="${name}"]`)?.value.trim() ?? "";
   const all = (name) => [...form.querySelectorAll(`[data-name="${name}"]`)].map((input) => input.value.trim()).filter(Boolean);
-  const name = value("name").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const name = hostnameOf(value("name"));
   const known = value("details.hostname");
-  const named = name ? pop.dataset.domains.split(" ").map((domain) => `${name}.${domain}`) : [];
+  const short = known || name;
+  const named = short ? pop.dataset.domains.split(" ").map((domain) => `${short}.${domain}`) : [];
   return {
     name,
-    named,
-    hosts: known ? [known] : named,
+    hosts: known.includes(".") ? [known] : named,
     ips: all("ip").map((ip) => ip.match(V4)?.[0]).filter(Boolean),
     users: all("username").map((user) => user.split("@")[0]),
     port: value("details.port").match(/\d+/)?.[0] || pop.dataset.webPort,
@@ -22,7 +24,6 @@ function facts(form, pop) {
 
 const of = (value, ...makes) => (value ? makes.map((make) => make(value)) : []);
 const MAKE = {
-  hostname: ({ name, named }) => (name ? [...named, name] : []),
   url: ({ ips, hosts, port }) => [
     ...ips.slice(0, 2).flatMap((ip) => [...of(port, (at) => `https://${ip}:${at}`, (at) => `http://${ip}:${at}`), `https://${ip}`, `http://${ip}`]),
     ...hosts.slice(0, 2).map((host) => `https://${host}`),

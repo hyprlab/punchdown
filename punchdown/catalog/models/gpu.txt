@@ -1,0 +1,1700 @@
+[AMD]
+FireGL V3200
+FireGL V3300
+FireGL V3350
+FireGL V3400
+FireGL V3600
+FireGL V5000
+FireGL V5600
+FireGL V7100
+FireGL V7200
+FireGL V7300
+FireGL V7350
+FireGL V7600
+FireGL V7700
+FireGL V8600
+FireGL V8650
+FireGL Z1
+FirePro 2260
+FirePro 2270
+FirePro 2450
+FirePro 2460
+FirePro A300
+FirePro A320
+FirePro D300
+FirePro D500
+FirePro D700
+FirePro M4000
+FirePro M6100
+FirePro M7740
+FirePro M7750
+FirePro RG220
+FirePro S7000
+FirePro S7150
+FirePro S7150 X2
+FirePro S7150V
+FirePro S9000
+FirePro S9050
+FirePro S9150
+FirePro S9170
+FirePro S9300 x2
+FirePro S10000
+FirePro V3700
+FirePro V3750
+FirePro V3800
+FirePro V3900
+FirePro V4800
+FirePro V4900
+FirePro V5700
+FirePro V5800
+FirePro V5900
+FirePro V7750
+FirePro V7760
+FirePro V7800
+FirePro V7900
+FirePro V8700
+FirePro V8750
+FirePro V8800
+FirePro V9800
+FirePro W600
+FirePro W2100
+FirePro W4100
+FirePro W5000
+FirePro W5100
+FirePro W6150M
+FirePro W7000
+FirePro W7100
+FirePro W8000
+FirePro W8100
+FirePro W9000
+FirePro W9100
+FireStream 9170
+FireStream 9250
+FireStream 9270
+FireStream 9350
+FireStream 9370
+Instinct MI25
+Instinct MI50
+Instinct MI60
+Instinct MI100
+Instinct MI210
+Instinct MI250
+Instinct MI250X
+Instinct MI300A
+Instinct MI300X
+Instinct MI308X
+Instinct MI325X
+Instinct MI350P
+Instinct MI350X
+Instinct MI355X
+Instinct V320
+Instinct V340
+Mobility FireGL V3200
+Mobility FireGL V5000
+Mobility FireGL V5200
+Mobility FireGL V5250
+Mobility FireGL V5700
+Mobility FireGL V5725
+Mobility Radeon HD 530v
+Mobility Radeon HD 540v
+Mobility Radeon HD 545v
+Mobility Radeon HD 2300
+Mobility Radeon HD 2400
+Mobility Radeon HD 2400 XT
+Mobility Radeon HD 2600
+Mobility Radeon HD 2600 XT
+Mobility Radeon HD 2700
+Mobility Radeon HD 3100
+Mobility Radeon HD 3200
+Mobility Radeon HD 3410
+Mobility Radeon HD 3430
+Mobility Radeon HD 3450
+Mobility Radeon HD 3470
+Mobility Radeon HD 3650
+Mobility Radeon HD 3670
+Mobility Radeon HD 3850
+Mobility Radeon HD 3870
+Mobility Radeon HD 4100
+Mobility Radeon HD 4225
+Mobility Radeon HD 4250
+Mobility Radeon HD 4330
+Mobility Radeon HD 4350
+Mobility Radeon HD 4530
+Mobility Radeon HD 4550
+Mobility Radeon HD 4570
+Mobility Radeon HD 4650
+Mobility Radeon HD 4670
+Mobility Radeon HD 4830
+Mobility Radeon HD 4850
+Mobility Radeon HD 4860
+Mobility Radeon HD 4870
+Mobility Radeon HD 5145
+Mobility Radeon HD 5165
+Mobility Radeon HD 5430
+Mobility Radeon HD 5450
+Mobility Radeon HD 5470
+Mobility Radeon HD 5570
+Mobility Radeon HD 5650
+Mobility Radeon HD 5730
+Mobility Radeon HD 5750
+Mobility Radeon HD 5850
+Mobility Radeon HD 5870
+Mobility Radeon HD 6530M
+Mobility Radeon HD 6550A
+Mobility Radeon HD 6550M
+Mobility Radeon HD 6570M
+Mobility Radeon X1300
+Mobility Radeon X1350
+Mobility Radeon X1400
+Mobility Radeon X1450
+Mobility Radeon X1600
+Mobility Radeon X1700
+Mobility Radeon X1800
+Mobility Radeon X1800 XT
+Mobility Radeon X2300
+Mobility Radeon X2300 HD
+Radeon 530
+Radeon 535
+Radeon 540
+Radeon 540X
+Radeon 550X
+Radeon 610M
+Radeon 625 Mobile
+Radeon 660M
+Radeon 680M
+Radeon 740M
+Radeon 760M
+Radeon 780M
+Radeon 820M
+Radeon 840M
+Radeon 860M
+Radeon 880M
+Radeon 890M
+Radeon 2100
+Radeon 3000
+Radeon 3100
+Radeon 6700
+Radeon 8040S
+Radeon 8050S
+Radeon 8060S
+Radeon 8065S
+Radeon AI PRO R9600D
+Radeon AI PRO R9700
+Radeon HD 2350
+Radeon HD 2400 LE
+Radeon HD 2400 PRO
+Radeon HD 2400 XT
+Radeon HD 2600 PRO
+Radeon HD 2600 XT
+Radeon HD 2900 GT
+Radeon HD 2900 PRO
+Radeon HD 2900 XT
+Radeon HD 3200
+Radeon HD 3300
+Radeon HD 3450
+Radeon HD 3470
+Radeon HD 3650
+Radeon HD 3690
+Radeon HD 3750
+Radeon HD 3830
+Radeon HD 3850
+Radeon HD 3870
+Radeon HD 3870 X2
+Radeon HD 4200
+Radeon HD 4250
+Radeon HD 4290
+Radeon HD 4350
+Radeon HD 4550
+Radeon HD 4570
+Radeon HD 4580
+Radeon HD 4650
+Radeon HD 4670
+Radeon HD 4710
+Radeon HD 4750
+Radeon HD 4770
+Radeon HD 4830
+Radeon HD 4850
+Radeon HD 4850 X2
+Radeon HD 4860
+Radeon HD 4870
+Radeon HD 4870 X2
+Radeon HD 4890
+Radeon HD 5450
+Radeon HD 5550
+Radeon HD 5570
+Radeon HD 5630
+Radeon HD 5670
+Radeon HD 5690
+Radeon HD 5730
+Radeon HD 5750
+Radeon HD 5770
+Radeon HD 5830
+Radeon HD 5850
+Radeon HD 5870
+Radeon HD 5970
+Radeon HD 6250
+Radeon HD 6290
+Radeon HD 6310
+Radeon HD 6320
+Radeon HD 6330M
+Radeon HD 6350
+Radeon HD 6370D
+Radeon HD 6370M
+Radeon HD 6380G
+Radeon HD 6390
+Radeon HD 6400M
+Radeon HD 6410D
+Radeon HD 6430M
+Radeon HD 6450
+Radeon HD 6450A
+Radeon HD 6480G
+Radeon HD 6490
+Radeon HD 6510
+Radeon HD 6520G
+Radeon HD 6530D
+Radeon HD 6550D
+Radeon HD 6550M
+Radeon HD 6570
+Radeon HD 6610
+Radeon HD 6610M
+Radeon HD 6620G
+Radeon HD 6630M
+Radeon HD 6650A
+Radeon HD 6650M
+Radeon HD 6670
+Radeon HD 6730M
+Radeon HD 6750
+Radeon HD 6750M
+Radeon HD 6770
+Radeon HD 6770M
+Radeon HD 6790
+Radeon HD 6850
+Radeon HD 6850M
+Radeon HD 6870
+Radeon HD 6870M
+Radeon HD 6930
+Radeon HD 6950
+Radeon HD 6970
+Radeon HD 6970M
+Radeon HD 6990
+Radeon HD 6990M
+Radeon HD 7290
+Radeon HD 7310
+Radeon HD 7340
+Radeon HD 7350
+Radeon HD 7370M
+Radeon HD 7400G
+Radeon HD 7420G
+Radeon HD 7450
+Radeon HD 7450A
+Radeon HD 7470
+Radeon HD 7480D
+Radeon HD 7500G
+Radeon HD 7500M
+Radeon HD 7510
+Radeon HD 7520G
+Radeon HD 7540D
+Radeon HD 7550M
+Radeon HD 7560D
+Radeon HD 7570
+Radeon HD 7570M
+Radeon HD 7600G
+Radeon HD 7610M
+Radeon HD 7620G
+Radeon HD 7640G
+Radeon HD 7650A
+Radeon HD 7650M
+Radeon HD 7660D
+Radeon HD 7660G
+Radeon HD 7670
+Radeon HD 7670A
+Radeon HD 7670M
+Radeon HD 7690M
+Radeon HD 7690M XT
+Radeon HD 7730
+Radeon HD 7730M
+Radeon HD 7750
+Radeon HD 7770
+Radeon HD 7790
+Radeon HD 7850
+Radeon HD 7850M
+Radeon HD 7870
+Radeon HD 7870 XT
+Radeon HD 7870M
+Radeon HD 7950
+Radeon HD 7970
+Radeon HD 7970M
+Radeon HD 7990
+Radeon HD 8180
+Radeon HD 8210
+Radeon HD 8240
+Radeon HD 8250
+Radeon HD 8280
+Radeon HD 8280E
+Radeon HD 8280G
+Radeon HD 8310E
+Radeon HD 8310G
+Radeon HD 8330
+Radeon HD 8330E
+Radeon HD 8350
+Radeon HD 8350G
+Radeon HD 8370D
+Radeon HD 8400
+Radeon HD 8400E
+Radeon HD 8410G
+Radeon HD 8450
+Radeon HD 8450G
+Radeon HD 8470
+Radeon HD 8470D
+Radeon HD 8490
+Radeon HD 8500M
+Radeon HD 8510
+Radeon HD 8510G
+Radeon HD 8530M
+Radeon HD 8550
+Radeon HD 8550D
+Radeon HD 8550G
+Radeon HD 8550M
+Radeon HD 8570
+Radeon HD 8570A
+Radeon HD 8570D
+Radeon HD 8570M
+Radeon HD 8610G
+Radeon HD 8650D
+Radeon HD 8650G
+Radeon HD 8670
+Radeon HD 8670A
+Radeon HD 8670D
+Radeon HD 8670M
+Radeon HD 8690M
+Radeon HD 8730
+Radeon HD 8730M
+Radeon HD 8740
+Radeon HD 8750M
+Radeon HD 8760
+Radeon HD 8770
+Radeon HD 8790M
+Radeon HD 8830M
+Radeon HD 8850M
+Radeon HD 8870M
+Radeon HD 8890M
+Radeon HD 8930M
+Radeon HD 8950
+Radeon HD 8970
+Radeon HD 8970M
+Radeon Instinct MI50
+Radeon M265
+Radeon M280X
+Radeon M340
+Radeon M360
+Radeon M365X
+Radeon M370X
+Radeon M375X
+Radeon M390X
+Radeon M430
+Radeon M440
+Radeon M445
+Radeon M465
+Radeon Pro 450
+Radeon Pro 455
+Radeon Pro 460
+Radeon Pro 555
+Radeon Pro 555X
+Radeon Pro 560
+Radeon Pro 560X
+Radeon Pro 570
+Radeon Pro 570X
+Radeon Pro 575
+Radeon Pro 575X
+Radeon Pro 580
+Radeon Pro 580X
+Radeon Pro 5300
+Radeon Pro 5300M
+Radeon Pro 5500 XT
+Radeon Pro 5500M
+Radeon Pro 5600M
+Radeon Pro 5700
+Radeon Pro 5700 XT
+Radeon Pro Duo
+Radeon Pro SSG
+Radeon Pro V340
+Radeon Pro V520
+Radeon Pro V540
+Radeon Pro V620
+Radeon Pro V710
+Radeon Pro V5300X
+Radeon Pro V7300X
+Radeon Pro Vega 16
+Radeon Pro Vega 20
+Radeon Pro Vega 48
+Radeon Pro Vega 56
+Radeon Pro Vega 64
+Radeon Pro Vega 64X
+Radeon Pro Vega II
+Radeon Pro Vega II Duo
+Radeon Pro VII
+Radeon Pro W5300M
+Radeon Pro W5500
+Radeon Pro W5500M
+Radeon Pro W5500X
+Radeon Pro W5700
+Radeon Pro W5700X
+Radeon Pro W6300
+Radeon Pro W6300M
+Radeon Pro W6400
+Radeon Pro W6500M
+Radeon Pro W6600
+Radeon Pro W6600M
+Radeon Pro W6600X
+Radeon Pro W6800
+Radeon Pro W6800X
+Radeon Pro W6800X Duo
+Radeon Pro W6900X
+Radeon Pro W7400
+Radeon Pro W7500
+Radeon Pro W7600
+Radeon Pro W7700
+Radeon Pro W7800
+Radeon Pro W7800 48GB
+Radeon Pro W7900
+Radeon Pro W7900 Dual Slot
+Radeon Pro W7900D
+Radeon Pro WX 2100
+Radeon Pro WX 3100
+Radeon Pro WX 3200
+Radeon Pro WX 4100
+Radeon Pro WX 4130
+Radeon Pro WX 4150
+Radeon Pro WX 4170
+Radeon Pro WX 5100
+Radeon Pro WX 7100
+Radeon Pro WX 7100 Mobile
+Radeon Pro WX 8100
+Radeon Pro WX 8200
+Radeon Pro WX 9100
+Radeon Pro WX Vega M GL
+Radeon R1E
+Radeon R2
+Radeon R3
+Radeon R4
+Radeon R5
+Radeon R5 220
+Radeon R5 230
+Radeon R5 235
+Radeon R5 240
+Radeon R5 M230
+Radeon R5 M240
+Radeon R5 M255
+Radeon R5 M315
+Radeon R5 M330
+Radeon R6
+Radeon R7
+Radeon R7 240
+Radeon R7 250
+Radeon R7 250E
+Radeon R7 250X
+Radeon R7 260X
+Radeon R7 265
+Radeon R7 350
+Radeon R7 360
+Radeon R7 370
+Radeon R7 M260
+Radeon R7 M260DX
+Radeon R7 M260X
+Radeon R7 M265
+Radeon R7 M340
+Radeon R7 M360
+Radeon R7 M370
+Radeon R7 M440
+Radeon R7 M465X
+Radeon R9 260
+Radeon R9 270
+Radeon R9 270X
+Radeon R9 280
+Radeon R9 280X
+Radeon R9 285
+Radeon R9 290
+Radeon R9 290X
+Radeon R9 295X2
+Radeon R9 360
+Radeon R9 380
+Radeon R9 380 4GB
+Radeon R9 380X
+Radeon R9 390
+Radeon R9 390X
+Radeon R9 Fury
+Radeon R9 Fury X
+Radeon R9 M265X
+Radeon R9 M270X
+Radeon R9 M275X
+Radeon R9 M280X
+Radeon R9 M290X
+Radeon R9 M295X
+Radeon R9 M370X
+Radeon R9 M380
+Radeon R9 M390
+Radeon R9 M395
+Radeon R9 M395X
+Radeon R9 Nano
+Radeon RX 350
+Radeon RX 460
+Radeon RX 470
+Radeon RX 480
+Radeon RX 540
+Radeon RX 540X
+Radeon RX 550
+Radeon RX 550 640SP
+Radeon RX 550X
+Radeon RX 560
+Radeon RX 560D
+Radeon RX 560X
+Radeon RX 570
+Radeon RX 570X
+Radeon RX 580
+Radeon RX 580 2048SP
+Radeon RX 580X
+Radeon RX 590
+Radeon RX 590 GME
+Radeon RX 640
+Radeon RX 5300
+Radeon RX 5500
+Radeon RX 5500 XT
+Radeon RX 5500M
+Radeon RX 5600
+Radeon RX 5600 OEM
+Radeon RX 5600 XT
+Radeon RX 5600M
+Radeon RX 5700
+Radeon RX 5700 XT
+Radeon RX 6300
+Radeon RX 6400
+Radeon RX 6500
+Radeon RX 6500 XT
+Radeon RX 6500M
+Radeon RX 6550M
+Radeon RX 6600
+Radeon RX 6600 LE
+Radeon RX 6600 XT
+Radeon RX 6600M
+Radeon RX 6650 XT
+Radeon RX 6650M
+Radeon RX 6700
+Radeon RX 6700 XT
+Radeon RX 6700M
+Radeon RX 6700S
+Radeon RX 6750 GRE 10GB
+Radeon RX 6750 GRE 12GB
+Radeon RX 6750 XT
+Radeon RX 6800
+Radeon RX 6800 XT
+Radeon RX 6800M
+Radeon RX 6800S
+Radeon RX 6850M
+Radeon RX 6850M XT
+Radeon RX 6900 XT
+Radeon RX 6950 XT
+Radeon RX 7300
+Radeon RX 7400
+Radeon RX 7500
+Radeon RX 7600
+Radeon RX 7600 XT
+Radeon RX 7600M
+Radeon RX 7600M XT
+Radeon RX 7600S
+Radeon RX 7650 GRE
+Radeon RX 7700
+Radeon RX 7700 XT
+Radeon RX 7700S
+Radeon RX 7800 XT
+Radeon RX 7800M
+Radeon RX 7900 GRE
+Radeon RX 7900 XT
+Radeon RX 7900 XTX
+Radeon RX 7900M
+Radeon RX 9050
+Radeon RX 9060
+Radeon RX 9060 XT
+Radeon RX 9060 XT 8GB
+Radeon RX 9060 XT 16GB
+Radeon RX 9060 XT LP
+Radeon RX 9070
+Radeon RX 9070 GRE
+Radeon RX 9070 XT
+Radeon RX Vega
+Radeon RX Vega 10
+Radeon RX Vega 10 Mobile
+Radeon RX Vega 11
+Radeon RX Vega 16
+Radeon RX Vega 56
+Radeon RX Vega 64
+Radeon RX Vega M GH
+Radeon RX Vega M GL
+Radeon Vega
+Radeon Vega 3
+Radeon Vega 6
+Radeon Vega 7
+Radeon Vega 8
+Radeon Vega 8 Mobile
+Radeon Vega 9
+Radeon Vega 10
+Radeon Vega 10 Mobile
+Radeon Vega 11
+Radeon Vega Frontier Edition
+Radeon VII
+Radeon X300
+Radeon X600
+Radeon X700
+Radeon X800
+Radeon X850
+Radeon X1200
+Radeon X1300
+Radeon X1300 XT
+Radeon X1550
+Radeon X1550 64-bit
+Radeon X1600
+Radeon X1600 PRO
+Radeon X1600 XT
+Radeon X1650
+Radeon X1650 GT
+Radeon X1650 GTO
+Radeon X1650 PRO
+Radeon X1650 XT
+Radeon X1800
+Radeon X1800 GTO
+Radeon X1800 XL
+Radeon X1800 XT
+Radeon X1900 GT
+Radeon X1900 XT
+Radeon X1900 XTX
+Radeon X1950
+Radeon X1950 GT
+Radeon X1950 PRO
+Radeon X1950 XT
+Radeon X1950 XTX
+Radeon X2500
+[Apple]
+M1 GPU
+M1 Max GPU
+M1 Pro GPU
+M1 Ultra GPU
+M2 GPU
+M2 Max GPU
+M2 Pro GPU
+M2 Ultra GPU
+M3 GPU
+M3 Max GPU
+M3 Pro GPU
+M3 Ultra GPU
+M4 GPU
+M4 Max GPU
+M4 Pro GPU
+M5 GPU
+M5 Max GPU
+M5 Pro GPU
+M5 Ultra GPU
+M6 GPU
+[ARM]
+Mali-450 MP
+Mali-G31 MP2
+Mali-G52 MP2
+Mali-G57
+Mali-G610 MP4
+Mali-G720
+Mali-T860 MP4
+[Aspeed]
+AST1000
+AST2000
+AST2050
+AST2100
+AST2200
+AST2300
+AST2400
+AST2500
+AST2510
+AST2600
+[Broadcom]
+VideoCore IV
+VideoCore VI
+VideoCore VII
+[Google]
+Coral Dev Board TPU
+Coral Dual Edge TPU
+Coral M.2 Accelerator
+Coral Mini PCIe Accelerator
+Coral USB Accelerator
+[Hailo]
+Hailo-8
+Hailo-8L
+Hailo-10H
+[Intel]
+Arc 130T
+Arc 130V
+Arc 140T
+Arc 140V
+Arc A310
+Arc A310 LP
+Arc A310E
+Arc A350E
+Arc A350M
+Arc A370E
+Arc A370M
+Arc A380
+Arc A380E
+Arc A530M
+Arc A550M
+Arc A570M
+Arc A580
+Arc A580E
+Arc A730M
+Arc A750
+Arc A750E
+Arc A770
+Arc A770M
+Arc B370
+Arc B390
+Arc B570
+Arc B580
+Arc Pro 130T
+Arc Pro 140T
+Arc Pro A30M
+Arc Pro A40
+Arc Pro A50
+Arc Pro A60
+Arc Pro A60M
+Arc Pro B50
+Arc Pro B60
+Arc Pro B65
+Arc Pro B70
+Arc Pro B370
+Arc Pro B390
+Data Center GPU Flex 140
+Data Center GPU Flex 170
+Data Center GPU Flex 170V
+Data Center GPU Max 1100
+Data Center GPU Max 1350
+Data Center GPU Max 1450
+Data Center GPU Max 1550
+GMA 500
+GMA 600
+GMA 900
+GMA 950
+GMA 3000
+GMA 3100
+GMA 3150
+GMA 3600
+GMA X3000
+GMA X3100
+GMA X3500
+GMA X4500
+GMA X4500HD
+HD Graphics
+HD Graphics 400
+HD Graphics 405
+HD Graphics 500
+HD Graphics 505
+HD Graphics 510
+HD Graphics 515
+HD Graphics 520
+HD Graphics 530
+HD Graphics 610
+HD Graphics 615
+HD Graphics 620
+HD Graphics 630
+HD Graphics 2000
+HD Graphics 2500
+HD Graphics 3000
+HD Graphics 4000
+HD Graphics 4200
+HD Graphics 4400
+HD Graphics 4600
+HD Graphics 5000
+HD Graphics 5300
+HD Graphics 5500
+HD Graphics 5600
+HD Graphics 6000
+HD Graphics P530
+HD Graphics P630
+Iris Graphics 540
+Iris Graphics 550
+Iris Graphics 5100
+Iris Graphics 6000
+Iris Graphics 6100
+Iris Graphics P555
+Iris Plus Graphics 640
+Iris Plus Graphics 645
+Iris Plus Graphics 650
+Iris Plus Graphics 655
+Iris Pro Graphics 580
+Iris Pro Graphics 5200
+Iris Pro Graphics 6200
+Iris Pro Graphics P580
+Iris Pro Graphics P6300
+Iris Xe
+Iris Xe MAX
+Iris Xe MAX 100
+UHD Graphics
+UHD Graphics 600
+UHD Graphics 605
+UHD Graphics 610
+UHD Graphics 617
+UHD Graphics 620
+UHD Graphics 630
+UHD Graphics 710
+UHD Graphics 730
+UHD Graphics 750
+UHD Graphics 770
+UHD Graphics P630
+UHD Graphics P750
+Xeon Phi 5110P
+Xeon Phi 7120P
+[Matrox]
+C420
+C680
+C900
+D1450
+D1480
+G200
+G200e
+G200eH
+G200eW3
+G400
+G450
+G550
+LUMA A310
+LUMA A380
+M9120
+M9125
+M9128
+M9138
+M9140
+M9148
+M9188
+Millennium P650
+Millennium P690
+Parhelia
+[Moore Threads]
+MTT S30
+MTT S50
+MTT S70
+MTT S80
+MTT S4000
+[NVIDIA]
+A2
+A10
+A10G
+A10M
+A16
+A30
+A30 PCIe
+A30X
+A40
+A100
+A100 80GB PCIe
+A100 PCIe 40GB
+A100 PCIe 80GB
+A100 SXM4 40GB
+A100 SXM4 80GB
+A100 SXM 64GB
+A100X
+A800 40GB PCIe
+A800 80GB PCIe
+A800 SXM4 40GB
+A800 SXM4 80GB
+B100
+B200
+B300
+CMP 30HX
+CMP 40HX
+CMP 50HX
+CMP 70HX
+CMP 90HX
+CMP 100-100
+CMP 100-200
+CMP 100-210
+CMP 170HX
+DGX Spark GB10
+GB200
+GeForce 205
+GeForce 210
+GeForce 305M
+GeForce 310
+GeForce 310M
+GeForce 315
+GeForce 315M
+GeForce 320M
+GeForce 505
+GeForce 510
+GeForce 705M
+GeForce 710A
+GeForce 710M
+GeForce 720M
+GeForce 810M
+GeForce 820M
+GeForce 825M
+GeForce 830A
+GeForce 830M
+GeForce 840M
+GeForce 845M
+GeForce 910M
+GeForce 920M
+GeForce 920MX
+GeForce 930A
+GeForce 930M
+GeForce 930MX
+GeForce 940A
+GeForce 940M
+GeForce 940MX
+GeForce 945A
+GeForce 945M
+GeForce 6200
+GeForce 6600
+GeForce 6600 GT
+GeForce 6800
+GeForce 6800 GS
+GeForce 6800 GT
+GeForce 6800 Ultra
+GeForce 7000M
+GeForce 7025
+GeForce 7050
+GeForce 7050 PV
+GeForce 7100
+GeForce 7100 GS
+GeForce 7150
+GeForce 7150M
+GeForce 7200 GS
+GeForce 7300 GS
+GeForce 7300 GT
+GeForce 7300 LE
+GeForce 7300 SE
+GeForce 7350 LE
+GeForce 7500 LE
+GeForce 7550 LE
+GeForce 7600 GS
+GeForce 7600 GT
+GeForce 7600 LE
+GeForce 7650 GS
+GeForce 7800 GS
+GeForce 7800 GT
+GeForce 7800 GTX
+GeForce 7800 SLI
+GeForce 7900 GS
+GeForce 7900 GT
+GeForce 7900 GTO
+GeForce 7900 GTX
+GeForce 7950 GT
+GeForce 7950 GX2
+GeForce 8100
+GeForce 8200
+GeForce 8200M
+GeForce 8200M G
+GeForce 8300
+GeForce 8300 GS
+GeForce 8400
+GeForce 8400 GS
+GeForce 8400 SE
+GeForce 8400M G
+GeForce 8400M GS
+GeForce 8400M GT
+GeForce 8500 GT
+GeForce 8600 GS
+GeForce 8600 GT
+GeForce 8600 GTS
+GeForce 8600M GS
+GeForce 8600M GT
+GeForce 8700M GT
+GeForce 8800 GS
+GeForce 8800 GT
+GeForce 8800 GTS
+GeForce 8800 GTS 512
+GeForce 8800 GTX
+GeForce 8800 Ultra
+GeForce 8800M GTS
+GeForce 8800M GTX
+GeForce 9100
+GeForce 9100M G
+GeForce 9200
+GeForce 9200M GS
+GeForce 9300
+GeForce 9300 GE
+GeForce 9300 GS
+GeForce 9300 SE
+GeForce 9300M G
+GeForce 9300M GS
+GeForce 9400
+GeForce 9400 GT
+GeForce 9400M
+GeForce 9400M G
+GeForce 9500 GA
+GeForce 9500 GS
+GeForce 9500 GT
+GeForce 9500M G
+GeForce 9500M GS
+GeForce 9600 GE
+GeForce 9600 GS
+GeForce 9600 GSO
+GeForce 9600 GSO 512
+GeForce 9600 GT
+GeForce 9600M GS
+GeForce 9600M GT
+GeForce 9650M GS
+GeForce 9650M GT
+GeForce 9700M GT
+GeForce 9700M GTS
+GeForce 9800 GT
+GeForce 9800 GTX
+GeForce 9800 GTX+
+GeForce 9800 GX2
+GeForce 9800 S
+GeForce 9800M GS
+GeForce 9800M GT
+GeForce 9800M GTS
+GeForce 9800M GTX
+GeForce G100
+GeForce G102M
+GeForce G103M
+GeForce G105M
+GeForce G110M
+GeForce G210
+GeForce G210M
+GeForce GT 120
+GeForce GT 120M
+GeForce GT 130
+GeForce GT 130M
+GeForce GT 140
+GeForce GT 210
+GeForce GT 220
+GeForce GT 220M
+GeForce GT 230
+GeForce GT 230M
+GeForce GT 240
+GeForce GT 240M
+GeForce GT 315
+GeForce GT 320
+GeForce GT 320M
+GeForce GT 325M
+GeForce GT 330
+GeForce GT 330M
+GeForce GT 335M
+GeForce GT 340
+GeForce GT 415
+GeForce GT 415M
+GeForce GT 420
+GeForce GT 420M
+GeForce GT 425M
+GeForce GT 430
+GeForce GT 435M
+GeForce GT 440
+GeForce GT 445M
+GeForce GT 520
+GeForce GT 520M
+GeForce GT 520MX
+GeForce GT 525M
+GeForce GT 530
+GeForce GT 540M
+GeForce GT 545
+GeForce GT 550M
+GeForce GT 555M
+GeForce GT 560M
+GeForce GT 610
+GeForce GT 620
+GeForce GT 620M
+GeForce GT 630
+GeForce GT 630M
+GeForce GT 635
+GeForce GT 635M
+GeForce GT 640
+GeForce GT 640M
+GeForce GT 640M LE
+GeForce GT 645M
+GeForce GT 650M
+GeForce GT 705
+GeForce GT 710
+GeForce GT 720
+GeForce GT 720M
+GeForce GT 730
+GeForce GT 730M
+GeForce GT 735M
+GeForce GT 740
+GeForce GT 740M
+GeForce GT 745A
+GeForce GT 745M
+GeForce GT 750M
+GeForce GT 755M
+GeForce GT 1010
+GeForce GT 1030
+GeForce GTS 150M
+GeForce GTS 160M
+GeForce GTS 240
+GeForce GTS 250
+GeForce GTS 250M
+GeForce GTS 260M
+GeForce GTS 350M
+GeForce GTS 360M
+GeForce GTS 450
+GeForce GTX 260
+GeForce GTX 260M
+GeForce GTX 275
+GeForce GTX 280
+GeForce GTX 280M
+GeForce GTX 285
+GeForce GTX 285M
+GeForce GTX 295
+GeForce GTX 460
+GeForce GTX 460 SE
+GeForce GTX 460 SE v2
+GeForce GTX 460 v2
+GeForce GTX 460M
+GeForce GTX 465
+GeForce GTX 470
+GeForce GTX 470M
+GeForce GTX 480
+GeForce GTX 480M
+GeForce GTX 485M
+GeForce GTX 550 Ti
+GeForce GTX 555
+GeForce GTX 560
+GeForce GTX 560 SE
+GeForce GTX 560 Ti
+GeForce GTX 560M
+GeForce GTX 570
+GeForce GTX 570M
+GeForce GTX 580
+GeForce GTX 580M
+GeForce GTX 590
+GeForce GTX 645
+GeForce GTX 650
+GeForce GTX 650 Ti
+GeForce GTX 650 Ti Boost
+GeForce GTX 660
+GeForce GTX 660 Ti
+GeForce GTX 660M
+GeForce GTX 670
+GeForce GTX 670M
+GeForce GTX 670MX
+GeForce GTX 675M
+GeForce GTX 675MX
+GeForce GTX 680
+GeForce GTX 680M
+GeForce GTX 680MX
+GeForce GTX 690
+GeForce GTX 745
+GeForce GTX 750
+GeForce GTX 750 Ti
+GeForce GTX 750 v2
+GeForce GTX 760
+GeForce GTX 760 (192-bit)
+GeForce GTX 760 Ti
+GeForce GTX 760 Ti OEM
+GeForce GTX 760M
+GeForce GTX 765M
+GeForce GTX 770
+GeForce GTX 770M
+GeForce GTX 775M
+GeForce GTX 780
+GeForce GTX 780 Ti
+GeForce GTX 780 Ti 6GB
+GeForce GTX 780M
+GeForce GTX 850M
+GeForce GTX 860M
+GeForce GTX 870M
+GeForce GTX 880M
+GeForce GTX 950
+GeForce GTX 950M
+GeForce GTX 960
+GeForce GTX 960M
+GeForce GTX 965M
+GeForce GTX 970
+GeForce GTX 970M
+GeForce GTX 980
+GeForce GTX 980 Mobile
+GeForce GTX 980 Ti
+GeForce GTX 980M
+GeForce GTX 1050
+GeForce GTX 1050 3GB
+GeForce GTX 1050 3GB Max-Q
+GeForce GTX 1050 Max-Q
+GeForce GTX 1050 Mobile
+GeForce GTX 1050 Ti
+GeForce GTX 1050 Ti Max-Q
+GeForce GTX 1050 Ti Mobile
+GeForce GTX 1060
+GeForce GTX 1060 3GB
+GeForce GTX 1060 5GB
+GeForce GTX 1060 6GB
+GeForce GTX 1060 Max-Q
+GeForce GTX 1060 Mobile
+GeForce GTX 1060 Mobile 6GB
+GeForce GTX 1070
+GeForce GTX 1070 Max-Q
+GeForce GTX 1070 Mobile
+GeForce GTX 1070 Ti
+GeForce GTX 1080
+GeForce GTX 1080 Max-Q
+GeForce GTX 1080 Mobile
+GeForce GTX 1080 Ti
+GeForce GTX 1630
+GeForce GTX 1650
+GeForce GTX 1650 Max-Q
+GeForce GTX 1650 Mobile
+GeForce GTX 1650 SUPER
+GeForce GTX 1650 Ti
+GeForce GTX 1650 Ti Max-Q
+GeForce GTX 1650 Ti Mobile
+GeForce GTX 1660
+GeForce GTX 1660 SUPER
+GeForce GTX 1660 Ti
+GeForce GTX 1660 Ti Max-Q
+GeForce GTX 1660 Ti Mobile
+GeForce GTX TITAN
+GeForce GTX TITAN Black
+GeForce GTX TITAN X
+GeForce GTX TITAN Z
+GeForce MX110
+GeForce MX130
+GeForce MX150
+GeForce MX230
+GeForce MX250
+GeForce MX330
+GeForce MX350
+GeForce MX450
+GeForce MX550
+GeForce MX570
+GeForce MX570 A
+GeForce RTX 2050
+GeForce RTX 2060
+GeForce RTX 2060 12GB
+GeForce RTX 2060 Laptop
+GeForce RTX 2060 Max-Q
+GeForce RTX 2060 SUPER
+GeForce RTX 2070
+GeForce RTX 2070 Laptop
+GeForce RTX 2070 Max-Q
+GeForce RTX 2070 SUPER
+GeForce RTX 2070 SUPER Laptop
+GeForce RTX 2070 SUPER Max-Q
+GeForce RTX 2080
+GeForce RTX 2080 Laptop
+GeForce RTX 2080 Max-Q
+GeForce RTX 2080 SUPER
+GeForce RTX 2080 SUPER Laptop
+GeForce RTX 2080 SUPER Max-Q
+GeForce RTX 2080 Ti
+GeForce RTX 3050
+GeForce RTX 3050 4GB
+GeForce RTX 3050 4GB Laptop
+GeForce RTX 3050 6GB
+GeForce RTX 3050 6GB Laptop
+GeForce RTX 3050 8GB
+GeForce RTX 3050 A Laptop
+GeForce RTX 3050 Laptop
+GeForce RTX 3050 Max-Q
+GeForce RTX 3050 OEM
+GeForce RTX 3050 Ti Laptop
+GeForce RTX 3060
+GeForce RTX 3060 8GB
+GeForce RTX 3060 12GB
+GeForce RTX 3060 Laptop
+GeForce RTX 3060 Max-Q
+GeForce RTX 3060 Ti
+GeForce RTX 3060 Ti GDDR6X
+GeForce RTX 3070
+GeForce RTX 3070 GDDR6X
+GeForce RTX 3070 Laptop
+GeForce RTX 3070 Max-Q
+GeForce RTX 3070 Ti
+GeForce RTX 3070 Ti Laptop
+GeForce RTX 3080
+GeForce RTX 3080 11GB
+GeForce RTX 3080 12GB
+GeForce RTX 3080 Laptop
+GeForce RTX 3080 Ti
+GeForce RTX 3080 Ti Laptop
+GeForce RTX 3090
+GeForce RTX 3090 Ti
+GeForce RTX 4050 Laptop
+GeForce RTX 4050 Max-Q
+GeForce RTX 4060
+GeForce RTX 4060 Laptop
+GeForce RTX 4060 Max-Q
+GeForce RTX 4060 Ti
+GeForce RTX 4060 Ti 16GB
+GeForce RTX 4070
+GeForce RTX 4070 Laptop
+GeForce RTX 4070 Max-Q
+GeForce RTX 4070 SUPER
+GeForce RTX 4070 Ti
+GeForce RTX 4070 Ti SUPER
+GeForce RTX 4080
+GeForce RTX 4080 Laptop
+GeForce RTX 4080 Max-Q
+GeForce RTX 4080 SUPER
+GeForce RTX 4090
+GeForce RTX 4090 D
+GeForce RTX 4090 Laptop
+GeForce RTX 5050
+GeForce RTX 5050 Laptop
+GeForce RTX 5050 Max-Q
+GeForce RTX 5060
+GeForce RTX 5060 Laptop
+GeForce RTX 5060 Max-Q
+GeForce RTX 5060 Ti
+GeForce RTX 5060 Ti 8GB
+GeForce RTX 5060 Ti 16GB
+GeForce RTX 5070
+GeForce RTX 5070 Laptop
+GeForce RTX 5070 Max-Q
+GeForce RTX 5070 SUPER
+GeForce RTX 5070 Ti
+GeForce RTX 5070 Ti Laptop
+GeForce RTX 5080
+GeForce RTX 5080 Laptop
+GeForce RTX 5080 Max-Q
+GeForce RTX 5090
+GeForce RTX 5090 D
+GeForce RTX 5090 D v2
+GeForce RTX 5090 Laptop
+GeForce RTX 5090 Max-Q
+H20
+H20 HBM3e
+H20B
+H100
+H100 80GB HBM3
+H100 96GB
+H100 CNX
+H100 NVL
+H100 PCIe
+H100 SXM5 64GB
+H100 SXM5 80GB
+H100 SXM5 94GB
+H100 SXM5 96GB
+H200
+H200 NVL
+H200 SXM 141GB
+H800
+H800 PCIe
+Jetson Orin
+L4
+L16
+L20
+L30
+L40
+L40 CNX
+L40G
+L40S
+NVS 295
+NVS 300
+NVS 310
+NVS 315
+NVS 510
+NVS 810
+NVS 1000
+NVS 2100M
+NVS 3100M
+NVS 4200M
+NVS 5100M
+NVS 5200M
+NVS 5400M
+P102-100
+P104-100
+P104-101
+P106-090
+P106-100
+Quadro 400
+Quadro 410
+Quadro 500M
+Quadro 600
+Quadro 1000M
+Quadro 2000
+Quadro 2000M
+Quadro 3000M
+Quadro 4000
+Quadro 4000M
+Quadro 4100
+Quadro 5000
+Quadro 5000M
+Quadro 5010M
+Quadro 6000
+Quadro 7000
+Quadro FX 350
+Quadro FX 350M
+Quadro FX 360M
+Quadro FX 370
+Quadro FX 370 LP
+Quadro FX 370M
+Quadro FX 380
+Quadro FX 380 LP
+Quadro FX 380M
+Quadro FX 550
+Quadro FX 550M
+Quadro FX 560
+Quadro FX 570
+Quadro FX 570M
+Quadro FX 580
+Quadro FX 700
+Quadro FX 770M
+Quadro FX 880M
+Quadro FX 1500
+Quadro FX 1500M
+Quadro FX 1600M
+Quadro FX 1700
+Quadro FX 1700M
+Quadro FX 1800
+Quadro FX 1800M
+Quadro FX 2500M
+Quadro FX 2700M
+Quadro FX 2800M
+Quadro FX 3450
+Quadro FX 3600M
+Quadro FX 3700
+Quadro FX 3700M
+Quadro FX 3800
+Quadro FX 3800M
+Quadro FX 4600
+Quadro FX 4800
+Quadro FX 5600
+Quadro FX 5800
+Quadro GP100
+Quadro GV100
+Quadro K420
+Quadro K500M
+Quadro K510M
+Quadro K600
+Quadro K610M
+Quadro K620
+Quadro K620M
+Quadro K1000M
+Quadro K1100M
+Quadro K1200
+Quadro K2000
+Quadro K2000D
+Quadro K2000M
+Quadro K2100M
+Quadro K2200
+Quadro K2200M
+Quadro K3000M
+Quadro K3100M
+Quadro K4000
+Quadro K4000M
+Quadro K4100M
+Quadro K4200
+Quadro K5000
+Quadro K5000M
+Quadro K5100M
+Quadro K5200
+Quadro K6000
+Quadro M500M
+Quadro M520
+Quadro M520 Mobile
+Quadro M600M
+Quadro M620
+Quadro M620 Mobile
+Quadro M1000M
+Quadro M1200
+Quadro M1200 Mobile
+Quadro M2000
+Quadro M2000M
+Quadro M2200
+Quadro M2200 Mobile
+Quadro M3000M
+Quadro M4000
+Quadro M4000M
+Quadro M5000
+Quadro M5000 SE
+Quadro M5000M
+Quadro M5500
+Quadro M6000
+Quadro M6000 24GB
+Quadro NVS 285
+Quadro NVS 290
+Quadro NVS 295
+Quadro NVS 420
+Quadro NVS 440
+Quadro NVS 450
+Quadro P400
+Quadro P500
+Quadro P500 Mobile
+Quadro P520
+Quadro P600
+Quadro P600 Mobile
+Quadro P620
+Quadro P1000
+Quadro P1000 Mobile
+Quadro P2000
+Quadro P2000 Max-Q
+Quadro P2000 Mobile
+Quadro P2200
+Quadro P3000
+Quadro P3000 Mobile
+Quadro P3200
+Quadro P3200 Max-Q
+Quadro P3200 Mobile
+Quadro P4000
+Quadro P4000 Max-Q
+Quadro P4000 Mobile
+Quadro P4200
+Quadro P4200 Max-Q
+Quadro P4200 Mobile
+Quadro P5000
+Quadro P5000 Mobile
+Quadro P5200
+Quadro P5200 Mobile
+Quadro P6000
+Quadro Plex 2200 D2
+Quadro Plex 2200 S4
+Quadro RTX 3000
+Quadro RTX 3000 Max-Q
+Quadro RTX 3000 Mobile
+Quadro RTX 4000
+Quadro RTX 4000 Max-Q
+Quadro RTX 4000 Mobile
+Quadro RTX 5000
+Quadro RTX 5000 Max-Q
+Quadro RTX 5000 Mobile
+Quadro RTX 6000
+Quadro RTX 8000
+Quadro T400 Mobile
+Quadro T500 Mobile
+Quadro T1000
+Quadro T1000 Max-Q
+Quadro T1000 Mobile
+Quadro T2000
+Quadro T2000 Max-Q
+Quadro T2000 Mobile
+Quadro VX 200
+RTX 500 Ada Laptop
+RTX 1000 Ada Laptop
+RTX 2000 Ada
+RTX 2000 Ada Laptop
+RTX 2000E Ada
+RTX 3000 Ada Laptop
+RTX 3500 Ada Laptop
+RTX 4000 Ada
+RTX 4000 Ada Laptop
+RTX 4000 SFF Ada
+RTX 4500 Ada
+RTX 5000 Ada
+RTX 5000 Ada Laptop
+RTX 5880 Ada
+RTX 6000 Ada
+RTX 6000D
+RTX A400
+RTX A500 Embedded
+RTX A500 Laptop
+RTX A1000
+RTX A1000 6GB Laptop
+RTX A1000 Laptop
+RTX A2000
+RTX A2000 8GB Laptop
+RTX A2000 12GB
+RTX A2000 Laptop
+RTX A3000 12GB Laptop
+RTX A3000 Laptop
+RTX A4000
+RTX A4000 Laptop
+RTX A4000H
+RTX A4500
+RTX A4500 Laptop
+RTX A5000
+RTX A5000 Laptop
+RTX A5500
+RTX A5500 Laptop
+RTX A6000
+RTX PRO 500 Blackwell Laptop
+RTX PRO 1000 Blackwell Laptop
+RTX PRO 2000 Blackwell
+RTX PRO 2000 Blackwell Laptop
+RTX PRO 3000 Blackwell Laptop
+RTX PRO 4000 Blackwell
+RTX PRO 4000 Blackwell Laptop
+RTX PRO 4000 Blackwell SFF
+RTX PRO 4500 Blackwell
+RTX PRO 5000 72GB Blackwell
+RTX PRO 5000 Blackwell
+RTX PRO 5000 Blackwell Laptop
+RTX PRO 6000 Blackwell
+RTX PRO 6000 Blackwell Max-Q
+RTX Spark N1X
+T400
+T400 4GB
+T500
+T550 Laptop
+T600
+T600 Laptop
+T600 Mobile
+T1000
+T1000 8GB
+T1200 Laptop
+Tesla C870
+Tesla C1060
+Tesla C2050
+Tesla C2070
+Tesla C2075
+Tesla K8
+Tesla K10
+Tesla K20
+Tesla K20c
+Tesla K20m
+Tesla K20X
+Tesla K20Xm
+Tesla K40
+Tesla K40c
+Tesla K40m
+Tesla K80
+Tesla M4
+Tesla M6
+Tesla M10
+Tesla M40
+Tesla M40 24GB
+Tesla M60
+Tesla M1060
+Tesla M2070
+Tesla M2075
+Tesla M2090
+Tesla P4
+Tesla P6
+Tesla P10
+Tesla P40
+Tesla P100
+Tesla P100 PCIe 12GB
+Tesla P100 PCIe 16GB
+Tesla P100 SXM2 16GB
+Tesla T4
+Tesla T10
+Tesla T10 16GB
+Tesla T20
+Tesla T40 24GB
+Tesla V100
+Tesla V100 FHHL 16GB
+Tesla V100 PCIe 12GB
+Tesla V100 PCIe 16GB
+Tesla V100 PCIe 32GB
+Tesla V100 SXM2 16GB
+Tesla V100 SXM2 32GB
+Tesla V100 SXM3 32GB
+Tesla V100S PCIe 32GB
+TITAN Black
+TITAN RTX
+TITAN V
+TITAN X
+TITAN X Pascal
+TITAN Xp
+TITAN Z
+[Qualcomm]
+Adreno X1-45
+Adreno X1-85
+Adreno X2-90
+[Tenstorrent]
+Blackhole p100a
+Blackhole p150a
+Blackhole p150b
+Grayskull e75
+Grayskull e150
+Wormhole n150d
+Wormhole n300d
+[VIA]
+Chrome9 HC
+Chrome 430 GT
+Chrome 440 GTX
+[XGI]
+Volari Z7
+Volari Z9s

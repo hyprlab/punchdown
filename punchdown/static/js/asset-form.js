@@ -3,6 +3,7 @@
 import { setUpChoices } from "./choices.js";
 import { setUpEditor } from "./editor.js";
 import { addRow, rowsIn } from "./forms.js";
+import { setUpHostname } from "./hostname.js";
 import { onForm, openPanel } from "./panel.js";
 import { setUpPictures } from "./picture-fields.js";
 
@@ -36,6 +37,7 @@ function onRowClick(form, event) {
 onForm("asset", (form) => {
   setUpChoices(form);
   setUpPictures(form);
+  setUpHostname(form);
   form.querySelectorAll("textarea[data-editor]").forEach(setUpEditor);
   form.addEventListener("click", (event) => onRowClick(form, event));
   const kind = form.querySelector("[data-change-kind]");

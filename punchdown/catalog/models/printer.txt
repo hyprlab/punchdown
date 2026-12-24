@@ -1,0 +1,3384 @@
+[AnkerMake]
+eufyMake E1
+M5
+M5C
+[Anycubic]
+4Max
+4Max Pro 2.0
+Chiron
+i3 Mega
+i3 Mega S
+i3 Mega X
+Kobra
+Kobra 2
+Kobra 2 Max
+Kobra 2 Neo
+Kobra 2 Plus
+Kobra 2 Pro
+Kobra 3
+Kobra 3 Combo
+Kobra 3 Max
+Kobra 3 V2
+Kobra Go
+Kobra Max
+Kobra Neo
+Kobra Plus
+Kobra S1
+Kobra S1 Max
+Kobra X
+Kossel
+Mega Pro
+Mega Zero
+Photon
+Photon D2
+Photon Mono
+Photon Mono 2
+Photon Mono 4
+Photon Mono 4 Ultra
+Photon Mono 4K
+Photon Mono M3
+Photon Mono M3 Max
+Photon Mono M3 Plus
+Photon Mono M3 Premium
+Photon Mono M5
+Photon Mono M5s
+Photon Mono M5s Pro
+Photon Mono M7
+Photon Mono M7 Max
+Photon Mono M7 Pro
+Photon Mono SE
+Photon Mono SQ
+Photon Mono X
+Photon Mono X 6K
+Photon Mono X 6Ks
+Photon P1
+Photon S
+Photon Ultra
+Photon Zero
+Predator
+Vyper
+[Artillery]
+Genius
+Genius Pro
+Hornet
+M1 Pro
+Sidewinder X1
+Sidewinder X2
+Sidewinder X3 Plus
+Sidewinder X3 Pro
+Sidewinder X4 Plus
+Sidewinder X4 Pro
+[Bambu Lab]
+A1
+A1 mini
+AMS
+AMS 2 Pro
+AMS HT
+AMS lite
+H2C
+H2D
+H2D Pro
+H2S
+P1P
+P1S
+P2S
+X1
+X1 Carbon
+X1E
+[BIQU]
+B1
+B1 SE
+B1 SE Plus
+BX
+Hurakan
+Thunder Standard
+[Bixolon]
+SLP-DX220
+SLP-DX420
+SLP-TX400
+SRP-330II
+SRP-350III
+SRP-350plusIII
+SRP-Q300
+XD3-40d
+XD5-40d
+[Brother]
+DCP-1510
+DCP-1610W
+DCP-7030
+DCP-7040
+DCP-7055
+DCP-7060D
+DCP-7065DN
+DCP-8060
+DCP-8080DN
+DCP-8110DN
+DCP-J140W
+DCP-J152W
+DCP-J562DW
+DCP-J774DW
+DCP-J785DW
+DCP-J1050DW
+DCP-J1100DW
+DCP-J1200DW
+DCP-J1310DW
+DCP-L2520DW
+DCP-L2540DW
+DCP-L2550DW
+DCP-L2640DW
+DCP-L2660DW
+DCP-L3510CDW
+DCP-L3550CDW
+DCP-L3560CDW
+DCP-L5500DN
+DCP-L5600DN
+DCP-L5650DN
+DCP-L5660DN
+DCP-L8410CDN
+DCP-T310
+DCP-T420W
+DCP-T510W
+DCP-T520W
+DCP-T710W
+DCP-T720DW
+HL-1110
+HL-1112
+HL-1210W
+HL-2030
+HL-2035
+HL-2040
+HL-2070N
+HL-2130
+HL-2132
+HL-2140
+HL-2150N
+HL-2170W
+HL-2220
+HL-2230
+HL-2240
+HL-2240D
+HL-2250DN
+HL-2270DW
+HL-2280DW
+HL-3040CN
+HL-3045CN
+HL-3070CW
+HL-3075CW
+HL-3140CW
+HL-3150CDW
+HL-3170CDW
+HL-4040CN
+HL-4070CDW
+HL-4150CDN
+HL-4570CDW
+HL-5140
+HL-5240
+HL-5250DN
+HL-5340D
+HL-5350DN
+HL-5370DW
+HL-5440D
+HL-5450DN
+HL-5470DW
+HL-6180DW
+HL-L1232W
+HL-L2300D
+HL-L2305W
+HL-L2310D
+HL-L2315DW
+HL-L2320D
+HL-L2325DW
+HL-L2340DW
+HL-L2350DW
+HL-L2360DN
+HL-L2360DW
+HL-L2365DW
+HL-L2370DN
+HL-L2370DW
+HL-L2370DW XL
+HL-L2375DW
+HL-L2380DW
+HL-L2390DW
+HL-L2395DW
+HL-L2400D
+HL-L2405W
+HL-L2420DW
+HL-L2445DW
+HL-L2460DN
+HL-L2460DW
+HL-L2460DW XL
+HL-L2464DW
+HL-L2465DW
+HL-L2480DW
+HL-L2865DW
+HL-L3210CW
+HL-L3220CDW
+HL-L3220CW
+HL-L3230CDN
+HL-L3230CDW
+HL-L3270CDW
+HL-L3280CDW
+HL-L3290CDW
+HL-L3295CDW
+HL-L3300CDW
+HL-L5000D
+HL-L5100DN
+HL-L5200DW
+HL-L5210DN
+HL-L5210DW
+HL-L5215DW
+HL-L6200DW
+HL-L6210DW
+HL-L6217DW
+HL-L6250DW
+HL-L6300DW
+HL-L6310DW
+HL-L6400DW
+HL-L6415DW
+HL-L8245CDW
+HL-L8250CDN
+HL-L8260CDW
+HL-L8350CDW
+HL-L8360CDW
+HL-L9310CDW
+HL-L9410CDN
+HL-L9430CDN
+HL-L9470CDN
+MFC-1810
+MFC-1910W
+MFC-7220
+MFC-7340
+MFC-7345N
+MFC-7360N
+MFC-7420
+MFC-7440N
+MFC-7460DN
+MFC-7820N
+MFC-7840W
+MFC-7860DW
+MFC-8460N
+MFC-8480DN
+MFC-8710DW
+MFC-8860DN
+MFC-8890DW
+MFC-8910DW
+MFC-8950DW
+MFC-9010CN
+MFC-9120CN
+MFC-9130CW
+MFC-9320CW
+MFC-9325CW
+MFC-9330CDW
+MFC-9340CDW
+MFC-9440CN
+MFC-9460CDN
+MFC-9560CDW
+MFC-9840CDW
+MFC-9970CDW
+MFC-J200
+MFC-J285DW
+MFC-J430W
+MFC-J435W
+MFC-J450DW
+MFC-J460DW
+MFC-J470DW
+MFC-J475DW
+MFC-J480DW
+MFC-J485DW
+MFC-J491DW
+MFC-J497DW
+MFC-J615W
+MFC-J625DW
+MFC-J650DW
+MFC-J680DW
+MFC-J690DW
+MFC-J775DW
+MFC-J805DW
+MFC-J825DW
+MFC-J870DW
+MFC-J880DW
+MFC-J885DW
+MFC-J895DW
+MFC-J985DW
+MFC-J995DW
+MFC-J995DW XL
+MFC-J1010DW
+MFC-J1170DW
+MFC-J1205W
+MFC-J1215W
+MFC-J1360DW
+MFC-J1800DW
+MFC-J4310DW
+MFC-J4320DW
+MFC-J4335DW
+MFC-J4335DW XL
+MFC-J4340DW
+MFC-J4345DW XL
+MFC-J4350DW
+MFC-J4355DW XL
+MFC-J4420DW
+MFC-J4440DW
+MFC-J4510DW
+MFC-J4535DW
+MFC-J4540DW
+MFC-J4610DW
+MFC-J4620DW
+MFC-J4710DW
+MFC-J5330DW
+MFC-J5335DW
+MFC-J5340DW
+MFC-J5345DW
+MFC-J5520DW
+MFC-J5620DW
+MFC-J5720DW
+MFC-J5740DW
+MFC-J5830DW
+MFC-J5845DW
+MFC-J5855DW
+MFC-J5945DW
+MFC-J5955DW
+MFC-J6510DW
+MFC-J6520DW
+MFC-J6530DW
+MFC-J6535DW
+MFC-J6540DW
+MFC-J6545DW
+MFC-J6555DW
+MFC-J6710DW
+MFC-J6720DW
+MFC-J6920DW
+MFC-J6930DW
+MFC-J6935DW
+MFC-J6940DW
+MFC-J6945DW
+MFC-J6955DW
+MFC-L2680W
+MFC-L2690DW
+MFC-L2700DW
+MFC-L2705DW
+MFC-L2707DW
+MFC-L2710DW
+MFC-L2713DW
+MFC-L2717DW
+MFC-L2720DW
+MFC-L2730DW
+MFC-L2740DW
+MFC-L2750DW
+MFC-L2750DW XL
+MFC-L2759DW
+MFC-L2760DW
+MFC-L2771DW
+MFC-L2800DW
+MFC-L2807DW
+MFC-L2820DW
+MFC-L2820DW XL
+MFC-L2827DW
+MFC-L2860DW
+MFC-L2900DW
+MFC-L2960DW
+MFC-L2980DW
+MFC-L3710CW
+MFC-L3720CDW
+MFC-L3730CDN
+MFC-L3735CDN
+MFC-L3740CDW
+MFC-L3745CDW
+MFC-L3750CDW
+MFC-L3760CDW
+MFC-L3765CDW
+MFC-L3770CDW
+MFC-L3780CDW
+MFC-L5700DW
+MFC-L5710DW
+MFC-L5715DW
+MFC-L5717DW
+MFC-L5750DW
+MFC-L5755DW
+MFC-L5800DW
+MFC-L5850DW
+MFC-L5900DW
+MFC-L5905DW
+MFC-L5915DW
+MFC-L6700DW
+MFC-L6750DW
+MFC-L6800DW
+MFC-L6810DW
+MFC-L6900DW
+MFC-L6915DW
+MFC-L8390CDW
+MFC-L8395CDW
+MFC-L8600CDW
+MFC-L8610CDW
+MFC-L8690CDW
+MFC-L8850CDW
+MFC-L8900CDW
+MFC-L8905CDW
+MFC-L9550CDW
+MFC-L9570CDW
+MFC-L9610CDN
+MFC-L9630CDN
+MFC-L9635CDN
+MFC-L9670CDN
+PT-D210
+PT-D400
+PT-D410
+PT-D450
+PT-D460BT
+PT-D600
+PT-D610BT
+PT-E110
+PT-E300
+PT-E310BT
+PT-E500
+PT-E550W
+PT-E560BT
+PT-H100
+PT-H110
+PT-H500
+PT-N10
+PT-N25BT
+PT-P300BT
+PT-P700
+PT-P710BT
+PT-P750W
+PT-P900
+PT-P900W
+PT-P910BT
+PT-P950NW
+QL-500
+QL-550
+QL-570
+QL-580N
+QL-600
+QL-650TD
+QL-700
+QL-710W
+QL-720NW
+QL-800
+QL-810W
+QL-810Wc
+QL-820NWB
+QL-820NWBc
+QL-1050
+QL-1060N
+QL-1100
+QL-1100c
+QL-1110NWB
+QL-1110NWBc
+RJ-4250WB
+TD-4520DN
+TD-4550DNWB
+VC-500W
+[Canon]
+i-SENSYS LBP223dw
+i-SENSYS LBP233dw
+i-SENSYS LBP621Cw
+i-SENSYS LBP6030
+i-SENSYS LBP6670dn
+i-SENSYS MF237w
+i-SENSYS MF443dw
+i-SENSYS MF645Cx
+i-SENSYS MF655Cdw
+i-SENSYS MF752Cdw II
+i-SENSYS MF3010
+imageCLASS D320
+imageCLASS D420
+imageCLASS D480
+imageCLASS D530
+imageCLASS D550
+imageCLASS D560
+imageCLASS D570
+imageCLASS D1120
+imageCLASS D1150
+imageCLASS D1320
+imageCLASS D1350
+imageCLASS D1520
+imageCLASS D1550
+imageCLASS D1620
+imageCLASS D1650
+imageCLASS LBP113w
+imageCLASS LBP121dn
+imageCLASS LBP122dw
+imageCLASS LBP151dw
+imageCLASS LBP162dw
+imageCLASS LBP214dw
+imageCLASS LBP215dw
+imageCLASS LBP226dw
+imageCLASS LBP227dw
+imageCLASS LBP228dw
+imageCLASS LBP236dw
+imageCLASS LBP237dw
+imageCLASS LBP246dw
+imageCLASS LBP247dw
+imageCLASS LBP251dw
+imageCLASS LBP253dw
+imageCLASS LBP312dn
+imageCLASS LBP325dn
+imageCLASS LBP351dn
+imageCLASS LBP352dn
+imageCLASS LBP612Cdw
+imageCLASS LBP622Cdw
+imageCLASS LBP623Cdw
+imageCLASS LBP632Cdw
+imageCLASS LBP633Cdw
+imageCLASS LBP654Cdw
+imageCLASS LBP664Cdw
+imageCLASS LBP674Cdw
+imageCLASS LBP6000
+imageCLASS LBP6030w
+imageCLASS LBP6200d
+imageCLASS LBP6230dw
+imageCLASS LBP6300dn
+imageCLASS LBP7110Cw
+imageCLASS LBP7200Cdn
+imageCLASS LBP7660Cdn
+imageCLASS MF113w
+imageCLASS MF212w
+imageCLASS MF216n
+imageCLASS MF217w
+imageCLASS MF227dw
+imageCLASS MF229dw
+imageCLASS MF232w
+imageCLASS MF236n
+imageCLASS MF242dw
+imageCLASS MF244dw
+imageCLASS MF247dw
+imageCLASS MF249dw
+imageCLASS MF262dw
+imageCLASS MF264dw
+imageCLASS MF264dw II
+imageCLASS MF267dw
+imageCLASS MF267dw II
+imageCLASS MF269dw
+imageCLASS MF269dw II
+imageCLASS MF272dw
+imageCLASS MF273dw
+imageCLASS MF275dw
+imageCLASS MF284dw
+imageCLASS MF289dw
+imageCLASS MF414dw
+imageCLASS MF416dw
+imageCLASS MF424dw
+imageCLASS MF426dw
+imageCLASS MF429dw
+imageCLASS MF445dw
+imageCLASS MF448dw
+imageCLASS MF449dw
+imageCLASS MF451dw
+imageCLASS MF452dw
+imageCLASS MF453dw
+imageCLASS MF455dw
+imageCLASS MF462dw
+imageCLASS MF465dw
+imageCLASS MF515dw
+imageCLASS MF525dw
+imageCLASS MF543dw
+imageCLASS MF624Cw
+imageCLASS MF628Cw
+imageCLASS MF632Cdw
+imageCLASS MF634Cdw
+imageCLASS MF641Cw
+imageCLASS MF642Cdw
+imageCLASS MF644Cdw
+imageCLASS MF654Cdw
+imageCLASS MF656Cdw
+imageCLASS MF662Cdw
+imageCLASS MF665Cdw
+imageCLASS MF726Cdw
+imageCLASS MF731Cdw
+imageCLASS MF733Cdw
+imageCLASS MF735Cdw
+imageCLASS MF741Cdw
+imageCLASS MF743Cdw
+imageCLASS MF745Cdw
+imageCLASS MF746Cdw
+imageCLASS MF751Cdw
+imageCLASS MF753Cdw
+imageCLASS MF810Cdn
+imageCLASS MF820Cdn
+imageCLASS MF4150
+imageCLASS MF4350d
+imageCLASS MF4450
+imageCLASS MF4570dn
+imageCLASS MF4770n
+imageCLASS MF4880dw
+imageCLASS MF4890dw
+imageCLASS MF6160dw
+imageCLASS MF8280Cw
+imageCLASS MF8580Cdw
+imagePROGRAF PRO-300
+imagePROGRAF PRO-310
+imagePROGRAF PRO-1000
+imagePROGRAF PRO-1100
+imagePROGRAF PRO-2000
+imagePROGRAF PRO-2100
+imagePROGRAF PRO-2600
+imagePROGRAF TA-20
+imagePROGRAF TA-30
+imagePROGRAF TC-20
+imagePROGRAF TM-200
+imagePROGRAF TM-240
+imagePROGRAF TM-300
+imagePROGRAF TM-305
+imagePROGRAF TX-3000
+imageRunner ADVANCE 525i III
+imageRUNNER ADVANCE C5550
+imageRUNNER ADVANCE C5560
+imageRUNNER ADVANCE C5850
+imageRunner ADVANCE DX 527i
+MAXIFY GX1020
+MAXIFY GX2020
+MAXIFY GX3020
+MAXIFY GX4020
+MAXIFY GX5020
+MAXIFY GX5050
+MAXIFY GX5520
+MAXIFY GX6020
+MAXIFY GX6021
+MAXIFY GX6050
+MAXIFY GX6520
+MAXIFY GX7020
+MAXIFY GX7021
+MAXIFY GX7050
+MAXIFY iB4020
+MAXIFY iB4120
+MAXIFY MB2020
+MAXIFY MB2120
+MAXIFY MB2320
+MAXIFY MB2720
+MAXIFY MB5020
+MAXIFY MB5120
+MAXIFY MB5320
+MAXIFY MB5420
+PIXMA G620
+PIXMA G1200
+PIXMA G1220
+PIXMA G2200
+PIXMA G2260
+PIXMA G3000
+PIXMA G3010
+PIXMA G3020
+PIXMA G3200
+PIXMA G3202
+PIXMA G3260
+PIXMA G3270
+PIXMA G3280
+PIXMA G3290
+PIXMA G4200
+PIXMA G4210
+PIXMA G4270
+PIXMA G4280
+PIXMA G5020
+PIXMA G6020
+PIXMA G7020
+PIXMA iP100
+PIXMA iP110
+PIXMA iP2700
+PIXMA iP2702
+PIXMA iP2820
+PIXMA iP3000
+PIXMA iP4200
+PIXMA iP4300
+PIXMA iP4500
+PIXMA iP4600
+PIXMA iP4700
+PIXMA iP4820
+PIXMA iP4920
+PIXMA iP7220
+PIXMA iP8720
+PIXMA iX6520
+PIXMA iX6820
+PIXMA MG2120
+PIXMA MG2220
+PIXMA MG2420
+PIXMA MG2440
+PIXMA MG2520
+PIXMA MG2522
+PIXMA MG2525
+PIXMA MG2540S
+PIXMA MG2550S
+PIXMA MG2920
+PIXMA MG2922
+PIXMA MG3022
+PIXMA MG3120
+PIXMA MG3220
+PIXMA MG3520
+PIXMA MG3600
+PIXMA MG3620
+PIXMA MG3650
+PIXMA MG3650S
+PIXMA MG4120
+PIXMA MG4220
+PIXMA MG5120
+PIXMA MG5220
+PIXMA MG5320
+PIXMA MG5420
+PIXMA MG5450
+PIXMA MG5520
+PIXMA MG5620
+PIXMA MG5650
+PIXMA MG5720
+PIXMA MG5750
+PIXMA MG6120
+PIXMA MG6220
+PIXMA MG6320
+PIXMA MG6420
+PIXMA MG6620
+PIXMA MG6820
+PIXMA MG6821
+PIXMA MG7120
+PIXMA MG7520
+PIXMA MG7720
+PIXMA MG8120
+PIXMA MG8220
+PIXMA MP160
+PIXMA MP210
+PIXMA MP250
+PIXMA MP280
+PIXMA MP470
+PIXMA MP480
+PIXMA MP490
+PIXMA MP495
+PIXMA MP500
+PIXMA MP530
+PIXMA MP560
+PIXMA MP610
+PIXMA MP620
+PIXMA MP640
+PIXMA MP830
+PIXMA MP980
+PIXMA MP990
+PIXMA MX310
+PIXMA MX330
+PIXMA MX340
+PIXMA MX350
+PIXMA MX410
+PIXMA MX420
+PIXMA MX432
+PIXMA MX452
+PIXMA MX472
+PIXMA MX490
+PIXMA MX492
+PIXMA MX512
+PIXMA MX522
+PIXMA MX532
+PIXMA MX700
+PIXMA MX712
+PIXMA MX722
+PIXMA MX850
+PIXMA MX860
+PIXMA MX870
+PIXMA MX882
+PIXMA MX892
+PIXMA MX922
+PIXMA Pro9000
+PIXMA Pro9500
+PIXMA Pro-1
+PIXMA Pro-10
+PIXMA Pro-100
+PIXMA Pro-200
+PIXMA TR150
+PIXMA TR160
+PIXMA TR4500
+PIXMA TR4520
+PIXMA TR4522
+PIXMA TR4527
+PIXMA TR4550
+PIXMA TR4720
+PIXMA TR4722
+PIXMA TR7020
+PIXMA TR7020a
+PIXMA TR7520
+PIXMA TR7820
+PIXMA TR7822
+PIXMA TR8520
+PIXMA TR8620
+PIXMA TR8620a
+PIXMA TR8622
+PIXMA TS202
+PIXMA TS302
+PIXMA TS702
+PIXMA TS702a
+PIXMA TS705
+PIXMA TS3120
+PIXMA TS3122
+PIXMA TS3150
+PIXMA TS3300
+PIXMA TS3320
+PIXMA TS3322
+PIXMA TS3350
+PIXMA TS3450
+PIXMA TS3520
+PIXMA TS3522
+PIXMA TS3550i
+PIXMA TS3720
+PIXMA TS3722
+PIXMA TS4120
+PIXMA TS5020
+PIXMA TS5050
+PIXMA TS5120
+PIXMA TS5150
+PIXMA TS5320
+PIXMA TS5350
+PIXMA TS6020
+PIXMA TS6120
+PIXMA TS6220
+PIXMA TS6320
+PIXMA TS6350
+PIXMA TS6420
+PIXMA TS6420a
+PIXMA TS6520
+PIXMA TS8020
+PIXMA TS8120
+PIXMA TS8220
+PIXMA TS8230
+PIXMA TS8320
+PIXMA TS8322
+PIXMA TS8350
+PIXMA TS8720
+PIXMA TS8750
+PIXMA TS8820
+PIXMA TS9020
+PIXMA TS9120
+PIXMA TS9520
+PIXMA TS9521C
+SELPHY CP510
+SELPHY CP740
+SELPHY CP780
+SELPHY CP800
+SELPHY CP900
+SELPHY CP910
+SELPHY CP1000
+SELPHY CP1200
+SELPHY CP1300
+SELPHY CP1500
+SELPHY QX10
+SELPHY QX20
+SELPHY Square QX10
+[Citizen]
+CL-E300
+CL-E321
+CL-S521
+CL-S621
+CL-S631
+CT-E351
+CT-E651
+CT-S310II
+[Creality]
+CR-5 Pro H
+CR-6 Max
+CR-6 SE
+CR-10
+CR-10 Max
+CR-10 Mini
+CR-10 S4
+CR-10 S5
+CR-10 SE
+CR-10 Smart
+CR-10 Smart Pro
+CR-10 V2
+CR-10 V3
+CR-10S
+CR-10S Pro
+CR-10S Pro V2
+CR-20 Pro
+CR-30
+CR-200B
+CR-200B Pro
+CR-M4
+Ender 2
+Ender 2 Pro
+Ender 3
+Ender 3 Max
+Ender 3 Max Neo
+Ender 3 Neo
+Ender 3 Pro
+Ender 3 S1
+Ender 3 S1 Plus
+Ender 3 S1 Pro
+Ender 3 V2
+Ender 3 V2 Neo
+Ender 3 V3
+Ender 3 V3 KE
+Ender 3 V3 Plus
+Ender 3 V3 SE
+Ender 3 V4
+Ender 4
+Ender 5
+Ender 5 Max
+Ender 5 Plus
+Ender 5 Pro
+Ender 5 S1
+Ender 6
+Ender 7
+HALOT-LITE
+HALOT-MAGE
+HALOT-MAGE Pro
+HALOT-MAGE S
+HALOT-ONE
+HALOT-ONE Plus
+HALOT-ONE Pro
+HALOT-RAY
+HALOT-SKY
+HALOT-X1
+Hi
+Hi Combo
+K1
+K1 Max
+K1 SE
+K1C
+K2
+K2 Plus
+K2 Pro
+LD-001
+LD-002H
+LD-002R
+LD-006
+Sermoon D1
+Sermoon D3
+Sermoon V1
+Sermoon V1 Pro
+SPARKX i7
+[Dell]
+924
+926
+944
+962
+1100
+1110
+1130
+1133
+1135n
+1250c
+1320c
+1350cnw
+1355cnw
+1700
+1710n
+1720dn
+1815dn
+2130cn
+2135cn
+2150cdn
+2155cdn
+2330dn
+2335dn
+2350dn
+2355dn
+3100cn
+3110cn
+3115cn
+3130cn
+5100cn
+5110cn
+5130cdn
+5210n
+5230dn
+5310n
+5330dn
+5350dn
+B1160w
+B1163w
+B1165nfw
+B1260dn
+B1265dfw
+B1265dnf
+B2360dn
+B2375dfw
+B3460dn
+C1660w
+C1760nw
+C1765nfw
+C2660dn
+C2665dnf
+C3760dn
+C3765dnf
+E310dw
+E514dw
+E515dw
+E525w
+H625cdw
+H825cdw
+S2810dn
+S2815dn
+S2825cdn
+S3840cdn
+S3845cdn
+S5830dn
+S5840cdn
+V305
+V313w
+V515w
+V715w
+[Dymo]
+LabelManager 160
+LabelManager 210D
+LabelManager 280
+LabelManager 360D
+LabelManager 420P
+LabelManager 500TS
+LabelManager Executive 640CB
+LabelManager PnP
+LabelWriter 4XL
+LabelWriter 5XL
+LabelWriter 5XL+
+LabelWriter 330
+LabelWriter 400
+LabelWriter 400 Turbo
+LabelWriter 450
+LabelWriter 450 Duo
+LabelWriter 450 Turbo
+LabelWriter 450 Twin Turbo
+LabelWriter 550
+LabelWriter 550 Turbo
+LabelWriter Wireless
+Letratag 100H
+Letratag 200B
+Rhino 4200
+Rhino 5200
+Rhino 6000+
+XTL 300
+XTL 500
+[Elegoo]
+Centauri
+Centauri Carbon
+Centauri Carbon 2
+Jupiter
+Jupiter 2
+Jupiter SE
+Mars
+Mars 2
+Mars 2 Pro
+Mars 2P
+Mars 3
+Mars 3 Pro
+Mars 4
+Mars 4 DLP
+Mars 4 Max
+Mars 4 Ultra
+Mars 5
+Mars 5 Ultra
+Mars C
+Mars Pro
+Neptune
+Neptune 2
+Neptune 2D
+Neptune 2S
+Neptune 3
+Neptune 3 Max
+Neptune 3 Plus
+Neptune 3 Pro
+Neptune 4
+Neptune 4 Max
+Neptune 4 Plus
+Neptune 4 Pro
+Neptune X
+OrangeStorm Giga
+Saturn
+Saturn 2
+Saturn 3
+Saturn 3 Ultra
+Saturn 4
+Saturn 4 Ultra
+Saturn 4 Ultra 16K
+Saturn 8K
+Saturn S
+[Epson]
+Artisan 50
+Artisan 700
+Artisan 710
+Artisan 725
+Artisan 730
+Artisan 800
+Artisan 810
+Artisan 835
+Artisan 837
+Artisan 1430
+ColorWorks C3500
+ColorWorks C4000
+EcoTank ET-1810
+EcoTank ET-2400
+EcoTank ET-2500
+EcoTank ET-2550
+EcoTank ET-2600
+EcoTank ET-2650
+EcoTank ET-2700
+EcoTank ET-2711
+EcoTank ET-2720
+EcoTank ET-2726
+EcoTank ET-2750
+EcoTank ET-2756
+EcoTank ET-2760
+EcoTank ET-2800
+EcoTank ET-2803
+EcoTank ET-2810
+EcoTank ET-2811
+EcoTank ET-2812
+EcoTank ET-2820
+EcoTank ET-2830
+EcoTank ET-2840
+EcoTank ET-2850
+EcoTank ET-2856
+EcoTank ET-2860
+EcoTank ET-2870
+EcoTank ET-2980
+EcoTank ET-3600
+EcoTank ET-3700
+EcoTank ET-3710
+EcoTank ET-3750
+EcoTank ET-3760
+EcoTank ET-3830
+EcoTank ET-3843
+EcoTank ET-3850
+EcoTank ET-3950
+EcoTank ET-4500
+EcoTank ET-4550
+EcoTank ET-4750
+EcoTank ET-4760
+EcoTank ET-4800
+EcoTank ET-4810
+EcoTank ET-4850
+EcoTank ET-4950
+EcoTank ET-5150
+EcoTank ET-5170
+EcoTank ET-5180
+EcoTank ET-5800
+EcoTank ET-5850
+EcoTank ET-5880
+EcoTank ET-7700
+EcoTank ET-7750
+EcoTank ET-8500
+EcoTank ET-8550
+EcoTank ET-15000
+EcoTank ET-16150
+EcoTank ET-16500
+EcoTank ET-16600
+EcoTank ET-16650
+EcoTank ET-16680
+EcoTank ET-M1170
+EcoTank ET-M2170
+EcoTank ET-M3170
+EcoTank L120
+EcoTank L130
+EcoTank L210
+EcoTank L220
+EcoTank L310
+EcoTank L355
+EcoTank L360
+EcoTank L365
+EcoTank L380
+EcoTank L382
+EcoTank L395
+EcoTank L455
+EcoTank L555
+EcoTank L805
+EcoTank L1110
+EcoTank L1210
+EcoTank L1250
+EcoTank L1300
+EcoTank L1800
+EcoTank L3060
+EcoTank L3110
+EcoTank L3150
+EcoTank L3210
+EcoTank L3250
+EcoTank L3251
+EcoTank L3260
+EcoTank L4150
+EcoTank L4160
+EcoTank L4260
+EcoTank L5190
+EcoTank L5290
+EcoTank L6170
+EcoTank L6190
+EcoTank L6270
+EcoTank L6290
+EcoTank L8050
+EcoTank L8180
+EcoTank L15150
+EcoTank L15160
+EcoTank L18050
+Expression Home XP-200
+Expression Home XP-202
+Expression Home XP-212
+Expression Home XP-215
+Expression Home XP-225
+Expression Home XP-245
+Expression Home XP-300
+Expression Home XP-310
+Expression Home XP-320
+Expression Home XP-330
+Expression Home XP-340
+Expression Home XP-400
+Expression Home XP-410
+Expression Home XP-420
+Expression Home XP-424
+Expression Home XP-430
+Expression Home XP-434
+Expression Home XP-440
+Expression Home XP-446
+Expression Home XP-2100
+Expression Home XP-2105
+Expression Home XP-2150
+Expression Home XP-2200
+Expression Home XP-3100
+Expression Home XP-3105
+Expression Home XP-3150
+Expression Home XP-3200
+Expression Home XP-4100
+Expression Home XP-4105
+Expression Home XP-4200
+Expression Home XP-4205
+Expression Home XP-5100
+Expression Home XP-5105
+Expression Home XP-5200
+Expression Premium XP-510
+Expression Premium XP-520
+Expression Premium XP-530
+Expression Premium XP-540
+Expression Premium XP-600
+Expression Premium XP-610
+Expression Premium XP-620
+Expression Premium XP-630
+Expression Premium XP-640
+Expression Premium XP-700
+Expression Premium XP-710
+Expression Premium XP-720
+Expression Premium XP-750
+Expression Premium XP-800
+Expression Premium XP-810
+Expression Premium XP-820
+Expression Premium XP-830
+Expression Premium XP-850
+Expression Premium XP-860
+Expression Premium XP-900
+Expression Premium XP-950
+Expression Premium XP-960
+Expression Premium XP-970
+Expression Premium XP-6000
+Expression Premium XP-6005
+Expression Premium XP-6100
+Expression Premium XP-6105
+Expression Premium XP-7100
+Expression Premium XP-8500
+Expression Premium XP-8600
+Expression Premium XP-8700
+Expression Premium XP-15000
+LabelWorks LW-400
+LabelWorks LW-600P
+LabelWorks LW-700
+PictureMate PM225
+PictureMate PM300
+PictureMate PM400
+PictureMate PM525
+Stylus C84
+Stylus C86
+Stylus C88
+Stylus C88+
+Stylus CX3810
+Stylus CX4600
+Stylus CX4800
+Stylus CX5000
+Stylus CX6000
+Stylus CX7400
+Stylus CX7800
+Stylus CX8400
+Stylus NX115
+Stylus NX127
+Stylus NX230
+Stylus NX330
+Stylus NX415
+Stylus NX420
+Stylus NX430
+Stylus NX510
+Stylus NX515
+Stylus NX530
+Stylus NX625
+Stylus Photo 1400
+Stylus Photo R200
+Stylus Photo R280
+Stylus Photo R300
+Stylus Photo R1900
+Stylus Photo R2000
+Stylus Photo R2400
+Stylus Photo R2880
+Stylus Photo R3000
+Stylus Photo RX500
+Stylus Photo RX595
+SureColor F170
+SureColor F570
+SureColor F2100
+SureColor F2270
+SureColor P400
+SureColor P600
+SureColor P700
+SureColor P800
+SureColor P900
+SureColor P5000
+SureColor P5370
+SureColor P6000
+SureColor P7570
+SureColor P8000
+SureColor P9000
+SureColor P9570
+SureColor P20000
+SureColor T2170
+SureColor T3170
+SureColor T3270
+SureColor T3475
+SureColor T5170
+SureColor T5270
+SureColor T7270
+TM-m30
+TM-m30II
+TM-m30III
+TM-T20II
+TM-T20III
+TM-T88V
+TM-T88VI
+TM-T88VII
+WorkForce 30
+WorkForce 40
+WorkForce 60
+WorkForce 310
+WorkForce 315
+WorkForce 320
+WorkForce 323
+WorkForce 325
+WorkForce 435
+WorkForce 500
+WorkForce 520
+WorkForce 545
+WorkForce 600
+WorkForce 610
+WorkForce 615
+WorkForce 630
+WorkForce 633
+WorkForce 635
+WorkForce 645
+WorkForce 840
+WorkForce 845
+WorkForce 1100
+WorkForce 2010
+WorkForce Pro WF-3720
+WorkForce Pro WF-3730
+WorkForce Pro WF-3733
+WorkForce Pro WF-3820
+WorkForce Pro WF-3823
+WorkForce Pro WF-4020
+WorkForce Pro WF-4090
+WorkForce Pro WF-4530
+WorkForce Pro WF-4540
+WorkForce Pro WF-4590
+WorkForce Pro WF-4630
+WorkForce Pro WF-4640
+WorkForce Pro WF-4720
+WorkForce Pro WF-4730
+WorkForce Pro WF-4734
+WorkForce Pro WF-4740
+WorkForce Pro WF-4820
+WorkForce Pro WF-4830
+WorkForce Pro WF-4833
+WorkForce Pro WF-4834
+WorkForce Pro WF-5110
+WorkForce Pro WF-5190
+WorkForce Pro WF-5210
+WorkForce Pro WF-5290
+WorkForce Pro WF-5620
+WorkForce Pro WF-5690
+WorkForce Pro WF-5710
+WorkForce Pro WF-5790
+WorkForce Pro WF-5810
+WorkForce Pro WF-5890
+WorkForce Pro WF-6090
+WorkForce Pro WF-6530
+WorkForce Pro WF-6590
+WorkForce Pro WF-C579R
+WorkForce Pro WF-C4310
+WorkForce Pro WF-C4810
+WorkForce Pro WF-C5210
+WorkForce Pro WF-C5290
+WorkForce Pro WF-C5710
+WorkForce Pro WF-C5790
+WorkForce Pro WF-C5810
+WorkForce Pro WF-C5890
+WorkForce Pro WF-M5299
+WorkForce Pro WF-M5799
+WorkForce WF-100
+WorkForce WF-110
+WorkForce WF-2530
+WorkForce WF-2540
+WorkForce WF-2630
+WorkForce WF-2650
+WorkForce WF-2660
+WorkForce WF-2750
+WorkForce WF-2760
+WorkForce WF-2810
+WorkForce WF-2820
+WorkForce WF-2830
+WorkForce WF-2840
+WorkForce WF-2850
+WorkForce WF-2860
+WorkForce WF-2865
+WorkForce WF-2930
+WorkForce WF-2960
+WorkForce WF-3520
+WorkForce WF-3530
+WorkForce WF-3540
+WorkForce WF-3620
+WorkForce WF-3640
+WorkForce WF-3720
+WorkForce WF-3730
+WorkForce WF-3733
+WorkForce WF-3820
+WorkForce WF-4630
+WorkForce WF-4640
+WorkForce WF-4720
+WorkForce WF-4730
+WorkForce WF-4734
+WorkForce WF-4740
+WorkForce WF-4820
+WorkForce WF-4830
+WorkForce WF-4833
+WorkForce WF-4834
+WorkForce WF-7010
+WorkForce WF-7110
+WorkForce WF-7210
+WorkForce WF-7310
+WorkForce WF-7510
+WorkForce WF-7520
+WorkForce WF-7525
+WorkForce WF-7610
+WorkForce WF-7620
+WorkForce WF-7710
+WorkForce WF-7720
+WorkForce WF-7820
+WorkForce WF-7830
+WorkForce WF-7840
+[FlashForge]
+AD5X
+Adventurer 3
+Adventurer 3 Lite
+Adventurer 3 Pro
+Adventurer 4
+Adventurer 4 Pro
+Adventurer 5M
+Adventurer 5M Pro
+Creator 3
+Creator 3 Pro
+Creator 4
+Creator 5
+Creator 5 Pro
+Creator Max 2
+Creator Pro
+Creator Pro 2
+Dreamer
+Finder
+Finder 3
+Foto 6.0
+Foto 8.9
+Guider 3
+Guider 3 Plus
+Guider 3 Ultra
+Guider II
+Guider IIS
+Hunter
+Inventor
+[FLSUN]
+Q5
+QQ
+QQ-S
+QQ-S Pro
+S1
+S1 Pro
+SR
+Super Racer
+T1
+T1 Pro
+V400
+[Formlabs]
+Form 1
+Form 1+
+Form 2
+Form 3
+Form 3+
+Form 3B
+Form 3L
+Form 4
+Form 4B
+Form 4L
+Fuse 1
+Fuse 1+ 30W
+[Fujifilm]
+Apeos C325 dw
+ApeosPort C325 z
+Instax Link Wide
+Instax Mini Link
+Instax Mini Link 2
+Instax Mini Link 3
+Instax Square Link
+[Geeetech]
+A10
+A10M
+A10T
+A20
+A20M
+A20T
+A30
+A30 Pro
+A30T
+E180
+M1
+Mizar
+Mizar M
+Mizar Max
+Mizar S
+Prusa i3 Pro B
+Thunder
+[Honeywell]
+PC42d
+PC42E-T
+PC42t
+PC43d
+PC43t
+PC45
+PM42
+PM43
+PM45
+RP2
+RP4
+[HP]
+Color LaserJet Pro M154nw
+Color LaserJet Pro MFP M176n
+Color LaserJet Pro MFP M177fw
+Color LaserJet Pro MFP M180nw
+Color LaserJet Pro MFP M181fw
+DesignJet 111
+DesignJet 500
+DesignJet 510
+DesignJet 800
+DesignJet T120
+DesignJet T125
+DesignJet T130
+DesignJet T210
+DesignJet T230
+DesignJet T250
+DesignJet T520
+DesignJet T525
+DesignJet T530
+DesignJet T610
+DesignJet T630
+DesignJet T650
+DesignJet T730
+DesignJet T770
+DesignJet T790
+DesignJet T795
+DesignJet T830
+DesignJet T850
+DesignJet T920
+DesignJet T930
+DesignJet T950
+DesignJet T1100
+DesignJet T1200
+DesignJet T1300
+DesignJet T1530
+DesignJet T1600
+DesignJet T1700
+DesignJet T2530
+DesignJet T2600
+DesignJet Z6
+DesignJet Z9+
+DesignJet Z2100
+DesignJet Z3200
+DeskJet 1000
+DeskJet 1010
+DeskJet 1050
+DeskJet 1055
+DeskJet 1110
+DeskJet 1112
+DeskJet 1510
+DeskJet 1512
+DeskJet 2050
+DeskJet 2130
+DeskJet 2132
+DeskJet 2512
+DeskJet 2540
+DeskJet 2542
+DeskJet 2544
+DeskJet 2547
+DeskJet 2600
+DeskJet 2622
+DeskJet 2630
+DeskJet 2652
+DeskJet 2655
+DeskJet 2700
+DeskJet 2720
+DeskJet 2723e
+DeskJet 2732
+DeskJet 2742e
+DeskJet 2752
+DeskJet 2755
+DeskJet 2755e
+DeskJet 2800
+DeskJet 2827e
+DeskJet 2855e
+DeskJet 3000
+DeskJet 3050A
+DeskJet 3052A
+DeskJet 3320
+DeskJet 3510
+DeskJet 3520
+DeskJet 3630
+DeskJet 3632
+DeskJet 3634
+DeskJet 3636
+DeskJet 3637
+DeskJet 3639
+DeskJet 3700
+DeskJet 3722
+DeskJet 3732
+DeskJet 3752
+DeskJet 3755
+DeskJet 3772
+DeskJet 4120
+DeskJet 4122e
+DeskJet 4132
+DeskJet 4152e
+DeskJet 4155
+DeskJet 4155e
+DeskJet 4158e
+DeskJet 4220e
+DeskJet 4252e
+DeskJet 4255e
+DeskJet F4180
+DeskJet F4280
+DeskJet F4480
+DeskJet Plus 4155
+ENVY 100
+ENVY 110
+ENVY 120
+ENVY 4500
+ENVY 4502
+ENVY 4512
+ENVY 4516
+ENVY 4520
+ENVY 4522
+ENVY 4524
+ENVY 5000
+ENVY 5010
+ENVY 5020
+ENVY 5055
+ENVY 5530
+ENVY 5535
+ENVY 5540
+ENVY 5542
+ENVY 5544
+ENVY 5640
+ENVY 5643
+ENVY 5660
+ENVY 5661
+ENVY 6010
+ENVY 6020
+ENVY 6032
+ENVY 6052
+ENVY 6055
+ENVY 6055e
+ENVY 6075
+ENVY 6452e
+ENVY 6455e
+ENVY 6458e
+ENVY 6530e
+ENVY 6555e
+ENVY 7120
+ENVY 7155
+ENVY 7164
+ENVY 7640
+ENVY 7645
+ENVY 7855
+ENVY 7858
+ENVY 7955e
+ENVY Inspire 7220e
+ENVY Inspire 7255e
+ENVY Inspire 7955e
+Laser 103w
+Laser 107w
+Laser 108w
+Laser MFP 135w
+Laser MFP 137fnw
+Laser MFP 178nw
+Laser MFP 179fnw
+LaserJet 1000
+LaserJet 1010
+LaserJet 1012
+LaserJet 1015
+LaserJet 1018
+LaserJet 1020
+LaserJet 1022
+LaserJet 1022n
+LaserJet 1100
+LaserJet 1150
+LaserJet 1160
+LaserJet 1200
+LaserJet 1300
+LaserJet 1320
+LaserJet 1320n
+LaserJet 2100
+LaserJet 2200
+LaserJet 2300
+LaserJet 2420
+LaserJet 2430
+LaserJet 3015
+LaserJet 3020
+LaserJet 3050
+LaserJet 3052
+LaserJet 3055
+LaserJet 3380
+LaserJet 3390
+LaserJet 4000
+LaserJet 4050
+LaserJet 4100
+LaserJet 4200
+LaserJet 4240
+LaserJet 4250
+LaserJet 4300
+LaserJet 4350
+LaserJet 5000
+LaserJet 5100
+LaserJet 5200
+LaserJet 8150
+LaserJet 9050
+LaserJet CM1312
+LaserJet CM1415fnw
+LaserJet CM2320
+LaserJet CP1025nw
+LaserJet CP1215
+LaserJet CP1515n
+LaserJet CP1518ni
+LaserJet CP1525nw
+LaserJet CP2025
+LaserJet CP5225
+LaserJet Enterprise 5700dn
+LaserJet Enterprise 5800dn
+LaserJet Enterprise 6700dn
+LaserJet Enterprise 6701dn
+LaserJet Enterprise 6800dn
+LaserJet Enterprise M406dn
+LaserJet Enterprise M407dn
+LaserJet Enterprise M430f
+LaserJet Enterprise M455dn
+LaserJet Enterprise M480f
+LaserJet Enterprise M500
+LaserJet Enterprise M506dn
+LaserJet Enterprise M507dn
+LaserJet Enterprise M507x
+LaserJet Enterprise M527
+LaserJet Enterprise M528dn
+LaserJet Enterprise M528f
+LaserJet Enterprise M551
+LaserJet Enterprise M552dn
+LaserJet Enterprise M553dn
+LaserJet Enterprise M553x
+LaserJet Enterprise M554dn
+LaserJet Enterprise M555dn
+LaserJet Enterprise M555x
+LaserJet Enterprise M577
+LaserJet Enterprise M578dn
+LaserJet Enterprise M600
+LaserJet Enterprise M602
+LaserJet Enterprise M603
+LaserJet Enterprise M604dn
+LaserJet Enterprise M605dn
+LaserJet Enterprise M606dn
+LaserJet Enterprise M607dn
+LaserJet Enterprise M608dn
+LaserJet Enterprise M609dn
+LaserJet Enterprise M610dn
+LaserJet Enterprise M611dn
+LaserJet Enterprise M612dn
+LaserJet Enterprise M630
+LaserJet Enterprise M631
+LaserJet Enterprise M632
+LaserJet Enterprise M633
+LaserJet Enterprise M634
+LaserJet Enterprise M635
+LaserJet Enterprise M636
+LaserJet Enterprise M651dn
+LaserJet Enterprise M652dn
+LaserJet Enterprise M653dn
+LaserJet Enterprise M681
+LaserJet Enterprise M682
+LaserJet Enterprise M725
+LaserJet Enterprise M750
+LaserJet Enterprise M751dn
+LaserJet Enterprise M806
+LaserJet Enterprise M830
+LaserJet Enterprise M855
+LaserJet Enterprise M880
+LaserJet M109w
+LaserJet M110w
+LaserJet M111w
+LaserJet M207dw
+LaserJet M208dw
+LaserJet M209dw
+LaserJet M210dw
+LaserJet M211dw
+LaserJet M212dw
+LaserJet M1005
+LaserJet M1120
+LaserJet M1132
+LaserJet M1212nf
+LaserJet M1217nfw
+LaserJet M1319f
+LaserJet M1522nf
+LaserJet M1536dnf
+LaserJet M2727
+LaserJet M3027
+LaserJet M3035
+LaserJet M4345
+LaserJet MFP M139w
+LaserJet MFP M140w
+LaserJet MFP M141w
+LaserJet MFP M182nw
+LaserJet MFP M183fw
+LaserJet MFP M232dw
+LaserJet MFP M233sdn
+LaserJet MFP M234dw
+LaserJet MFP M234sdn
+LaserJet MFP M234sdw
+LaserJet MFP M235d
+LaserJet MFP M42625
+LaserJet P1005
+LaserJet P1006
+LaserJet P1007
+LaserJet P1008
+LaserJet P1102
+LaserJet P1102w
+LaserJet P1505
+LaserJet P1505n
+LaserJet P1606dn
+LaserJet P2014
+LaserJet P2015
+LaserJet P2015dn
+LaserJet P2035
+LaserJet P2035n
+LaserJet P2055d
+LaserJet P2055dn
+LaserJet P3004
+LaserJet P3005
+LaserJet P3015
+LaserJet P4014
+LaserJet P4015
+LaserJet P4515
+LaserJet Pro 3001dw
+LaserJet Pro 3002dw
+LaserJet Pro 3101fdw
+LaserJet Pro 3102fdw
+LaserJet Pro 3201dw
+LaserJet Pro 3301cdw
+LaserJet Pro 3301fdw
+LaserJet Pro 4001dn
+LaserJet Pro 4001dw
+LaserJet Pro 4001n
+LaserJet Pro 4002dw
+LaserJet Pro 4101fdn
+LaserJet Pro 4101fdw
+LaserJet Pro 4102fdw
+LaserJet Pro 4201dn
+LaserJet Pro 4201dw
+LaserJet Pro 4202dw
+LaserJet Pro 4301fdn
+LaserJet Pro 4301fdw
+LaserJet Pro 4302fdw
+LaserJet Pro M12w
+LaserJet Pro M15w
+LaserJet Pro M26nw
+LaserJet Pro M28w
+LaserJet Pro M29w
+LaserJet Pro M31w
+LaserJet Pro M101
+LaserJet Pro M102w
+LaserJet Pro M104w
+LaserJet Pro M118dw
+LaserJet Pro M125nw
+LaserJet Pro M127fn
+LaserJet Pro M127fw
+LaserJet Pro M130fw
+LaserJet Pro M130nw
+LaserJet Pro M132nw
+LaserJet Pro M134
+LaserJet Pro M148dw
+LaserJet Pro M148fdw
+LaserJet Pro M201dw
+LaserJet Pro M201n
+LaserJet Pro M203dw
+LaserJet Pro M225dn
+LaserJet Pro M225dw
+LaserJet Pro M227fdn
+LaserJet Pro M227fdw
+LaserJet Pro M252dw
+LaserJet Pro M252n
+LaserJet Pro M254dw
+LaserJet Pro M254nw
+LaserJet Pro M255dw
+LaserJet Pro M277dw
+LaserJet Pro M277n
+LaserJet Pro M280nw
+LaserJet Pro M281fdw
+LaserJet Pro M282nw
+LaserJet Pro M283cdw
+LaserJet Pro M283fdw
+LaserJet Pro M304a
+LaserJet Pro M401dn
+LaserJet Pro M401dw
+LaserJet Pro M401n
+LaserJet Pro M402dn
+LaserJet Pro M402dw
+LaserJet Pro M402n
+LaserJet Pro M403dw
+LaserJet Pro M404dn
+LaserJet Pro M404dw
+LaserJet Pro M404n
+LaserJet Pro M425dn
+LaserJet Pro M426fdn
+LaserJet Pro M426fdw
+LaserJet Pro M428dw
+LaserJet Pro M428fdn
+LaserJet Pro M428fdw
+LaserJet Pro M452dn
+LaserJet Pro M452dw
+LaserJet Pro M452nw
+LaserJet Pro M453cdw
+LaserJet Pro M454dn
+LaserJet Pro M454dw
+LaserJet Pro M476dw
+LaserJet Pro M477fdn
+LaserJet Pro M477fdw
+LaserJet Pro M477fnw
+LaserJet Pro M478f
+LaserJet Pro M479dw
+LaserJet Pro M479fdn
+LaserJet Pro M479fdw
+LaserJet Pro M501dn
+LaserJet Pro M521dn
+LaserJet Pro M570dn
+LaserJet Pro M701
+LaserJet Pro M706n
+Neverstop Laser 1000w
+Neverstop Laser 1001nw
+Neverstop Laser 1202nw
+OfficeJet 100 Mobile
+OfficeJet 150 Mobile
+OfficeJet 200 Mobile
+OfficeJet 250 Mobile
+OfficeJet 3830
+OfficeJet 4500
+OfficeJet 4630
+OfficeJet 4650
+OfficeJet 5255
+OfficeJet 5258
+OfficeJet 5740
+OfficeJet 5745
+OfficeJet 6000
+OfficeJet 6500
+OfficeJet 6600
+OfficeJet 6700
+OfficeJet 6950
+OfficeJet 6962
+OfficeJet 7000
+OfficeJet 7110
+OfficeJet 7500A
+OfficeJet 7510
+OfficeJet 7610
+OfficeJet 7612
+OfficeJet 8010
+OfficeJet 8015
+OfficeJet 8018
+OfficeJet Pro 251dw
+OfficeJet Pro 276dw
+OfficeJet Pro 6230
+OfficeJet Pro 6830
+OfficeJet Pro 6835
+OfficeJet Pro 6960
+OfficeJet Pro 6968
+OfficeJet Pro 6970
+OfficeJet Pro 6975
+OfficeJet Pro 6978
+OfficeJet Pro 7720
+OfficeJet Pro 7730
+OfficeJet Pro 7740
+OfficeJet Pro 8000
+OfficeJet Pro 8020
+OfficeJet Pro 8022
+OfficeJet Pro 8025
+OfficeJet Pro 8025e
+OfficeJet Pro 8028
+OfficeJet Pro 8034e
+OfficeJet Pro 8035
+OfficeJet Pro 8035e
+OfficeJet Pro 8100
+OfficeJet Pro 8210
+OfficeJet Pro 8216
+OfficeJet Pro 8500
+OfficeJet Pro 8500A
+OfficeJet Pro 8600
+OfficeJet Pro 8600 Plus
+OfficeJet Pro 8610
+OfficeJet Pro 8615
+OfficeJet Pro 8620
+OfficeJet Pro 8625
+OfficeJet Pro 8630
+OfficeJet Pro 8640
+OfficeJet Pro 8660
+OfficeJet Pro 8702
+OfficeJet Pro 8710
+OfficeJet Pro 8715
+OfficeJet Pro 8716
+OfficeJet Pro 8720
+OfficeJet Pro 8725
+OfficeJet Pro 8730
+OfficeJet Pro 8740
+OfficeJet Pro 8745
+OfficeJet Pro 9010
+OfficeJet Pro 9012
+OfficeJet Pro 9012e
+OfficeJet Pro 9014
+OfficeJet Pro 9015
+OfficeJet Pro 9015e
+OfficeJet Pro 9016
+OfficeJet Pro 9018
+OfficeJet Pro 9018e
+OfficeJet Pro 9020
+OfficeJet Pro 9022
+OfficeJet Pro 9025
+OfficeJet Pro 9025e
+OfficeJet Pro 9110b
+OfficeJet Pro 9122e
+OfficeJet Pro 9125e
+OfficeJet Pro 9128e
+OfficeJet Pro 9130b
+OfficeJet Pro 9135e
+OfficeJet Pro 9720
+OfficeJet Pro 9720e
+OfficeJet Pro 9730
+OfficeJet Pro 9730e
+OfficeJet Pro K550
+OfficeJet Pro K5400
+OfficeJet Pro L7580
+OfficeJet Pro L7680
+OfficeJet Pro L7780
+PageWide Pro 452dw
+PageWide Pro 477dw
+PageWide Pro 552dw
+PageWide Pro 577dw
+PageWide Pro 750dw
+PageWide Pro 772dn
+Photosmart 5510
+Photosmart 5520
+Photosmart 6510
+Photosmart 6520
+Photosmart 7510
+Photosmart 7520
+Photosmart B109
+Photosmart B110
+Photosmart B209
+Photosmart B210
+Photosmart C3180
+Photosmart C4180
+Photosmart C4280
+Photosmart C4480
+Photosmart C4780
+Photosmart C5180
+Photosmart C6180
+Photosmart C6280
+Photosmart C7280
+Photosmart D110
+Photosmart D7260
+Photosmart Plus B209a
+Photosmart Premium C309
+Photosmart Premium C310
+Smart Tank 450
+Smart Tank 500
+Smart Tank 510
+Smart Tank 515
+Smart Tank 530
+Smart Tank 551
+Smart Tank 555
+Smart Tank 570
+Smart Tank 580
+Smart Tank 585
+Smart Tank 615
+Smart Tank 651
+Smart Tank 655
+Smart Tank 670
+Smart Tank 675
+Smart Tank 6001
+Smart Tank 7001
+Smart Tank 7005
+Smart Tank 7301
+Smart Tank 7305
+Smart Tank 7602
+Smart Tank 7605
+Tango
+Tango X
+[iDPRT]
+HM-A300E
+SP310
+SP320
+SP410
+SP420
+[Kingroon]
+KLP1
+KP3
+KP3S
+KP3S Pro
+KP3S Pro S1
+KP3S Pro V2
+KP5L
+[Kodak]
+Dock ES
+Dock Plus
+EasyShare 5100
+EasyShare 5300
+ESP 3
+ESP 5
+ESP 7
+ESP 9
+ESP 5210
+ESP 5250
+ESP 7250
+ESP C310
+ESP C315
+ESP Office 2170
+ESP Office 6150
+Hero 3.1
+Hero 5.1
+Hero 7.1
+Hero 9.1
+Verite 50
+Verite 55
+[Konica Minolta]
+bizhub 20
+bizhub 20P
+bizhub 25e
+bizhub 40P
+bizhub 42
+bizhub 160
+bizhub 163
+bizhub 206
+bizhub 215
+bizhub 223
+bizhub 224e
+bizhub 227
+bizhub 250
+bizhub 250i
+bizhub 266
+bizhub 283
+bizhub 284e
+bizhub 287
+bizhub 300i
+bizhub 306
+bizhub 308
+bizhub 360i
+bizhub 361
+bizhub 362
+bizhub 363
+bizhub 364e
+bizhub 367
+bizhub 420
+bizhub 423
+bizhub 501
+bizhub 552
+bizhub 558
+bizhub 600
+bizhub 4000i
+bizhub 4000P
+bizhub 4020i
+bizhub 4050
+bizhub 4050i
+bizhub 4402P
+bizhub 4422
+bizhub 4700P
+bizhub 4750
+bizhub 4752
+bizhub 5000i
+bizhub 5020i
+bizhub C10
+bizhub C25
+bizhub C35
+bizhub C35P
+bizhub C36
+bizhub C200
+bizhub C203
+bizhub C220
+bizhub C224
+bizhub C224e
+bizhub C226
+bizhub C227
+bizhub C227i
+bizhub C250i
+bizhub C253
+bizhub C257i
+bizhub C258
+bizhub C280
+bizhub C284
+bizhub C284e
+bizhub C287
+bizhub C287i
+bizhub C300i
+bizhub C353
+bizhub C360
+bizhub C360i
+bizhub C364
+bizhub C364e
+bizhub C368
+bizhub C450i
+bizhub C452
+bizhub C454e
+bizhub C458
+bizhub C550i
+bizhub C552
+bizhub C554e
+bizhub C558
+bizhub C650i
+bizhub C654
+bizhub C658
+bizhub C3100P
+bizhub C3110
+bizhub C3120i
+bizhub C3300i
+bizhub C3320i
+bizhub C3350
+bizhub C3350i
+bizhub C3351
+bizhub C3351i
+bizhub C3850
+bizhub C3850FS
+bizhub C3851
+bizhub C3851FS
+bizhub C4000i
+bizhub C4050i
+magicolor 1600W
+magicolor 1650EN
+magicolor 1680MF
+magicolor 1690MF
+magicolor 2300DL
+magicolor 2400W
+magicolor 2430DL
+magicolor 2500W
+magicolor 2530DL
+magicolor 4650EN
+magicolor 4690MF
+magicolor 4695MF
+magicolor 4750DN
+magicolor 5550
+magicolor 5570
+magicolor 5650EN
+magicolor 5670EN
+magicolor 7450
+magicolor 8650DN
+PagePro 1200W
+PagePro 1300W
+PagePro 1350W
+PagePro 1390MF
+PagePro 1400W
+PagePro 1500W
+PagePro 4650EN
+PagePro 5650EN
+[Kyocera]
+ECOSYS FS-1020D
+ECOSYS FS-1030D
+ECOSYS FS-1040
+ECOSYS FS-1060DN
+ECOSYS FS-1061DN
+ECOSYS FS-1100
+ECOSYS FS-1120D
+ECOSYS FS-1135MFP
+ECOSYS FS-1300D
+ECOSYS FS-1320D
+ECOSYS FS-1325MFP
+ECOSYS FS-1350DN
+ECOSYS FS-1370DN
+ECOSYS FS-2020D
+ECOSYS FS-2100DN
+ECOSYS FS-3920DN
+ECOSYS FS-4200DN
+ECOSYS FS-C5150DN
+ECOSYS FS-C5250DN
+ECOSYS M2040dn
+ECOSYS M2135dn
+ECOSYS M2235dn
+ECOSYS M2535dn
+ECOSYS M2540dn
+ECOSYS M2540dw
+ECOSYS M2635dw
+ECOSYS M2640idw
+ECOSYS M2735dw
+ECOSYS M3040dn
+ECOSYS M3145dn
+ECOSYS M3540idn
+ECOSYS M3550idn
+ECOSYS M3645idn
+ECOSYS M3655idn
+ECOSYS M5521cdw
+ECOSYS M5526cdn
+ECOSYS M5526cdw
+ECOSYS M6026cdn
+ECOSYS M6230cidn
+ECOSYS M6235cidn
+ECOSYS M6526cdn
+ECOSYS M6535cidn
+ECOSYS M6630cidn
+ECOSYS M6635cidn
+ECOSYS MA2000w
+ECOSYS MA2100cfx
+ECOSYS MA2101cwfx
+ECOSYS MA3500cix
+ECOSYS MA4000cix
+ECOSYS MA4500ix
+ECOSYS MA5500ifx
+ECOSYS P2035d
+ECOSYS P2040dn
+ECOSYS P2040dw
+ECOSYS P2135dn
+ECOSYS P2235dn
+ECOSYS P2235dw
+ECOSYS P3045dn
+ECOSYS P3050dn
+ECOSYS P3055dn
+ECOSYS P3145dn
+ECOSYS P3155dn
+ECOSYS P5018cdn
+ECOSYS P5021cdn
+ECOSYS P5021cdw
+ECOSYS P5026cdn
+ECOSYS P5026cdw
+ECOSYS P6021cdn
+ECOSYS P6130cdn
+ECOSYS P6230cdn
+ECOSYS P6235cdn
+ECOSYS P7040cdn
+ECOSYS P7240cdn
+ECOSYS PA2000w
+ECOSYS PA2100cwx
+ECOSYS PA3500cx
+ECOSYS PA4000cx
+ECOSYS PA4500x
+ECOSYS PA5500x
+TASKalfa 180
+TASKalfa 221
+TASKalfa 250ci
+TASKalfa 300ci
+TASKalfa 2552ci
+TASKalfa 2553ci
+TASKalfa 2554ci
+TASKalfa 3051ci
+TASKalfa 3252ci
+TASKalfa 3253ci
+TASKalfa 3551ci
+TASKalfa 4053ci
+TASKalfa 5052ci
+TASKalfa 5053ci
+TASKalfa 6053ci
+[Lexmark]
+B2236dw
+B2338dw
+B2442dw
+B2546dw
+B2650dw
+B2865dw
+B3340dw
+B3442dw
+C2425dw
+C2535dw
+C3224dw
+C3326dw
+C3426dw
+C4150
+CS310dn
+CS317dn
+CS331dw
+CS410dn
+CS421dn
+CS431dw
+CS510de
+CS521dn
+CS531dw
+CS632dwe
+CS720de
+CS728de
+CS820de
+CX310dn
+CX317dn
+CX331adwe
+CX410de
+CX417de
+CX421adn
+CX431adw
+CX510de
+CX522ade
+CX532adwe
+CX622ade
+CX625ade
+CX635adwe
+CX725de
+CX730de
+E120
+E210
+E232
+E250d
+E250dn
+E260d
+E260dn
+E330
+E340
+E350d
+E352dn
+E360dn
+E450dn
+E460dn
+M1145
+M3150
+MB2236adw
+MB2236adwe
+MB2338adw
+MB2442adwe
+MB2546adwe
+MB2650adwe
+MB2770adwhe
+MB3442adw
+MC2325adw
+MC2425adw
+MC2535adwe
+MC2640adwe
+MC3224adwe
+MC3326adwe
+MC3426adw
+MS310dn
+MS312dn
+MS315dn
+MS317dn
+MS321dn
+MS331dn
+MS410dn
+MS415dn
+MS417dn
+MS421dn
+MS431dn
+MS431dw
+MS510dn
+MS521dn
+MS531dw
+MS610dn
+MS621dn
+MS622de
+MS631dw
+MS711dn
+MS810dn
+MS811dn
+MS812dn
+MS821dn
+MS823dn
+MS825dn
+MS826de
+MX310dn
+MX317dn
+MX321adn
+MX331adn
+MX410de
+MX417de
+MX421ade
+MX431adn
+MX431adw
+MX511de
+MX521ade
+MX522adhe
+MX532adwe
+MX611de
+MX622ade
+MX632adwe
+MX710de
+MX711de
+MX721ade
+MX722ade
+T430
+T640
+T642
+T650n
+T652dn
+T654dn
+X264dn
+X364dn
+X464de
+X1150
+X2600
+X4650
+X5650
+X6650
+X7675
+[Longer]
+Cube 2
+LK1
+LK4
+LK4 Pro
+LK4 X
+LK5
+LK5 Pro
+Orange 4K
+Orange 10
+Orange 30
+[LulzBot]
+Mini
+Mini 2
+Mini 3
+TAZ 4
+TAZ 5
+TAZ 6
+TAZ 8
+TAZ Pro
+TAZ Pro S
+TAZ SideKick
+TAZ Workhorse
+[Makerbot]
+Cupcake CNC
+Method
+Method X
+Method XL
+Replicator
+Replicator 2
+Replicator 2X
+Replicator (5th Gen)
+Replicator Mini
+Replicator Mini+
+Replicator Z18
+Replicator+
+Sketch
+Sketch Large
+Sketch Sprint
+Thing-O-Matic
+[Monoprice]
+Cadet
+Maker Select
+Maker Select Plus
+Maker Select V2
+Maker Ultimate
+Maker Ultimate 2
+Mini Delta
+MP10
+MP10 Mini
+MP150
+Select Mini
+Select Mini V2
+Voxel
+[Munbyn]
+ITPP129
+ITPP941
+ITPP941B
+RealWriter 941
+RW401AP
+RW403B
+RW411B
+[Niimbot]
+B1
+B1 Pro
+B3S
+B4
+B18
+B18S
+B21
+B21 Pro
+B21S
+D11
+D11S
+D101
+D110
+D110 M
+H1
+H1S
+K2
+K3
+K3W
+M2
+M3
+N1
+Z401
+[OKI]
+B401dn
+B410dn
+B411dn
+B412dn
+B430dn
+B431dn
+B432dn
+B512dn
+B4400
+B4600
+C110
+C130n
+C301dn
+C310dn
+C321dn
+C330dn
+C332dn
+C510dn
+C530dn
+C531dn
+C532dn
+C542dn
+C610dn
+C612dn
+C650dn
+C711dn
+C712dn
+C824dn
+C833dn
+C834dnw
+C844dnw
+C5600
+C5800
+C6100
+C8600
+C9600
+MB441
+MB451w
+MB461
+MB471w
+MB472dnw
+MB491
+MB492dn
+MB562dnw
+MC332dn
+MC342dn
+MC351dn
+MC352dn
+MC361dn
+MC362dn
+MC363dn
+MC561dn
+MC562dnw
+MC563dn
+MC573dn
+MC853dn
+MC861
+MC873dn
+MICROLINE 320 Turbo
+MICROLINE 390 Turbo
+MICROLINE 420
+MICROLINE 620
+[Pantum]
+BM5100ADW
+BM5100FDW
+BP5100DN
+BP5100DW
+CM1100DW
+CM2200FDW
+CP1100DW
+CP2200DW
+M6500NW
+M6502W
+M6550NW
+M6552NW
+M6559NW
+M6600NW
+M6602NW
+M6700DW
+M6800FDW
+M6802FDW
+M7100DW
+M7102DW
+M7200FDW
+M7300FDW
+P2200W
+P2207
+P2210W
+P2500
+P2500W
+P2502W
+P2509W
+P2512W
+P3010DW
+P3012DW
+P3100DN
+P3300DN
+P3302DW
+P3305DW
+[Peopoly]
+Forge
+Magneto X
+Moai
+Phenom
+Phenom L
+Phenom XXL
+[Phomemo]
+D30
+D35
+D450 BT
+D480BT
+M02
+M03
+M04S
+M08F
+M110
+M120
+M200
+M220
+M221
+M260
+P12
+PM-241-BT
+PM-245-BT
+PM-246S
+T02
+[Phrozen]
+Arco
+Shuffle
+Shuffle 4K
+Shuffle XL
+Sonic
+Sonic 4K
+Sonic Mega 8K
+Sonic Mega 8K S
+Sonic Mighty 4K
+Sonic Mighty 8K
+Sonic Mighty 12K
+Sonic Mighty Revo
+Sonic Mini
+Sonic Mini 4K
+Sonic Mini 8K
+Sonic Mini 8K S
+Transform
+[Polono]
+P31S
+PL60
+PL60C
+PL70e
+PL420
+[Prusa]
+CORE One
+CORE One L
+CORE One+
+MINI
+MINI+
+MK2
+MK2S
+MK3
+MK3.5
+MK3.5S
+MK3.9
+MK3.9S
+MK3S
+MK3S+
+MK4
+MK4S
+MMU2S
+MMU3
+Pro HT90
+SL1
+SL1S Speed
+XL
+[Qidi]
+i-Fast
+i-Mates
+Max4
+Plus4
+Q1 Pro
+Q2
+Q2C
+Tech I
+X-CF Pro
+X-Maker
+X-Max
+X-Max 3
+X-One 2
+X-Plus
+X-Plus 3
+X-Plus 4
+X-Plus II
+X-Smart 3
+[Raise3D]
+DF2
+E2
+E2CF
+N1
+N2
+N2 Plus
+Pro2
+Pro2 Plus
+Pro3
+Pro3 HS
+Pro3 Plus
+[RatRig]
+V-Cast
+V-Core 3
+V-Core 3.1
+V-Core 4
+V-Core Pro
+V-Minion
+[Ricoh]
+Aficio MP 2000
+Aficio MP 2510
+Aficio MP C2000
+Aficio MP C2050
+Aficio MP C2500
+Aficio MP C2550
+Aficio MP C3000
+Aficio MP C3500
+Aficio MP C4500
+IM 350F
+IM 370F
+IM 430F
+IM 430Fb
+IM 460F
+IM 550F
+IM 600SRF
+IM 2500
+IM 2702
+IM 3000
+IM 3500
+IM C300F
+IM C320F
+IM C400F
+IM C530F
+IM C2000
+IM C2010
+IM C2500
+IM C2510
+IM C3000
+IM C3010
+IM C3500
+IM C3510
+IM C4500
+IM C6000
+M 320F
+M 340FW
+M C240FW
+M C250FW
+MP 301SPF
+MP 305+
+MP 401SPF
+MP 402SPF
+MP 501SPF
+MP 601SPF
+MP 2555
+MP 3055
+MP C306
+MP C307
+MP C401
+MP C406
+MP C407
+MP C2003
+MP C2004
+MP C2503
+MP C2504
+MP C3003
+MP C3004
+MP C3503
+MP C3504
+MP C4503
+MP C4504
+MP C5503
+MP C6004
+P 201W
+P 311
+P 501
+P 502
+P 800
+P C301W
+P C311W
+P C375
+P C600
+SP 100
+SP 112
+SP 150SUw
+SP 201N
+SP 204SN
+SP 211SU
+SP 213SFNw
+SP 213w
+SP 220Nw
+SP 230DNw
+SP 230SFNw
+SP 311DNw
+SP 325DNw
+SP 330DN
+SP 330SFN
+SP 400DN
+SP 450DN
+SP 3500N
+SP 3510SF
+SP 3600DN
+SP 3610SF
+SP 3710DN
+SP 3710SF
+SP 4510DN
+SP 4510SF
+SP 5200DN
+SP 5300DN
+SP 5310DN
+SP 6330N
+SP 6430DN
+SP 8300DN
+SP 8400DN
+SP C220N
+SP C240DN
+SP C250DN
+SP C250SF
+SP C252DN
+SP C260DNw
+SP C261DNw
+SP C261SFNw
+SP C262DNw
+SP C340DN
+SP C342DN
+SP C360DNw
+SP C361SFNw
+SP C435DN
+SP C440DN
+SP C840DN
+[Rollo]
+Label Printer
+Wireless Label Printer (2024)
+Wireless Label Printer X1038
+X1040
+[Samsung]
+CLP-300
+CLP-310
+CLP-315
+CLP-320
+CLP-325W
+CLP-360
+CLP-365W
+CLP-415NW
+CLP-510
+CLP-600
+CLP-620
+CLP-680ND
+CLP-775ND
+CLX-2160
+CLX-3170
+CLX-3175
+CLX-3185
+CLX-3305FW
+CLX-4195FW
+CLX-6220
+CLX-6260FW
+ML-1510
+ML-1610
+ML-1630
+ML-1640
+ML-1660
+ML-1665
+ML-1710
+ML-1740
+ML-1860
+ML-1865W
+ML-2010
+ML-2165W
+ML-2250
+ML-2510
+ML-2525
+ML-2525W
+ML-2571N
+ML-2851ND
+ML-2950
+ML-2955DW
+ML-3050
+ML-3051ND
+ML-3310ND
+ML-3471ND
+ML-3710ND
+ML-3712DW
+ProXpress C2620DW
+ProXpress C2670FW
+ProXpress C3010DW
+ProXpress C3060FW
+ProXpress M3320ND
+ProXpress M3820DW
+ProXpress M3825DW
+ProXpress M3870FW
+ProXpress M4020ND
+ProXpress M4070FR
+SCX-3200
+SCX-3205W
+SCX-3400
+SCX-3405FW
+SCX-4100
+SCX-4200
+SCX-4300
+SCX-4321
+SCX-4500W
+SCX-4521F
+SCX-4623F
+SCX-4655F
+SCX-4725FN
+SCX-4729FW
+SCX-4828FN
+SCX-5530FN
+SF-760P
+Xpress C410W
+Xpress C430W
+Xpress C460FW
+Xpress C480FW
+Xpress C1810W
+Xpress C1860FW
+Xpress M2020W
+Xpress M2022W
+Xpress M2026W
+Xpress M2070FW
+Xpress M2070W
+Xpress M2625D
+Xpress M2820DW
+Xpress M2825DW
+Xpress M2830DW
+Xpress M2835DW
+Xpress M2875FW
+Xpress M2880FW
+Xpress M2885FW
+Xpress M3015DW
+Xpress M3065FW
+[Sharp]
+BP-50C26
+BP-70C31
+MX-2614N
+MX-2651
+MX-3050N
+MX-3070N
+MX-3071
+MX-3551
+MX-B355W
+MX-B455W
+MX-C250
+MX-C300W
+MX-C301W
+MX-C303W
+MX-C304W
+MX-C357F
+[Snapmaker]
+2.0 A150
+2.0 A250
+2.0 A350
+2.0 A350T
+Artisan
+F250
+F350
+J1
+J1s
+Original
+U1
+[Sovol]
+SV01
+SV01 Pro
+SV02
+SV03
+SV04
+SV05
+SV06
+SV06 ACE
+SV06 Plus
+SV06 Plus ACE
+SV07
+SV07 Plus
+SV08
+SV08 Max
+SV09
+Zero
+[Star Micronics]
+mC-Label2
+mC-Label3
+mC-Print2
+mC-Print3
+SM-L200
+SM-S230i
+SM-T300i
+SP700
+TSP100
+TSP143III
+TSP143IV
+TSP650II
+TSP654II
+TSP700II
+TSP800II
+[Toshiba]
+e-STUDIO 330AC
+e-STUDIO 389CS
+e-STUDIO 400AC
+e-STUDIO 408P
+e-STUDIO 409S
+e-STUDIO 478S
+e-STUDIO 2010AC
+e-STUDIO 2015AC
+e-STUDIO 2020AC
+e-STUDIO 2510AC
+e-STUDIO 2515AC
+e-STUDIO 2518A
+e-STUDIO 2520AC
+e-STUDIO 3015AC
+e-STUDIO 3018A
+e-STUDIO 3515AC
+TEC B-FV4
+TEC BV410D
+[Tronxy]
+CRUX 1
+D01
+Gemini S
+Moore 1
+VEHO 600
+X1
+X3
+X5S
+X5SA
+X5SA Pro
+XY-2 Pro
+XY-3
+XY-3 SE
+[TSC]
+DA210
+DA220
+DH240
+TC200
+TC210
+TDP-225
+TDP-244
+TE200
+TE210
+TE244
+TH240
+TTP-244 Pro
+TTP-245C
+[Two Trees]
+Bluer
+Bluer Plus
+Sapphire Plus
+Sapphire Pro
+Sapphire S
+SK1
+SP-3
+SP-5
+[Ultimaker]
+2
+2 Extended
+2 Go
+2+
+2+ Connect
+3
+3 Extended
+Factor 4
+Original
+Original+
+S3
+S5
+S6
+S7
+S8
+Secure Line
+[Voron]
+Legacy
+Switchwire
+Trident 250
+Trident 300
+Trident 350
+V0
+V0.1
+V0.2
+V1.8
+V2.4 250
+V2.4 300
+V2.4 350
+[Voxelab]
+Aquila
+Aquila D1
+Aquila S2
+Aquila X2
+Aries
+Proxima 6.0
+Proxima 8.9
+[Xerox]
+AltaLink C8030
+AltaLink C8130
+AltaLink C8145
+AltaLink C8170
+B205
+B210
+B215
+B225
+B230
+B235
+B305
+B310
+B315
+B400
+B405
+B410
+B415
+B600
+B605
+B610
+B615
+B620
+B625
+C230
+C235
+C303a
+C310
+C315
+C320
+C325
+C400
+C405
+C410
+C415
+C500
+C505
+C600
+C605
+C620
+C625
+ColorQube 8570
+ColorQube 8580
+ColorQube 8870
+ColorQube 8880
+Phaser 3020
+Phaser 3117
+Phaser 3124
+Phaser 3125
+Phaser 3140
+Phaser 3250
+Phaser 3260
+Phaser 3320
+Phaser 3330
+Phaser 3435
+Phaser 3500
+Phaser 3600
+Phaser 3610
+Phaser 4510
+Phaser 4600
+Phaser 5550
+Phaser 6000
+Phaser 6010
+Phaser 6020
+Phaser 6022
+Phaser 6120
+Phaser 6125
+Phaser 6128
+Phaser 6130
+Phaser 6140
+Phaser 6180
+Phaser 6280
+Phaser 6300
+Phaser 6360
+Phaser 6500
+Phaser 6510
+Phaser 6600
+Phaser 7800
+Phaser 8400
+Phaser 8500
+Phaser 8550
+Phaser 8560
+Phaser 8860
+VersaLink C7000
+VersaLink C7020
+VersaLink C7120
+VersaLink C7130
+WorkCentre 3025
+WorkCentre 3119
+WorkCentre 3210
+WorkCentre 3215
+WorkCentre 3220
+WorkCentre 3225
+WorkCentre 3315
+WorkCentre 3325
+WorkCentre 3335
+WorkCentre 3345
+WorkCentre 3550
+WorkCentre 3615
+WorkCentre 3655
+WorkCentre 6015
+WorkCentre 6025
+WorkCentre 6027
+WorkCentre 6505
+WorkCentre 6515
+WorkCentre 6605
+WorkCentre 7120
+WorkCentre 7225
+WorkCentre 7535
+WorkCentre 7835
+WorkCentre 7845
+[XYZprinting]
+da Vinci 1.0
+da Vinci 1.0 Pro
+da Vinci Color
+da Vinci Jr. 1.0
+da Vinci Jr. WiFi Pro
+da Vinci Mini
+da Vinci Mini w+
+da Vinci Nano
+da Vinci Super
+[Zebra]
+105SL
+110Xi4
+140Xi4
+170Xi4
+GC420d
+GC420t
+GK420d
+GK420t
+GX420d
+GX420t
+GX430t
+HC100
+iMZ220
+iMZ320
+LP 2824
+LP 2824 Plus
+LP 2844
+LP 2844-Z
+QLn220
+QLn320
+QLn420
+S4M
+TLP 2824
+TLP 2844
+ZC100
+ZC300
+ZC350
+ZD200
+ZD220
+ZD230
+ZD410
+ZD411
+ZD420
+ZD421
+ZD500
+ZD510-HC
+ZD611
+ZD620
+ZD621
+ZD888
+ZM400
+ZM600
+ZQ110
+ZQ120
+ZQ220 Plus
+ZQ310
+ZQ320
+ZQ510
+ZQ511
+ZQ520
+ZQ521
+ZQ610
+ZQ620
+ZQ630
+ZSB-DP12
+ZSB-DP14
+ZT111
+ZT220
+ZT230
+ZT231
+ZT410
+ZT411
+ZT420
+ZT421
+ZT510
+ZT610
+ZT620
+ZXP Series 3
+ZXP Series 7

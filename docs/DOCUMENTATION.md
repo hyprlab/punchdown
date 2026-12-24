@@ -211,6 +211,15 @@ files can be pasted, dropped or chosen; they are only served to someone signed i
 What is typed is kept in the browser until it is saved, so closing the panel or the
 page loses nothing. Passwords are left out of that.
 
+## Models and hostnames
+
+Type a few letters or numbers of a model, processor or graphics card, in any order ("r730", "ryzen
+7950"), and press Enter for the best match. If yours isn't found, type its name and choose Add; it
+is on the list from then on. The lists come with Punchdown, so nothing is asked of the internet.
+
+The hostname follows the name while you type: lower case, a hyphen for each space, nothing but
+letters, digits and hyphens. Write one of your own, with a domain if you like, and it stays.
+
 ## Asset tags
 
 New hardware is numbered as it is saved: PD-1000, PD-1001 and on. Type a tag of your own in the form

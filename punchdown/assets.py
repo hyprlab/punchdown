@@ -5,7 +5,7 @@ from flask import Blueprint, abort, jsonify, render_template, request
 from flask_login import login_required
 from sqlalchemy import func
 
-from . import asset_form, links, listing, markdown, numbering, offers, saving, shell, tagging, vault
+from . import asset_form, hostname, links, listing, markdown, numbering, offers, saving, shell, tagging, vault
 from .catalog import FAMILIES, KINDS, Kind, of_family
 from .library import Asset, Document
 from .models import db
@@ -111,7 +111,8 @@ def new_form():
     kind = _kind_or_404(request.args.get("kind"))
     host = Asset.live().filter_by(id=request.args.get("host", type=int)).first()
     blank = Asset(kind=kind.key, name=request.args.get("name", "")[:200], version=0, host=None)
-    return _form(blank, kind, {}, [], host, [kind.tag] if kind.tag else [])
+    values = {"hostname": hostname.of(blank.name)}
+    return _form(blank, kind, values, [], host, [kind.tag] if kind.tag else [])
 
 
 @bp.get("/assets/<int:record_id>/form")
@@ -153,6 +154,14 @@ def _form(asset: Asset, kind: Kind, values: dict, extras: list, host: Asset | No
         web_port=offers.web_port(kind),
         next_tag="" if asset.id else numbering.upcoming(),
     )
+
+
+@bp.get("/assets/models/<kind>/<field>")
+@editor_required
+def models(kind, field):
+    """What a make, a model or a part can be, for what is typed in its list."""
+    words, maker = (request.args.get(name, "")[:200] for name in ("q", "maker"))
+    return jsonify(offers.found(_kind_or_404(kind), field, words, maker))
 
 
 # ———— Saving ————

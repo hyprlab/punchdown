@@ -9,10 +9,14 @@
   {% endcall %}
   <div class="panel-body">
     <input type="hidden" name="kind" value="{{ kind.key }}">
-    <label class="field">
-      <span class="field-label">Name</span>
-      <input name="name" value="{{ record.name }}" maxlength="200" autocomplete="off" spellcheck="false" required {{ "autofocus" if new }}>
-    </label>
+    {% set hostname = kind.fields|selectattr("type", "equalto", "hostname")|first %}
+    <div class="{{ 'group' if hostname }}">
+      <label class="field">
+        <span class="field-label">Name</span>
+        <input name="name" value="{{ record.name }}" maxlength="200" autocomplete="off" spellcheck="false" required {{ "autofocus" if new }}>
+      </label>
+      {% if hostname %}{{ field(hostname, values.get("hostname", ""), next_tag, none) }}{% endif %}
+    </div>
     {% if not new %}
     <label class="field">
       <span class="field-label">Kind</span>
@@ -35,10 +39,10 @@
       {% for login, username in logins %}{{ login_row(login, username) }}{% else %}{{ login_row(none, "") }}{% endfor %}<template>{{ login_row(none, "") }}</template>
     {% endcall %}
     {% endif %}
-    {% for heading, fields in kind.groups %}
+    {% for heading, fields in kind.groups if fields|rejectattr("type", "equalto", "hostname")|list %}
     <fieldset class="group">
       <legend class="rail-title">{{ heading }}</legend>
-      {% for item in fields %}{{ field(item, values.get(item.key, ""), next_tag, offers.get(item.key)) }}{% endfor %}
+      {% for item in fields if item.type != "hostname" %}{{ field(item, values.get(item.key, ""), next_tag, offers.get(item.key)) }}{% endfor %}
     </fieldset>
     {% endfor %}
     {% call rows_of("extras", "Fields of your own", "Add a field") %}

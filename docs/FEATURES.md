@@ -24,8 +24,13 @@ running it.
   is (Ethernet, Wi-Fi, LAN, Management) and what each sign-in is for (Web, SSH), or type your own.
 - Storage as a row for each sort of drive: how many, how large, what type and what for.
 - Little to type: nearly every field opens a list of popular choices for that kind and what you
-  used before, narrowed as you type, and takes your own. A hostname, an admin page, an SSH
-  address, a gateway or a path is offered from the name and addresses already filled in.
+  used before, narrowed as you type, and takes your own. An admin page, an SSH address, a
+  gateway or a path is offered from the name and addresses already filled in.
+- About 60,000 models to search, most from the last 20 years: servers, PCs, laptops, processors,
+  graphics cards, boards, network gear, storage, power, cameras, smart home devices and more.
+  Choosing a model fills in its maker, and choosing a maker narrows the models.
+- A hostname that follows the name as you type it ("Robin's Rack Server" becomes
+  `robins-rack-server`) until you write your own.
 - An icon for each record, if the one of its kind won't do: search app logos, Material, Font Awesome
   and the rest of Iconify at once, in any color, or upload your own. The form offers the logos
   that match the name, the system or the maker ([Icons and photos](DOCUMENTATION.md#icons-and-photos)).

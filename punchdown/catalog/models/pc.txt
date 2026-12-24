@@ -1,0 +1,3131 @@
+[ACEMAGIC]
+AD03
+AD08
+AD15
+AM06 Pro
+AM08 Pro
+AM18
+CK10
+F1A
+F2A
+F3A
+K1
+M1
+M2A
+Matrix Mini M1
+N1
+S1
+S3A
+T8 Plus
+T9 Plus
+TANK03
+V1
+W1
+[ACEMAGICIAN]
+AM06
+AM08 Pro
+AM18
+T8 Pro
+[ACEPC]
+AK1
+AK2
+AK3
+CK2
+GK1
+GK2
+GK3
+GK3V
+T8
+T11
+W5 Pro
+[Acer]
+Aspire C22-820
+Aspire C24-320
+Aspire C24-865
+Aspire C24-963
+Aspire C24-1650
+Aspire C27-962
+Aspire C27-1655
+Aspire E380
+Aspire M1100
+Aspire M1200
+Aspire M1200-3200-5200
+Aspire M1201
+Aspire M1470
+Aspire M1610
+Aspire M1641
+Aspire M1930
+Aspire M1935
+Aspire M3203
+Aspire M3300
+Aspire M3400
+Aspire M3420
+Aspire M3450
+Aspire M3630
+Aspire M3900
+Aspire M3910
+Aspire M3920
+Aspire M3970
+Aspire M3985
+Aspire M5100
+Aspire M5400
+Aspire M5610
+Aspire M5620
+Aspire M5800-M3800
+Aspire M5802-M3802
+Aspire M5810
+Aspire M5811
+Aspire M5910
+Aspire M7720
+Aspire M7811
+Aspire MC605
+Aspire R3600
+Aspire R3610
+Aspire R3700
+Aspire T3-710
+Aspire T180
+Aspire TC-100
+Aspire TC-105
+Aspire TC-115
+Aspire TC-120
+Aspire TC-215
+Aspire TC-220
+Aspire TC-230
+Aspire TC-280
+Aspire TC-330
+Aspire TC-380
+Aspire TC-390
+Aspire TC-391
+Aspire TC-603
+Aspire TC-605
+Aspire TC-606
+Aspire TC-705
+Aspire TC-710
+Aspire TC-715
+Aspire TC-730
+Aspire TC-752
+Aspire TC-780
+Aspire TC-860
+Aspire TC-865
+Aspire TC-875
+Aspire TC-885
+Aspire TC-895
+Aspire TC-1660
+Aspire TC-1760
+Aspire TC-1780
+Aspire X1200
+Aspire X1300
+Aspire X1301
+Aspire X1430
+Aspire X1470
+Aspire X1700
+Aspire X1900
+Aspire X1920
+Aspire X1930
+Aspire X1935
+Aspire X3200
+Aspire X3300
+Aspire X3400
+Aspire X3810
+Aspire X3812
+Aspire X3900
+Aspire X3910
+Aspire X3950
+Aspire X3960
+Aspire X3990
+Aspire X3995
+Aspire X5950
+Aspire XC600
+Aspire XC-105
+Aspire XC-230
+Aspire XC-330
+Aspire XC-603
+Aspire XC-603G
+Aspire XC-605
+Aspire XC-704
+Aspire XC-704G
+Aspire XC-705
+Aspire XC-710
+Aspire XC-780
+Aspire XC-830
+Aspire XC-885
+Aspire XC-886
+Aspire XC-895
+Aspire XC-1660
+Aspire XC-1760
+Aspire Z1-601
+Aspire Z1-611
+Aspire Z1-622
+Aspire Z3-615
+Aspire Z3-715
+Aspire Z24-890
+Aspire Z1620
+Aspire Z1801
+Aspire Z3100
+Aspire Z3171
+Aspire Z3730
+Aspire Z3770
+Aspire Z3771
+Aspire Z5101
+Aspire Z5610
+Aspire Z5710
+Aspire Z5761
+Aspire ZC-606
+Aspire ZS600
+AspireRevo R1600
+AspireRevo R3600
+AspireRevo R3610
+AspireRevo R3700
+Chromebox CXI
+Chromebox CXI2
+Chromebox CXI3
+Chromebox CXI4
+Chromebox CXI5
+Extensa E470
+Extensa M2610
+Extensa X2610G
+Nitro 50 N50-600
+Nitro 50 N50-610
+Nitro 50 N50-620
+Nitro 50 N50-640
+Nitro 50 N50-650
+Nitro 60 N60-640
+Nitro N50-600
+Nitro N50-610
+Nitro N50-620
+Nitro N50-640
+Predator G1
+Predator G3-605
+Predator G3-710
+Predator G6-710
+Predator G3600
+Predator G3610
+Predator G3620
+Predator G5910
+Predator G7750
+Predator Helios 300
+Predator Orion 3000
+Predator Orion 5000
+Predator Orion 7000
+Predator Orion 9000
+Predator PO3-600
+Predator PO3-620
+Predator PO3-630
+Predator PO3-640
+Revo 70
+Revo Box RN96
+Revo M1-601
+Revo One RL85
+Revo RL80
+Revo RL85
+Revo RN86
+Veriton 7800
+Veriton E430
+Veriton EN76G
+Veriton ES2710G
+Veriton GN100 AI
+Veriton K8-680G
+Veriton L460
+Veriton L670G
+Veriton L4610G
+Veriton L4620G
+Veriton L6630G
+Veriton M200
+Veriton M200-H81
+Veriton M265
+Veriton M275
+Veriton M290
+Veriton M420
+Veriton M430
+Veriton M430G
+Veriton M480
+Veriton M480G
+Veriton M670G-M670
+Veriton M680G
+Veriton M2610G
+Veriton M2631
+Veriton M2632G
+Veriton M4610G
+Veriton M4620G
+Veriton M4630G
+Veriton M4640G
+Veriton M4650G
+Veriton M4660G
+Veriton M4680G
+Veriton M6620G
+Veriton M6630G
+Veriton M6640G
+Veriton M6650G
+Veriton M6660G
+Veriton N260G
+Veriton N280G
+Veriton N281G
+Veriton N282G
+Veriton N2010G
+Veriton N2110G
+Veriton N2620G
+Veriton N4620G
+Veriton N4630G
+Veriton N4640G
+Veriton N4660G
+Veriton N4670G
+Veriton N4680G
+Veriton N4680GT
+Veriton N4690G
+Veriton N4710GT
+Veriton N4720GT
+Veriton N6640G
+Veriton S480G
+Veriton S490G
+Veriton S670G
+Veriton S2610G
+Veriton S2611G
+Veriton X275
+Veriton X2610G
+Veriton X2611G
+Veriton X2631G
+Veriton X2632G
+Veriton X2640G
+Veriton X4610G
+Veriton X4620G
+Veriton X4630G
+Veriton X4640G
+Veriton X4650G
+Veriton X4660G
+Veriton X6610G
+Veriton X6630G
+Veriton Z4630G
+Veriton Z4820G
+[Aoostar]
+GEM10
+GEM12
+GEM12 Pro
+GEM12+ Pro
+GOD 77
+GODY
+GT37
+GT68
+MN57
+MN77
+N1 Pro
+NEX395
+[Apple]
+iMac (17-inch 2006)
+iMac (20-inch 2007)
+iMac (20-inch 2008)
+iMac (20-inch 2009)
+iMac (21.5-inch 2017)
+iMac (21.5-inch Late 2009)
+iMac (21.5-inch Late 2012)
+iMac (21.5-inch Late 2013)
+iMac (21.5-inch Late 2015)
+iMac (21.5-inch Mid 2010)
+iMac (21.5-inch Mid 2011)
+iMac (21.5-inch Mid 2014)
+iMac (24-inch 2007)
+iMac (24-inch 2008)
+iMac (24-inch 2009)
+iMac (24-inch M1 2021)
+iMac (24-inch M3 2023)
+iMac (24-inch M4 2024)
+iMac (27-inch Late 2009)
+iMac (27-inch Late 2012)
+iMac (27-inch Late 2013)
+iMac (27-inch Mid 2010)
+iMac (27-inch Mid 2011)
+iMac (Retina 4K 2017)
+iMac (Retina 4K 2019)
+iMac (Retina 4K Late 2015)
+iMac (Retina 5K 2017)
+iMac (Retina 5K 2019)
+iMac (Retina 5K 2020)
+iMac (Retina 5K Late 2014)
+iMac (Retina 5K Late 2015)
+iMac (Retina 5K Mid 2015)
+iMac Pro (2017)
+Mac mini (2005)
+Mac mini (2018)
+Mac mini (Early 2006)
+Mac mini (Early 2009)
+Mac mini (Late 2006)
+Mac mini (Late 2009)
+Mac mini (Late 2012 Server)
+Mac mini (Late 2012)
+Mac mini (Late 2014)
+Mac mini (M1 2020)
+Mac mini (M2 2023)
+Mac mini (M2 Pro 2023)
+Mac mini (M4 2024)
+Mac mini (M4 Pro 2024)
+Mac mini (Mid 2007)
+Mac mini (Mid 2010 Server)
+Mac mini (Mid 2010)
+Mac mini (Mid 2011 Server)
+Mac mini (Mid 2011)
+Mac Pro (2006)
+Mac Pro (2019 Rack)
+Mac Pro (2019)
+Mac Pro (Early 2008)
+Mac Pro (Early 2009)
+Mac Pro (Late 2013)
+Mac Pro (M2 Ultra 2023 Rack)
+Mac Pro (M2 Ultra 2023)
+Mac Pro (Mid 2010)
+Mac Pro (Mid 2012)
+Mac Studio (M1 Max 2022)
+Mac Studio (M1 Ultra 2022)
+Mac Studio (M2 Max 2023)
+Mac Studio (M2 Ultra 2023)
+Mac Studio (M3 Ultra 2025)
+Mac Studio (M4 Max 2025)
+TV 4K (3rd gen)
+[ASRock]
+4X4 BOX-4300U
+4X4 BOX-4500U
+4X4 BOX-4800U
+4X4 BOX-5400U
+4X4 BOX-5600U
+4X4 BOX-5800U
+4X4 BOX-7430U
+4X4 BOX-7640U
+4X4 BOX-7735U
+4X4 BOX-7840U
+4X4 BOX-8640U
+4X4 BOX-8840U
+4X4 BOX-AI350
+4X4 BOX-R1000M
+4X4 BOX-R1000V
+4X4 BOX-V1000M
+Beebox N3000
+Beebox N3050
+Beebox N3150
+Beebox-S 6100U
+Beebox-S 6200U
+Beebox-S 7100U
+Beebox-S 7200U
+CoreHT
+DeskMeet B660
+DeskMeet B760
+DeskMeet X300
+DeskMeet X600
+DeskMini 110
+DeskMini 310
+DeskMini A300
+DeskMini A300 COM
+DeskMini A300W
+DeskMini A320
+DeskMini B660
+DeskMini B760
+DeskMini GTX
+DeskMini GTX 1060
+DeskMini H470
+DeskMini X300
+DeskMini X300W
+DeskMini X600
+DeskSlim B660
+DeskSlim X300
+iBOX 1115G4
+iBOX 1135G7
+iBOX 1165G7
+iBOX 1220P
+iBOX 1240P
+iBOX N97
+iBOX N100
+ION 3D
+ION 330
+Jupiter A320
+Jupiter B660
+Jupiter H310
+Jupiter H470
+Jupiter Q370
+Jupiter Q470
+Jupiter X300
+Jupiter X600
+Mars 2500U
+Mars 4000U
+Mars 4205U
+Mars 5000U
+Mars 5205U
+Mars 6000U
+Mars 8145U
+Mars 8265U
+NUC BOX-125H
+NUC BOX-155H
+NUC BOX-225H
+NUC BOX-255H
+NUC BOX-1115G4
+NUC BOX-1135G7
+NUC BOX-1165G7
+NUC BOX-1220P
+NUC BOX-1240P
+NUC BOX-1260P
+NUC BOX-1340P
+NUC BOX-1360P
+NUC BOX-N97
+NUC BOX-N100
+Vision 3D
+[ASUS]
+Ascent GX10
+Chromebox 2
+Chromebox 3
+Chromebox 4
+Chromebox 5
+Chromebox CN60
+Chromebox CN62
+CM1435
+CM1630
+CM1735
+CM1740
+CM1831
+CM6330
+CM6630
+CM6850
+CM6870
+ET1610PT
+ET1611PUT
+ET1612I
+ET1620I
+ET2002
+ET2010AG
+ET2012E
+ET2013I
+ET2203T
+ET2221I-B85
+ET2411_W8
+ET2700I
+ExpertCenter D5 SFF
+ExpertCenter D7 SFF
+ExpertCenter D7 Tower
+ExpertCenter D500
+ExpertCenter D500MA
+ExpertCenter D500SA
+ExpertCenter D500SC
+ExpertCenter D500SD
+ExpertCenter D500TC
+ExpertCenter D700
+ExpertCenter D700MA
+ExpertCenter D700SA
+ExpertCenter D700SC
+ExpertCenter D700SD
+ExpertCenter D700TC
+ExpertCenter D900
+ExpertCenter D901
+ExpertCenter PB60
+ExpertCenter PB60G
+ExpertCenter PB61V
+ExpertCenter PB62
+ExpertCenter PB63
+ExpertCenter PB64
+ExpertCenter PN40
+ExpertCenter PN41
+ExpertCenter PN42
+ExpertCenter PN43
+ExpertCenter PN50
+ExpertCenter PN51
+ExpertCenter PN51-E1
+ExpertCenter PN51-S1
+ExpertCenter PN52
+ExpertCenter PN53
+ExpertCenter PN53-S1
+ExpertCenter PN54
+ExpertCenter PN60
+ExpertCenter PN61
+ExpertCenter PN62
+ExpertCenter PN62S
+ExpertCenter PN63
+ExpertCenter PN63-S1
+ExpertCenter PN64
+ExpertCenter PN64-E1
+ExpertCenter PN65
+ExpertCenter PN80
+M11AD
+M11BB
+M32CD
+M32CD4-K
+M51AC
+M51BC
+M52AD
+Mini PC ProArt PA90
+NUC 14 Essential
+NUC 14 Performance
+NUC 14 Pro
+NUC 14 Pro AI
+NUC 14 Pro AI+
+NUC 14 Pro+
+NUC 15 Performance
+NUC 15 Pro
+NUC 15 Pro+
+PN40
+PN41
+ROG CROSSHAIR VI EXTREME
+ROG CROSSHAIR VI HERO
+ROG CROSSHAIR VII HERO
+ROG CROSSHAIR VIII DARK HERO
+ROG CROSSHAIR VIII EXTREME
+ROG CROSSHAIR VIII FORMULA
+ROG CROSSHAIR VIII HERO
+ROG CROSSHAIR VIII IMPACT
+ROG CROSSHAIR X670E EXTREME
+ROG CROSSHAIR X670E GENE
+ROG CROSSHAIR X670E HERO
+ROG CROSSHAIR X870E HERO
+ROG Maximus X HERO
+ROG Maximus XI CODE
+ROG Maximus XI FORMULA
+ROG Maximus XI HERO
+ROG Maximus XII EXTREME
+ROG Maximus XII FORMULA
+ROG Maximus XII HERO
+ROG Maximus XIII HERO
+ROG Maximus Z690 EXTREME
+ROG Maximus Z690 FORMULA
+ROG Maximus Z690 HERO
+ROG Maximus Z790 DARK HERO
+ROG Maximus Z790 FORMULA
+ROG Maximus Z790 HERO
+ROG NUC (2024)
+ROG NUC (2025)
+ROG Rampage VI EXTREME
+ROG Rampage VI EXTREME ENCORE
+ROG Strix
+ROG STRIX B350-F GAMING
+ROG STRIX B360-F GAMING
+ROG STRIX B360-G GAMING
+ROG STRIX B360-I GAMING
+ROG STRIX B365-F GAMING
+ROG STRIX B365-G GAMING
+ROG STRIX B450-E GAMING
+ROG STRIX B450-F GAMING
+ROG STRIX B450-F GAMING II
+ROG STRIX B450-I GAMING
+ROG STRIX B460-F GAMING
+ROG STRIX B460-G GAMING
+ROG STRIX B460-H GAMING
+ROG STRIX B460-I GAMING
+ROG STRIX B550-A GAMING
+ROG STRIX B550-E GAMING
+ROG STRIX B550-F GAMING
+ROG STRIX B550-F GAMING WIFI II
+ROG STRIX B550-I GAMING
+ROG STRIX B550-XE GAMING WIFI
+ROG STRIX B560-A GAMING WIFI
+ROG STRIX B560-E GAMING WIFI
+ROG STRIX B560-F GAMING WIFI
+ROG STRIX B560-G GAMING WIFI
+ROG STRIX B560-I GAMING WIFI
+ROG STRIX B650-A GAMING WIFI
+ROG STRIX B650E-E GAMING WIFI
+ROG STRIX B650E-F GAMING WIFI
+ROG STRIX B650E-I GAMING WIFI
+ROG STRIX B660-A GAMING WIFI D4
+ROG STRIX B660-F GAMING WIFI
+ROG STRIX B660-I GAMING WIFI
+ROG STRIX B760-F GAMING WIFI
+ROG STRIX B760-G GAMING WIFI
+ROG STRIX B760-I GAMING WIFI
+ROG Strix GL10DH
+ROG STRIX H370-F GAMING
+ROG STRIX H370-I GAMING
+ROG STRIX H470-I GAMING
+ROG STRIX X299-E GAMING
+ROG STRIX X299-E GAMING II
+ROG STRIX X370-F GAMING
+ROG STRIX X399-E GAMING
+ROG STRIX X470-F GAMING
+ROG STRIX X470-I GAMING
+ROG STRIX X570-E GAMING
+ROG STRIX X570-E GAMING WIFI II
+ROG STRIX X570-F GAMING
+ROG STRIX X570-I GAMING
+ROG STRIX X670E-A GAMING WIFI
+ROG STRIX X670E-E GAMING WIFI
+ROG STRIX X670E-F GAMING WIFI
+ROG STRIX X670E-I GAMING WIFI
+ROG STRIX X870-I GAMING WIFI
+ROG STRIX X870E-E GAMING WIFI
+ROG STRIX Z370-E GAMING
+ROG STRIX Z370-F GAMING
+ROG STRIX Z370-G GAMING
+ROG STRIX Z370-H GAMING
+ROG STRIX Z370-I GAMING
+ROG STRIX Z390-E GAMING
+ROG STRIX Z390-F GAMING
+ROG STRIX Z390-H GAMING
+ROG STRIX Z390-I GAMING
+ROG STRIX Z490-A GAMING
+ROG STRIX Z490-E GAMING
+ROG STRIX Z490-F GAMING
+ROG STRIX Z490-G GAMING
+ROG STRIX Z490-H GAMING
+ROG STRIX Z490-I GAMING
+ROG STRIX Z590-A GAMING WIFI
+ROG STRIX Z590-E GAMING WIFI
+ROG STRIX Z590-F GAMING WIFI
+ROG STRIX Z590-I GAMING WIFI
+ROG STRIX Z690-A GAMING WIFI
+ROG STRIX Z690-A GAMING WIFI D4
+ROG STRIX Z690-E GAMING WIFI
+ROG STRIX Z690-F GAMING WIFI
+ROG STRIX Z690-G GAMING WIFI
+ROG STRIX Z690-I GAMING WIFI
+ROG STRIX Z790-A GAMING WIFI
+ROG STRIX Z790-A GAMING WIFI II
+ROG STRIX Z790-E GAMING WIFI
+ROG STRIX Z790-F GAMING WIFI
+ROG STRIX Z790-H GAMING WIFI
+ROG STRIX Z790-I GAMING WIFI
+ROG ZENITH EXTREME
+ROG ZENITH EXTREME ALPHA
+ROG ZENITH II EXTREME
+ROG ZENITH II EXTREME ALPHA
+VivoMini UN42
+VivoMini UN45
+VivoMini UN62
+VivoMini UN65
+VivoMini UN65U
+VivoMini UN68U
+VivoMini VC60
+VivoMini VC62B
+VivoMini VC65
+VivoMini VC66
+VivoMini VM40B
+VivoMini VM42
+VivoMini VM45
+VivoMini VM60
+VivoMini VM62
+[AWOW]
+AK10 Pro
+AK34 Pro
+AK41
+AL34
+Mini PC N100
+NYi3
+[Beelink]
+BT3 Pro
+BT3 Pro II
+BT3 X
+EQ12
+EQ12 Pro
+EQ13
+EQ14
+EQ MINI
+EQi12
+EQi13
+EQi13 Pro
+EQR5
+EQR6
+EQR7
+Gemini M
+Gemini T34
+GK35
+GK55
+GK Mini
+Green G3
+Green G4
+GT-R
+GTi11
+GTi12 Ultra
+GTi13 Ultra
+GTi14
+GTi14 Ultra
+GTi15 Ultra
+GTR5
+GTR6
+GTR7
+GTR7 Pro
+GTR9 Pro
+J45
+L55
+LZX
+Mini S
+Mini S12
+Mini S12 Pro
+Mini S13
+Mini S13 Pro
+S1 Mini
+SEi
+SEi8
+SEi10
+SEi11 Pro
+SEi12
+SEi12 Pro
+SEi13 Pro
+SEi14
+SER
+SER3
+SER4
+SER5
+SER5 Max
+SER5 Pro
+SER6
+SER6 Max
+SER6 Pro
+SER7
+SER8
+SER9
+SER9 Max
+SER9 Pro
+SER10
+T4 Pro
+T5
+T34
+U55
+U57
+U59
+U59 Pro
+X55
+Z83 II
+Z83-V
+[CHUWI]
+AuBox
+CoreBox
+CoreBox Pro
+CoreBox X
+GreenBox
+GT Box
+HeroBox
+HeroBox Pro
+LarkBox
+LarkBox Pro
+LarkBox S
+LarkBox X
+RZBOX
+UBox
+[Compaq]
+Evo D510 SFF
+[CompuLab]
+Airtop
+Airtop3
+fit-PC2
+fit-PC3
+fit-PC4
+fitlet
+fitlet2
+fitlet3
+Intense PC
+IPC2
+IPC3
+Tensor-PC
+[Corsair]
+AI Workstation 300
+ONE
+ONE a100
+ONE a200
+ONE i145
+ONE i160
+ONE i164
+ONE i300
+ONE i500
+ONE PRO
+Vengeance a7300
+Vengeance i7400
+Vengeance i8200
+[Custom build]
+ATX tower
+Full tower
+Micro-ATX tower
+Mid tower
+Mini-ITX build
+Open bench
+Rackmount build
+Small form factor build
+[Dell]
+Alienware Alpha
+Alienware Area 51
+Alienware Area-51 R2
+Alienware Area-51 R5
+Alienware Area-51m
+Alienware ASM100
+Alienware Aurora
+Alienware Aurora R5
+Alienware Aurora R6
+Alienware Aurora R7
+Alienware Aurora R8
+Alienware Aurora R9
+Alienware Aurora R10
+Alienware Aurora R11
+Alienware Aurora R12
+Alienware Aurora R13
+Alienware Aurora R15
+Alienware Aurora R15 AMD
+Alienware Aurora R16
+Alienware Aurora Ryzen Edition
+Alienware Aurora Ryzen Edition R14
+Alienware Aurora-R3
+Alienware Aurora-R4
+Alienware X51
+Alienware X51 R2
+Alienware X51 R3
+Chromebox 3010
+Dimension 2350
+Dimension 4500S
+Dimension 4600
+Dimension 4700
+Dimension 4700c
+Dimension 5000
+Dimension 5100
+Dimension 8400
+Dimension 9100
+Dimension C521
+Dimension E521
+Dimension XPS
+Edge Gateway 3001
+Edge Gateway 3002
+Edge Gateway 3003
+Edge Gateway 3200
+Edge Gateway 5000
+Edge Gateway 5100
+Edge Gateway 5200
+G5 5000
+G5 5090
+Inspiron 20 Model 3043
+Inspiron 20 Model 3045
+Inspiron 20 Model 3048
+Inspiron 20-3052
+Inspiron 22-3263
+Inspiron 23 Model 5348
+Inspiron 24 5415 All-in-One
+Inspiron 24 5475
+Inspiron 24-3455
+Inspiron 24-3459
+Inspiron 24-5459
+Inspiron 27 7730 All-in-One
+Inspiron 27 7775
+Inspiron 400
+Inspiron 518
+Inspiron 530
+Inspiron 530s
+Inspiron 531
+Inspiron 531s
+Inspiron 537
+Inspiron 537s
+Inspiron 545
+Inspiron 545s
+Inspiron 546
+Inspiron 546S
+Inspiron 560
+Inspiron 560s
+Inspiron 570
+Inspiron 580
+Inspiron 620
+Inspiron 620s
+Inspiron 660
+Inspiron 660s
+Inspiron 2350
+Inspiron 3020
+Inspiron 3020 S
+Inspiron 3050
+Inspiron 3250
+Inspiron 3252
+Inspiron 3268
+Inspiron 3275 AIO
+Inspiron 3277 AIO
+Inspiron 3280 AIO
+Inspiron 3464 AIO
+Inspiron 3470
+Inspiron 3471
+Inspiron 3475 AIO
+Inspiron 3477 AIO
+Inspiron 3646
+Inspiron 3647
+Inspiron 3650
+Inspiron 3656
+Inspiron 3662
+Inspiron 3668
+Inspiron 3670
+Inspiron 3671
+Inspiron 3847
+Inspiron 3880
+Inspiron 3881
+Inspiron 3891
+Inspiron 3910
+Inspiron 5400 AIO
+Inspiron 5477 AIO
+Inspiron 5490 AIO
+Inspiron 5675
+Inspiron 5676
+Inspiron 7700 AIO
+Inspiron 7790 AIO
+Inspiron One 19A
+Inspiron One 2020
+Inspiron One 2305
+Inspiron One 2310
+Inspiron One 2320
+Inspiron One 2330
+OptiPlex 170L
+OptiPlex 210L
+OptiPlex 320
+OptiPlex 330
+OptiPlex 360
+OptiPlex 380
+OptiPlex 390
+OptiPlex 580
+OptiPlex 740
+OptiPlex 740 Enhanced
+OptiPlex 745
+OptiPlex 755
+OptiPlex 760
+OptiPlex 780
+OptiPlex 790
+OptiPlex 960
+OptiPlex 980
+OptiPlex 990
+OptiPlex 3000
+OptiPlex 3000 Micro
+OptiPlex 3000 Thin Client
+OptiPlex 3010
+OptiPlex 3011 AIO
+OptiPlex 3020
+OptiPlex 3020 Micro
+OptiPlex 3020M
+OptiPlex 3030 AIO
+OptiPlex 3040
+OptiPlex 3040 Micro
+OptiPlex 3046
+OptiPlex 3050
+OptiPlex 3050 Micro
+OptiPlex 3060
+OptiPlex 3060 Micro
+OptiPlex 3070
+OptiPlex 3070 Micro
+OptiPlex 3080
+OptiPlex 3080 Micro
+OptiPlex 3090
+OptiPlex 3090 Micro
+OptiPlex 3090 Ultra
+OptiPlex 3240 AIO
+OptiPlex 5000
+OptiPlex 5000 Micro
+OptiPlex 5040
+OptiPlex 5050
+OptiPlex 5050 Micro
+OptiPlex 5055
+OptiPlex 5055 Ryzen APU
+OptiPlex 5055 Ryzen CPU
+OptiPlex 5060
+OptiPlex 5060 Micro
+OptiPlex 5070
+OptiPlex 5070 Micro
+OptiPlex 5080
+OptiPlex 5080 Micro
+OptiPlex 5090
+OptiPlex 5090 Micro
+OptiPlex 5250 AIO
+OptiPlex 5260 AIO
+OptiPlex 7000
+OptiPlex 7000 Micro
+OptiPlex 7010
+OptiPlex 7010 Micro
+OptiPlex 7010 Plus
+OptiPlex 7020
+OptiPlex 7020 Micro
+OptiPlex 7020 Plus
+OptiPlex 7020-9020 SFF
+OptiPlex 7040
+OptiPlex 7040 Micro
+OptiPlex 7050
+OptiPlex 7050 Micro
+OptiPlex 7060
+OptiPlex 7060 Micro
+OptiPlex 7070
+OptiPlex 7070 Micro
+OptiPlex 7070 Ultra
+OptiPlex 7071
+OptiPlex 7080
+OptiPlex 7080 Micro
+OptiPlex 7090
+OptiPlex 7090 Micro
+OptiPlex 7090 Ultra
+OptiPlex 7440 AIO
+OptiPlex 7450 AIO
+OptiPlex 7460 AIO
+OptiPlex 7470 AIO
+OptiPlex 7480 AIO
+OptiPlex 7760 AIO
+OptiPlex 7770 AIO
+OptiPlex 9010
+OptiPlex 9010 AIO
+OptiPlex 9020
+OptiPlex 9020 AIO
+OptiPlex 9020 Micro
+OptiPlex 9020M
+OptiPlex 9030 AIO
+OptiPlex AIO Plus 7410
+OptiPlex FX160
+OptiPlex FX170
+OptiPlex GX240
+OptiPlex GX270
+OptiPlex GX280
+OptiPlex GX520
+OptiPlex GX620
+OptiPlex GX745
+OptiPlex Micro 7010
+OptiPlex Micro Plus 7010
+OptiPlex Micro Plus 7020
+OptiPlex SFF 7010
+OptiPlex SFF 7020
+OptiPlex SFF Plus 7010
+OptiPlex SX280
+OptiPlex Tower Plus 7010
+OptiPlex XE
+OptiPlex XE2
+OptiPlex XE3
+OptiPlex XE4
+PowerEdge T20
+PowerEdge T30
+PowerEdge T40
+PowerEdge T100
+PowerEdge T105
+Precision 360
+Precision 370
+Precision 380
+Precision 390
+Precision 470
+Precision 490
+Precision 690
+Precision 1650
+Precision 1700
+Precision 3240 Compact
+Precision 3260
+Precision 3260 Compact
+Precision 3280 Compact
+Precision 3420
+Precision 3430
+Precision 3431
+Precision 3440
+Precision 3450
+Precision 3460
+Precision 3620
+Precision 3630
+Precision 3630 Tower
+Precision 3640
+Precision 3640 Tower
+Precision 3650
+Precision 3650 Tower
+Precision 3660
+Precision 3680
+Precision 5810
+Precision 5820
+Precision 5820 Tower
+Precision 5860
+Precision 7810
+Precision 7820
+Precision 7820 Tower
+Precision 7865
+Precision 7865 Tower
+Precision 7875
+Precision 7910
+Precision 7920
+Precision 7920 Tower
+Precision 7960
+Precision 7960 Tower
+Precision R3930
+Precision R5400
+Precision R5500
+Precision R7610
+Precision R7910
+Precision R7920
+Precision R7960
+Precision T1500
+Precision T1600
+Precision T1650
+Precision T1700
+Precision T3400
+Precision T3500
+Precision T3600
+Precision T3610
+Precision T5400
+Precision T5500
+Precision T5600
+Precision T5610
+Precision T7400
+Precision T7500
+Precision T7600
+Precision T7610
+Precision T7810
+Precision T7910
+Pro Max Micro
+Pro Max Slim
+Pro Max Tower T2
+Pro Max with GB10
+Pro Max with GB300
+Pro Micro
+Pro Micro Plus
+Pro Slim
+Pro Slim Plus
+Pro Tower
+Pro Tower Plus
+Studio 540
+Studio Hybrid 140g
+Studio XPS 435MT
+Studio XPS 435T
+Studio XPS 7100
+Studio XPS 8000
+Studio XPS 8100
+Studio XPS 9100
+Vostro 200
+Vostro 230
+Vostro 260
+Vostro 260s
+Vostro 270
+Vostro 270s
+Vostro 320
+Vostro 360
+Vostro 400
+Vostro 410
+Vostro 430
+Vostro 460
+Vostro 470
+Vostro 3250
+Vostro 3252
+Vostro 3268
+Vostro 3470
+Vostro 3471
+Vostro 3667
+Vostro 3668
+Vostro 3670
+Vostro 3671
+Vostro 3681
+Vostro 3710
+Vostro 3800
+Vostro 3888
+Vostro 3900
+Vostro 3910
+Vostro 5880
+Wyse 3010
+Wyse 3020
+Wyse 3030
+Wyse 3040
+Wyse 3040 Thin Client
+Wyse 5010
+Wyse 5020
+Wyse 5060
+Wyse 5070
+Wyse 5070 Extended
+Wyse 5070 Extended Thin Client
+Wyse 5070 Thin Client
+Wyse 5470 AIO
+Wyse 7010
+Wyse 7020
+Wyse 7040
+Wyse C CLASS
+Wyse D CLASS
+Wyse Dell Thin Client Desktop 3030 LT
+Wyse Dell Thin Client Desktop 3290
+Wyse Dell Thin Client Desktop 5060
+Wyse DQ Class
+Wyse Z90-909702-93L
+Wyse Z CLASS
+Wyse ZQ Class
+XPS420
+XPS430
+XPS720
+XPS 18
+XPS 630i
+XPS 730
+XPS 1820
+XPS 2720
+XPS 7760 AIO
+XPS 8300
+XPS 8500
+XPS 8700
+XPS 8900
+XPS 8910
+XPS 8920
+XPS 8930
+XPS 8940
+XPS 8950
+XPS 8960
+XPS A2010
+XPS One 2710
+[Dynabook]
+Mini PC
+[eMachines]
+EL1200
+EL1320
+EL1352
+EL1358G
+EL1600
+EL1850
+ET1331G
+ET1352
+ET1831
+ET1850
+EZ1700
+[FEVM]
+F98
+FA880G
+FA-EX9
+FN60G
+FNGT5 Pro
+[Framework]
+Desktop (Ryzen AI Max 300)
+Desktop DIY
+[Fujitsu]
+CELSIUS C740
+CELSIUS C780
+CELSIUS J550
+CELSIUS J580
+CELSIUS J5010
+CELSIUS M460
+CELSIUS M470
+CELSIUS M470-2
+CELSIUS M720
+CELSIUS M730
+CELSIUS M740
+CELSIUS M770
+CELSIUS M7010
+CELSIUS M-W
+CELSIUS R570
+CELSIUS R570-2
+CELSIUS R670
+CELSIUS R670-2
+CELSIUS R920
+CELSIUS R930
+CELSIUS R940
+CELSIUS R970
+CELSIUS W280
+CELSIUS W360
+CELSIUS W370
+CELSIUS W380
+CELSIUS W410
+CELSIUS W420
+CELSIUS W510
+CELSIUS W520
+CELSIUS W530
+CELSIUS W550
+CELSIUS W570
+CELSIUS W580
+CELSIUS W5010
+CELSIUS W5011
+CELSIUS W5012
+ESPRIMO C700
+ESPRIMO C710
+ESPRIMO C720
+ESPRIMO C910
+ESPRIMO C5730
+ESPRIMO D538
+ESPRIMO D556
+ESPRIMO D556-2
+ESPRIMO D738
+ESPRIMO D756
+ESPRIMO D757
+ESPRIMO D7010
+ESPRIMO D7011
+ESPRIMO D7012
+ESPRIMO D7013
+ESPRIMO D9010
+ESPRIMO E
+ESPRIMO E400
+ESPRIMO E410
+ESPRIMO E420
+ESPRIMO E500
+ESPRIMO E510
+ESPRIMO E520
+ESPRIMO E700
+ESPRIMO E705
+ESPRIMO E710
+ESPRIMO E720
+ESPRIMO E900
+ESPRIMO E910
+ESPRIMO E920
+ESPRIMO E3521
+ESPRIMO E5625
+ESPRIMO E5730
+ESPRIMO E7935
+ESPRIMO E7936
+ESPRIMO E9900
+ESPRIMO EDITION P2511
+ESPRIMO EDITION P2540
+ESPRIMO G558
+ESPRIMO G5010
+ESPRIMO G5011
+ESPRIMO G9010
+ESPRIMO G9012
+ESPRIMO G9013
+ESPRIMO K5010
+ESPRIMO P
+ESPRIMO P400
+ESPRIMO P410
+ESPRIMO P420
+ESPRIMO P500
+ESPRIMO P510
+ESPRIMO P520
+ESPRIMO P556
+ESPRIMO P557
+ESPRIMO P558
+ESPRIMO P700
+ESPRIMO P710
+ESPRIMO P720
+ESPRIMO P756
+ESPRIMO P757
+ESPRIMO P758
+ESPRIMO P900
+ESPRIMO P910
+ESPRIMO P920
+ESPRIMO P956
+ESPRIMO P957
+ESPRIMO P958
+ESPRIMO P1500
+ESPRIMO P1510
+ESPRIMO P2440
+ESPRIMO P2560
+ESPRIMO P3521
+ESPRIMO P5010
+ESPRIMO P5011
+ESPRIMO P5625
+ESPRIMO P5730
+ESPRIMO P5731
+ESPRIMO P5925
+ESPRIMO P7010
+ESPRIMO P7011
+ESPRIMO P7012
+ESPRIMO P7935
+ESPRIMO P7936
+ESPRIMO P9010
+ESPRIMO P9012
+ESPRIMO P9900
+ESPRIMO Q510
+ESPRIMO Q520
+ESPRIMO Q556
+ESPRIMO Q556/2
+ESPRIMO Q558
+ESPRIMO Q900
+ESPRIMO Q910
+ESPRIMO Q920
+ESPRIMO Q956
+ESPRIMO Q957
+ESPRIMO Q958
+ESPRIMO Q5020
+ESPRIMO Q5030
+ESPRIMO Q7010
+ESPRIMO Q9000
+ESPRIMO_D956
+FUTRO S100
+FUTRO S400
+FUTRO S450
+FUTRO S500
+FUTRO S520
+FUTRO S540
+FUTRO S550
+FUTRO S550-2
+FUTRO S700
+FUTRO S720
+FUTRO S740
+FUTRO S900
+FUTRO S920
+FUTRO S930
+FUTRO S940
+FUTRO S5011
+FUTRO S7011
+FUTRO S9011
+[Gateway]
+DX4831
+DX4840
+DX4860
+SX2110G
+SX2185
+SX2370
+[Geekom]
+A5
+A6
+A7
+A7 Max
+A8
+A8 Max
+A9 Max
+AE7
+AE8
+AS5
+AS6
+AX7
+AX8
+AX8 Max
+AX8 Pro
+GT1 Mega
+GT13 Pro
+GT15 Max
+IT8
+IT8 SE
+IT11
+IT12
+IT13
+IT13 Max
+IT15
+Mini Air 11
+Mini Air 12
+Mini Air 12 Lite
+Mini Fun 9
+Mini Fun 11
+Mini IT8
+Mini IT11
+Mini IT12
+Mini IT13
+XT12 Pro
+XT13 Pro
+[Gigabyte]
+AI TOP ATOM
+AORUS Model S
+AORUS Model X
+BRIX GB-BACE-3000
+BRIX GB-BACE-3150
+BRIX GB-BACE-3160
+BRIX GB-BEi3-1220
+BRIX GB-BEi5-1240
+BRIX GB-BEi7-1260
+BRIX GB-BKi3HA-7100
+BRIX GB-BKi5A-7200
+BRIX GB-BKi5HA-7200
+BRIX GB-BKi7A-7500
+BRIX GB-BKi7HA-7500
+BRIX GB-BLCE-4000C
+BRIX GB-BLCE-4105
+BRIX GB-BLCE-4105C
+BRIX GB-BLPD-5005
+BRIX GB-BMCE-4500C
+BRIX GB-BMCE-5105
+BRIX GB-BMPD-6005
+BRIX GB-BRi3-8130
+BRIX GB-BRi3-10110
+BRIX GB-BRi3H-1315
+BRIX GB-BRi5-8250
+BRIX GB-BRi5-8350
+BRIX GB-BRi5-10210
+BRIX GB-BRi5H-1335
+BRIX GB-BRi7-8550
+BRIX GB-BRi7-8650
+BRIX GB-BRi7-10510
+BRIX GB-BRi7-10710
+BRIX GB-BRi7H-1355
+BRIX GB-BRR3-4300
+BRIX GB-BRR3H-5300
+BRIX GB-BRR5-4500
+BRIX GB-BRR5H-5500
+BRIX GB-BRR7-4700
+BRIX GB-BRR7-4800
+BRIX GB-BRR7H-5700
+BRIX GB-BRU5H-125
+BRIX GB-BRU7H-155
+BRIX GB-BSi3-1115G4
+BRIX GB-BSi5-1135G7
+BRIX GB-BSi7-1165G7
+BRIX GB-BSRE-1505
+BRIX GB-BSRE-1605
+BRIX GB-BXBT-1900
+BRIX GB-BXBT-2807
+BRIX GB-BXCEH-2955
+BRIX GB-BXi3-4010
+BRIX GB-BXi5-4200
+BRIX GB-BXi5-4570R
+BRIX GB-BXi7-4500
+BRIX GB-BXi7-4770R
+BRIX GB-BXi7-5500
+BRIX GB-XM12-3227
+[GMKtec]
+EVO-T1
+EVO-X1
+EVO-X2
+G1
+G2
+G2 Plus
+G2 Pro
+G3
+G3 Plus
+G3 Pro
+G3S
+G5
+G5 Pro
+G9
+G10
+K2
+K3
+K3 Pro
+K4
+K5
+K6
+K7
+K7 Plus
+K8
+K8 Plus
+K9
+K10
+K11
+K12
+KB1
+KB2
+KB5
+M2
+M2 Pro
+M2 Pro S
+M3
+M3 Plus
+M3 Pro
+M3 Ultra
+M4
+M5
+M5 Plus
+M5 Pro
+M6
+M6 Ultra
+M7
+M7 Pro
+M7 Ultra
+[Google]
+Buddy
+Chromebox
+Guado
+Panther
+Teemo
+Zako
+[HP]
+200 G3 AiO
+260 G1 Mini
+260 G2
+260 G2 Mini
+260 G3
+260 G3 Mini
+260 G4 Mini
+280 G1
+280 G2
+290 G1
+290 G2
+402 G1
+Chromebox G1
+Chromebox G2
+Chromebox G3
+Chromebox G4
+Compaq 4000 Pro
+Compaq 6000 Pro
+Compaq 6000 Pro AiO
+Compaq 6005 Pro
+Compaq 6200 Pro
+Compaq 8000 Elite
+Compaq 8100 Elite
+Compaq 8200 Elite
+Compaq 8200 Elite AiO
+Compaq dc5100
+Compaq dc5700
+Compaq dc5750
+Compaq dc5800
+Compaq dc5850
+Compaq dc7100
+Compaq dc7600
+Compaq dc7700
+Compaq dc7700p
+Compaq dc7800
+Compaq dc7800p
+Compaq dc7900
+Compaq dc7900 Ultra-Slim
+Compaq dx2200
+Compaq dx2300
+Compaq dx2400
+Compaq dx2420
+Compaq dx2450
+Compaq dx6100
+Compaq dx6120
+Compaq dx7300
+Compaq dx7400
+Compaq dx7500
+Compaq Elite 8000
+Compaq Elite 8100
+Compaq Elite 8200
+Compaq Elite 8300
+Compaq Elite 8300 Touch
+Compaq Pro 4300
+Compaq Pro 6000
+Compaq Pro 6005
+Compaq Pro 6200
+Compaq Pro 6300
+Compaq Pro 6305
+Desktop Pro A
+Desktop Pro G2
+Elite
+Elite 7100
+Elite 7200
+Elite Mini 600 G9
+Elite Mini 800 G1a
+Elite Mini 800 G9
+Elite Mini 805 G9
+Elite SFF 600 G9
+Elite SFF 800 G9
+Elite SFF 805 G9
+Elite Slice
+Elite Tower 600 G9
+Elite Tower 800 G9
+Elite Tower 880 G9
+EliteDesk 700 G1
+EliteDesk 700 G1 Mini
+EliteDesk 700 G1 SFF
+EliteDesk 700 G1 Tower
+EliteDesk 705 G1
+EliteDesk 705 G1 Mini
+EliteDesk 705 G1 SFF
+EliteDesk 705 G1 Tower
+EliteDesk 705 G2
+EliteDesk 705 G2 Mini
+EliteDesk 705 G2 SFF
+EliteDesk 705 G2 Tower
+EliteDesk 705 G3
+EliteDesk 705 G3 Brazil
+EliteDesk 705 G3 Mini
+EliteDesk 705 G3 SFF
+EliteDesk 705 G3 Tower
+EliteDesk 705 G4
+EliteDesk 705 G4 Mini
+EliteDesk 705 G4 SFF
+EliteDesk 705 G4 Tower
+EliteDesk 705 G5
+EliteDesk 705 G5 Mini
+EliteDesk 705 G5 SFF
+EliteDesk 705 G5 Tower
+EliteDesk 800 G1
+EliteDesk 800 G1 Mini
+EliteDesk 800 G1 SFF
+EliteDesk 800 G1 Tower
+EliteDesk 800 G2
+EliteDesk 800 G2 Mini
+EliteDesk 800 G2 SFF
+EliteDesk 800 G2 Tower
+EliteDesk 800 G3
+EliteDesk 800 G3 Mini
+EliteDesk 800 G3 SFF
+EliteDesk 800 G3 Tower
+EliteDesk 800 G4
+EliteDesk 800 G4 Mini
+EliteDesk 800 G4 SFF
+EliteDesk 800 G4 Tower
+EliteDesk 800 G4 WKS
+EliteDesk 800 G5
+EliteDesk 800 G5 Mini
+EliteDesk 800 G5 SFF
+EliteDesk 800 G5 Tower
+EliteDesk 800 G6
+EliteDesk 800 G6 Mini
+EliteDesk 800 G6 SFF
+EliteDesk 800 G6 Tower
+EliteDesk 800 G8
+EliteDesk 800 G8 Mini
+EliteDesk 800 G8 SFF
+EliteDesk 800 G8 Tower
+EliteDesk 805 G6
+EliteDesk 805 G6 Mini
+EliteDesk 805 G6 SFF
+EliteDesk 805 G6 Tower
+EliteDesk 805 G8 Mini
+EliteDesk 805 G8 SFF
+EliteDesk 805 G8 Tower
+EliteDesk 880 G1 Mini
+EliteDesk 880 G1 SFF
+EliteDesk 880 G1 Tower
+EliteDesk 880 G2 Mini
+EliteDesk 880 G2 SFF
+EliteDesk 880 G2 Tower
+EliteOne 800 G1 AiO
+EliteOne 800 G1 Touch AiO
+EliteOne 800 G2 23-in Non-Touch AiO
+EliteOne 800 G3
+EliteOne 800 G3 23.8-in Non-Touch AiO
+EliteOne 870 G9
+Engage One
+ENVY
+ENVY TE01
+ENVY TE01-0xxx
+ENVY TE01-1xxx
+ENVY TE02
+OMEN 16L
+OMEN 25L
+OMEN 30L
+OMEN 35L
+OMEN 40L
+OMEN 45L
+OMEN by
+OMEN by 25L Gaming
+OMEN by 40L Gaming
+OMEN by HP
+OMEN by HP Obelisk
+OMEN by Obelisk
+OMEN Obelisk 875
+Pavilion
+Pavilion Gaming
+Pavilion Gaming TG01
+Pavilion Mini
+Pavilion Power
+Pavilion TP01
+Pavilion Wave
+Pro 3000
+Pro 3010
+Pro 3120
+Pro 3125
+Pro 3130
+Pro 3330
+Pro 3420 AiO
+Pro Mini 260 G9
+Pro Mini 400 G9
+Pro SFF 400 G9
+Pro Tower 400 G9
+ProDesk 400 G1
+ProDesk 400 G1 Mini
+ProDesk 400 G1 SFF
+ProDesk 400 G1 Tower
+ProDesk 400 G2
+ProDesk 400 G2 Mini
+ProDesk 400 G2 SFF
+ProDesk 400 G2 Tower
+ProDesk 400 G2.5
+ProDesk 400 G2.5 Mini
+ProDesk 400 G2.5 SFF
+ProDesk 400 G2.5 Tower
+ProDesk 400 G3
+ProDesk 400 G3 Mini
+ProDesk 400 G3 SFF
+ProDesk 400 G3 Tower
+ProDesk 400 G4
+ProDesk 400 G4 Mini
+ProDesk 400 G4 SFF
+ProDesk 400 G4 Tower
+ProDesk 400 G5
+ProDesk 400 G5 Mini
+ProDesk 400 G5 SFF
+ProDesk 400 G5 Tower
+ProDesk 400 G6
+ProDesk 400 G6 Mini
+ProDesk 400 G6 SFF
+ProDesk 400 G6 Tower
+ProDesk 400 G7
+ProDesk 400 G7 Mini
+ProDesk 400 G7 SFF
+ProDesk 400 G7 Tower
+ProDesk 400 G9 Mini
+ProDesk 400 G9 SFF
+ProDesk 400 G9 Tower
+ProDesk 405 G1
+ProDesk 405 G2
+ProDesk 405 G2 Mini
+ProDesk 405 G2 SFF
+ProDesk 405 G2 Tower
+ProDesk 405 G4
+ProDesk 405 G4 Mini
+ProDesk 405 G4 SFF
+ProDesk 405 G4 Tower
+ProDesk 405 G6
+ProDesk 405 G6 Mini
+ProDesk 405 G6 SFF
+ProDesk 405 G6 Tower
+ProDesk 405 G8 Mini
+ProDesk 405 G8 SFF
+ProDesk 405 G8 Tower
+ProDesk 490 G1 Mini
+ProDesk 490 G1 SFF
+ProDesk 490 G1 Tower
+ProDesk 490 G2
+ProDesk 490 G2 Mini
+ProDesk 490 G2 SFF
+ProDesk 490 G2 Tower
+ProDesk 490 G3
+ProDesk 490 G3 Mini
+ProDesk 490 G3 SFF
+ProDesk 490 G3 Tower
+ProDesk 600 G1
+ProDesk 600 G1 Mini
+ProDesk 600 G1 SFF
+ProDesk 600 G1 Tower
+ProDesk 600 G2
+ProDesk 600 G2 Mini
+ProDesk 600 G2 SFF
+ProDesk 600 G2 Tower
+ProDesk 600 G3
+ProDesk 600 G3 Mini
+ProDesk 600 G3 SFF
+ProDesk 600 G3 Tower
+ProDesk 600 G4
+ProDesk 600 G4 Mini
+ProDesk 600 G4 SFF
+ProDesk 600 G4 Tower
+ProDesk 600 G5
+ProDesk 600 G5 Mini
+ProDesk 600 G5 PCI
+ProDesk 600 G5 SFF
+ProDesk 600 G5 Tower
+ProDesk 600 G6
+ProDesk 600 G6 Mini
+ProDesk 600 G6 SFF
+ProDesk 600 G6 Tower
+ProOne 400 G1 AiO
+ProOne 400 G4 20.0-in NT AiO
+ProOne 440 G4 23.8-in NT AiO
+ProOne 440 G5 23.8-in
+ProOne 440 G6 24
+ProOne 600 G1 AiO
+ProOne 600 G2 21.5-in Non-Touch AiO
+ProOne 600 G5 21.5-in
+Slimline
+Stream Mini
+t310 Thin Client
+t410 Thin Client
+t420 Thin Client
+t430 Thin Client
+t510 Thin Client
+t520 Flexible Series TC
+t520 Thin Client
+t530 Thin Client
+t540 Thin Client
+t550 Thin Client
+t610 PLUS WW Thin Client
+t610 Thin Client
+t610 WW Thin Client
+t620 Dual Core TC
+t620 PLUS Quad Core TC
+t620 Plus Thin Client
+t620 Quad Core TC
+t620 Thin Client
+t628 Thin Client
+t630 Thin Client
+t638 Thin Client
+t640 Thin Client
+t655 Thin Client
+t730 Thin Client
+t740 Thin Client
+t755 Thin Client
+t5740
+TouchSmart 7320 Lavaca-B EU L6
+TouchSmart 9300 Elite
+Victus 15L
+Victus by 15L Gaming
+xw4300
+xw4400
+xw4600
+xw6200
+xw6400
+xw6600
+xw8200
+xw8400
+xw8600
+xw9300
+xw9400
+Z1 Entry
+Z2 G8
+Z2 Mini G1a
+Z2 Mini G1i
+Z2 Mini G3
+Z2 Mini G4
+Z2 Mini G5
+Z2 Mini G9
+Z2 SFF G1i
+Z2 SFF G4
+Z2 SFF G5
+Z2 SFF G8
+Z2 SFF G9
+Z2 Tower G1i
+Z2 Tower G4
+Z2 Tower G5
+Z2 Tower G8
+Z2 Tower G9
+Z4 G4
+Z4 G5
+Z4 Rack G5
+Z6 G4
+Z6 G5
+Z6 G5 A
+Z8 Fury G5
+Z8 G4
+Z8 G5
+Z200
+Z210
+Z220
+Z230
+Z240
+Z400
+Z420
+Z440
+Z600
+Z620
+Z640
+Z800
+Z820
+Z840
+ZGX Fury
+ZGX Nano G1n
+[Intel]
+Compute Stick STCK1A32WFC
+Compute Stick STK1AW32SC
+Compute Stick STK2m3W64CC
+Compute Stick STK2mv64CC
+NUC5CPYB H61145-402
+NUC5CPYB H61145-404
+NUC5CPYB H61145-407
+NUC5CPYB H61145-408
+NUC5CPYB H61145-412
+NUC5CPYB H61145-413
+NUC5i3MYBE H47781-202
+NUC5i3RYB H41000-502
+NUC5i3RYB H41000-503
+NUC5i3RYB H41000-506
+NUC5i3RYB H41000-507
+NUC5i5MYBE H47797-203
+NUC5i5MYBE H47797-206
+NUC5i5RYB H40999-502
+NUC5i5RYB H40999-503
+NUC5i5RYB H40999-504
+NUC5i5RYB H40999-505
+NUC5i5RYB H40999-507
+NUC5i7RYB H73774-101
+NUC5i7RYB H73774-102
+NUC5i7RYB H73774-104
+NUC5PPYB H76558-102
+NUC5PPYB H76558-106
+NUC5PPYB H76558-107
+NUC5PPYB H76558-108
+NUC5PPYB H76558-109
+NUC6CAYB J23203-403
+NUC6CAYH
+NUC6CAYS
+NUC6i3SYB H81132-502
+NUC6i3SYB H81132-503
+NUC6i3SYB H81132-505
+NUC6i5SYB H81131-502
+NUC6i5SYB H81131-503
+NUC6i5SYB H81131-504
+NUC6i5SYB H81131-505
+NUC6i7KYB H90766-402
+NUC6i7KYB H90766-403
+NUC6i7KYB H90766-405
+NUC6i7KYB H90766-406
+NUC7CJYH
+NUC7CJYHN
+NUC7CJYS
+NUC7i3BNB J22859-303
+NUC7i3BNH
+NUC7i3BNK
+NUC7i3DNHE
+NUC7i5BNB J31144-302
+NUC7i5BNB J31144-303
+NUC7i5BNB J31144-304
+NUC7i5BNH
+NUC7i5BNHX
+NUC7i5BNK
+NUC7i5DNKE
+NUC7i7BNB J31145-303
+NUC7i7BNH
+NUC7i7DNHE
+NUC7i7DNKE
+NUC7PJYH
+NUC7PJYHN
+NUC8i3BEH
+NUC8i3BEK
+NUC8i5BEH
+NUC8i5BEK
+NUC8i7BEH
+NUC8i7BEK
+NUC8i7HNK
+NUC8i7HVK
+NUC8v7PNH
+NUC9i5QNX
+NUC9i9QNX
+NUC9VXQNX
+NUC10i3FNH
+NUC10i3FNK
+NUC10i5FNH
+NUC10i5FNK
+NUC10i7FNH
+NUC10i7FNK
+NUC11ATKC2
+NUC11ATKC4
+NUC11ATKPE
+NUC11BTMi7
+NUC11BTMi9
+NUC11PAHi5
+NUC11PAHi7
+NUC11PAKi5
+NUC11PHi7
+NUC11TNHi3
+NUC11TNHi5
+NUC11TNKi3
+NUC11TNKi5
+NUC11TNKi7
+NUC11TNKv5
+NUC11TNKv7
+NUC12DCMi7
+NUC12DCMi9
+NUC12WSHi5
+NUC12WSHi7
+NUC12WSKi5
+NUC12WSKi7
+NUC13ANHi3
+NUC13ANHi5
+NUC13ANHi7
+NUC13ANKi5
+NUC13ANKi7
+NUC13RNGi5
+NUC13RNGi7
+NUC13RNGi9
+NUC 5 NUC5CPYH
+NUC 5 NUC5i3RYH
+NUC 5 NUC5i5MYHE
+NUC 5 NUC5i5RYH
+NUC 5 NUC5i7RYH
+NUC 5 NUC5PPYH
+NUC 6 NUC6CAYH
+NUC 6 NUC6CAYS
+NUC 6 NUC6i3SYH
+NUC 6 NUC6i3SYK
+NUC 6 NUC6i5SYH
+NUC 6 NUC6i5SYK
+NUC 6 NUC6i7KYK Skull Canyon
+NUC 7 NUC7CJYH
+NUC 7 NUC7i3BNH
+NUC 7 NUC7i3DNHE
+NUC 7 NUC7i3DNKE
+NUC 7 NUC7i5BNH
+NUC 7 NUC7i5BNK
+NUC 7 NUC7i5DNHE
+NUC 7 NUC7i5DNKE
+NUC 7 NUC7i7BNH
+NUC 7 NUC7i7DNHE
+NUC 7 NUC7i7DNKE
+NUC 7 NUC7PJYH
+NUC 8 NUC8i3BEH
+NUC 8 NUC8i5BEH
+NUC 8 NUC8i5BEK
+NUC 8 NUC8i7BEH
+NUC 8 NUC8i7HNK Hades Canyon
+NUC 8 NUC8i7HVK Hades Canyon
+NUC 8 Pro NUC8i3PNH
+NUC 8 Pro NUC8v5PNH
+NUC 8 Pro NUC8v7PNH
+NUC 9 Extreme NUC9i5QNX
+NUC 9 Extreme NUC9i7QNX
+NUC 9 Extreme NUC9i9QNX
+NUC 9 Pro NUC9V7QNX
+NUC 9 Pro NUC9VXQNX
+NUC 10 NUC10i3FNH
+NUC 10 NUC10i3FNK
+NUC 10 NUC10i5FNH
+NUC 10 NUC10i5FNK
+NUC 10 NUC10i7FNH
+NUC 10 NUC10i7FNK
+NUC 11 Enthusiast NUC11PHKi7C
+NUC 11 Essential NUC11ATKC2
+NUC 11 Essential NUC11ATKC4
+NUC 11 Essential NUC11ATKPE
+NUC 11 Extreme NUC11BTMi7
+NUC 11 Extreme NUC11BTMi9
+NUC 11 Performance NUC11PAHi3
+NUC 11 Performance NUC11PAHi5
+NUC 11 Performance NUC11PAHi7
+NUC 11 Performance NUC11PAKi5
+NUC 11 Performance NUC11PAKi7
+NUC 11 Pro NUC11TNHi3
+NUC 11 Pro NUC11TNHi5
+NUC 11 Pro NUC11TNHi7
+NUC 11 Pro NUC11TNKi3
+NUC 11 Pro NUC11TNKi5
+NUC 11 Pro NUC11TNKi7
+NUC 12 Enthusiast NUC12SNKi72
+NUC 12 Extreme NUC12DCMi7
+NUC 12 Extreme NUC12DCMi9
+NUC 12 Pro NUC12WSHi3
+NUC 12 Pro NUC12WSHi5
+NUC 12 Pro NUC12WSHi7
+NUC 12 Pro NUC12WSKi3
+NUC 12 Pro NUC12WSKi5
+NUC 12 Pro NUC12WSKi7
+NUC 13 Extreme NUC13RNGi5
+NUC 13 Extreme NUC13RNGi7
+NUC 13 Extreme NUC13RNGi9
+NUC 13 Pro NUC13ANHi3
+NUC 13 Pro NUC13ANHi5
+NUC 13 Pro NUC13ANHi7
+NUC 13 Pro NUC13ANKi3
+NUC 13 Pro NUC13ANKi5
+NUC 13 Pro NUC13ANKi7
+NUC D34010WYKH
+NUC D54250WYK
+NUC D54250WYKH
+NUC DC3217BY
+NUC DC3217IYE
+NUC DC53427HYE
+NUC DE3815TYKHE
+NUC DN2820FYKH
+[KAMRUI]
+AK1 Plus
+AK2 Plus
+AM06 Pro
+AM18
+CK10
+E1
+E2
+GK3 Plus
+H2
+Hyper H1
+Pinova P1
+Pinova P2
+[Khadas]
+Mind
+Mind 2
+Mind 2 AI Maker Kit
+Mind 2s
+Mind Pro
+[Lenovo]
+H30-00
+H30-05
+H30-50
+H50-00
+H50-05
+H50-30g
+H50-50
+H50-55
+H220
+H310
+H330
+H405
+H410
+H415
+H420
+H430
+H500
+H505
+H515
+H520
+H530
+H535
+IdeaCentre 3
+IdeaCentre 3 07ADA05
+IdeaCentre 5
+IdeaCentre 5 14IMB05 IdeaCentre 5-14IMB05 Desk
+IdeaCentre 200-01IBW
+IdeaCentre 300-20IBR
+IdeaCentre 300-20ISH
+IdeaCentre 300-20ISH n
+IdeaCentre 300S-08IHH
+IdeaCentre 300S-11IBR
+IdeaCentre 300S-11ISH
+IdeaCentre 310S-08ASR
+IdeaCentre 310S-08ASR 90g9
+IdeaCentre 310S-08IAP
+IdeaCentre 310S-08IGM
+IdeaCentre 510
+IdeaCentre 510-15ABR
+IdeaCentre 510-15ICB
+IdeaCentre 510-15ICK
+IdeaCentre 510A-15ARR
+IdeaCentre 510A-15ICB
+IdeaCentre 510A-15IKL
+IdeaCentre 510S
+IdeaCentre 510S-07ICB
+IdeaCentre 510S-07ICB Type
+IdeaCentre 510S-07ICK
+IdeaCentre 510S-08IKL
+IdeaCentre 510S-08ISH
+IdeaCentre 700-25ISH
+IdeaCentre 710-25ISH
+IdeaCentre 720
+IdeaCentre 720-18APR
+IdeaCentre 720-18ASU
+IdeaCentre 720-18ICB
+IdeaCentre 720-18IKL
+IdeaCentre A310
+IdeaCentre A320
+IdeaCentre A340-22ICB
+IdeaCentre A340-22ICK
+IdeaCentre A340-22IWL
+IdeaCentre A340-24ICK
+IdeaCentre A340-24IGM
+IdeaCentre A340-24IWL
+IdeaCentre A540-24API
+IdeaCentre A700
+IdeaCentre AIO 3
+IdeaCentre AIO 5
+IdeaCentre AIO 300-22ACL
+IdeaCentre AIO 300-22ISU
+IdeaCentre AIO 300-23ACL
+IdeaCentre AIO 300-23ISU
+IdeaCentre AIO 310-20ASR
+IdeaCentre AIO 310-20IAP
+IdeaCentre AIO 310-20IAP AIO310-20IAP
+IdeaCentre AIO 330-20IGM
+IdeaCentre AIO 510-22ASR
+IdeaCentre AIO 510-22ISH
+IdeaCentre AIO 510-23ASR
+IdeaCentre AIO 510-23ISH
+IdeaCentre AIO 520-22AST
+IdeaCentre AIO 520-22ICB
+IdeaCentre AIO 520-22IKU
+IdeaCentre AIO 520-24ARR
+IdeaCentre AIO 520-24AST
+IdeaCentre AIO 520-24ICB
+IdeaCentre AIO 520-24IKL
+IdeaCentre AIO 520-24IKU
+IdeaCentre AIO 520-27ICB
+IdeaCentre AIO 520-27IKL F0D0
+IdeaCentre AIO 520C-24ICB
+IdeaCentre AIO 700-22ISH
+IdeaCentre AIO 700-24AGR
+IdeaCentre AIO 700-24ISH
+IdeaCentre B300
+IdeaCentre B305
+IdeaCentre B320
+IdeaCentre B505
+IdeaCentre B520
+IdeaCentre B520e
+IdeaCentre B540
+IdeaCentre B540 Product
+IdeaCentre B550
+IdeaCentre B750
+IdeaCentre C5
+IdeaCentre C340
+IdeaCentre G5
+IdeaCentre Gaming 5
+IdeaCentre GeekPro-17IRB
+IdeaCentre H215
+IdeaCentre K320
+IdeaCentre K330
+IdeaCentre K330A
+IdeaCentre K330B
+IdeaCentre K410
+IdeaCentre K430
+IdeaCentre K450
+IdeaCentre Mini 01IRH8
+IdeaCentre Mini 5
+IdeaCentre Mini 5i
+IdeaCentre Q180
+IdeaCentre Q190
+IdeaCentre Stick 300-01IBY
+IdeaCentre T540-15AMA G
+IdeaCentre T540-15ICB G
+IdeaCentre T540-15ICK G
+IdeaCentre Y700-34ISH
+IdeaCentre Y710 Cube-15ISH
+IdeaCentre Y720 Cube-15ISH
+IdeaCentre Y900-34ISZ
+K450e
+Legion C530
+Legion C530-19ICB
+Legion C730
+Legion C730-19ICO
+Legion REN7000K-26IAB
+Legion REN7000P-26AMR
+Legion T5
+Legion T5 26AMR5
+Legion T5 26IOB6
+Legion T5 28IMB05
+Legion T7
+Legion T7 34IMZ5
+Legion T530
+Legion T530-28APR
+Legion T530-28ICB
+Legion T730
+Legion T730-28ICO
+Legion Tower 5
+Legion Tower 5i
+Legion Tower 7i
+Legion Y520 Tower
+Legion Y520T-25ICZ
+Legion Y520T-25IKL
+Legion Y720 Tower
+Legion Y720T-34ASU
+Legion Y720T-34IKH
+Legion Y920 Tower
+LOQ Tower 17IRR9
+ThinkCentre A52
+ThinkCentre A55
+ThinkCentre A57
+ThinkCentre A58
+ThinkCentre A58e
+ThinkCentre A61
+ThinkCentre A62
+ThinkCentre A70
+ThinkCentre A70z
+ThinkCentre E73
+ThinkCentre E73z
+ThinkCentre E93
+ThinkCentre E93z
+ThinkCentre Edge71
+ThinkCentre Edge72
+ThinkCentre Edge 91Z
+ThinkCentre Edge 92Z
+ThinkCentre M32
+ThinkCentre M53
+ThinkCentre M55
+ThinkCentre M55e
+ThinkCentre M55p
+ThinkCentre M57
+ThinkCentre M57e
+ThinkCentre M57p
+ThinkCentre M58
+ThinkCentre M58e
+ThinkCentre M58p
+ThinkCentre M62z
+ThinkCentre M70e
+ThinkCentre M70q
+ThinkCentre M70q Gen 2
+ThinkCentre M70q Gen 3
+ThinkCentre M70q Gen 4
+ThinkCentre M70q Gen 5
+ThinkCentre M70q Gen 6
+ThinkCentre M70s
+ThinkCentre M70s Gen 3
+ThinkCentre M70s Gen 4
+ThinkCentre M70s Gen 5
+ThinkCentre M70t
+ThinkCentre M70t Gen 3
+ThinkCentre M70t Gen 4
+ThinkCentre M70t Gen 5
+ThinkCentre M71e
+ThinkCentre M71z
+ThinkCentre M72e
+ThinkCentre M72e Tiny
+ThinkCentre M72z
+ThinkCentre M73
+ThinkCentre M73 s38b00
+ThinkCentre M73 Tiny
+ThinkCentre M73p
+ThinkCentre M73z
+ThinkCentre M75e
+ThinkCentre M75n
+ThinkCentre M75q Gen 1
+ThinkCentre M75q Gen 2
+ThinkCentre M75q Gen 5
+ThinkCentre M75q-1
+ThinkCentre M75s Gen 2
+ThinkCentre M75s Gen 5
+ThinkCentre M75s-1
+ThinkCentre M75t Gen 2
+ThinkCentre M75t Gen 5
+ThinkCentre M77
+ThinkCentre M78
+ThinkCentre M78 Y
+ThinkCentre M79
+ThinkCentre M80
+ThinkCentre M80q
+ThinkCentre M80q Gen 3
+ThinkCentre M80q Gen 4
+ThinkCentre M80s
+ThinkCentre M80s Gen 3
+ThinkCentre M80t
+ThinkCentre M80t Gen 3
+ThinkCentre M81
+ThinkCentre M81 M
+ThinkCentre M82
+ThinkCentre M83
+ThinkCentre M83 Tiny
+ThinkCentre M83z
+ThinkCentre M90
+ThinkCentre M90 Tiny
+ThinkCentre M90n Nano
+ThinkCentre M90n-1
+ThinkCentre M90p
+ThinkCentre M90q
+ThinkCentre M90q Gen 2
+ThinkCentre M90q Gen 3
+ThinkCentre M90q Gen 4
+ThinkCentre M90q Gen 5
+ThinkCentre M90q Gen 6
+ThinkCentre M90s
+ThinkCentre M90s Gen 3
+ThinkCentre M90s Gen 5
+ThinkCentre M90t
+ThinkCentre M90t Gen 3
+ThinkCentre M90t Gen 5
+ThinkCentre M90z
+ThinkCentre M90z M91Z
+ThinkCentre M91
+ThinkCentre M91p
+ThinkCentre M92
+ThinkCentre M92 Tiny
+ThinkCentre M92p
+ThinkCentre M92p Tiny
+ThinkCentre M92z
+ThinkCentre M93
+ThinkCentre M93p
+ThinkCentre M93p Tiny
+ThinkCentre M93z
+ThinkCentre M600
+ThinkCentre M600 Tiny
+ThinkCentre M625q
+ThinkCentre M630e
+ThinkCentre M700
+ThinkCentre M700 thinkcentre
+ThinkCentre M700 Tiny
+ThinkCentre M700z
+ThinkCentre M710e
+ThinkCentre M710q
+ThinkCentre M710s
+ThinkCentre M710t
+ThinkCentre M715q
+ThinkCentre M715s
+ThinkCentre M720e
+ThinkCentre M720q
+ThinkCentre M720s
+ThinkCentre M720t
+ThinkCentre M725s
+ThinkCentre M800
+ThinkCentre M800z
+ThinkCentre M810z
+ThinkCentre M820z
+ThinkCentre M900
+ThinkCentre M900 Tiny
+ThinkCentre M900x
+ThinkCentre M900z
+ThinkCentre M910q
+ThinkCentre M910s
+ThinkCentre M910t
+ThinkCentre M910t-N000
+ThinkCentre M910x
+ThinkCentre M910z
+ThinkCentre M920q
+ThinkCentre M920q Bos8988
+ThinkCentre M920s
+ThinkCentre M920t
+ThinkCentre M920x
+ThinkCentre M920x Tiny
+ThinkCentre M920z
+ThinkCentre M4500k-N000
+ThinkCentre M6300T
+ThinkCentre M6400T
+ThinkCentre M8200z-N010
+ThinkCentre M8500t-N000
+ThinkCentre M8600t-N000
+ThinkCentre neo 30a 27 Gen 3
+ThinkCentre neo 50q Gen 4
+ThinkCentre neo 50q Gen 5
+ThinkCentre neo 50s Gen 3
+ThinkCentre neo 50s Gen 4
+ThinkCentre neo 50t Gen 3
+ThinkCentre neo 50t Gen 4
+ThinkCentre neo 55q Gen 6
+ThinkCentre neo Ultra
+ThinkCentre xxx
+ThinkCentre XXXX
+ThinkStation 4157 ThinkStation S20
+ThinkStation C20
+ThinkStation C30
+ThinkStation D10
+ThinkStation D20
+ThinkStation D30
+ThinkStation E20
+ThinkStation E30
+ThinkStation E31
+ThinkStation E32
+ThinkStation K
+ThinkStation P2 Tower
+ThinkStation P3 Tiny
+ThinkStation P3 Tiny Gen 2
+ThinkStation P3 Tower
+ThinkStation P3 Ultra
+ThinkStation P3 Ultra SFF Gen 2
+ThinkStation P5
+ThinkStation P7
+ThinkStation P8
+ThinkStation P300
+ThinkStation P310
+ThinkStation P318
+ThinkStation P320
+ThinkStation P320 Tiny
+ThinkStation P330
+ThinkStation P330 Tiny
+ThinkStation P340
+ThinkStation P340 Tiny
+ThinkStation P348
+ThinkStation P350
+ThinkStation P350 Tiny
+ThinkStation P358
+ThinkStation P360
+ThinkStation P360 Tiny
+ThinkStation P360 Tower
+ThinkStation P360 Ultra
+ThinkStation P410
+ThinkStation P500
+ThinkStation P510
+ThinkStation P520
+ThinkStation P520c
+ThinkStation P620
+ThinkStation P700
+ThinkStation P710
+ThinkStation P720
+ThinkStation P900
+ThinkStation P910
+ThinkStation P920
+ThinkStation PGX
+ThinkStation PX
+ThinkStation S10
+ThinkStation S20
+ThinkStation S30
+Yoga AIO 7
+Yoga Mini i
+[Medion]
+Akoya P2120 D MD8836-2451
+Akoya P5371 H-B727
+ERAZER X47004 MD34010-C562
+[MeLE]
+Cyber X1
+Overclock 4C
+Overclock X2
+PCG02
+PCG02 GLE
+PCG02 Pro
+PCG35
+PCG35 Apo
+Quieter 2
+Quieter 2Q
+Quieter 3C
+Quieter 3Q
+Quieter 4C
+[Minisforum]
+AI X1
+AI X1 Pro
+AtomMan G7 Pt
+AtomMan G7 Ti
+AtomMan X7 Ti
+B550
+BD770i
+BD790i
+BD790i SE
+BD790i X3D
+BD795i SE
+BD795M
+DeskMini B550
+DeskMini HM80
+DMAF5
+EliteMini B550
+EliteMini HM90
+EliteMini HX90
+EliteMini HX90G
+EliteMini HX99G
+EliteMini TH50
+EliteMini TH60
+EliteMini TH80
+EliteMini TL50
+EliteMini UM700
+EliteMini UM780 XTX
+EliteMini X500
+F1FXN
+G1 Pro
+GK41
+GK50
+H31
+HX77G
+HX100G
+M1 Pro
+MS-01
+MS-02 Ultra
+MS-A1
+MS-A2
+MS-R1
+MS-S1 Max
+N5
+N5 Pro
+NAB5
+NAB6
+NAB6 Lite
+NAB7
+NAB9
+NAB9 Plus
+NPB5
+NPB6
+NPB7
+S40
+S100
+UM250
+UM270
+UM300
+UM340
+UM350
+UM350 Slim
+UM450
+UM480 Slim
+UM480 XT
+UM560
+UM560 XT
+UM580
+UM580B
+UM580D
+UM590
+UM690
+UM690 Slim
+UM690S
+UM750L Slim
+UM760 Slim
+UM773 Lite
+UM773 SE
+UM790 Pro
+UM870 Slim
+UM880 Plus
+UM880 Pro
+UM890 Pro
+UN100C
+UN100D
+UN100L
+UN100P
+UN150P
+UN305
+UN305C
+UN1245
+UN1265
+UN1270
+UN1290
+V3
+Z83-F
+Z100-0dB
+[Morefine]
+H9
+M6
+M6S
+M8
+M8S
+M9
+M9 Pro
+M10
+M11
+M600
+S500+
+S600
+S700
+[MSI]
+Aegis RS
+Codex R
+Codex R2
+Codex S
+Codex X
+Codex X5
+Codex Z2
+Cubi
+Cubi 2
+Cubi 3
+Cubi 5 10M
+Cubi 5 12M
+Cubi 9S6
+Cubi N
+Cubi N ADL
+Cubi N JSL
+Cubi NUC 1M
+Cubi NUC AI
+Cubi NUC AI+
+EdgeXpert MS-C931
+Infinite
+Infinite A
+Infinite RS
+Infinite S3
+Infinite X2
+MEG Aegis Ti5
+Nightblade
+Nightblade MI2
+Nightblade MI3
+PRO DP10
+PRO DP20Z
+PRO DP20ZA
+PRO DP21
+PRO DP80
+PRO DP130
+PRO DP180
+Trident 3
+Trident AS
+Trident X
+Trident X2
+Wind Box
+[NiPoGi]
+AK1 Plus
+AK1 Pro
+AK2 Plus
+AM06 Pro
+AM16
+AM21
+CK10
+E1
+E3B
+GK3 Plus
+Hyper H1
+P1
+P2
+V1
+[NVIDIA]
+DGX Spark
+DGX Station
+DGX Station A100
+SHIELD TV
+SHIELD TV (2015)
+SHIELD TV Pro
+SHIELD TV Pro (2019)
+[OnLogic]
+CL100
+CL200
+CL200G-10
+CL210
+CL210G-10
+CL220
+CL250
+CL260
+Factor 201
+Factor 202
+Helix 300
+Helix 310
+Helix 320
+Helix 330
+Helix 400
+Helix 401
+Helix 500
+Helix 511
+Helix 520
+Helix 600
+Karbon 300
+Karbon 410
+Karbon 430
+Karbon 520
+Karbon 700
+Karbon 801
+Karbon 802
+Karbon 803
+Karbon 804
+MC500
+MC510-40
+MC510-52
+MC850-50
+MC850-51
+MC850-54
+ML100G-10
+ML100G-11
+ML100G-30
+ML100G-31
+ML100G-40
+ML100G-41
+ML100G-51
+ML100G-53
+ML100G-56
+ML300
+ML340
+ML350G-10
+ML400
+ML450G-50
+ML500G-30
+ML510G-50
+ML600G-31
+[Packard Bell]
+imedia S1300
+IMEDIA S2110
+imedia S2185
+IMEDIA S2870
+IMEDIA S3210
+IMEDIA S3720
+IMEDIA S3800
+imedia S3810
+IMEDIA S3840
+IXTREME M5722
+ixtreme M5740
+IXTREME M5850
+ONETWO M3700
+oneTwo S3230
+[Protectli]
+VP2420
+VP2430
+VP2440
+VP4630
+VP4650
+VP4670
+VP6630
+VP6650
+VP6670
+[Purism]
+Librem Mini
+Librem Mini v2
+Librem Server L1UM v2
+[Shuttle]
+XPC DA320
+XPC DB60U
+XPC DH02U
+XPC DH110
+XPC DH110SE
+XPC DH170
+XPC DH270
+XPC DH310
+XPC DH310S
+XPC DH310V2
+XPC DH370
+XPC DH410
+XPC DH410S
+XPC DH470
+XPC DH610
+XPC DH610S
+XPC DH670
+XPC DH670V2
+XPC DL10J
+XPC DL20N
+XPC DL20NV2
+XPC DL30N
+XPC DQ170
+XPC DS10U
+XPC DS20U
+XPC DS50U
+XPC DS57U
+XPC DS61
+XPC DS67U
+XPC DS68U
+XPC DS77U
+XPC DS81
+XPC DS81D
+XPC DS87
+XPC DS437
+XPC DX30
+XPC EN01J
+XPC NC01U
+XPC NC02U
+XPC NC03U
+XPC NC10U
+XPC NC40U
+XPC SA76
+XPC SA76G2
+XPC SB75G2
+XPC SG33G5
+XPC SG41
+XPC SH55J
+XPC SH55J2
+XPC SH61R4
+XPC SH67H
+XPC SH67H3
+XPC SH81R4
+XPC SH87R
+XPC SH87R6
+XPC SH97R6
+XPC SH110R4
+XPC SH170
+XPC SH170R6
+XPC SH170R8
+XPC SH310R4
+XPC SH370R6
+XPC SH370R8
+XPC SH410R4
+XPC SH510R4
+XPC SH570R6
+XPC SH570R8
+XPC SH610R4
+XPC SK45
+XPC SN25P
+XPC SN26P
+XPC SN27P2
+XPC SN68SG2
+XPC SN78SH7
+XPC SP35P2
+XPC SW580R8
+XPC SX58H7
+XPC SX79R
+XPC SZ68R5
+XPC SZ77R5
+XPC SZ87R
+XPC SZ87R6
+XPC SZ97R6
+XPC SZ170R8
+XPC SZ270R8
+XPC XH61V
+XPC XH81
+XPC XH97V
+XPC XH110
+XPC XH110G
+XPC XH170V
+XPC XH270
+XPC XH310
+XPC XH310R
+XPC XH310V2
+XPC XH410G
+XPC XH510G
+XPC XS35V3
+XPC XS35V4
+XPC XS36V
+[Slimbook]
+Kymera
+ONE
+ONE v4
+ONE v5
+Zero
+Zero V5
+[SOYO]
+M2 Plus
+M4 Air
+M4 Plus
+M4 Plus 2
+[Star Labs]
+Byte Mk I
+Byte Mk II
+Byte Mk III
+[System76]
+Leopard
+Meerkat
+Ratel
+Sable
+Thelio
+Thelio Astra
+Thelio Io
+Thelio Major
+Thelio Massive
+Thelio Mega
+Thelio Mira
+Thelio Mira Elite
+Thelio Prime
+Thelio Spark
+Wild Dog Pro
+[Trigkey]
+Green G1
+Green G2
+Green G3
+Green G4
+Green G5
+Key N
+Key N150
+Speed S1
+Speed S3
+Speed S5
+Speed S5 Pro
+Speed S6
+[TUXEDO]
+Core One
+Cube
+Nano Pro Gen 11
+Nano Pro Gen 12
+Nano Pro Gen 14
+[Valve]
+Steam Deck LCD 64GB
+Steam Deck LCD 256GB
+Steam Deck LCD 512GB
+Steam Deck OLED 1TB
+Steam Deck OLED 512GB
+Steam Link
+Steam Machine
+Steam Machine (2015)
+[Xiaomi]
+Mini PC
+Mini PC 2
+[Zotac]
+MAGNUS EA
+MAGNUS EN
+MAGNUS ONE
+MEK1
+MEK Mini
+ZBOX
+ZBOX AD02
+ZBOX AD03
+ZBOX AD04
+ZBOX AD06
+ZBOX AD10
+ZBOX AD12
+ZBOX AD45
+ZBOX CA320 nano
+ZBOX CA621 nano
+ZBOX CA623 nano
+ZBOX CI320 nano
+ZBOX CI321 nano
+ZBOX CI323 nano
+ZBOX CI325 nano
+ZBOX CI327 nano
+ZBOX CI329 nano
+ZBOX CI331 nano
+ZBOX CI337 nano
+ZBOX CI341 nano
+ZBOX CI342 nano
+ZBOX CI343
+ZBOX CI520 nano
+ZBOX CI523 nano
+ZBOX CI527 nano
+ZBOX CI540 nano
+ZBOX CI543 nano
+ZBOX CI547 nano
+ZBOX CI549 nano
+ZBOX CI622 nano
+ZBOX CI625 nano
+ZBOX CI629 nano
+ZBOX CI640 nano
+ZBOX CI642 nano
+ZBOX CI643 nano
+ZBOX CI645 nano
+ZBOX CI647 nano
+ZBOX CI649 nano
+ZBOX CI660 nano
+ZBOX CI662 nano
+ZBOX CI665 nano
+ZBOX CI667 nano
+ZBOX CI669 nano
+ZBOX EK71080
+ZBOX EN760
+ZBOX EN860
+ZBOX EN970
+ZBOX EN980
+ZBOX EN1060
+ZBOX EN1060K
+ZBOX EN1070
+ZBOX EN1070K
+ZBOX EN1080
+ZBOX EN1080K
+ZBOX EN51050
+ZBOX EN51060
+ZBOX EN52060-V
+ZBOX EN052060C
+ZBOX EN72070V
+ZBOX EN72080V
+ZBOX EN92080V
+ZBOX EN153060C
+ZBOX EN173070C
+ZBOX EN173080C
+ZBOX EN275060TC
+ZBOX EN374070C
+ZBOX ER51060
+ZBOX ER51070
+ZBOX HD-ID11
+ZBOX ID18
+ZBOX ID41
+ZBOX ID42
+ZBOX ID61
+ZBOX ID68
+ZBOX ID80
+ZBOX ID81
+ZBOX ID82
+ZBOX ID83
+ZBOX ID84
+ZBOX ID88
+ZBOX ID89
+ZBOX ID90
+ZBOX ID91
+ZBOX ID92
+ZBOX IQ01
+ZBOX MI520 nano
+ZBOX MI547 nano
+ZBOX MI549 nano
+ZBOX MI553
+ZBOX MI571
+ZBOX MI620 nano
+ZBOX MI640 nano
+ZBOX MI642 nano
+ZBOX MI643 nano
+ZBOX MI646
+ZBOX MI648
+ZBOX MI660 nano
+ZBOX MI662 nano
+ZBOX MI668
+ZBOX MI669
+ZBOX PI220 pico
+ZBOX PI221 pico
+ZBOX PI225 pico
+ZBOX PI320 pico
+ZBOX PI321 pico
+ZBOX PI330 pico
+ZBOX PI335 pico
+ZBOX PI336 pico
+ZBOX PI430AJ pico
+ZBOX PI439 pico
+ZBOX QCM7T3000
+ZBOX QK5P1000
+ZBOX QK7P3000
+ZBOX QK7P5000
+ZBOX QTG7A4500
+ZBOX QX3P5000
+ZBOX-BI322
+ZBOX-CI327NANO-GS-01
+ZBOX-CI527-CI547
+ZBOX-CI620-CI640-CI660
+ZBOX-ECM73070C-7307LH-53060C
+ZBOX-ECM73070C-53060C
+ZBOX-EN1070-1060,EN1070K-1060K
+ZBOX-EN72080V-EN72070V-EN52060V-EN51660T
+ZBOX-ERP74070C
+ZBOX-ID88-ID89-ID90
+ZBOX-ID92-ZBOX-IQ01
+ZBOX-MI549
+ZBOX-MI640-MI660-MI620NANO
+ZBOXNANO-AD12
+ZBOXNANO-CI520NANO-CI540NANO
+ZBOXNANO-ID67-ID68-ID69

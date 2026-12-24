@@ -105,6 +105,9 @@ html.is-widening, html.is-widening * { cursor: col-resize !important; user-selec
 .choices-group:not(:has(.menuopt:not([hidden]))) { display: none; }
 /* An address or a path needs the whole line. */
 .choices[data-derive] .menuopt { grid-column: 1 / -1; }
+/* What the server found is the longest list, so its names have the whole line too. */
+[data-found] .menuopt { grid-column: 1 / -1; }
+[data-more] { grid-column: 1 / -1; padding: 6px 10px 2px; }
 .choices-add { display: flex; gap: 6px; margin-top: 8px; }
 .choices-add .btn { height: 38px; }
 
