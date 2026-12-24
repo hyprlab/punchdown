@@ -12,7 +12,7 @@ SECTIONS = [
     ("appearance", "Appearance"),
     ("account", "Account"),
     ("admin", "Admin"),
-    ("labels", "Labels"),
+    ("labels", "Asset tags"),
     ("security", "Security"),
     ("about", "About"),
 ]
@@ -201,7 +201,7 @@ def test_the_label_s_name_and_logo(page, api):
     api.asset("pve1")
     page.goto("/labels")
     page.get_by_role("button", name="Add your name and a logo").click()
-    expect(page.locator("#settings-section-title")).to_have_text("Labels")
+    expect(page.locator("#settings-section-title")).to_have_text("Asset tags")
     page.fill("#label-owner", "Ada Lovelace")
     page.locator("#label-owner").press("Tab")
     expect(page.locator("#toast")).to_have_text("Name saved")
@@ -217,3 +217,14 @@ def test_the_label_s_name_and_logo(page, api):
     expect(page.locator(".label img").first).to_be_visible()
     wait_for_reload(page, lambda: page.locator("#label-logo-remove").click())
     expect(page.locator(".label img")).to_have_count(0)
+
+
+def test_numbering_asset_tags(page, api):
+    open_settings(page, "labels")
+    page.get_by_label("Prefix").fill("LAB-")
+    page.get_by_label("Next number").fill("50")
+    page.get_by_label("Digits, at least").fill("3")
+    page.keyboard.press("Tab")
+    expect(page.locator("#tag-next")).to_have_text("LAB-050")
+    page.goto(f"/assets/{api.asset('pve1')}")
+    expect(page.locator(".fact", has_text="Asset tag")).to_contain_text("LAB-050")

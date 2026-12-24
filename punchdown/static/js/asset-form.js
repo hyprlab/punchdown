@@ -1,20 +1,31 @@
 /* The hardware and software form: choosing a kind, rows one adds, and showing
  * a password being typed. */
-import { setUpChips } from "./chips.js";
+import { setUpChoices } from "./choices.js";
 import { setUpEditor } from "./editor.js";
 import { addRow, rowsIn } from "./forms.js";
 import { onForm, openPanel } from "./panel.js";
+
+// The port after the last one, or the address.
+function countOn(before, row) {
+  const at = row.querySelector("[data-next]");
+  if (!at) return;
+  const last = before?.querySelector("[data-next]").value ?? "0";
+  at.value = last.replace(/\d+$/, (number) => Number(number) + 1);
+}
 
 function onRowClick(form, event) {
   const button = event.target.closest("button");
   const list = event.target.closest("[data-rows]");
   if (!button || !list) return;
   if (button.matches("[data-row-add]")) {
-    addRow(list).querySelector("input").focus();
+    const before = rowsIn(list).at(-1);
+    const row = addRow(list);
+    countOn(before, row);
+    row.querySelector("input:not([type=hidden], [data-next]), .choice button").focus();
   } else if (button.matches("[data-row-remove]")) {
     button.closest("[data-row]").remove();
     form.dispatchEvent(new Event("input", { bubbles: true }));
-    rowsIn(list).at(-1)?.querySelector("input").focus();
+    rowsIn(list).at(-1)?.querySelector("input:not([type=hidden]), .choice button").focus();
   } else if (button.matches("[data-secret-show]")) {
     const input = button.parentElement.querySelector("input");
     input.type = input.type === "password" ? "text" : "password";
@@ -22,7 +33,7 @@ function onRowClick(form, event) {
 }
 
 onForm("asset", (form) => {
-  setUpChips(form);
+  setUpChoices(form);
   form.querySelectorAll("textarea[data-editor]").forEach(setUpEditor);
   form.addEventListener("click", (event) => onRowClick(form, event));
   const kind = form.querySelector("[data-change-kind]");

@@ -1,4 +1,15 @@
-      <p class="setting-label">On every label</p>
+      <p class="setting-label">Numbering</p>
+      <div class="tag-scheme" id="tag-scheme">
+        <label class="field"><span class="field-label">Prefix</span>
+          <input data-scheme="prefix" value="{{ tag_scheme.prefix }}" maxlength="20" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span class="field-label">Next number</span>
+          <input type="number" data-scheme="next" min="0" max="999999999" step="1" value="{{ tag_scheme.next }}"></label>
+        <label class="field"><span class="field-label">Digits, at least</span>
+          <input type="number" data-scheme="digits" min="1" max="9" step="1" value="{{ tag_scheme.digits }}"></label>
+      </div>
+      <p class="hint">New hardware gets the next free tag: <strong id="tag-next">{{ tag_next }}</strong>. Tags already given stay as they are.</p>
+
+      <p class="setting-label setting-label--spaced">On every label</p>
       <label class="field field--narrow">
         <span class="field-label">Property of</span>
         <input id="label-owner" value="{{ label_owner }}" maxlength="80" placeholder="Your name" autocomplete="off">

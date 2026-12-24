@@ -2,7 +2,7 @@
  * the server's own renderer, following what is typed and where. Where the two
  * don't fit side by side they take turns (panel.css). */
 import { api } from "../ui/js/api.js";
-import { setUpChips } from "./chips.js";
+import { setUpChoices } from "./choices.js";
 import { setUpEditor } from "./editor.js";
 import { onForm } from "./panel.js";
 
@@ -63,7 +63,7 @@ function setUpToggle(toggle) {
 
 onForm("document", (form) => {
   const area = form.elements.body;
-  setUpChips(form);
+  setUpChoices(form);
   setUpEditor(area);
   setUpStarters(form, area);
   setUpToggle(form.querySelector("#preview-toggle"));

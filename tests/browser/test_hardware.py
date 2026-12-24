@@ -6,7 +6,7 @@ import re
 import pytest
 from playwright.sync_api import expect
 
-from .conftest import card, open_panel, wait_for_reload
+from .conftest import card, choose, open_panel, type_own, wait_for_reload
 
 ROOT = [{"label": "Web", "username": "root", "password": "hunter2"}]
 
@@ -36,14 +36,14 @@ def test_adding_a_server(page, api, server):
     expect(nets.get_by_label("IP address").nth(1)).to_be_focused()
     nets.get_by_label("IP address").nth(1).fill("10.0.99.5")
     logins = form.locator('[data-rows="credentials"]')
-    logins.get_by_label("Username").fill("root")
+    type_own(page, logins.get_by_role("button", name="Username"), "root")
     secret = logins.get_by_label("Password", exact=True)
     secret.fill("hunter2")
     logins.get_by_role("button", name="Show the password").click()
     expect(secret).to_have_attribute("type", "text")
-    form.get_by_label("Memory").fill("128")
+    choose(page, form.get_by_role("button", name="Memory"), "128")
     form.locator('[data-rows="extras"]').get_by_role("button", name="Add a field").click()
-    form.get_by_label("Field name").fill("Rack unit")
+    type_own(page, form.get_by_role("button", name="Field name"), "Rack unit")
     form.get_by_label("Value", exact=True).fill("U12")
     page.keyboard.press("Control+Enter")
     expect(page).to_have_url(re.compile(rf"^{server.url}/assets/\d+$"))
@@ -103,7 +103,7 @@ def test_a_password_left_alone_stays(page, api):
     page.goto(f"/assets/{asset}")
     form = open_panel(page, "e", "asset")
     expect(form.get_by_label("Password", exact=True)).to_have_attribute("placeholder", "Unchanged")
-    form.get_by_label("Username").fill("admin")
+    type_own(page, form.get_by_role("button", name="Username"), "admin")
     wait_for_reload(page, lambda: page.keyboard.press("Control+s"))
     expect(page.locator(".login")).to_contain_text("admin")
     page.get_by_role("button", name="Show the password").click()
@@ -126,9 +126,8 @@ def test_what_runs_on_it(page, api):
     guest = api.asset("docker-01", "vm")
     page.goto(f"/assets/{guest}")
     form = open_panel(page, "e", "asset")
-    host = form.get_by_label("Runs on")
-    host.click()
-    page.locator(".suggest .pick", has_text="pve1").click()
+    choose(page, form.get_by_label("Runs on", exact=True), "pve1")
+    expect(page.locator("#choices-host_id")).to_be_hidden()
     expect(form.locator('[data-chips="host_id"] .chipin')).to_have_text("pve1")
     wait_for_reload(page, lambda: page.keyboard.press("Control+s"))
     page.locator(".page-meta").get_by_role("link", name="pve1").click()

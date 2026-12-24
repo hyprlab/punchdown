@@ -274,3 +274,22 @@ def wait_for_reload(page, action):
     """Run an action that reloads the page, and wait until the new one has run its scripts."""
     with page.expect_navigation(wait_until="load"):
         action()
+
+
+def choose(page, button, *names):
+    """Open a dropdown and tick what is on its list."""
+    button.click()
+    for name in names:
+        start = re.escape(name).replace("/", r"\/")  # which ends a pattern in a selector
+        page.locator(".choices:popover-open").get_by_role(
+            "checkbox", name=re.compile(rf"^{start}(\s|$)")
+        ).check()
+
+
+def type_own(page, button, text):
+    """Open a dropdown and type what isn't on its list."""
+    button.click()
+    page.locator(".choices:popover-open").get_by_label("Find or add").fill(text)
+    page.keyboard.press("Enter")
+    if page.locator(".choices:popover-open").count():  # where only one can be, that closed it
+        page.keyboard.press("Escape")

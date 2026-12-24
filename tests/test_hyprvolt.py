@@ -52,6 +52,7 @@ def test_a_server(imported):
         "cpu": "Xeon",
         "ram": "128",
         "storage": "2 x SSD\n4 x HDD",
+        "asset_tag": "PD-1000",
         "power": "145",
         "os": "Proxmox",
         "status": "In use",

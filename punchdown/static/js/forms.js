@@ -1,6 +1,7 @@
 /* A panel form as data, and data back into the form: its named fields
- * ("details.serial" nests), its rows ([data-rows]) and its chips fields. */
+ * ("details.serial" nests), its rows ([data-rows], which nest too) and its chips fields. */
 import { chipValues, setChips } from "./chips.js";
+import { showChoice } from "./choices.js";
 
 export const rowsIn = (list) => [...list.querySelectorAll(":scope > [data-row]")];
 
@@ -23,10 +24,12 @@ export function collect(form, { secrets = false } = {}) {
   const data = { version: Number(form.dataset.version), details: {} };
   for (const field of form.querySelectorAll("[name]")) {
     const [name, key] = field.name.split(".");
-    if (key) data.details[key] = field.value;
-    else data[name] = field.value;
+    (key ? data.details : data)[key ?? name] = field.value;
   }
-  for (const list of form.querySelectorAll("[data-rows]")) data[list.dataset.rows] = rowsIn(list).map((row) => rowData(row, secrets));
+  for (const list of form.querySelectorAll("[data-rows]")) {
+    const [name, key] = list.dataset.rows.split(".");
+    (key ? data.details : data)[key ?? name] = rowsIn(list).map((row) => rowData(row, secrets));
+  }
   for (const field of form.querySelectorAll("[data-chips]")) {
     const values = chipValues(field);
     data[field.dataset.chips] = field.dataset.chips === "host_id" ? values[0] ?? null : values;
@@ -49,6 +52,11 @@ export function fill(form, data) {
     const [name, key] = field.name.split(".");
     field.value = (key ? data.details?.[key] : data[name]) ?? "";
   }
-  for (const list of form.querySelectorAll("[data-rows]")) fillRows(list, data[list.dataset.rows] || []);
+  for (const list of form.querySelectorAll("[data-rows]")) {
+    const [name, key] = list.dataset.rows.split(".");
+    const rows = key ? data.details?.[key] : data[name];
+    fillRows(list, Array.isArray(rows) ? rows : []);
+  }
+  form.querySelectorAll(".choice").forEach(showChoice);
   for (const field of form.querySelectorAll("[data-chips]")) setChips(field, [data[field.dataset.chips]].flat().filter((v) => v != null));
 }

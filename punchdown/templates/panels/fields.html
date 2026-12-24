@@ -1,6 +1,17 @@
 {#- The inputs the hardware and software form is made of. -#}
 
-{% macro field(item, value) %}
+{% macro field(item, value, next_tag, offer) %}
+{% if item.type == "drives" %}
+{% call rows_of("details." ~ item.key, item.label, "Add a drive") %}
+  {% for row in value|drives or [{}] %}{{ drive_row(row) }}{% endfor %}<template>{{ drive_row({}) }}</template>
+{% endcall %}
+{% elif item.type == "map" %}
+{% call rows_of("details." ~ item.key, item.label, "Add a row") %}
+  {% for row in value|map_rows or [{"at": "" if item.key == "reserved" else "1"}] %}{{ map_row(row, item) }}{% endfor %}<template>{{ map_row({}, item) }}</template>
+{% endcall %}
+{% elif offer %}
+<div class="field {{ 'field--wide' if item.type == 'url' }}"><span class="field-label">{{ item.label }}{% if item.unit %} <small>{{ item.unit }}</small>{% endif %}</span>{{ choice("name", "details." ~ item.key, value|replace("\n", ", "), item.label, "choices-" ~ item.key) }}</div>
+{% else %}
 <label class="field {{ 'field--wide' if item.type in ('lines', 'url') }}">
   <span class="field-label">{{ item.label }}{% if item.unit %} <small>{{ item.unit }}</small>{% endif %}</span>
   {% if item.type == "select" %}
@@ -11,10 +22,11 @@
   {% elif item.type == "lines" %}
   <textarea name="details.{{ item.key }}" rows="2" class="grows" placeholder="{{ item.placeholder }}" spellcheck="false">{{ value }}</textarea>
   {% else %}
-  <input name="details.{{ item.key }}" value="{{ value }}" placeholder="{{ item.placeholder }}" autocomplete="off" spellcheck="false"
+  <input name="details.{{ item.key }}" value="{{ value }}" placeholder="{{ next_tag ~ " when saved" if next_tag and item.key == "asset_tag" else item.placeholder }}" autocomplete="off" spellcheck="false"
          type="{{ {'date': 'date', 'url': 'url'}.get(item.type, 'text') }}" {{ 'inputmode="decimal"'|safe if item.type == "number" }}>
   {% endif %}
 </label>
+{% endif %}
 {% endmacro %}
 
 {# Rows a person adds to: the first of the caller's templates is the empty one. #}
@@ -29,31 +41,59 @@
 
 {% macro remove() %}<button type="button" class="iconbtn iconbtn--sm" data-row-remove aria-label="Remove this row" title="Remove">{{ icon("close") }}</button>{% endmacro %}
 
+{# A dropdown of things to tick (choices.js), and the popover that has them, one for all the rows. #}
+{% macro choice(attr, name, value, label, popover) %}
+<span class="choice">
+  <input type="hidden" {{ attr }}="{{ name }}" value="{{ value }}">
+  <button type="button" class="select {{ 'is-empty' if not value }}" popovertarget="{{ popover }}" data-label="{{ label }}" data-empty="{{ label if attr == "data-name" else "Choose" }}" title="{{ value }}"
+          aria-label="{{ label }}{{ ': ' ~ value if value }}">{{ value or (label if attr == "data-name" else "Choose") }}</button>
+</span>
+{% endmacro %}
+
+{% macro drive_row(row) %}
+<div class="rowset rowset--drive" data-row>
+  <input class="input" data-name="count" value="{{ row.count }}" maxlength="3" placeholder="Qty" aria-label="Quantity" inputmode="numeric" autocomplete="off">
+  {{ choice("data-name", "size", row.size, "Size", "choices-size") }}
+  {{ choice("data-name", "type", row.type, "Type", "choices-drive") }}
+  <input class="input" data-name="note" value="{{ row.note }}" maxlength="200" placeholder="Mirrored, for VMs" aria-label="Details" autocomplete="off">
+  {{ remove() }}
+</div>
+{% endmacro %}
+
 {% macro interface_row(row) %}
 <div class="rowset rowset--net" data-row>
   <input class="input mono" data-name="ip" value="{{ row.ip }}" maxlength="80" placeholder="IP address" aria-label="IP address" autocomplete="off" spellcheck="false">
   <input class="input mono" data-name="mac" value="{{ row.mac }}" maxlength="40" placeholder="MAC address" aria-label="MAC address" autocomplete="off" spellcheck="false">
-  <input class="input" data-name="name" value="{{ row.name }}" maxlength="60" placeholder="Interface" aria-label="Interface" autocomplete="off" spellcheck="false">
+  {{ choice("data-name", "name", row.name, "Interface", "choices-interface") }}
   {{ remove() }}
 </div>
 {% endmacro %}
 
 {% macro login_row(login, username) %}
 <div class="rowset rowset--login" data-row {% if login %}data-id="{{ login.id }}"{% endif %}>
-  <input class="input" data-name="username" value="{{ username }}" maxlength="200" placeholder="Username" aria-label="Username" autocomplete="off" autocapitalize="off" spellcheck="false">
+  {{ choice("data-name", "username", username, "Username", "choices-username") }}
   <span class="secret">
     <input class="input" type="password" data-name="password" maxlength="4000" placeholder="{{ 'Unchanged' if login and login.password else 'Password' }}" aria-label="Password" autocomplete="new-password">
     <button type="button" class="copybtn" data-secret-show aria-label="Show the password" title="Show">{{ icon("eye") }}</button>
   </span>
-  <input class="input" data-name="label" value="{{ login.label if login }}" maxlength="80" placeholder="Web or SSH" aria-label="What it is for" autocomplete="off">
+  {{ choice("data-name", "label", login.label if login else "", "Used for", "choices-sign-in") }}
   {{ remove() }}
 </div>
 {% endmacro %}
 
 {% macro extra_row(row) %}
 <div class="rowset rowset--extra" data-row>
-  <input class="input" data-name="label" value="{{ row.label }}" maxlength="60" placeholder="Name" aria-label="Field name" autocomplete="off">
+  {{ choice("data-name", "label", row.label, "Field name", "choices-extra") }}
   <input class="input" data-name="value" value="{{ row.value }}" maxlength="500" placeholder="Value" aria-label="Value" autocomplete="off">
+  {{ remove() }}
+</div>
+{% endmacro %}
+
+{# A port, an outlet or an address, and what is there. A new row takes the next number (asset-form.js). #}
+{% macro map_row(row, item) %}
+<div class="rowset rowset--map" data-row>
+  <input class="input mono" data-name="at" data-next value="{{ row.at }}" maxlength="80" placeholder="{{ "Address" if item.key == "reserved" else "No." }}" aria-label="{{ "Address" if item.key == "reserved" else "Number" }}" autocomplete="off" spellcheck="false">
+  {{ choice("data-name", "to", row.to, "What is there", "choices-" ~ item.key) }}
   {{ remove() }}
 </div>
 {% endmacro %}

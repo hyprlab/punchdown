@@ -3,7 +3,7 @@
 from flask import Blueprint, current_app, jsonify
 from flask_login import current_user
 
-from . import brand, turnstile, vault
+from . import brand, numbering, turnstile, vault
 from .library import Asset, Document
 from .models import User, db, int_setting, set_setting
 from .security import admin_required
@@ -43,6 +43,8 @@ def pane_context() -> dict:
         "inst_per_page": int_setting("items_per_page", 40),
         "turnstile": turnstile.status(),
         "secrets_source": vault.source(),
+        "tag_scheme": numbering.scheme(),
+        "tag_next": numbering.upcoming(),
         "label_owner": brand.owner(),
         "label_logo": brand.logo_url(),
     }

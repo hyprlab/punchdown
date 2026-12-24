@@ -8,7 +8,7 @@
   ('account', 'Account', 'Preferences', 'account'),
 ] + ([
   ('admin', 'Admin', 'Instance', 'admin'),
-  ('labels', 'Labels', 'Instance', 'label'),
+  ('labels', 'Asset tags', 'Instance', 'label'),
   ('security', 'Security', 'Instance', 'security'),
 ] if current_user.is_admin else []) %}
 {{ settings_window(settings_sections, "partials/settings/") }}

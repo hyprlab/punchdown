@@ -1,5 +1,5 @@
 {# The form of a piece of hardware or software, built from its kind's fields. #}
-{% from "panels/frame.html" import head, foot, chips %}
+{% from "panels/frame.html" import head, foot, chips, popover %}
 {% from "panels/fields.html" import field, rows_of, interface_row, login_row, extra_row %}
 {% set new = not record.id %}
 <form class="panel-form" data-form="asset" data-key="{{ 'asset:' ~ (record.id or 'new') }}" data-version="{{ record.version }}"
@@ -37,7 +37,7 @@
     {% for heading, fields in kind.groups %}
     <fieldset class="group">
       <legend class="rail-title">{{ heading }}</legend>
-      {% for item in fields %}{{ field(item, values.get(item.key, "")) }}{% endfor %}
+      {% for item in fields %}{{ field(item, values.get(item.key, ""), next_tag, offers.get(item.key)) }}{% endfor %}
     </fieldset>
     {% endfor %}
     {% call rows_of("extras", "Fields of your own", "Add a field") %}
@@ -48,6 +48,7 @@
       <span class="field-label">Notes</span>
       <textarea name="notes" rows="5" data-editor placeholder="Markdown. [[ links to another record.">{{ record.notes or "" }}</textarea>
     </label>
+    {% for offer in offers.values() %}{{ popover(offer, domains, web_port) }}{% endfor %}
   </div>
   {{ foot(new) }}
 </form>

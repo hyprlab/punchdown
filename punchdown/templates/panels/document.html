@@ -1,6 +1,6 @@
 {# Writing a document. The pane beside it shows the document as it will look
    (document-form.js); on a phone the two take turns. #}
-{% from "panels/frame.html" import head, foot, chips %}
+{% from "panels/frame.html" import head, foot, chips, popover %}
 {% set new = not record.id %}
 {% set tools = [("heading", "Heading", ""), ("bold", "Bold", "Ctrl+B"), ("italic", "Italic", "Ctrl+I"), ("code", "Code", "Ctrl+E"),
   ("list", "List", ""), ("numbered", "Numbered list", ""), ("tasks", "Checklist", ""), ("quote", "Callout", ""), ("table", "Table", ""),
@@ -34,6 +34,7 @@
       </div>
       <textarea name="body" data-editor aria-label="Text" placeholder="Write in Markdown. [[ links to a record, # adds a tag, and images can be pasted.">{{ record.body }}</textarea>
     </div>
+    {% for offer in offers.values() %}{{ popover(offer) }}{% endfor %}
   </div>
   {{ foot(new) }}
 </form>

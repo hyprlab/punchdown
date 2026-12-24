@@ -12,7 +12,7 @@ from datetime import datetime
 
 from flask_login import current_user
 
-from .. import files, index, links, tagging
+from .. import files, index, links, numbering, tagging
 from ..library import MODELS, Asset, Document
 from ..models import db, utcnow
 from .reader import Reader
@@ -66,6 +66,9 @@ class _Import:
             self._make(entity)
         db.session.add_all(self.new)
         db.session.flush()
+        for record in self.new:
+            if record.type == "asset":
+                numbering.assign(record)
         self._files()
         fresh = {record.origin for record in self.new}
         for entity_id, record in self.made.items():

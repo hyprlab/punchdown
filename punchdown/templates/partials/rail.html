@@ -19,7 +19,8 @@
 {% macro shown(field, value) -%}
 {%- if field.type == "url" %}<a class="link" href="{{ value }}" target="_blank" rel="noopener noreferrer">{{ value|replace("https://", "")|replace("http://", "")|trim("/") }}</a>
 {%- elif field.type == "date" %}{{ value|day }}
-{%- elif field.type == "lines" %}<span class="fact-lines">{{ value }}</span>
+{%- elif field.multiline %}<span class="fact-lines">{{ value }}</span>
+{%- elif field.type == "choices" %}{{ value|replace("\n", ", ") }}
 {%- else %}{{ value }}{% if field.unit %} {{ field.unit }}{% endif %}
 {%- endif %}
 {%- endmacro %}

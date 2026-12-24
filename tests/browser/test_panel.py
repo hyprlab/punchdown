@@ -5,7 +5,7 @@ import re
 import pytest
 from playwright.sync_api import expect
 
-from .conftest import PHONE, open_panel, open_settings
+from .conftest import PHONE, open_panel, open_settings, type_own
 
 
 @pytest.fixture()
@@ -23,7 +23,7 @@ def test_it_is_beside_the_page_and_nothing_floats(page, form):
 
 
 def test_closing_keeps_a_draft(page, form):
-    form.get_by_label("Tags").fill("zfs,")
+    form.get_by_label("Tags", exact=True).fill("zfs,")
     page.locator("#panel").get_by_role("button", name="Close").click()
     expect(page.locator("#panel")).to_have_attribute("inert", "")
     expect(page.locator("#toast")).to_contain_text("Kept as a draft")
@@ -74,7 +74,7 @@ def test_a_password_is_never_in_a_draft(page):
     open_panel(page, "a", "kinds").locator(".kind", has_text="Server").first.click()
     form = page.locator('#panel [data-form="asset"]')
     form.get_by_label("Name", exact=True).fill("pve1")
-    form.get_by_label("Username").fill("root")
+    type_own(page, form.get_by_role("button", name="Username"), "root")
     form.get_by_label("Password", exact=True).fill("hunter2")
     page.keyboard.press("Escape")
     kept = page.evaluate("JSON.stringify({ ...localStorage, ...sessionStorage })")

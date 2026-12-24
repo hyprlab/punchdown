@@ -5,7 +5,7 @@ from flask import Blueprint, abort, jsonify, render_template, request
 from flask_login import login_required
 from sqlalchemy import func
 
-from . import asset_form, links, listing, markdown, saving, shell, tagging, vault
+from . import asset_form, links, listing, markdown, numbering, offers, saving, shell, tagging, vault
 from .catalog import FAMILIES, KINDS, Kind, of_family
 from .library import Asset, Document
 from .models import db
@@ -128,6 +128,7 @@ def form(record_id):
 
 
 def _form(asset: Asset, kind: Kind, values: dict, extras: list, host: Asset | None) -> str:
+    library = offers.Library(but=asset.id)
     return render_template(
         "panels/asset.html",
         record=asset,
@@ -139,6 +140,10 @@ def _form(asset: Asset, kind: Kind, values: dict, extras: list, host: Asset | No
         interfaces=asset.interfaces or [],
         logins=[(c, vault.peek(c.username)) for c in asset.credentials],
         tags=[tag.name for tag in asset.tags],
+        offers=offers.for_asset(kind, library),
+        domains=library.domains(),
+        web_port=offers.web_port(kind),
+        next_tag="" if asset.id else numbering.upcoming(),
     )
 
 
@@ -148,6 +153,8 @@ def _form(asset: Asset, kind: Kind, values: dict, extras: list, host: Asset | No
 def _save(asset: Asset, data: dict, renamed_from: str = ""):
     with db.session.no_autoflush:
         asset_form.apply(asset, data)
+        if asset.id is None:
+            numbering.assign(asset)
         db.session.add(asset)
     tagging.tag_asset(asset, tagging.clean_list(data.get("tags")))
     saving.saved(asset, renamed_from)

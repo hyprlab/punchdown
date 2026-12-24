@@ -5,7 +5,7 @@ only for what is quick to give; the rest is on the thing's own form."""
 from flask import Blueprint, jsonify, url_for
 from flask_login import login_required
 
-from . import asset_form, saving, shell
+from . import asset_form, numbering, saving, shell
 from .catalog import FAMILIES, KINDS, of_family
 from .library import Asset
 from .models import db
@@ -37,6 +37,7 @@ def _asset(row: dict) -> Asset:
     asset = Asset(kind=kind.key, name="", version=1)
     with db.session.no_autoflush:
         asset_form.apply(asset, data)
+        numbering.assign(asset)
     return asset
 
 

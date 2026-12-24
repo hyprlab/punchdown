@@ -20,7 +20,14 @@ running it.
 
 - 32 kinds, from servers, switches and UPSes to services, VLANs, domains, backup jobs and
   licenses, each with the fields that suit it. "Other" kinds take any fields.
-- IP and MAC addresses for as many interfaces as a device has, copied with a click.
+- IP and MAC addresses for as many interfaces as a device has, copied with a click. Tick what each
+  is (Ethernet, Wi-Fi, LAN, Management) and what each sign-in is for (Web, SSH), or type your own.
+- Storage as a row for each sort of drive: how many, how large, what type and what for.
+- Little to type: nearly every field opens a list of popular choices for that kind and what you
+  used before, narrowed as you type, and takes your own. A hostname, an admin page, an SSH
+  address, a gateway or a path is offered from the name and addresses already filled in.
+- Every tag, and every piece of hardware and software a record can name, in a list to tick.
+- Port maps, outlet maps and reserved addresses as rows that number themselves.
 - Sign-ins, as many as needed, with the username and password stored encrypted
   ([Security](SECURITY.md)). A password is fetched only when it is shown or copied.
 - Fields of your own on any record, and notes in Markdown.
@@ -62,6 +69,7 @@ running it.
 
 ## Labels
 
+- Asset tags given to new hardware (PD-1000, PD-1001), with your own prefix and numbering.
 - 4 × 1 inch labels for hardware, with the asset tag, name, serial number, addresses, and a QR
   code that opens the page. As a PDF or printed from the browser, one or all of a list
   ([Labels](DOCUMENTATION.md#labels)).

@@ -4,7 +4,7 @@ this follow the one description."""
 
 import re
 
-from . import vault
+from . import drives, maps, vault
 from .catalog import KINDS, Field, Kind
 from .library import Asset, Credential
 from .validation import clean_text, refuse
@@ -55,8 +55,12 @@ def details(kind: Kind, raw) -> dict:
 
 
 def value(field: Field, raw) -> str:
-    if field.type == "lines":
+    if field.type in ROWS and isinstance(raw, list):
+        raw = ROWS[field.type](rows(raw))
+    if field.multiline:
         return "\n".join(line.rstrip() for line in str(raw or "").splitlines()).strip()[:4000]
+    if field.type == "choices":  # what an older version kept on lines of its own
+        return clean_text(", ".join(str(raw or "").splitlines()), 2000, field.label)
     text = clean_text(raw, 500, field.label)
     problem = PROBLEMS.get(field.type, lambda _field, _text: "")(field, text) if text else ""
     if problem:
@@ -64,6 +68,8 @@ def value(field: Field, raw) -> str:
     return text
 
 
+# Fields the form sends as rows, and what makes text of them.
+ROWS = {"drives": drives.compose, "map": maps.compose}
 PROBLEMS = {
     "date": lambda _field, text: "" if DATE.fullmatch(text) else "enter a date.",
     "url": lambda _field, text: "" if WEB.fullmatch(text) else "start the address with http:// or https://.",
@@ -80,7 +86,7 @@ def interfaces(raw) -> list[dict]:
     (10.0.1.5/24, DHCP); a MAC is written one way, so search finds it."""
     cleaned = [
         {
-            "name": clean_text(row.get("name"), 60, "The interface's name"),
+            "name": clean_text(row.get("name"), 200, "The interface"),
             "ip": clean_text(row.get("ip"), 80, "The IP address"),
             "mac": mac(clean_text(row.get("mac"), 40, "The MAC address")),
         }

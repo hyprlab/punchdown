@@ -35,7 +35,7 @@ def saved(app, asset_id: int) -> dict:
 def test_every_kind_has_a_form_and_a_page(client, post, admin, kind):
     form = html(client, f"/assets/form?kind={kind}")
     for field in KINDS[kind].fields:
-        assert f'name="details.{field.key}"' in form, field.key
+        assert f'="details.{field.key}"' in form, field.key
     asset = add(post, "Thing", kind)
     page = html(client, f"/assets/{asset}")
     assert KINDS[kind].label in page
@@ -98,7 +98,7 @@ def test_everything_a_form_sends(app, client, post, admin):
         ({"details": {"warranty": "soon"}}, "Warranty ends: enter a date."),
         ({"details": {"url": "pve1"}}, "Admin page: start the address with http:// or https://."),
         ({"details": {"ram": "lots"}}, "Memory: enter a number."),
-        ({"details": {"form": "Round"}}, "Form factor: choose one from the list."),
+        ({"details": {"status": "Lost"}}, "Status: choose one from the list."),
         ({"interfaces": [{"mac": "xyz"}]}, "xyz is not a MAC address: it has 12 digits from 0 to f."),
         ({"interfaces": [{"ip": "x"}] * 65}, "There can be at most 64 rows."),
         ({"extras": [{"value": "x"}]}, "Name each field of your own."),
@@ -233,3 +233,29 @@ def test_changing_kind_keeps_a_choice_the_other_kind_lacks(client, post, admin):
     asset = add(post, details={"form": "Rack mount"})
     form = html(client, f"/assets/{asset}/form?kind=laptop")
     assert 'value="Form factor"' in form or "Rack mount" in form
+
+
+def test_every_dropdown_has_its_choices(app, client, admin):
+    """A kind without popular purposes of its own gets the general ones, and none is listed twice."""
+    from punchdown import offers
+    from punchdown.catalog import KINDS, choices
+
+    assert set(choices.PURPOSES) <= set(KINDS)
+    for key in KINDS:
+        found = client.get(f"/assets/form?kind={key}").get_data(as_text=True)
+        assert 'id="choices-purpose"' in found
+        with app.app_context():
+            found = offers.for_asset(KINDS[key], offers.Library())
+        for name, offer in found.items():
+            names = [option.label.lower() for group in offer.groups for option in group.options]
+            assert len(names) == len(set(names)), (key, name)
+            # A comma parts one from the next where several can be ticked.
+            assert offer.single or not any("," in name for name in names), (key, name)
+
+
+def test_a_purpose_of_ones_own_is_kept(client, post, admin):
+    asset = add(post, "pve1", details={"purpose": "Virtual machines, VM Hypervisor"})
+    assert "Virtual machines, VM Hypervisor" in html(client, f"/assets/{asset}")
+    assert 'value="Virtual machines, VM Hypervisor"' in client.get(f"/assets/{asset}/form").get_data(
+        as_text=True
+    )

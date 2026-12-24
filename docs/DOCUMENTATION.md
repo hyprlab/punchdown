@@ -211,12 +211,20 @@ files can be pasted, dropped or chosen; they are only served to someone signed i
 What is typed is kept in the browser until it is saved, so closing the panel or the
 page loses nothing. Passwords are left out of that.
 
+## Asset tags
+
+New hardware is numbered as it is saved: PD-1000, PD-1001 and on. Type a tag of your own in the form
+to use that instead. In Settings > Asset tags an admin sets the prefix, the next number and how many
+digits it has at least. A number already in use is skipped, one is never given twice, and tags
+already given stay as they are when the numbering changes. Hardware brought over from Hyprvolt keeps
+its tag, and what has none gets one.
+
 ## Labels
 
 The label button over the hardware list prints a label for each thing in it, and the one on a
 page prints that one. A label is 4 × 1 inch and has the asset tag or the name,
 the serial number, the first IP and MAC address, and a QR code that opens its page. Print the PDF at
-actual size. An admin can add a "Property of" line and a logo in Settings > Labels.
+actual size. An admin can add a "Property of" line and a logo in Settings > Asset tags.
 
 The code holds the address the app was opened at when the label was made. Open it by the
 address other devices use, not `localhost`, before printing.

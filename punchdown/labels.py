@@ -15,7 +15,7 @@ from flask_login import login_required
 from markupsafe import Markup
 from sqlalchemy import func
 
-from . import brand, pdf, shell
+from . import brand, numbering, pdf, shell
 from .catalog import KINDS, of_family
 from .library import Asset
 from .security import admin_required
@@ -98,7 +98,14 @@ def download():
     )
 
 
-# ———— Settings > Labels ————
+# ———— Settings > Asset tags ————
+
+
+@bp.post("/labels/numbering")
+@admin_required
+def save_numbering():
+    numbering.save(json_body())
+    return jsonify(ok=True, next=numbering.upcoming())
 
 
 @bp.get("/labels/logo")

@@ -22,7 +22,8 @@
 {% endmacro %}
 
 {# Tags, or what a document is about: chosen things as chips in the field, and
-   suggestions as one types (chips.js). items: (value, label, icon). #}
+   all there are in a popover to tick, or suggested as one types (chips.js).
+   items: (value, label, icon). #}
 {% macro chips(name, label, items, source, placeholder, hint="") %}
 <div class="field">
   <label class="field-label" for="chips-{{ name }}">{{ label }}</label>
@@ -31,7 +32,33 @@
     <span class="chipin" data-value="{{ value }}">{% if icon_name %}{{ icon(icon_name) }}{% endif %}<span>{{ words }}</span><button type="button" aria-label="Remove {{ words }}">{{ icon("close") }}</button></span>
     {% endfor %}
     <input id="chips-{{ name }}" type="text" placeholder="{{ placeholder }}" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button type="button" class="select chips-open" popovertarget="choices-{{ name }}" aria-label="Choose: {{ label }}"></button>
   </div>
   {% if hint %}<p class="hint">{{ hint }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{# What an offer (offers.py) has to tick, with a field to find one or add another (choices.js). #}
+{% macro popover(offer, domains=(), web_port="") %}
+<div class="popover choices" id="choices-{{ offer.name }}" popover data-choices aria-label="Choices for {{ offer.label }}"
+     {{ "data-single" if offer.single }} {% if offer.derive %}data-derive="{{ offer.derive }}" data-domains="{{ domains|join(" ") }}" data-web-port="{{ web_port }}"{% endif %}>
+  <template><label class="menuopt"><input type="checkbox"><span></span></label></template>
+  <div class="choices-list">
+    <div class="choices-group" data-derived hidden><p class="menupop-head">From this form</p></div>
+    {% for group in offer.groups %}
+    <div class="choices-group {{ 'choices-group--half' if group.column }}">
+      <p class="menupop-head">{{ group.heading }}</p>
+      {% for item in group.options %}
+      <label class="menuopt"><input type="checkbox" value="{{ item.value }}" {% if item.icon %}data-icon="{{ item.icon }}"{% endif %}><span>{{ item.label }}</span>{% if item.hint %}<small>{{ item.hint }}</small>{% endif %}</label>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    <div class="choices-group choices-own"></div>
+  </div>
+  {% set find = "Find or add" if offer.adds else "Find" %}
+  <div class="choices-add">
+    <input class="input" data-choice-own maxlength="{{ 60 if offer.adds and not offer.derive else 500 }}" placeholder="{{ find }}" aria-label="{{ find }}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+    {% if offer.adds %}<button type="button" class="btn" data-choice-add>Add</button>{% endif %}
+  </div>
 </div>
 {% endmacro %}

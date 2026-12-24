@@ -56,12 +56,24 @@ export function setChips(field, values) {
   }
 }
 
+// What is chosen, and choosing it all at once: for the popover (choices.js).
+export const chipItems = (field) => chipsIn(field).map((chip) => ({ value: chip.dataset.value, label: chip.querySelector("span").textContent }));
+
+export function tickChips(field, items) {
+  const kept = new Set(items.map((item) => item.value));
+  chipsIn(field).filter((chip) => !kept.has(chip.dataset.value)).forEach((chip) => chip.remove());
+  items.forEach((item) => add(field, item));
+  changed(field);
+}
+
+export const tagName = (word) => word.trim().replace(/^#/, "").toLowerCase().replace(/\s+/g, "-");
+
 const changed = (field) => field.dispatchEvent(new Event("input", { bubbles: true }));
 
 function addTyped(field, input) {
   if (!isTags(field)) return;
   for (const word of input.value.split(",")) {
-    const tag = word.trim().replace(/^#/, "").toLowerCase().replace(/\s+/g, "-");
+    const tag = tagName(word);
     if (tag) add(field, { value: tag, label: tag });
   }
   input.value = "";
@@ -99,7 +111,6 @@ export function setUpChips(form) {
     const input = field.querySelector("input");
     if (!isTags(field)) remember(field);
     input.addEventListener("input", (event) => { event.stopPropagation(); offer(field, input); });
-    input.addEventListener("focus", () => { if (!isTags(field)) offer(field, input); });
     input.addEventListener("keydown", (event) => onKey(field, input, event));
     input.addEventListener("blur", () => {
       if (suggesting()) endSuggest();
@@ -108,7 +119,8 @@ export function setUpChips(form) {
     field.addEventListener("click", (event) => {
       const chip = event.target.closest("button")?.closest(".chipin");
       if (chip) { chip.remove(); changed(field); }
-      else if (event.target === field) input.focus();
+      // The field opens the list too, until something is being typed in it.
+      else if (!event.target.closest("button") && !input.value) field.querySelector("[popovertarget]").click();
     });
   }
 }

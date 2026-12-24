@@ -7,8 +7,10 @@ HARDWARE, SOFTWARE = "hardware", "software"
 
 @dataclass(frozen=True)
 class Field:
-    """One thing to ask. type: text, number, date, url, select or lines (a
-    text of several lines)."""
+    """One thing to ask. type: text, number, date, url, select (only what is
+    in options), choices (any number of things to tick), lines (a text of
+    several lines), drives (rows, drives.py) or map (rows, maps.py). What a
+    text, number or choices field offers to pick is in offers.py."""
 
     key: str
     label: str
@@ -17,6 +19,12 @@ class Field:
     options: tuple[str, ...] = ()
     placeholder: str = ""
     unit: str = ""
+    # No two records share it, so what was typed for one is no help for another.
+    own: bool = False
+
+    @property
+    def multiline(self) -> bool:
+        return self.type in ("lines", "drives", "map")
 
 
 @dataclass(frozen=True)
@@ -52,7 +60,7 @@ class Kind:
 NETWORK, SPECS, DEVICE, PURCHASE = "Network", "Specs", "Device", "Purchase"
 
 STATUS = Field("status", "Status", "select", "Overview", ("In use", "Spare", "Planned", "Retired"))
-PURPOSE = Field("purpose", "What it is for", group="Overview", placeholder="Runs the virtual machines")
+PURPOSE = Field("purpose", "What it is for", "choices", "Overview")
 OVERVIEW = (STATUS, PURPOSE)
 
 HOSTNAME = Field("hostname", "Hostname", group=NETWORK, placeholder="pve1.home.arpa")
@@ -63,16 +71,16 @@ OS = Field("os", "Operating system", group=SPECS, placeholder="Debian 13")
 CPU = Field("cpu", "CPU", group=SPECS, placeholder="Intel i5-12500T")
 RAM = Field("ram", "Memory", "number", SPECS, unit="GB")
 GPU = Field("gpu", "GPU", group=SPECS)
-STORAGE = Field("storage", "Storage", "lines", SPECS, placeholder="2 × 1 TB NVMe, mirrored")
+STORAGE = Field("storage", "Storage", "drives", SPECS)
 FIRMWARE = Field("firmware", "Firmware", group=SPECS)
 POWER = Field("power", "Power draw", "number", SPECS, unit="W")
 PORTS = Field("ports", "Ports", "number", SPECS)
 
 MAKER = Field("maker", "Manufacturer", group=DEVICE)
 MODEL = Field("model", "Model", group=DEVICE)
-SERIAL = Field("serial", "Serial number", group=DEVICE)
-# What a printed label shows largest (labels.py).
-ASSET_TAG = Field("asset_tag", "Asset tag", group=DEVICE, placeholder="HL-0042")
+SERIAL = Field("serial", "Serial number", group=DEVICE, own=True)
+# What a printed label shows largest (labels.py), given to new hardware (numbering.py).
+ASSET_TAG = Field("asset_tag", "Asset tag", group=DEVICE, own=True)
 IDENTITY = (MAKER, MODEL, SERIAL, ASSET_TAG)
 
 BOUGHT = (

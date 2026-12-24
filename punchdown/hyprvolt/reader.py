@@ -53,7 +53,7 @@ class Reader:
         item = next((f for f in kind.fields if f.key == key), None)
         if item is None or (item.type == "select" and text not in item.options):
             return False
-        details[key] = text if item.type == "lines" else ", ".join(text.splitlines())
+        details[key] = text if item.multiline else ", ".join(text.splitlines())
         return True
 
     def _custom(self, entity_id: int) -> list[dict]:

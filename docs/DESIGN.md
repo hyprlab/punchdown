@@ -52,6 +52,7 @@ them out of the image.
 | `.panel`, `.panel-head`, `.panel-body`, `.panel-foot` | The panel: a third column of the shell that can be dragged wider, over the page under 1180px and over everything under 700px |
 | `.chips`, `.chipin`, `.suggest` | A field that holds chosen things, and suggestions as one types |
 | `.rowset` | A row of small fields a person adds to: addresses, sign-ins |
+| `.choice`, `.choices` | A field that is a dropdown, and the popover of things to tick or type in it (`choices.js`, `offers.py`). A field is one of these unless nothing can be offered for it |
 | `.editor` | The Markdown editor |
 | `.label` | A 4 × 1 inch label, in real units |
 

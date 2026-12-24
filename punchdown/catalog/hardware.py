@@ -19,14 +19,14 @@ from .base import (
 )
 
 USED_BY = Field("used_by", "Used by", group="Overview")
-UPLINK = Field("uplink", "Uplink", group=NETWORK, placeholder="sw-core, port 24")
+UPLINK = Field("uplink", "Uplink", "choices", NETWORK)
 GATEWAY_FIELDS = (
     HOSTNAME,
     ADMIN_URL,
     Field("wan", "WAN address", group=NETWORK, placeholder="DHCP from the ISP"),
-    Field("lan", "LAN subnets", "lines", NETWORK, placeholder="10.0.1.0/24 main\n10.0.20.0/24 servers"),
+    Field("lan", "LAN subnets", "choices", NETWORK),
     Field("dhcp", "DHCP range", group=NETWORK, placeholder="10.0.1.100 to 10.0.1.199"),
-    Field("dns", "DNS servers", group=NETWORK, placeholder="10.0.1.2, 1.1.1.1"),
+    Field("dns", "DNS servers", "choices", NETWORK),
     Field("forwards", "Port forwards", "lines", NETWORK, placeholder="443/tcp to 10.0.20.5"),
 )
 
@@ -40,7 +40,7 @@ KINDS = [
         ADMIN_URL,
         SSH,
         OS,
-        Field("form", "Form factor", "select", SPECS, ("Rack mount", "Tower", "Mini PC", "Blade", "Other")),
+        Field("form", "Form factor", group=SPECS, options=("Rack mount", "Tower", "Mini PC", "Blade")),
         CPU,
         RAM,
         GPU,
@@ -60,7 +60,7 @@ KINDS = [
         Field("bays", "Drive bays", "number", SPECS),
         Field("raid", "Array layout", group=SPECS, placeholder="RAIDZ2, 6 wide"),
         Field("capacity", "Usable capacity", "number", SPECS, unit="TB"),
-        Field("drives", "Drives", "lines", SPECS, placeholder="Bay 1: WD Red Plus 8 TB, serial ..."),
+        Field("drives", "Drives", "drives", SPECS),
         Field("shares", "Shares", "lines", SPECS, placeholder="media (SMB, NFS)\nbackups (NFS)"),
         CPU,
         RAM,
@@ -93,7 +93,7 @@ KINDS = [
         OS,
         RAM,
         STORAGE,
-        Field("addons", "HATs and add-ons", group=SPECS),
+        Field("addons", "HATs and add-ons", "choices", SPECS),
     ),
     device(
         "switch",
@@ -104,10 +104,10 @@ KINDS = [
         ADMIN_URL,
         UPLINK,
         PORTS,
-        Field("speed", "Port speeds", group=SPECS, placeholder="24 × 1 GbE, 4 × 10 GbE SFP+"),
+        Field("speed", "Port speeds", "choices", SPECS),
         Field("managed", "Managed", "select", SPECS, ("Managed", "Smart", "Unmanaged")),
         Field("poe", "PoE budget", "number", SPECS, unit="W"),
-        Field("portmap", "Port map", "lines", SPECS, placeholder="1: router\n2: pve1\n3: ap-hall"),
+        Field("portmap", "Port map", "map", SPECS),
         FIRMWARE,
     ),
     device("router", "Router", "Routers", "Routes your network", *GATEWAY_FIELDS, FIRMWARE),
@@ -137,7 +137,7 @@ KINDS = [
             SPECS,
             ("Wi-Fi 4", "Wi-Fi 5", "Wi-Fi 6", "Wi-Fi 6E", "Wi-Fi 7"),
         ),
-        Field("channels", "Channels", group=SPECS, placeholder="6 at 2.4 GHz, 44 at 5 GHz"),
+        Field("channels", "Channels", "choices", SPECS),
         FIRMWARE,
     ),
     device(
@@ -147,7 +147,7 @@ KINDS = [
         "Where the internet comes in",
         ADMIN_URL,
         Field("isp", "Provider", group=NETWORK),
-        Field("account", "Account or circuit ID", group=NETWORK),
+        Field("account", "Account or circuit ID", group=NETWORK, own=True),
         Field("plan", "Plan speeds", group=NETWORK, placeholder="1000 down, 50 up"),
         Field("mode", "Mode", "select", NETWORK, ("Bridge", "Gateway")),
         Field("support", "Support number", group=NETWORK),
@@ -163,7 +163,7 @@ KINDS = [
             "category", "Category", "select", SPECS, ("Cat 5e", "Cat 6", "Cat 6A", "Cat 8", "Fiber", "Mixed")
         ),
         Field("wiring", "Wiring", "select", SPECS, ("T568B", "T568A")),
-        Field("portmap", "Port map", "lines", SPECS, placeholder="1: office desk, left\n2: living room TV"),
+        Field("portmap", "Port map", "map", SPECS),
         network=False,
         logins=False,
     ),
@@ -178,7 +178,7 @@ KINDS = [
         Field("runtime", "Runtime at load", "number", SPECS, unit="min"),
         Field("battery", "Battery model", group=SPECS, placeholder="RBC43"),
         Field("battery_date", "Battery replaced", "date", SPECS),
-        Field("powers", "Powers", "lines", SPECS, placeholder="pve1\nnas1\nsw-core"),
+        Field("powers", "Powers", "choices", SPECS),
     ),
     device(
         "pdu",
@@ -188,7 +188,7 @@ KINDS = [
         ADMIN_URL,
         Field("outlets", "Outlets", "number", SPECS),
         Field("type", "Type", "select", SPECS, ("Basic", "Metered", "Switched")),
-        Field("outletmap", "Outlet map", "lines", SPECS, placeholder="1: pve1\n2: nas1"),
+        Field("outletmap", "Outlet map", "map", SPECS),
     ),
     device(
         "printer",
@@ -197,8 +197,8 @@ KINDS = [
         "Paper or 3D",
         HOSTNAME,
         ADMIN_URL,
-        Field("type", "Type", "select", SPECS, ("Laser", "Inkjet", "Label", "3D", "Other")),
-        Field("supplies", "Toner, ink or filament", group=SPECS),
+        Field("type", "Type", group=SPECS, options=("Laser", "Inkjet", "Label", "3D")),
+        Field("supplies", "Toner, ink or filament", "choices", SPECS),
         FIRMWARE,
     ),
     device(
@@ -207,7 +207,9 @@ KINDS = [
         "Cameras",
         "IP camera or doorbell",
         ADMIN_URL,
-        Field("stream", "Stream address", group=NETWORK, placeholder="rtsp://10.0.30.12:554/stream1"),
+        Field(
+            "stream", "Stream address", group=NETWORK, placeholder="rtsp://10.0.30.12:554/stream1", own=True
+        ),
         Field("recorder", "Recorded by", group=SPECS, placeholder="Frigate"),
         Field("resolution", "Resolution", group=SPECS),
         Field("feed", "Powered by", "select", SPECS, ("PoE", "Adapter", "Battery")),
@@ -222,12 +224,12 @@ KINDS = [
         Field(
             "protocol",
             "Protocol",
-            "select",
+            "choices",
             NETWORK,
-            ("Wi-Fi", "Zigbee", "Z-Wave", "Thread", "Matter", "Other"),
+            ("Wi-Fi", "Zigbee", "Z-Wave", "Thread", "Matter", "Bluetooth"),
         ),
         Field("hub", "Paired with", group=NETWORK),
-        Field("setup_code", "Pairing notes", group=SPECS),
+        Field("setup_code", "Pairing notes", group=SPECS, own=True),
         FIRMWARE,
     ),
     device(

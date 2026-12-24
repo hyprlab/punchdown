@@ -18,6 +18,9 @@ punchdown/
   listing.py       one page of a list: order, view and paging, read from the URL
   main.py          the home page: the list of documents
   documents.py     a document's page, form, preview and saving
+  numbering.py     asset tags: the scheme, and the next number for new hardware
+  drives.py        a drive as a row in the form and a line of text in the record; maps.py, a port
+  offers.py        what the forms offer to pick, so little is typed
   assets.py        hardware and software: lists, pages, forms, sign-ins
   asset_form.py    reading and checking what that form sends
   guide.py         adding several things at once
@@ -84,6 +87,7 @@ question.
 | A change | Goes in |
 | --- | --- |
 | A route | The blueprint for its concern: `documents.py`, `assets.py`, `records.py` (what both have), `tags.py`, `find.py`, `guide.py`, `labels.py`, `files.py`, `imports.py`, `account.py`, `admin.py`, `auth.py`, `setup.py`, `turnstile.py`, `updates.py`, `health.py`. A new blueprint joins `BLUEPRINTS` in `__init__.py`; a new route, `tests/snapshots/routes.txt` |
+| What a field offers to pick | `catalog/popular.py`; from the rest of the form, `derive.js` and `DERIVED` in `offers.py` |
 | A kind of hardware or software, or a field of one | `catalog/hardware.py` or `catalog/software.py`; its icon in `icons_kinds.py` |
 | A search filter | `OPERATORS` in `query.py`, its condition in `search.py`, its line in `search_operators()` in `find.py` |
 | Markdown syntax | `markdown_rules.py`, drawn in `markdown.py`, shown in `markdown_guide.py` |

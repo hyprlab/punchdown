@@ -19,7 +19,7 @@ def test_writing_one(page, api, server):
     expect(page.locator(".suggest .pick")).to_have_text([re.compile("pve1")])
     page.keyboard.press("Enter")
     expect(form.locator('[data-chips="assets"] .chipin')).to_have_text("pve1")
-    tags = form.get_by_label("Tags")
+    tags = form.get_by_label("Tags", exact=True)
     tags.fill("zfs,")
     tags.type("Hot swap,")
     expect(form.locator('[data-chips="tags"] .chipin')).to_have_text(["zfs", "hot-swap"])
@@ -68,6 +68,7 @@ def test_a_change_made_elsewhere_is_not_lost(page, api):
     ask = page.locator("#ask-modal")
     expect(ask.locator("#ask-title")).to_have_text("Save over the newer version?")
     ask.get_by_role("button", name="Cancel").click()
+    expect(ask).to_be_hidden()  # the keys are its own while it is open
     expect(form.locator("textarea")).to_have_value("Mine")
     page.keyboard.press("Control+s")
     wait_for_reload(page, lambda: ask.get_by_role("button", name="Save mine").click())

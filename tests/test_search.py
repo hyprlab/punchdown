@@ -83,7 +83,7 @@ def find(app, typed: str) -> list[str]:
         ("edited:soon", set()),
         ("hunter2", set()),
         ("ipmiuser", set()),
-        ("100%", set()),
+        ("99%", set()),
         ('"', set()),
     ],
 )

@@ -1,5 +1,5 @@
 """What brands a printed label: whose equipment it is ("Property of ...") and
-a logo. An admin sets both in Settings > Labels.
+a logo. An admin sets both in Settings > Asset tags.
 
 The name is a setting. The logo has a one-row table, so a copy of the database
 carries it. A PNG, JPEG or WebP is made a PNG no larger than prints sharp. An

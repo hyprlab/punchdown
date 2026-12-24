@@ -4,7 +4,7 @@ form in the panel, the live preview, and saving."""
 from flask import Blueprint, jsonify, render_template, request
 from flask_login import login_required
 
-from . import links, markdown, saving, shell, tagging
+from . import links, markdown, offers, saving, shell, tagging
 from .library import Asset, Document
 from .markdown_guide import GUIDE
 from .markdown_rules import TASK
@@ -48,7 +48,9 @@ def form(record_id=None):
     if record_id is not None:
         document = saving.find("document", record_id)
         assets, tags = document.live_assets, tagging.given_tags(document)
-        return render_template("panels/document.html", record=document, assets=assets, tags=tags)
+        return render_template(
+            "panels/document.html", record=document, assets=assets, tags=tags, offers=offers.for_document()
+        )
     ids = request.args.getlist("asset", type=int)
     assets = Asset.live().filter(Asset.id.in_(ids)).all()
     draft = Document(title=request.args.get("title", "")[:200], body="", version=0)
@@ -58,6 +60,7 @@ def form(record_id=None):
         assets=assets,
         tags=tagging.clean_list(request.args.getlist("tag")),
         starters=STARTERS,
+        offers=offers.for_document(),
     )
 
 
