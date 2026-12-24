@@ -30,10 +30,9 @@ html[data-theme="dark"] .art--dark, html[data-theme="dark"] .plate--dark img { b
 /* ————— The chooser ————— */
 .iconchooser { width: min(960px, calc(100vw - 32px)); height: min(690px, calc(100dvh - 48px)); }
 .iconchooser.modal[open] { display: grid; grid-template: minmax(0, 1fr) / 230px minmax(0, 1fr); overflow: hidden; }
-.iconchooser-side { display: flex; flex-direction: column; min-height: 0; padding: 14px 12px; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); }
+.iconchooser-side { display: flex; flex-direction: column; min-height: 0; --gutter: 12px; padding: 14px var(--gutter); overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); }
 .iconchooser-rail { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
 .iconchooser-rail .navitem { flex: none; text-align: left; }
-.iconchooser-rail .navitem.is-active::before { left: 0; }
 .iconchooser-tint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding: 14px 8px 0; }
 .iconchooser-tint [type="color"] { width: 34px; height: 30px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); cursor: pointer; }
 .iconchooser-tint [type="color"]:disabled { opacity: .35; cursor: default; }
