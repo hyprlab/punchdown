@@ -22,6 +22,7 @@ Only the latest stable release receives security fixes.
 | Cross-site request forgery | A per-session token on every POST, PUT, PATCH and DELETE, compared in constant time |
 | Cross-site scripting | Jinja autoescaping; user text rendered with `textContent` in JavaScript; Markdown and the HTML in it through an allowlist sanitizer |
 | Clickjacking | `X-Frame-Options: DENY` |
+| Someone at an admin's open screen | The key to the saved passwords is only given for the admin's own password, asked for again. Changing one's own password asks for it too, and wrong ones count with those at sign-in |
 | Password guessing | Salted hashes (Werkzeug's scrypt/pbkdf2); a throttle of eight failures per account and address per fifteen minutes; optional Cloudflare Turnstile, turned on in Settings > Security only after a challenge passes with the new keys |
 | Open redirects | The post-sign-in `next` must be a same-site path |
 | Session theft | `HttpOnly` and `SameSite=Lax` cookies; `Secure` with `SESSION_COOKIE_SECURE=1`; sign-in ids carry a stamp of the password, so changing or resetting it ends every other session and remember-me cookie of the account |

@@ -11,7 +11,9 @@ from punchdown.encryption import Reveal
 from punchdown.library import Credential
 from punchdown.models import db, utcnow
 
-from .conftest import add
+from .conftest import add, token_for
+
+MINE = {"password": "password1"}
 
 
 @pytest.fixture()
@@ -32,16 +34,36 @@ def page(client) -> str:
 
 
 def test_a_copy_of_the_key(app, client, post, admin):
-    refused = client.get("/admin/key", headers={"Accept": "application/json"})
-    assert refused.status_code == 404 and not key_file(app).exists()
+    assert post("/admin/key/copy", MINE).status_code == 404 and not key_file(app).exists()
     add(post, credentials=[{"username": "root", "password": "x"}])
     assert "Keep a copy of the key somewhere else" in page(client)
-    copy = client.get("/admin/key")
-    assert copy.data == key_file(app).read_bytes() + b"\n"
+    copy = post("/admin/key/copy", MINE)
+    assert copy.get_json() == {"ok": True, "name": "secrets.key", "key": key_file(app).read_text()}
     assert copy.headers["Cache-Control"] == "no-store"
-    assert "secrets.key" in copy.headers["Content-Disposition"]
     assert "Keep a copy of the key somewhere else" not in page(client)
     assert "Key last downloaded" in page(client)
+
+
+@pytest.mark.parametrize(
+    "body", [{}, {"password": ""}, {"password": "wrong-one"}, {"password": ["password1"]}]
+)
+def test_the_key_asks_who_it_is_again(app, client, post, login, body):
+    refused = post("/admin/key/copy", body)
+    assert refused.status_code == 403 and refused.get_json() == {"error": "That isn't your password."}
+    assert "Key last downloaded" not in page(client)
+    assert client.get("/admin/key").status_code == 405
+
+
+def test_nobody_keeps_guessing_for_the_key(app, post, login):
+    """The count is that of the sign-in, and of changing the password."""
+    for n in range(8):
+        url, name = ("/admin/key/copy", "password") if n % 2 else ("/account/password", "current")
+        assert post(url, {name: "wrong-one"}).status_code == 403
+    assert post("/admin/key/copy", MINE).status_code == 429
+    assert post("/account/password", {"current": "password1", "new": "password2"}).status_code == 429
+    stranger = app.test_client()
+    form = {"_csrf": token_for(stranger), "username": "admin@example.com", "password": "password1"}
+    assert stranger.post("/login", data=form).status_code == 429
 
 
 def test_the_page_never_has_the_key(app, client, login):
@@ -51,7 +73,7 @@ def test_the_page_never_has_the_key(app, client, login):
 def test_a_key_from_the_environment(app, client, post, admin):
     app.config["SECRETS_KEY"] = Fernet.generate_key().decode()
     assert "In the SECRETS_KEY environment variable" in page(client) and 'id="key-form"' not in page(client)
-    assert client.get("/admin/key").data.decode().strip() == app.config["SECRETS_KEY"]
+    assert post("/admin/key/copy", MINE).get_json()["key"] == app.config["SECRETS_KEY"]
     refused = post("/admin/key", {"key": Fernet.generate_key().decode()})
     assert refused.status_code == 400 and "Change it there" in refused.get_json()["error"]
 

@@ -13,8 +13,8 @@
 /admin/backups/schedule POST backups.set_schedule
 /admin/backups/upload POST backups.upload
 /admin/instance POST admin.instance
-/admin/key GET encryption.download
 /admin/key POST encryption.put_back
+/admin/key/copy POST encryption.copy
 /admin/new-role POST admin.set_new_role
 /admin/registration POST admin.registration
 /admin/turnstile POST turnstile.enable

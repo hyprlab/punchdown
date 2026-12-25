@@ -4,13 +4,14 @@ which password."""
 
 from datetime import timedelta
 
-from flask import Blueprint, Response, jsonify
+from flask import Blueprint, jsonify
 from flask_login import current_user
 
 from . import vault
 from .library import Asset, Credential
 from .models import User, db, get_setting, set_setting, utcnow
 from .security import admin_required
+from .throttle import confirm_password
 from .validation import Refused, json_body, refuse
 
 bp = Blueprint("encryption", __name__, url_prefix="/admin/key")
@@ -68,16 +69,18 @@ def status() -> dict:
     }
 
 
-@bp.get("")
+@bp.post("/copy")
 @admin_required
-def download():
-    """The key as a file, to keep away from the server and its backups."""
+def copy():
+    """The key, for the browser to make a file of, to keep away from the
+    server and its backups. It opens every password at once, so the admin's own
+    is asked for again: being signed in on this screen isn't enough."""
+    confirm_password(json_body().get("password"), "That isn't your password.")
     key = vault.current()
     if not key:
         refuse("There is no key yet. It is made when the first password is saved.", 404)
     set_setting("key_saved", utcnow().date().isoformat())
-    answer = Response(key + "\n", mimetype="text/plain")
-    answer.headers["Content-Disposition"] = f'attachment; filename="{vault.KEY_FILE}"'
+    answer = jsonify(ok=True, name=vault.KEY_FILE, key=key)
     answer.headers["Cache-Control"] = "no-store"
     return answer
 

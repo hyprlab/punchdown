@@ -28,7 +28,7 @@
           <select class="select select--row" data-admin-role aria-label="Role of {{ u.display_name }}" {% if u.id == current_user.id %}disabled title="Another admin can change your role"{% endif %}>
             {% for role in roles %}<option value="{{ role }}" {{ "selected" if role == u.role }}>{{ role|capitalize }}</option>{% endfor %}
           </select>
-          <button class="iconbtn iconbtn--sm" data-admin-password aria-label="Reset password" title="Reset password">{{ icon("key") }}</button>
+          <button class="iconbtn iconbtn--sm" data-admin-password aria-label="Reset password" {% if u.id == current_user.id %}disabled title="Change yours under Account"{% else %}title="Reset password"{% endif %}>{{ icon("key") }}</button>
           <button class="iconbtn iconbtn--sm iconbtn--danger" data-admin-delete aria-label="Delete user" title="Delete user" {{ "disabled" if u.id == current_user.id }}>{{ icon("delete") }}</button>
         </li>
         {% endfor %}

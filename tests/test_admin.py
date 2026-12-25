@@ -205,10 +205,11 @@ def test_a_reset_password_needs_eight_characters(post, second_user, body):
     assert resp.get_json() == {"error": "Passwords need at least 8 characters."}
 
 
-def test_resetting_your_own_password_here_signs_you_out(client, post, admin):
-    """Unlike Settings > Account, the admin route does not sign the session back in."""
-    assert post("/admin/users/1/password", {"new": "password2"}).status_code == 200
-    assert client.get("/?partial=1", headers={"Accept": "application/json"}).status_code == 401
+def test_an_admin_changes_their_own_password_under_account(app, post, admin):
+    """Which asks for the old one: here would be a way around that."""
+    refused = post("/admin/users/1/password", {"new": "password2"})
+    assert refused.status_code == 400 and "under Account" in refused.get_json()["error"]
+    assert signs_in(app, "admin@example.com", "password1")
 
 
 # ———— roles and deletion ————
@@ -270,7 +271,7 @@ def test_what_a_role_may_do(app, post, second_user):
     assert writes() == 403
     post("/admin/users/2/role", {"role": "editor"})
     assert writes() == 200
-    assert other.get("/admin/key", headers={"X-CSRF": token}).status_code == 403
+    assert other.post("/admin/key/copy", json={}, headers={"X-CSRF": token}).status_code == 403
     post("/admin/users/2/role", {"role": "viewer"})
     assert writes() == 403
 

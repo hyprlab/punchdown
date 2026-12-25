@@ -5,47 +5,16 @@ sign-in field is deliberately ``type=text`` so an account created before that
 rule (an app that started with plain usernames) can still sign in.
 """
 
-import threading
-import time
-
 from flask import Blueprint, Flask, current_app, flash, redirect, render_template, request, url_for
 from flask_login import LoginManager, current_user, login_required, login_user, logout_user
 
 from . import admin, turnstile
 from .errors import json_error, wants_json
 from .models import User, db, get_setting
+from .throttle import THROTTLED, Throttle, key_for, of_app
 from .validation import clean_email, clean_name, email_problem, password_problem
 
 bp = Blueprint("auth", __name__)
-
-MAX_FAILURES = 8
-FAILURE_WINDOW = 15 * 60
-THROTTLED = "Too many attempts. Wait a few minutes and try again."
-
-
-class Throttle:
-    """Failed sign-ins per (address, account) in a sliding window. In memory is
-    enough: there is one process (see the Dockerfile), and a restart forgetting
-    the count costs an attacker a restart they cannot trigger."""
-
-    def __init__(self):
-        self._failures: dict[tuple[str, str], list[float]] = {}
-        self._lock = threading.Lock()
-
-    def too_many(self, key: tuple[str, str]) -> bool:
-        now = time.monotonic()
-        with self._lock:
-            stamps = [t for t in self._failures.get(key, []) if now - t < FAILURE_WINDOW]
-            self._failures[key] = stamps
-            return len(stamps) >= MAX_FAILURES
-
-    def record(self, key: tuple[str, str]) -> None:
-        with self._lock:
-            self._failures.setdefault(key, []).append(time.monotonic())
-
-    def clear(self, key: tuple[str, str]) -> None:
-        with self._lock:
-            self._failures.pop(key, None)
 
 
 def init_app(app: Flask) -> None:
@@ -100,8 +69,7 @@ def login():
     if request.method != "POST":
         return render_template("auth/login.html")
     username = request.form.get("username", "").strip()
-    throttle = current_app.extensions["sign_in_throttle"]
-    key = (request.remote_addr or "?", username.lower())
+    throttle, key = of_app(), key_for(username)
     if throttle.too_many(key):
         return _refused("auth/login.html", THROTTLED, 429)
     if not turnstile.verify_form():

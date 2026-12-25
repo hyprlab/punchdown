@@ -4,7 +4,8 @@ from flask import Blueprint, current_app, jsonify, request, session
 from flask_login import current_user, login_required, login_user
 
 from .models import VIEWS, db
-from .validation import check, clean_name, json_body, password_problem, refuse
+from .throttle import confirm_password
+from .validation import check, clean_name, json_body, password_problem
 
 bp = Blueprint("account", __name__)
 
@@ -31,8 +32,7 @@ def settings():
 @login_required
 def change_password():
     data = json_body()
-    if not current_user.check_password(data.get("current", "")):
-        refuse("Current password is wrong.", 403)
+    confirm_password(data.get("current"), "Current password is wrong.")
     new = data.get("new", "")
     check(password_problem(new, "New passwords"))
     user = current_user._get_current_object()

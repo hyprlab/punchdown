@@ -149,8 +149,8 @@ Two things to see to yourself:
   folder from somewhere else and name it in `BACKUP_DIR`, or download one now and then. The app runs
   as uid 1000 and has to be able to write there.
 - **The key.** A backup leaves out the key to the saved passwords, so one that goes astray gives none
-  away. Download the key in Settings > Encryption and keep it apart from the backups. After a restore
-  on another server, put it back in the same place.
+  away. Download the key in Settings > Encryption, which asks for your password again, and keep it
+  apart from the backups. After a restore on another server, put it back in the same place.
 
 ### By hand
 

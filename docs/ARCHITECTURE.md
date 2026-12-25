@@ -40,7 +40,8 @@ punchdown/
   labels.py        4 x 1 inch labels; brand.py has the owner and logo, pdf.py the PDF
   hyprvolt/        reading a Hyprvolt library and making records of it
   imports.py       the import page
-  auth.py          sign in, sign up, sign out, the sign-in throttle
+  auth.py          sign in, sign up, sign out
+  throttle.py      counting wrong passwords, and asking someone signed in for theirs again
   setup.py         the first-run wizard and the gate that sends a fresh install to it
   account.py       a person's own preferences and password
   admin.py         instance settings, registration, users and their roles

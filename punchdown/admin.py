@@ -112,6 +112,9 @@ def create_user():
 @admin_required
 def reset_password(user_id):
     user = db.get_or_404(User, user_id)
+    if user.id == current_user.id:
+        # It would be a way around being asked for it (throttle.py).
+        refuse("Change your own password under Account, which asks for the one you have.")
     new = json_body().get("new", "")
     check(password_problem(new))
     user.set_password(new)

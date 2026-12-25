@@ -13,9 +13,18 @@
         {% if encryption.saved %}<div class="fact"><dt>Key last downloaded</dt><dd>{{ encryption.saved|day }}</dd></div>{% endif %}
       </dl>
       <div class="setting-actions">
-        {% if encryption.source != "none" %}<a class="btn btn--primary" href="{{ url_for('encryption.download') }}" download>{{ icon("download") }}Download the key</a>{% endif %}
-        {% if encryption.source != "environment" %}<button type="button" class="btn" id="key-open" aria-expanded="false" aria-controls="key-form">Put a key back</button>{% endif %}
+        {% if encryption.source != "none" %}<button type="button" class="btn btn--primary" data-key-open="key-copy" aria-expanded="false" aria-controls="key-copy">{{ icon("download") }}Download the key</button>{% endif %}
+        {% if encryption.source != "environment" %}<button type="button" class="btn" data-key-open="key-form" aria-expanded="false" aria-controls="key-form">Put a key back</button>{% endif %}
       </div>
+      {% if encryption.source != "none" %}
+      <form class="stack setting-more" id="key-copy" hidden>
+        <p class="hint">The key opens every saved password, so sign in once more to show it is you.</p>
+        <label class="field"><span class="field-label">Email address</span><input value="{{ current_user.username }}" autocomplete="username" readonly></label>
+        <label class="field"><span class="field-label">Your password</span><input type="password" name="password" autocomplete="current-password" required></label>
+        <p class="form-error" hidden></p>
+        <button class="btn btn--primary" type="submit">Sign in and download</button>
+      </form>
+      {% endif %}
       {% if encryption.source != "environment" %}
       <form class="stack setting-more" id="key-form" hidden>
         <p class="hint">After restoring a backup on another server, put back the key its passwords were saved with. It is tried on them first, and the key it replaces is kept in the data folder.</p>

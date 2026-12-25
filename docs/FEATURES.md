@@ -113,8 +113,8 @@ running it.
 - A sign-in throttle, and Cloudflare Turnstile on the sign-in and sign-up pages,
   set up from Settings ([Turnstile](DOCUMENTATION.md#turnstile)).
 - Admins manage accounts and roles, open or close registration, and change instance settings live.
-- A copy of the key to the saved passwords to download, a way to put it back, and a list of who
-  looked at which password.
+- A copy of the key to the saved passwords to download, once you give your password again, a way to
+  put it back, and a list of who looked at which password.
 - In Settings > About, an admin can check GitHub for a newer release and anyone
   can open the release notes.
 

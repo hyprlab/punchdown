@@ -171,8 +171,17 @@ def test_the_key(page, api, server, section, tmp_path):
     asset = api.asset("pve1", credentials=[{"label": "SSH", "username": "root", "password": "hunter2"}])
     pane = section("encryption")
     expect(pane.locator(".notice")).to_contain_text("Keep a copy of the key somewhere else.")
+    pane.get_by_role("button", name="Download the key").click()
+    expect(pane.get_by_label("Your password")).to_be_focused()
+    page.keyboard.type("not mine")
+    page.keyboard.press("Enter")
+    expect(pane.locator("#key-copy .form-error")).to_have_text("That isn't your password.")
+    pane.get_by_label("Your password").fill("password1")
     with page.expect_download() as download:
-        pane.get_by_role("link", name="Download the key").click()
+        pane.get_by_role("button", name="Sign in and download").click()
+    assert download.value.suggested_filename == "secrets.key"
+    expect(pane.locator("#key-copy")).to_be_hidden()
+    expect(pane.get_by_label("Your password")).to_have_value("")
     copy = tmp_path / "copy.key"
     download.value.save_as(copy)
     for file in Path(tmp_path).rglob("secrets.key"):

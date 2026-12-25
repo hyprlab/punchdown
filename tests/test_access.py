@@ -14,6 +14,7 @@ ADMIN_POSTS = [
     "/admin/users/1/delete",
     "/admin/new-role",
     "/admin/key",
+    "/admin/key/copy",
     "/admin/backups",
     "/admin/backups/schedule",
     "/admin/backups/upload",
@@ -73,7 +74,7 @@ def test_an_account_that_only_reads_changes_nothing(second_user, url):
 
 @pytest.mark.parametrize(
     "url",
-    ["/docs/form", "/assets/new", "/assets/form?kind=server", "/import", "/admin/key", "/admin/backups/x"],
+    ["/docs/form", "/assets/new", "/assets/form?kind=server", "/import", "/admin/backups/x"],
 )
 def test_an_account_that_only_reads_gets_no_forms_or_files(second_user, url):
     assert second_user[0].get(url).status_code == 403
