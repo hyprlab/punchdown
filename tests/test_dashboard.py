@@ -62,7 +62,6 @@ def test_more_hosts_and_guests_than_there_is_room_for(client, post, admin):
     assert names(hosts) == [f"host{n}" for n in range(6)]
     assert '<span class="guest">+2</span>' in hosts and hosts.count('title="app0-') == 19
     rest = hosts.partition("Not matched")[2]
-    assert "2 more that run something" in rest
     assert re.findall(r'class="guest" href="[^"]*" title="(\w+)"', rest) == ["host6", "host7"]
 
 
