@@ -85,6 +85,7 @@ function bringBack(form, url) {
   if (!draft) return;
   fill(form, draft);
   toast("Your unsaved changes are back", "Start over", () => {
+    form.dataset.clean = JSON.stringify(collect(form)); // or it is kept again while the new form loads
     clearDraft(form.dataset.draft);
     openPanel(url);
   });

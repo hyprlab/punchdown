@@ -38,6 +38,18 @@ def test_closing_keeps_a_draft(page, form):
     expect(again.get_by_label("Title")).to_have_value("")
 
 
+def test_starting_over_on_a_slow_line(page, form):
+    page.locator("#panel").get_by_role("button", name="Close").click()
+    open_panel(page, "n", "document")
+    held = []
+    page.route("**/docs/form*", lambda route: held.append(route))
+    page.locator("#panel").get_by_label("Title").fill("Half written, and more")
+    page.locator("#toast").get_by_role("button", name="Start over").click()
+    page.wait_for_timeout(600)  # past the moment a draft is kept
+    held[0].continue_()
+    expect(page.locator("#panel").get_by_label("Title")).to_have_value("")
+
+
 def test_a_draft_can_be_thrown_away(page, form):
     page.locator("#panel").get_by_role("button", name="Close").click()
     page.locator("#toast").get_by_role("button", name="Discard").click()
