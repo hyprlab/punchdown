@@ -64,7 +64,7 @@
     {% if record.live_guests %}
     <section class="block">
       <div class="block-head">
-        <h2 class="block-title">Runs here <span>{{ record.live_guests|length }}</span></h2>
+        <h2 class="block-title">Apps running on this {{ record.spec.noun|replace("other ", "") }} <span>{{ record.live_guests|length }}</span></h2>
         {% if may_edit %}<button type="button" class="btn btn--xs" data-panel="{{ url_for('assets.choose', family='software', host=record.id) }}">{{ icon("plus") }}Add</button>{% endif %}
       </div>
       <div class="grid--list grid--runs">{% for guest in record.live_guests %}{{ asset_row(guest) }}{% endfor %}</div>

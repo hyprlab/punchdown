@@ -1,7 +1,7 @@
 {% extends shell %}
 {% from "partials/bar.html" import heading, sort_menu, view_switch with context %}
 {% from "partials/lists.html" import listing_of, pager %}
-{% set adding = ("Add " ~ (kind.label|lower if kind and kind.label != kind.label|upper else kind.label if kind else family),
+{% set adding = ("Add " ~ (kind.noun if kind else family),
    url_for("assets.new_form", kind=kind.key) if kind else url_for("assets.choose", family=family)) %}
 {% block page_title %}{{ kind.plural if kind else title }}{% endblock %}
 {% block screen %}assets{% endblock %}

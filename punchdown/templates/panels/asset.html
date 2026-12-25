@@ -4,7 +4,7 @@
 {% set new = not record.id %}
 <form class="panel-form" data-form="asset" data-key="{{ 'asset:' ~ (record.id or 'new') }}" data-version="{{ record.version }}"
       action="{{ url_for('assets.update', record_id=record.id) if record.id else url_for('assets.create') }}" novalidate>
-  {% call head(("New " ~ (kind.label if kind.label[1:2]|upper == kind.label[1:2] else kind.label|lower)) if new else "Edit", kind.icon) %}
+  {% call head(("New " ~ kind.noun) if new else "Edit", kind.icon) %}
   {% if new %}<button type="button" class="btn btn--xs btn--quiet" data-panel="{{ url_for('assets.choose', family=kind.family) }}">Change kind</button>{% endif %}
   {% endcall %}
   <div class="panel-body">

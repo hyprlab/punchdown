@@ -133,7 +133,7 @@ def test_what_runs_on_it(page, api):
     page.locator(".page-meta").get_by_role("link", name="pve1").click()
     expect(page.locator("#pane h1.page-title")).to_have_text("pve1")
     page.wait_for_load_state()
-    runs = page.locator(".block", has_text="Runs here")
+    runs = page.locator(".block", has_text="Apps running on this server")
     expect(card(page, "docker-01")).to_be_visible()
     runs.get_by_role("button", name="Add").click()
     page.locator(".kind", has_text="Service").first.click()

@@ -202,6 +202,22 @@ def test_the_page_leads_to_every_document_about_it(client, post, admin):
     assert below.count("Only the service") == 1 and "Mentions it" in below.partition("Linked from")[2]
 
 
+KINDS_IN_WORDS = [
+    ("nas", "NAS"),
+    ("vm", "virtual machine"),
+    ("stack", "Docker stack"),
+    ("other_hardware", "hardware"),
+]
+
+
+@pytest.mark.parametrize(("kind", "words"), KINDS_IN_WORDS)
+def test_what_runs_on_it_is_headed_by_its_kind(client, post, admin, kind, words):
+    host = add(post, "pve1", kind)
+    assert "Apps running on" not in html(client, f"/assets/{host}")
+    add(post, "Jellyfin", "service", host_id=host)
+    assert f"Apps running on this {words} <span>1</span>" in html(client, f"/assets/{host}")
+
+
 def test_attaching_and_taking_off(client, post, admin):
     server, document = add(post), write(post, "Notes")
     url = f"/assets/{server}/documents"

@@ -50,6 +50,12 @@ class Kind:
         return f"kind-{self.key}"
 
     @property
+    def noun(self) -> str:
+        """Its name inside a sentence: "switch", but "NAS" and "Docker stack"."""
+        as_it_is = self.label[1:2].isupper() or self.label.startswith("Docker")
+        return self.label if as_it_is else self.label[0].lower() + self.label[1:]
+
+    @property
     def tag(self) -> str:
         """What a new one is tagged with, until the person takes it off."""
         return "" if self.key.startswith("other_") else self.key.replace("_", "-")

@@ -117,8 +117,8 @@
 /* ————— Blocks: a list under a heading, on a record's page ————— */
 .block + .block { margin-top: 34px; }
 .block-head { display: flex; align-items: center; gap: 8px; min-height: 30px; margin-bottom: 8px; }
-.block-title { flex: 1; white-space: nowrap; font-size: 16px; font-weight: 720; letter-spacing: -0.015em; }
-.block-title span { margin-left: 4px; font-size: 13px; font-weight: 550; color: var(--faint); }
+.block-title { flex: 1; font-size: 16px; font-weight: 720; letter-spacing: -0.015em; }
+.block-title span { margin-left: 4px; white-space: nowrap; font-size: 13px; font-weight: 550; color: var(--faint); }
 @container content (max-width: 560px) {
   .block-head:has(.btn + .btn) { flex-wrap: wrap; }
   .block-head:has(.btn + .btn) .block-title { flex: 1 0 100%; }
