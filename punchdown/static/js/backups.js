@@ -1,4 +1,4 @@
-/* Settings > Backups: making, adding, restoring and deleting them. */
+/* Settings > Backups: making, restoring and deleting them. */
 import { api, setBusy } from "../ui/js/api.js";
 import { ask } from "../ui/js/ask.js";
 import { formError } from "../ui/js/dom.js";
@@ -7,7 +7,7 @@ import { sendFile } from "./files.js";
 
 const make = document.getElementById("backup-make");
 const file = document.getElementById("backup-file");
-const address = (row) => `/admin/backups/${row.dataset.backupName}`;
+const address = (name) => `/admin/backups/${name}`;
 
 make?.addEventListener("click", () => {
   setBusy(make, true);
@@ -19,7 +19,9 @@ file?.addEventListener("change", () => {
   formError(problem);
   toast("Checking the file…");
   sendFile("/admin/backups/upload", file.files[0])
-    .then(() => reloadWith("Added. Restore it from the list."))
+    .then(async ({ name, when }) => {
+      if (!await restore(name, when)) reloadWith("Not restored. The file is in the list.");
+    })
     .catch((err) => formError(problem, err.message));
   file.value = "";
 });
@@ -30,23 +32,28 @@ document.querySelectorAll("[data-backup]").forEach((input) => {
   });
 });
 
-async function restore(row) {
+// Whether the person said yes.
+async function restore(name, when) {
   const yes = await ask({
-    title: `Go back to ${row.dataset.made}?`,
+    title: `Go back to ${when}?`,
     text: "Everything here is replaced by what the backup has, the accounts too. What is here now is backed up first, so you can come back to it.",
     action: "Restore",
     danger: true,
   });
-  if (yes) api(`${address(row)}/restore`).then(() => reloadWith("Restored")).catch(toastError);
+  if (yes) {
+    toast("Restoring…");
+    api(`${address(name)}/restore`).then(() => reloadWith("Restored")).catch(toastError);
+  }
+  return yes;
 }
 
 async function remove(row) {
   const yes = await ask({ title: "Delete this backup?", text: `From ${row.dataset.made}. This can't be undone.`, action: "Delete", danger: true });
-  if (yes) api(`${address(row)}/delete`).then(() => reloadWith("Backup deleted")).catch(toastError);
+  if (yes) api(`${address(row.dataset.backupName)}/delete`).then(() => reloadWith("Backup deleted")).catch(toastError);
 }
 
 document.getElementById("backup-list")?.addEventListener("click", ({ target }) => {
   const row = target.closest("[data-backup-name]");
-  if (target.closest("[data-backup-restore]")) restore(row);
+  if (target.closest("[data-backup-restore]")) restore(row.dataset.backupName, row.dataset.made);
   else if (target.closest("[data-backup-delete]")) remove(row);
 });

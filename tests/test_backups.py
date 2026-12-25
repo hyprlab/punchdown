@@ -112,6 +112,7 @@ def test_bringing_one_from_elsewhere(app, client, csrf, post, admin):
     data = back_up(app, post).read_bytes()
     resp = send(client, csrf, data)
     assert resp.status_code == 200 and "-uploaded-" in resp.get_json()["name"]
+    assert resp.get_json()["when"].endswith(" UTC")
     assert {p.name.split("-")[1] for p in made(app)} == {"manual", "uploaded"}
 
 
@@ -127,6 +128,9 @@ NOT_ONE = "This isn't a Punchdown backup."
         (b"not an archive", NOT_ONE),
         (archive({"app": "hyprvolt"}), NOT_ONE),
         (archive(), NOT_ONE),
+        (archive({"made": "last week"}), NOT_ONE),
+        (archive({"made": None}), NOT_ONE),
+        (archive({"made": "2026-01-01T00:00:00+02:00"}), NOT_ONE),
         (archive(**{"../evil": b"x"}), OTHER),
         (archive(**{"uploads/../../evil": b"x"}), OTHER),
         (archive(**{"/etc/evil": b"x"}), OTHER),

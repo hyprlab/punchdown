@@ -112,16 +112,37 @@ def test_backing_up_and_going_back(page, api, section, tmp_path):
     saying(page, "Restored")
     expect(pane.locator("[data-backup-name]")).to_have_count(2)
     expect(pane.locator(".chip")).to_have_text(["Before a restore", "Made by hand"])
-    # The one downloaded comes back in, and a page made since the restore saves.
-    wait_for_reload(page, lambda: page.locator("#backup-file").set_input_files(copy))
-    saying(page, "Added")
-    expect(pane.locator(".chip", has_text="Uploaded")).to_have_count(1)
     pane.locator("[data-backup-name]").first.get_by_role("button", name="Delete").click()
     wait_for_reload(page, lambda: answer(page, "Delete"))
-    expect(pane.locator("[data-backup-name]")).to_have_count(2)
+    expect(pane.locator("[data-backup-name]")).to_have_count(1)
     page.goto("/docs")
     expect(page.locator("#content, main").first).to_contain_text("Before")
     expect(page.get_by_text("After", exact=True)).to_have_count(0)
+
+
+def test_restoring_from_a_file(page, api, section, tmp_path):
+    api.doc("Before")
+    name = api.post("/admin/backups")["name"]
+    copy = tmp_path / "copy.tar.gz"
+    copy.write_bytes(api.http.get(f"{api.base}/admin/backups/{name}").content)
+    api.post(f"/admin/backups/{name}/delete")
+    api.doc("After")
+    pane = section("backups")
+    expect(pane).to_contain_text("No backups yet.")
+    choose = pane.get_by_text("Restore from a file")
+    for reply, words, titles in (
+        ("Cancel", "Not restored. The file is in the list.", ["After", "Before"]),
+        ("Restore", "Restored", ["Before"]),
+    ):
+        with page.expect_file_chooser() as chooser:
+            choose.click()
+        chooser.value.set_files(copy)
+        expect(page.locator("#ask-title")).to_contain_text("Go back to")
+        wait_for_reload(page, lambda reply=reply: answer(page, reply))
+        saying(page, words)
+        for title in ("After", "Before"):
+            assert (title in page.request.get("/docs?partial=1").text()) is (title in titles)
+    expect(pane.locator(".chip", has_text="Uploaded")).to_have_count(2)
 
 
 def test_a_file_that_is_no_backup(page, section):

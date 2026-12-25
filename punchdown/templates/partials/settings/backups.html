@@ -1,8 +1,5 @@
-      <p class="hint">A backup is the whole instance in one file: the library, its files, the accounts and these settings. Restore it here, or on another server to move there.</p>
-      <div class="setting-actions"><button type="button" class="btn btn--primary" id="backup-make"><span class="btn-label">Back up now</span><span class="btn-busy" hidden>Backing up…</span></button>
-        <label class="btn" for="backup-file" id="backup-upload">{{ icon("upload") }}Add a backup file</label>
-        <input class="visually-hidden" type="file" id="backup-file" accept=".gz,application/gzip"></div>
-      <p class="form-error" id="backup-error" hidden></p>
+      <p class="hint">A backup is the whole instance in one file: the library, its files, the accounts and these settings.</p>
+      <div class="setting-actions"><button type="button" class="btn btn--primary" id="backup-make"><span class="btn-label">Back up now</span><span class="btn-busy" hidden>Backing up…</span></button></div>
       <div class="inst-grid">
         <label class="field"><span class="field-label">Back up by itself every</span>
           <select data-backup="backup_hours">
@@ -13,20 +10,24 @@
       </div>
       {% if inst_worker == 0 %}<p class="form-error">Background work is paused in General, so none are made by themselves.</p>{% endif %}
 
-      <p class="setting-label setting-label--spaced">Backups</p>
+      <p class="setting-label setting-label--spaced">Restore from a backup</p>
+      <p class="hint">Pick one below, or a file you downloaded or brought from another server. Everything here is replaced by what it has. What is here now is backed up first, so you can come back to it.</p>
+      <div class="setting-actions"><label class="btn" for="backup-file">{{ icon("upload") }}Restore from a file</label>
+        <input class="visually-hidden" type="file" id="backup-file" accept=".gz,application/gzip"></div>
+      <p class="form-error" id="backup-error" hidden></p>
       <ul class="manage-list" id="backup-list">
         {% for row in backups.found %}
-        <li class="manage-item" data-backup-name="{{ row.name }}" data-made="{{ row.made.strftime('%b %-d, %Y at %H:%M') }} UTC">
+        <li class="manage-item" data-backup-name="{{ row.name }}" data-made="{{ row.when }}">
           <div class="manage-meta">
-            <span class="manage-title">{{ row.made.strftime('%b %-d, %Y %H:%M') }} UTC <span class="chip chip--muted">{{ backups.kinds[row.kind] }}</span></span>
+            <span class="manage-title">{{ row.when }} <span class="chip chip--muted">{{ backups.kinds[row.kind] }}</span></span>
             <span class="manage-sub">{{ row.size|filesizeformat }}{% if row.version %} · {{ row.documents }} {{ "document" if row.documents == 1 else "documents" }}, {{ row.assets }} hardware and software, {{ row.files }} {{ "file" if row.files == 1 else "files" }}{% else %} · Can't be read{% endif %}</span>
           </div>
-          <button type="button" class="btn btn--xs" data-backup-restore>Restore</button>
+          <button type="button" class="btn btn--xs" data-backup-restore>{{ icon("restore") }}Restore</button>
           <a class="iconbtn iconbtn--sm" href="{{ url_for('backups.download', name=row.name) }}" download aria-label="Download" title="Download">{{ icon("download") }}</a>
           <button type="button" class="iconbtn iconbtn--sm iconbtn--danger" data-backup-delete aria-label="Delete" title="Delete">{{ icon("delete") }}</button>
         </li>
         {% else %}
-        <li class="hint">None yet.</li>
+        <li class="hint">No backups yet.</li>
         {% endfor %}
       </ul>
 

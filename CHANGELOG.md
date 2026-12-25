@@ -27,7 +27,7 @@ All notable changes to Punchdown are documented here. The format follows
 - A trash that keeps deleted records for 30 days
 - Viewers, who never see sign-ins, editors and admins, with a choice of what new sign-ups start as
 - All tags in Settings, to add, rename, join and remove
-- Automatic backups with the files and accounts in them, to download, add and restore in Settings
+- Automatic backups with the files and accounts in them, to download in Settings and restore from the list or a file
 - A copy of the passwords' encryption key to download and put back, and a list of who looked at which password
 - API tokens, a REST API and an MCP server, for scripts and assistants to search, read and write the library
 

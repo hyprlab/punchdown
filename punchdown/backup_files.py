@@ -13,6 +13,7 @@ import sqlite3
 import tarfile
 import tempfile
 from contextlib import closing
+from datetime import datetime
 from pathlib import Path
 
 from flask import current_app
@@ -96,9 +97,10 @@ def manifest(path: Path) -> dict:
             if first is None or first.name != MANIFEST or not first.isfile() or first.size > 10_000:
                 return {}
             found = json.loads(tar.extractfile(first).read())
-    except (tarfile.TarError, OSError, EOFError, ValueError):
+            ours = found["app"] == "punchdown" and datetime.fromisoformat(found["made"]).tzinfo is None
+    except (tarfile.TarError, OSError, EOFError, ValueError, KeyError, TypeError):
         return {}
-    return found if isinstance(found, dict) and found.get("app") == "punchdown" else {}
+    return found if ours else {}
 
 
 def unpack(path: Path, folder: Path) -> dict:

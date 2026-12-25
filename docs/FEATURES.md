@@ -128,8 +128,8 @@ running it.
 
 ## Operations
 
-- A backup of everything each day, kept as long as you choose, and restored, downloaded or added in
-  Settings ([Backups](DOCUMENTATION.md#backups)).
+- A backup of everything each day, kept as long as you choose. Restore one from the list in Settings
+  or from a file ([Backups](DOCUMENTATION.md#backups)).
 - gunicorn, and SQLite in WAL mode in one Docker volume.
 - Guarded migrations that run by themselves at startup.
 - A background worker for periodic work, which can be turned off.

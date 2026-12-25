@@ -58,6 +58,10 @@ def _manifest(path: Path, _changed: int) -> dict:
     return backup_files.manifest(path)
 
 
+def when(made: datetime) -> str:
+    return made.strftime("%b %-d, %Y at %H:%M UTC")
+
+
 def listing() -> list[dict]:
     """Every backup, the newest first."""
     found = []
@@ -68,7 +72,16 @@ def listing() -> list[dict]:
         stat = path.stat()
         said = _manifest(path, stat.st_mtime_ns)
         made = datetime.fromisoformat(said["made"]) if said else datetime.fromtimestamp(stat.st_mtime)
-        found.append({**said, "name": path.name, "kind": kind[1], "size": stat.st_size, "made": made})
+        found.append(
+            {
+                **said,
+                "name": path.name,
+                "kind": kind[1],
+                "size": stat.st_size,
+                "made": made,
+                "when": when(made),
+            }
+        )
     return sorted(found, key=lambda row: row["made"], reverse=True)
 
 
@@ -158,11 +171,11 @@ def upload():
     try:
         sent.save(part)
         with tempfile.TemporaryDirectory(dir=folder()) as work:
-            backup_files.unpack(part, Path(work))
+            said = backup_files.unpack(part, Path(work))
         part.rename(path)
     finally:
         part.unlink(missing_ok=True)
-    return jsonify(ok=True, name=path.name)
+    return jsonify(ok=True, name=path.name, when=when(datetime.fromisoformat(said["made"])))
 
 
 @bp.get("/<name>")

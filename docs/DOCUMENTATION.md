@@ -134,11 +134,14 @@ existing install needs something done by hand; the changelog says what.
 
 Settings > Backups makes a backup every day and keeps the last seven; both can be changed there. A
 backup is one `.tar.gz` with the library, the files put in it, the accounts and the settings. An
-admin can also make one by hand, download it, and restore one.
+admin can also make one by hand and download it.
+
+To restore, press **Restore** beside a backup in the list, or **Restore from a file** for one you
+downloaded. The file is checked first, and you are asked before anything changes.
 
 Restoring replaces everything with what the backup has. What was there is backed up first, so you
 can go back to it. API tokens are not restored, so one that was revoked doesn't work again. To move to another
-server, set Punchdown up there, add the backup file and restore it.
+server, set Punchdown up there and choose **Restore from a file** under Backups.
 
 Two things to see to yourself:
 
