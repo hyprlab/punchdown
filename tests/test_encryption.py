@@ -36,11 +36,11 @@ def page(client) -> str:
 def test_a_copy_of_the_key(app, client, post, admin):
     assert post("/admin/key/copy", MINE).status_code == 404 and not key_file(app).exists()
     add(post, credentials=[{"username": "root", "password": "x"}])
-    assert "Keep a copy of the key somewhere else" in page(client)
+    assert "Keep a copy of the key somewhere safe" in page(client)
     copy = post("/admin/key/copy", MINE)
     assert copy.get_json() == {"ok": True, "name": "secrets.key", "key": key_file(app).read_text()}
     assert copy.headers["Cache-Control"] == "no-store"
-    assert "Keep a copy of the key somewhere else" not in page(client)
+    assert "Keep a copy of the key somewhere safe" not in page(client)
     assert "Key last downloaded" in page(client)
 
 

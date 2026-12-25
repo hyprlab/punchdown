@@ -2,7 +2,7 @@
       <p class="notice notice--danger"><strong>{% if encryption.problem %}{{ encryption.problem }}{% else %}Some saved passwords can't be read with the key in use.{% endif %}</strong>
         Put back the key they were saved with.</p>
       {% elif encryption.source != "none" and not encryption.saved %}
-      <p class="notice"><strong>Keep a copy of the key somewhere else.</strong> Without it nobody can read the saved passwords, not even an admin, and a backup leaves it out on purpose.</p>
+      <p class="notice"><strong>Keep a copy of the key somewhere safe.</strong> Without it no one can read the saved passwords, not even an admin. Backups do not contain this key.</p>
       {% endif %}
       <dl class="facts">
         <div class="fact"><dt>Key</dt><dd>{% if encryption.source == "environment" %}In the SECRETS_KEY environment variable

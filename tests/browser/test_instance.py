@@ -170,7 +170,7 @@ def test_the_schedule(page, section):
 def test_the_key(page, api, server, section, tmp_path):
     asset = api.asset("pve1", credentials=[{"label": "SSH", "username": "root", "password": "hunter2"}])
     pane = section("encryption")
-    expect(pane.locator(".notice")).to_contain_text("Keep a copy of the key somewhere else.")
+    expect(pane.locator(".notice")).to_contain_text("Keep a copy of the key somewhere safe.")
     pane.get_by_role("button", name="Download the key").click()
     expect(pane.get_by_label("Your password")).to_be_focused()
     page.keyboard.type("not mine")
