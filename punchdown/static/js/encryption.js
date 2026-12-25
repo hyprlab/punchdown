@@ -1,5 +1,5 @@
 /* Settings > Encryption: downloading the passwords' key, which asks who it is
- * again, and putting a copy back. */
+ * again, and importing a copy. */
 import { api } from "../ui/js/api.js";
 import { formError } from "../ui/js/dom.js";
 import { reloadWith, toast } from "../ui/js/toast.js";
@@ -50,6 +50,6 @@ document.getElementById("key-file")?.addEventListener("change", async ({ target 
 form?.addEventListener("submit", (event) => {
   event.preventDefault();
   api("/admin/key", { key: form.elements.key.value })
-    .then(({ unread }) => reloadWith(unread ? "The key is back, but some passwords need another one" : "The key is back"))
+    .then(({ unread }) => reloadWith(unread ? "Key imported, but some passwords need another one" : "Key imported"))
     .catch((err) => formError(form.querySelector(".form-error"), err.message));
 });

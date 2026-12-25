@@ -425,7 +425,7 @@ clears it. Behind a proxy without `TRUST_PROXY`, every client shares the
 proxy's address.
 
 **"This can't be read with the key in use."** `secrets.key` was replaced or
-lost, or `SECRETS_KEY` changed. Put the old key back in Settings > Encryption, or type the
+lost, or `SECRETS_KEY` changed. Import the old key in Settings > Encryption, or type the
 passwords again.
 
 **The challenge on the sign-in page fails for everyone.** The Turnstile

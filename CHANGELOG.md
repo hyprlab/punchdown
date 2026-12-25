@@ -29,7 +29,7 @@ All notable changes to Punchdown are documented here. The format follows
 - Viewers, who never see sign-ins, editors and admins, with a choice of what new sign-ups start as
 - All tags in Settings, to add, rename, join and remove
 - Automatic backups with the files and accounts in them, to download in Settings and restore from the list or a file
-- A copy of the passwords' encryption key to download, after giving your password again, and put back, and a list of who looked at which password
+- A copy of the passwords' encryption key to download, after giving your password again, and to import, and a list of who looked at which password
 - API tokens, a REST API and an MCP server, for scripts and assistants to search, read and write the library
 
 ## [0.1.0] — 2026-12-24

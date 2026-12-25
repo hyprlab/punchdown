@@ -1,6 +1,6 @@
       {% if encryption.unread %}
       <p class="notice notice--danger"><strong>{% if encryption.problem %}{{ encryption.problem }}{% else %}Some saved passwords can't be read with the key in use.{% endif %}</strong>
-        Put back the key they were saved with.</p>
+        Import the key they were saved with.</p>
       {% elif encryption.source != "none" and not encryption.saved %}
       <p class="notice"><strong>Keep a copy of the key somewhere safe.</strong> Without it no one can read the saved passwords, not even an admin. Backups do not contain this key.</p>
       {% endif %}
@@ -14,7 +14,7 @@
       </dl>
       <div class="setting-actions">
         {% if encryption.source != "none" %}<button type="button" class="btn btn--primary" data-key-open="key-copy" aria-expanded="false" aria-controls="key-copy">{{ icon("download") }}Download the key</button>{% endif %}
-        {% if encryption.source != "environment" %}<button type="button" class="btn" data-key-open="key-form" aria-expanded="false" aria-controls="key-form">Put a key back</button>{% endif %}
+        {% if encryption.source != "environment" %}<button type="button" class="btn" data-key-open="key-form" aria-expanded="false" aria-controls="key-form">Import key</button>{% endif %}
       </div>
       {% if encryption.source != "none" %}
       <form class="stack setting-more" id="key-copy" hidden>
@@ -27,11 +27,11 @@
       {% endif %}
       {% if encryption.source != "environment" %}
       <form class="stack setting-more" id="key-form" hidden>
-        <p class="hint">After restoring a backup on another server, put back the key its passwords were saved with. It is tried on them first, and the key it replaces is kept in the data folder.</p>
+        <p class="hint">After restoring a backup, import its encryption key to unlock stored passwords.</p>
         <label class="field"><span class="field-label">Key file</span><input class="input filepick" type="file" id="key-file" accept=".key,text/plain"></label>
         <label class="field"><span class="field-label">Or paste it</span><input type="password" name="key" maxlength="100" autocomplete="off" spellcheck="false" required></label>
         <p class="form-error" hidden></p>
-        <button class="btn btn--primary" type="submit">Put it back</button>
+        <button class="btn btn--primary" type="submit">Import</button>
       </form>
       {% endif %}
 

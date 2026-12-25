@@ -103,7 +103,7 @@ def put_back(raw: str, tokens: list[str]) -> dict[str, str]:
 def decrypt(token: str) -> str:
     text = _open(token)
     if text is None:
-        refuse("This can't be read with the key in use. Put back the secrets.key it was saved with.", 409)
+        refuse("This can't be read with the key in use. Import the secrets.key it was saved with.", 409)
     return text
 
 
