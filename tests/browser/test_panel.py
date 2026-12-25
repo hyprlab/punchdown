@@ -106,6 +106,18 @@ def test_what_was_chosen_comes_back_by_name(page, api):
     expect(page.locator("#panel .chipin")).to_have_count(0)
 
 
+def test_a_draft_keeps_the_icons_of_what_was_chosen(page, api):
+    doc = api.doc("Notes", assets=[api.asset("pve1")])
+    page.goto(f"/docs/{doc}")
+    form = open_panel(page, "e", "document")
+    shown = page.locator("#panel .chipin > svg use")
+    expect(page.locator("#panel .chipin > svg")).to_have_count(1)
+    form.get_by_label("Title").fill("Changed")
+    page.reload()
+    expect(page.locator("#panel .chipin")).to_have_text("pve1")
+    expect(shown).to_have_attribute("href", re.compile("#i-kind-server$"))
+
+
 def test_shortcuts_wait_while_typing_or_in_a_dialog(page, form):
     form.locator("textarea").click()
     page.keyboard.type("napkin /e")

@@ -4,28 +4,15 @@ import { endSuggest, iconOf, lookUp, suggest, suggestKey, suggesting } from "./s
 
 const chipsIn = (field) => [...field.querySelectorAll(".chipin")];
 const isTags = (field) => field.dataset.source === "tag";
-// The names of assets seen here, for a draft that holds only their ids.
-const names = new Map();
 
 export function chipValues(field) {
   return chipsIn(field).map((chip) => (isTags(field) ? chip.dataset.value : Number(chip.dataset.value)));
 }
 
-function remember(field) {
-  try {
-    const known = JSON.parse(sessionStorage.getItem("chip-names") || "{}");
-    chipsIn(field).forEach((chip) => {
-      const icon = chip.dataset.icon || "";
-      known[chip.dataset.value] = { label: chip.querySelector("span").textContent, icon };
-      names.set(chip.dataset.value, known[chip.dataset.value]);
-    });
-    sessionStorage.setItem("chip-names", JSON.stringify(known));
-  } catch { /* private browsing */ }
-}
-
-function named(value) {
-  if (names.has(String(value))) return names.get(String(value));
-  try { return JSON.parse(sessionStorage.getItem("chip-names") || "{}")[value]; } catch { return undefined; }
+// A draft holds only the ids of assets: the field's popover has them all.
+function named(field, id) {
+  const box = document.querySelector(`#choices-${field.dataset.chips} input[value="${Number(id)}"]`);
+  return box && { label: box.parentElement.querySelector("span").textContent, icon: box.dataset.icon };
 }
 
 function add(field, { value, label, icon }) {
@@ -44,20 +31,19 @@ function add(field, { value, label, icon }) {
   remove.append(iconOf("close"));
   chip.append(words, remove);
   field.insertBefore(chip, field.querySelector("input"));
-  if (!isTags(field)) remember(field);
 }
 
 export function setChips(field, values) {
-  if (!isTags(field)) remember(field);
   chipsIn(field).forEach((chip) => chip.remove());
   for (const value of values) {
-    const item = isTags(field) ? { label: value } : named(value);
+    const item = isTags(field) ? { label: value } : named(field, value);
     if (item) add(field, { ...item, value });
   }
 }
 
 // What is chosen, and choosing it all at once: for the popover (choices.js).
-export const chipItems = (field) => chipsIn(field).map((chip) => ({ value: chip.dataset.value, label: chip.querySelector("span").textContent }));
+export const chipItems = (field) => chipsIn(field).map((chip) => (
+  { value: chip.dataset.value, label: chip.querySelector("span").textContent, icon: chip.dataset.icon }));
 
 export function tickChips(field, items) {
   const kept = new Set(items.map((item) => item.value));
@@ -109,7 +95,6 @@ function onKey(field, input, event) {
 export function setUpChips(form) {
   for (const field of form.querySelectorAll("[data-chips]")) {
     const input = field.querySelector("input");
-    if (!isTags(field)) remember(field);
     input.addEventListener("input", (event) => { event.stopPropagation(); offer(field, input); });
     input.addEventListener("keydown", (event) => onKey(field, input, event));
     input.addEventListener("blur", () => {

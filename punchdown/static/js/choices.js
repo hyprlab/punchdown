@@ -25,12 +25,13 @@ export function showChoice(field) {
   button.setAttribute("aria-label", value ? `${button.dataset.label}: ${value}` : button.dataset.label);
 }
 
-function addBox(pop, group, { value, label, hint, maker }, checked) {
+function addBox(pop, group, { value, label, hint, maker, icon }, checked) {
   const row = pop.querySelector("template").content.firstElementChild.cloneNode(true);
   const box = row.querySelector("input");
   row.querySelector("span").textContent = label;
   Object.assign(box, { value, checked });
   if (maker) box.dataset.maker = maker;
+  if (icon) box.dataset.icon = icon;
   if (hint) row.append(Object.assign(document.createElement("small"), { textContent: hint }));
   group.append(row);
 }

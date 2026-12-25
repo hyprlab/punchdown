@@ -29,7 +29,7 @@
   <label class="field-label" for="chips-{{ name }}">{{ label }}</label>
   <div class="chips" data-chips="{{ name }}" data-source="{{ source }}">
     {% for value, words, icon_name in items %}
-    <span class="chipin" data-value="{{ value }}">{% if icon_name %}{{ icon(icon_name) }}{% endif %}<span>{{ words }}</span><button type="button" aria-label="Remove {{ words }}">{{ icon("close") }}</button></span>
+    <span class="chipin" data-value="{{ value }}" {% if icon_name %}data-icon="{{ icon_name }}"{% endif %}>{% if icon_name %}{{ icon(icon_name) }}{% endif %}<span>{{ words }}</span><button type="button" aria-label="Remove {{ words }}">{{ icon("close") }}</button></span>
     {% endfor %}
     <input id="chips-{{ name }}" type="text" placeholder="{{ placeholder }}" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button type="button" class="select chips-open" popovertarget="choices-{{ name }}" aria-label="Choose: {{ label }}"></button>
