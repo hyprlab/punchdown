@@ -16,7 +16,7 @@
       <span class="field-label">Title</span>
       <input name="title" value="{{ record.title }}" maxlength="200" autocomplete="off" required {{ "autofocus" if new and not record.title }}>
     </label>
-    {{ chips("assets", "About", assets|map("as_chip")|list, "asset", "Find hardware or software") }}
+    {{ chips("assets", "Connected to", assets|map("as_chip")|list, "asset", "Find hardware or software") }}
     {{ chips("tags", "Tags", tags|map("as_chip")|list, "tag", "Add a tag") }}
     {% if starters %}
     <div class="starters" id="starters">

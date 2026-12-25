@@ -182,7 +182,7 @@ so any search can be written by hand or kept as a bookmark.
 | `"zfs send"` | Those words together |
 | `-draft` | Without a word |
 | `tag:backup` or `#backup` | With a tag, or one inside it (`backup/offsite`) |
-| `on:pve1` | About one piece of hardware or software |
+| `on:pve1` | Connected to one piece of hardware or software |
 | `kind:server` | One kind of thing |
 | `type:document`, `type:hardware`, `type:software` | One type of record |
 | `title:restore` | In the title only |
@@ -198,7 +198,7 @@ highlighting. The help button in the editor shows all of it with examples. This 
 
 | Type | To get |
 | --- | --- |
-| `[[pve1]]` | A link to the record of that name. It follows when the record is renamed |
+| `[[pve1]]` | A link to the record of that name. It follows when the record is renamed. Hardware or software linked while you write is added to "Connected to", and leaves it with the link |
 | `[[pve1#Disks\|its disks]]` | A link to a heading, in words of your own |
 | `#backup`, `#network/vlan` | A tag, or one inside another |
 | `- [ ] Order the disk` | A checkbox that can be ticked on the page |

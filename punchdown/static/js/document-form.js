@@ -3,6 +3,7 @@
  * don't fit side by side they take turns (panel.css). */
 import { api } from "../ui/js/api.js";
 import { setUpChoices } from "./choices.js";
+import { followLinks } from "./connected.js";
 import { setUpEditor } from "./editor.js";
 import { onForm } from "./panel.js";
 
@@ -61,6 +62,30 @@ function setUpToggle(toggle) {
   });
 }
 
+// Draws the form's text as it will look, and connects what it links to.
+function renderer(form, title, prose) {
+  const connect = followLinks(form.querySelector('[data-chips="assets"]'));
+  let turn = 0;
+  let gone = false;
+  let opened = null;
+  const draw = async (mine) => {
+    title.textContent = form.elements.title.value || "Untitled";
+    try {
+      if (mine > 1) await opened; // which says what was linked before
+      const { html, linked } = await api(form.dataset.preview, { body: form.elements.body.value });
+      if (gone || (mine !== turn && mine > 1)) return;
+      if (mine === turn) prose.innerHTML = html; // the server's own, sanitized (markdown.py)
+      connect(linked);
+    } catch { /* offline for a moment: the last preview stays */ }
+  };
+  const render = () => {
+    const drawn = draw(++turn);
+    opened ??= drawn;
+    return drawn;
+  };
+  return { render, stop: () => { gone = true; } };
+}
+
 onForm("document", (form) => {
   const area = form.elements.body;
   setUpChoices(form);
@@ -73,8 +98,7 @@ onForm("document", (form) => {
   inPanel.className = "panel-preview";
   form.querySelector(".panel-body").after(inPanel);
   let timer = null;
-  let turn = 0;
-  let gone = false;
+  const { render, stop } = renderer(form, title, prose);
 
   const place = () => {
     const home = narrow.matches ? inPanel : preview;
@@ -83,20 +107,14 @@ onForm("document", (form) => {
     pane.hidden = !narrow.matches;
     if (!narrow.matches) document.documentElement.classList.remove("shows-preview");
   };
-  const render = async () => {
-    const mine = ++turn;
-    title.textContent = form.elements.title.value || "Untitled";
-    try {
-      const { html } = await api(form.dataset.preview, { body: area.value });
-      if (mine === turn && !gone) prose.innerHTML = html; // the server's own, sanitized (markdown.py)
-    } catch { /* offline for a moment: the last preview stays */ }
-  };
   const soon = () => { clearTimeout(timer); timer = setTimeout(render, WAIT); };
   form.addEventListener("input", soon);
   area.addEventListener("scroll", () => follow(area, narrow.matches ? inPanel : preview), { passive: true });
   narrow.addEventListener("change", place);
   place();
   render();
+  // Saved right after a link was written, it is connected all the same.
+  form.ready = () => { clearTimeout(timer); return render(); };
   // Search takes the pane back while it is used (search.js).
   const showPane = () => { if (!narrow.matches) { pane.hidden = false; preview.hidden = true; } };
   const search = document.getElementById("search-input");
@@ -104,7 +122,7 @@ onForm("document", (form) => {
   area.addEventListener("focus", place);
 
   return () => {
-    gone = true;
+    stop();
     clearTimeout(timer);
     narrow.removeEventListener("change", place);
     search.removeEventListener("input", showPane);

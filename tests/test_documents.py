@@ -130,7 +130,22 @@ def test_the_form(client, post, admin):
 def test_the_preview_renders_and_saves_nothing(client, post, admin):
     resp = post("/docs/preview", {"body": "**Bold** <script>alert(1)</script>"})
     assert "<strong>Bold</strong>" in resp.get_json()["html"] and "<script" not in resp.get_json()["html"]
-    assert post("/docs/preview", {}).get_json() == {"ok": True, "html": ""}
+    assert post("/docs/preview", {}).get_json() == {"ok": True, "html": "", "linked": []}
+
+
+def test_the_preview_says_what_the_text_links_to(client, post, admin):
+    server, nas = add(post, "pve1"), add(post, "tank", "nas")
+    gone = add(post, "Gone")
+    post(f"/records/asset/{gone}/delete")
+    write(post, "Both")
+    add(post, "Both")
+    text = f"[[PVE1#Disks|its disks]], [that one](/assets/{nas}), [[pve1]], [[Both]], [[Nobody]], [[Gone]]"
+    linked = post("/docs/preview", {"body": text}).get_json()["linked"]
+    assert linked == [
+        {"value": server, "label": "pve1", "icon": "kind-server"},
+        {"value": nas, "label": "tank", "icon": "kind-nas"},
+    ]  # a document wins over hardware of the same name
+    assert post("/docs/preview", {"body": "`[[pve1]]`"}).get_json()["linked"] == []
 
 
 def test_the_markdown_page(client, admin):

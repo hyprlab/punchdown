@@ -14,7 +14,7 @@ def test_writing_one(page, api, server):
     title = form.get_by_label("Title")
     expect(title).to_be_focused()
     title.fill("Replace a disk")
-    about = form.get_by_label("About", exact=True)
+    about = form.get_by_label("Connected to", exact=True)
     about.fill("pve")
     expect(page.locator(".suggest .pick")).to_have_text([re.compile("pve1")])
     page.keyboard.press("Enter")
@@ -36,6 +36,47 @@ def test_writing_one(page, api, server):
     expect(page.locator(".asset-chip")).to_have_text(["pve1"])
     expect(page.locator(".page-meta .tag")).to_have_text(["hot-swap", "zfs"])
     expect(page.locator("#panel")).to_have_attribute("inert", "")
+
+
+def connected(form):
+    return form.locator('[data-chips="assets"] .chipin')
+
+
+def test_a_link_in_the_text_connects_the_record(page, api):
+    for name in ("pve1", "tank", "edge"):
+        api.asset(name)
+    doc = api.doc("Notes", "Already links to [[edge]].\n")
+    page.goto(f"/docs/{doc}")
+    form = open_panel(page, "e", "document")
+    text = form.locator("textarea")
+    expect(page.locator("#preview .wikilink")).to_have_count(1)
+    text.press("Control+End")
+    text.type("See [[pv")
+    expect(page.locator(".suggest .pick")).to_have_count(1)
+    page.keyboard.press("Enter")
+    expect(connected(form)).to_have_text(["pve1"])  # what was linked before stays as it was left
+    text.type(" and `[[tank]]`")
+    expect(page.locator("#preview code")).to_have_text("[[tank]]")
+    expect(connected(form)).to_have_text(["pve1"])
+    # Taken out by hand, it stays out though its link is still there.
+    connected(form).get_by_role("button").click()
+    text.type(" and [[tank]]")
+    expect(connected(form)).to_have_text(["tank"])
+    # The link's own goes with the link, and not what was chosen by hand.
+    field = form.get_by_label("Connected to", exact=True)
+    field.fill("edge")
+    page.locator(".suggest .pick").click()
+    text.fill("Nothing linked")
+    expect(connected(form)).to_have_text(["edge"])
+
+
+def test_a_link_written_just_before_saving(page, api):
+    api.asset("pve1")
+    form = open_panel(page, "n", "document")
+    form.get_by_label("Title").fill("Fast")
+    form.locator("textarea").fill("See [[pve1]]")
+    page.keyboard.press("Control+Enter")
+    expect(page.locator(".asset-chip")).to_have_text(["pve1"])
 
 
 def test_a_document_needs_a_title(page):

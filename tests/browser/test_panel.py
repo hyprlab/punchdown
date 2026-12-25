@@ -96,13 +96,13 @@ def test_a_password_is_never_in_a_draft(page):
 def test_what_was_chosen_comes_back_by_name(page, api):
     api.asset("pve1")
     form = open_panel(page, "n", "document")
-    form.get_by_label("About", exact=True).fill("pve")
+    form.get_by_label("Connected to", exact=True).fill("pve")
     page.locator(".suggest .pick").click()
     expect(form.locator(".chipin")).to_have_text("pve1")
     page.reload()
     expect(page.locator("#panel .chipin")).to_have_text("pve1")
     page.keyboard.press("Backspace")
-    page.locator("#panel").get_by_label("About", exact=True).press("Backspace")
+    page.locator("#panel").get_by_label("Connected to", exact=True).press("Backspace")
     expect(page.locator("#panel .chipin")).to_have_count(0)
 
 

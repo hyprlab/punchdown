@@ -112,7 +112,7 @@ def operators() -> list[tuple[str, str]]:
         ('"zfs send"', "Those words together"),
         ("-draft", "Without a word"),
         ("tag:backup", "With a tag, or #backup"),
-        ("on:pve1", "About one piece of hardware or software"),
+        ("on:pve1", "Connected to one piece of hardware or software"),
         (f"kind:{kind}", "One kind of thing"),
         (f"type:{next(iter(FAMILIES))}", "Documents, hardware or software"),
         ("title:restore", "In the title"),

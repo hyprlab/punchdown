@@ -60,7 +60,8 @@ running it.
 
 ## Connections
 
-- A document can be about several pieces of hardware and software, and shows on the page of each.
+- A document can be connected to several pieces of hardware and software, and shows on the page of
+  each. Writing a `[[link]]` to one connects it too.
 - `[[Links]]` to any record or heading, suggested while typing, that follow a rename.
 - New hardware and software starts with a tag for its kind, such as `server` or `access-point`.
 - Tags in a field or in the text as `#tag`, nested as `#network/vlan`. A tag's page
@@ -72,7 +73,7 @@ running it.
 - One field at the top of every page, with results as you type and the match marked.
 - Titles, text, tags, fields, addresses, serial numbers, and the names of what a
   document is about.
-- Filters beside the results, by type, kind, tag and what it is about, with counts. Every
+- Filters beside the results, by type, kind, tag and what it is connected to, with counts. Every
   filter can be typed too ([Search](DOCUMENTATION.md#search)).
 - A suggestion when a word is misspelled, and an offer to write what isn't there.
 

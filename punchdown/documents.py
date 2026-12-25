@@ -103,9 +103,10 @@ def guide():
 @bp.post("/preview")
 @login_required
 def preview():
-    data = json_body()
-    rendered = markdown.render(str(data.get("body") or "")[:MAX_BODY])
-    return jsonify(ok=True, html=rendered.html)
+    """The text as it will look, and what it links to for "Connected to"."""
+    text = str(json_body().get("body") or "")[:MAX_BODY]
+    linked = [{"value": a.id, "label": a.name, "icon": a.icon} for a in links.linked_assets(text)]
+    return jsonify(ok=True, html=markdown.render(text).html, linked=linked)
 
 
 def _apply(document: Document, data: dict) -> None:

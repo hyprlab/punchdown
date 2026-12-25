@@ -95,6 +95,16 @@ def linked_from(record: Document | Asset) -> list[Document | Asset]:
     return sorted((s for s in sources.values() if s.deleted_at is None), key=lambda s: s.title.lower())
 
 
+def linked_assets(text: str) -> list[Asset]:
+    """The hardware and software a text links to, by name or by address."""
+    targets = targets_in(text)
+    named = [target.record for target in resolve(targets).values() if target.record]
+    ids = [int(target.removeprefix("asset:")) for target in targets if re.fullmatch(r"asset:\d+", target)]
+    found = {record.id: record for record in named if record.type == "asset"}
+    found |= {asset.id: asset for asset in Asset.live().filter(Asset.id.in_(ids))}
+    return sorted(found.values(), key=lambda asset: asset.name.lower())
+
+
 def rename(old: str, new: str) -> list[Document | Asset]:
     """Point the [[links]] that name a record at its new name. Returns the
     records changed, so they are indexed again."""

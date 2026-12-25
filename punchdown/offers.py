@@ -215,5 +215,5 @@ def records(name: str, label: str, library: Library, single: bool = False) -> Of
 
 
 def for_document() -> dict[str, Offer]:
-    offers = (tags(), records("assets", "About", Library()))
+    offers = (tags(), records("assets", "Connected to", Library()))
     return {offer.name: offer for offer in offers}

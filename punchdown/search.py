@@ -222,7 +222,7 @@ def _facets(query: Query, records: list) -> list[tuple[str, list[tuple]]]:
     rows = {
         "Kind": [(KINDS[kind].label, f"kind:{kind}", n) for kind, n in _most(kinds)],
         "Tags": [(name, f"tag:{name}", n) for name, n in tagging.alongside(records)[:FACET_TAGS]],
-        "About": [(name, quoted("on", name), n) for name, n in _most(assets)[:FACET_ASSETS]],
+        "Connected to": [(name, quoted("on", name), n) for name, n in _most(assets)[:FACET_ASSETS]],
     }
     return [
         (heading, [(words, token, count, token in query) for words, token, count in found])

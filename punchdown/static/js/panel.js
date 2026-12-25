@@ -98,6 +98,12 @@ function saveDraft(form) {
   else clearDraft(form.dataset.draft);
 }
 
+function keepTyped() {
+  const form = slot.querySelector("form[data-form]");
+  // Not during a save, which clears the draft and leaves the page.
+  if (form && isOpen() && !form.querySelector('[aria-busy="true"]')) saveDraft(form);
+}
+
 export function closePanel() {
   if (!isOpen()) return;
   const form = slot.querySelector("form[data-form]");
@@ -135,6 +141,7 @@ async function send(form, force = false) {
   formError(problem);
   setBusy(button, true);
   try {
+    await form.ready?.();
     const saved = await api(form.getAttribute("action"), { ...collect(form, { secrets: true }), force });
     clearDraft(form.dataset.draft);
     remembered(null);
@@ -208,13 +215,9 @@ if (panel) {
   let timer = null;
   slot.addEventListener("input", () => {
     clearTimeout(timer);
-    timer = setTimeout(() => { const form = slot.querySelector("form[data-form]"); if (form && isOpen()) saveDraft(form); }, 400);
+    timer = setTimeout(keepTyped, 400);
   });
   document.addEventListener("click", onClick);
   document.addEventListener("keydown", onKey);
-  window.addEventListener("pagehide", () => {
-    const form = slot.querySelector("form[data-form]");
-    // Not after a save, which is what is leaving the page.
-    if (form && isOpen() && !form.querySelector('[aria-busy="true"]')) saveDraft(form);
-  });
+  window.addEventListener("pagehide", keepTyped);
 }

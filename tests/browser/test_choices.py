@@ -131,7 +131,7 @@ def test_what_a_document_is_about_is_ticked(page, api):
     for name, kind in (("pve1", "server"), ("Jellyfin", "service")):
         api.asset(name, kind)
     form = open_panel(page, "n", "document")
-    form.get_by_label("About", exact=True).click()
+    form.get_by_label("Connected to", exact=True).click()
     pop = page.locator("#choices-assets")
     expect(pop.locator(".menupop-head:visible")).to_have_text(["Hardware", "Software"])
     expect(pop.get_by_label("Find", exact=True)).to_be_focused()
