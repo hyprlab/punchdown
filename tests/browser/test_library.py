@@ -9,6 +9,7 @@ from .conftest import card, open_record, open_settings, pointer_offset, wait_for
 
 
 def test_the_first_screen_of_an_empty_library(page):
+    page.goto("/")
     expect(page.locator(".empty-title")).to_have_text("Document your stuff!")
     page.get_by_role("button", name="Write a document").click()
     expect(page.locator('#panel [data-form="document"]')).to_be_visible()
@@ -36,7 +37,7 @@ def test_the_default_view_is_a_preference(page, api):
     open_settings(page)
     page.locator(".seg").get_by_text("Cards").click()
     expect(page.locator("#toast")).to_have_text("Default view saved")
-    page.goto("/")
+    page.goto("/docs")
     expect(page.locator(".grid--cards .card")).to_have_count(1)
 
 
@@ -81,6 +82,7 @@ def test_the_sidebar_counts_and_leads(page, api):
     nav = page.get_by_role("navigation", name="Library")
     expect(nav.locator(".navitem")).to_have_text(
         [
+            re.compile("Home"),
             re.compile(r"Documents\s*1"),
             re.compile(r"Hardware\s*1"),
             re.compile(r"Software\s*1"),
@@ -130,7 +132,7 @@ def test_deleting_and_undoing(page, api, server):
     page.reload()
     open_record(page, "Doomed")
     page.get_by_role("button", name="Delete").click()
-    expect(page).to_have_url(server.url + "/")
+    expect(page).to_have_url(server.url + "/docs")
     expect(card(page, "Doomed")).to_have_count(0)
     toast = page.locator("#toast")
     expect(toast).to_contain_text("Doomed is in the trash")

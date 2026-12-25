@@ -1,0 +1,96 @@
+{% extends shell %}
+{% from "partials/bar.html" import heading with context %}
+{% from "partials/lists.html" import subjects, pin with context %}
+{% block page_title %}Home{% endblock %}
+{% block screen %}home{% endblock %}
+{% block bar_title %}{{ heading("Home") }}{% endblock %}
+
+{% macro things(count, one, many, url) %}<a class="link" href="{{ url }}">{{ count or "no" }} {{ one if count == 1 else many }}</a>{% endmacro %}
+
+{# A thing others run on, and their icons, each the way to its page. #}
+{% macro host_card(asset, guests, most=20) %}
+<article class="card host">
+  <span class="plate">{{ icon(asset.icon) }}</span>
+  <div class="card-text">
+    <h3 class="card-title"><a class="card-link" href="{{ asset|url_of }}">{{ asset.name }}</a></h3>
+    <p class="card-sub">{{ asset.make or asset.spec.label }}{% if asset.live_host %} on {{ asset.live_host.name }}{% endif %}</p>
+  </div>
+  <span class="host-address digits">{{ asset.address }}</span>
+  <div class="guests">
+    {% set shown = guests if guests|length <= most else guests[:most - 1] %}
+    {% for guest in shown %}<a class="guest" href="{{ guest|url_of }}" title="{{ guest.name }}" aria-label="{{ guest.name }}">{{ icon(guest.icon) }}</a>{% endfor %}
+    {% if guests|length > shown|length %}<span class="guest">+{{ guests|length - shown|length }}</span>{% endif %}
+  </div>
+</article>
+{% endmacro %}
+
+{% macro when(days) -%}
+{%- if days == 0 %}today{% elif days == 1 %}tomorrow{% elif days > 0 %}in {{ days }} days{% elif days == -1 %}yesterday{% else %}{{ -days }} days ago{% endif %}
+{%- endmacro %}
+
+{% block pane %}
+{% if fresh %}
+{% include "partials/start.html" %}
+{% else %}
+{% set write = unwritten if current_user.may_edit else [] %}
+<div class="page home {{ 'home--plain' if not (due or write) }}">
+  <div class="page-main">
+    <header class="page-head">
+      <h2 class="page-title">Welcome back{% if current_user.name %}, {{ current_user.name.split()[0] }}{% endif %}</h2>
+      <p class="page-lede home-lede">Your library has {{ things(hardware, "piece of hardware", "pieces of hardware", url_for("assets.hardware")) }},
+        {{ things(software, "of software", "of software", url_for("assets.software")) }} and
+        {{ things(documents, "document", "documents", url_for("documents.index")) }}.</p>
+    </header>
+
+    {% if hosts %}
+    <section class="block" aria-labelledby="home-hosts">
+      <div class="block-head"><h2 class="block-title" id="home-hosts">What runs where</h2></div>
+      <div class="hosts">{% for asset in hosts %}{{ host_card(asset, running[asset.id]) }}{% endfor %}</div>
+      {% if more_hosts %}
+      <p class="home-more">Something also runs on {% for asset in more_hosts %}<a class="link" href="{{ asset|url_of }}">{{ asset.name }}</a>{{ " and " if loop.revindex == 2 else ", " if not loop.last }}{% endfor %}.</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="block" aria-labelledby="home-recent">
+      <div class="block-head"><h2 class="block-title" id="home-recent">Lately</h2></div>
+      <div class="grid--list grid--recent">
+        {% for record in recent %}
+        <article class="row">
+          <span class="row-icon">{{ icon(record.icon if record.type == "asset" else "document") }}</span>
+          <h3 class="row-title"><a class="card-link" href="{{ record|url_of }}">{{ record.title }}</a>{{ pin(record) }}</h3>
+          <span class="row-about">{% if record.type == "document" %}{{ subjects(record, 2) }}{% else %}{{ record.spec.label }}{% if record.live_host %} on {{ record.live_host.name }}{% endif %}{% endif %}</span>
+          <time class="row-time" datetime="{{ record.updated_at.isoformat() }}Z">{{ record.updated_at|ago }}</time>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  {% if due or write %}
+  <aside class="rail">
+    {% if due %}
+    <section class="rail-block">
+      <h2 class="rail-title">Coming up</h2>
+      {% for item in due %}
+      <a class="rail-link {{ 'is-past' if item.days < 0 }}" href="{{ item.asset|url_of }}" title="{{ item.on|day }}">{{ icon(item.asset.icon) }}<span>{{ item.asset.name }}<small>{{ item.label }} {{ when(item.days) }}</small></span></a>
+      {% endfor %}
+    </section>
+    {% endif %}
+    {% if write %}
+    <section class="rail-block">
+      <h2 class="rail-title">Nothing written yet</h2>
+      {% for asset in write %}
+      {% set guests = running[asset.id]|length %}
+      <div class="unwritten">
+        <a class="rail-link" href="{{ asset|url_of }}">{{ icon(asset.icon) }}<span>{{ asset.name }}<small>{% if guests %}Runs {{ guests }} {{ "thing" if guests == 1 else "things" }}{% else %}{{ asset.spec.label }}{% endif %}</small></span></a>
+        <button type="button" class="btn btn--xs" data-panel="{{ url_for('documents.form', asset=asset.id) }}" aria-label="Write about {{ asset.name }}">Write</button>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </aside>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

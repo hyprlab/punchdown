@@ -145,7 +145,7 @@ def _wiki(self, tokens, idx, options, env):
         return f'<a class="wikilink" href="{escape(meta["url"])}">{words}</a>'
     title = quote(meta["name"])
     return (
-        f'<a class="wikilink is-missing" href="{url_for("main.index", new=meta["name"])}" '
+        f'<a class="wikilink is-missing" href="{url_for("documents.index", new=meta["name"])}" '
         f'data-panel="{url_for("documents.form")}?title={title}" title="Not written yet">{words}</a>'
     )
 

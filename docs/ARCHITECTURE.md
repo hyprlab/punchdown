@@ -16,8 +16,8 @@ punchdown/
   migrations.py    migrate(): the guarded schema steps
   shell.py         page(): the sidebar and settings around every screen, or the pane alone
   listing.py       one page of a list: order, view and paging, read from the URL
-  main.py          the home page: the list of documents
-  documents.py     a document's page, form, preview and saving
+  main.py          the home page: what runs where, what is new, due or not written about
+  documents.py     the list of documents, and a document's page, form, preview and saving
   numbering.py     asset tags: the scheme, and the next number for new hardware
   drives.py        a drive as a row in the form and a line of text in the record; maps.py, a port
   offers.py        what the forms offer to pick, so little is typed
@@ -93,7 +93,7 @@ question.
 | A model, processor or graphics card to choose | `catalog/models/`, one a line under its `[Maker]`; `catalog/makes.py` searches them |
 | How a name becomes a hostname | `hostname.py` and, while typing, `hostname.js` |
 | What a field offers to pick | `catalog/popular.py`; from the rest of the form, `derive.js` and `DERIVED` in `offers.py` |
-| A kind of hardware or software, or a field of one | `catalog/hardware.py` or `catalog/software.py`; its icon in `icons_kinds.py` |
+| A kind of hardware or software, or a field of one | `catalog/hardware.py` or `catalog/software.py`; its icon in `icons_kinds.py`. A date to be ready for is a field with `due=True`, and the home page says when it is near |
 | A search filter | `OPERATORS` in `query.py`, its condition in `search.py`, its line in `search_operators()` in `find.py` |
 | Markdown syntax | `markdown_rules.py`, drawn in `markdown.py`, shown in `markdown_guide.py` |
 | Something Hyprvolt exports | `hyprvolt/shapes.py` for a type or column, `hyprvolt/sections.py` for what becomes text |

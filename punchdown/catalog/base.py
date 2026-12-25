@@ -22,6 +22,8 @@ class Field:
     unit: str = ""
     # No two records share it, so what was typed for one is no help for another.
     own: bool = False
+    # A date to be ready for: the home page says when it is near (main.py).
+    due: bool = False
 
     @property
     def multiline(self) -> bool:
@@ -92,7 +94,7 @@ IDENTITY = (MAKER, MODEL, SERIAL, ASSET_TAG)
 BOUGHT = (
     Field("bought", "Purchased", "date", PURCHASE),
     Field("vendor", "Bought from", group=PURCHASE),
-    Field("warranty", "Warranty ends", "date", PURCHASE),
+    Field("warranty", "Warranty ends", "date", PURCHASE, due=True),
 )
 
 VERSION = Field("version", "Version")

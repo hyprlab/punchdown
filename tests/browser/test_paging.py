@@ -38,7 +38,7 @@ def test_load_more_by_hand(page, api):
 
 def test_load_more_keeps_the_view_filter_and_sort(page, api):
     arrange(api, 15)
-    page.goto("/?view=cards&sort=title")
+    page.goto("/docs?view=cards&sort=title")
     rows = page.locator(".grid--cards .card")
     expect(rows).to_have_count(10)
     with page.expect_request(lambda r: "partial=1" in r.url) as request:
@@ -92,12 +92,12 @@ def test_turning_infinite_scroll_on_needs_no_reload(page, api):
 def test_a_failed_page_says_so_and_can_be_retried(page, api):
     arrange(api, 15)
     page.reload()
-    page.route("**/?*partial=1*", lambda route: route.fulfill(status=500, body="no"))
+    page.route("**/docs?*partial=1*", lambda route: route.fulfill(status=500, body="no"))
     page.get_by_role("button", name="Load more").click()
     expect(page.locator("#toast")).to_have_text("Couldn't load more records.")
     expect(page.locator("#toast")).to_have_class(re.compile(r"toast--error"))
     expect(page.get_by_role("button", name="Load more")).to_be_enabled()
-    page.unroute("**/?*partial=1*")
+    page.unroute("**/docs?*partial=1*")
     page.get_by_role("button", name="Load more").click()
     expect(page.locator(".grid--list .row")).to_have_count(15)
 
@@ -106,7 +106,7 @@ def test_the_button_is_busy_while_loading(page, api):
     arrange(api, 15)
     page.reload()
     held = []
-    page.route("**/?*partial=1*", lambda route: held.append(route))
+    page.route("**/docs?*partial=1*", lambda route: held.append(route))
     button = page.locator("#load-more")
     button.click()
     expect(button).to_be_disabled()

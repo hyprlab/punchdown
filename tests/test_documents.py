@@ -1,4 +1,4 @@
-"""Documents: their page, their form, saving, and the home page's list."""
+"""Documents: their page, their form, saving, and their list."""
 
 import re
 
@@ -37,7 +37,7 @@ def titles(page: str) -> list[str]:
 def test_what_is_refused(client, post, admin, body, error):
     resp = post("/docs", body)
     assert resp.status_code == 400 and resp.get_json() == {"error": error}
-    assert "0" not in html(client, "/?partial=1") or titles(html(client, "/?partial=1")) == []
+    assert "0" not in html(client, "/docs?partial=1") or titles(html(client, "/docs?partial=1")) == []
 
 
 def test_a_document_and_its_page(client, post, admin):
@@ -154,37 +154,38 @@ def test_filters_and_sorts(client, post, admin):
     alpha = write(post, "Alpha", tags=["x"])
     write(post, "Charlie", assets=[server], tags=["x"])
     post(f"/records/document/{alpha}/pin", {"pinned": True})
-    assert titles(html(client, "/?partial=1")) == ["Alpha", "Charlie", "Bravo"]  # pinned, then last edited
-    assert titles(html(client, "/?partial=1&sort=oldest")) == ["Alpha", "Bravo", "Charlie"]
-    assert titles(html(client, "/?partial=1&sort=title&view=list")) == ["Alpha", "Bravo", "Charlie"]
-    assert titles(html(client, "/?partial=1&filter=pinned")) == ["Alpha"]
-    assert titles(html(client, "/?partial=1&filter=loose")) == ["Alpha"]
-    assert titles(html(client, "/?partial=1&filter=untagged")) == ["Bravo"]
-    assert len(titles(html(client, "/?partial=1&filter=nonsense&sort=nonsense&view=mosaic"))) == 3
+    # Pinned, then last edited.
+    assert titles(html(client, "/docs?partial=1")) == ["Alpha", "Charlie", "Bravo"]
+    assert titles(html(client, "/docs?partial=1&sort=oldest")) == ["Alpha", "Bravo", "Charlie"]
+    assert titles(html(client, "/docs?partial=1&sort=title&view=list")) == ["Alpha", "Bravo", "Charlie"]
+    assert titles(html(client, "/docs?partial=1&filter=pinned")) == ["Alpha"]
+    assert titles(html(client, "/docs?partial=1&filter=loose")) == ["Alpha"]
+    assert titles(html(client, "/docs?partial=1&filter=untagged")) == ["Bravo"]
+    assert len(titles(html(client, "/docs?partial=1&filter=nonsense&sort=nonsense&view=mosaic"))) == 3
 
 
 def test_views(client, post, admin):
     write(post, "Shown")
-    assert 'class="grid--list"' in html(client, "/")
-    assert 'class="grid--cards"' in html(client, "/?view=cards")
+    assert 'class="grid--list"' in html(client, "/docs")
+    assert 'class="grid--cards"' in html(client, "/docs?view=cards")
     post("/settings", {"view_mode": "cards"})
-    assert 'class="grid--cards"' in html(client, "/")
+    assert 'class="grid--cards"' in html(client, "/docs")
 
 
 def test_paging(client, post, admin):
     post("/admin/instance", {"items_per_page": 10})
     for n in range(12):
         write(post, f"Item {n:02d}")
-    first = html(client, "/?sort=title")
+    first = html(client, "/docs?sort=title")
     assert titles(first)[-1] == "Item 09" and 'data-page="2"' in first
-    second = html(client, "/?sort=title&page=2&partial=1")
+    second = html(client, "/docs?sort=title&page=2&partial=1")
     assert titles(second) == ["Item 10", "Item 11"] and "That's everything." in second
     assert "<aside" not in second and "<html" not in second
-    assert titles(html(client, "/?sort=title&page=abc&partial=1"))[0] == "Item 00"
+    assert titles(html(client, "/docs?sort=title&page=abc&partial=1"))[0] == "Item 00"
 
 
 def test_a_card_starts_with_its_sentences(client, post, admin):
     write(post, "Card", "# Heading\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n```sh\nrm\n```\n\nThe point.")
     write(post, "Only code", "```sh\nzpool status\n```")
-    page = html(client, "/?partial=1&view=cards")
+    page = html(client, "/docs?partial=1&view=cards")
     assert '<p class="card-dek">The point.</p>' in page and '<p class="card-dek">zpool status</p>' in page

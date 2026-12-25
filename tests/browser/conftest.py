@@ -213,9 +213,9 @@ def new_page(browser, server, css_usage):
 
 @pytest.fixture()
 def page(new_page, api):
-    """The admin's browser, on the desktop, at the app."""
+    """The admin's browser, on the desktop, at the documents."""
     page = new_page(api)
-    page.goto("/")
+    page.goto("/docs")
     return page
 
 

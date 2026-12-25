@@ -2,7 +2,7 @@
 {% from "partials/bar.html" import back with context %}
 {% block page_title %}Markdown{% endblock %}
 {% block screen %}markdown{% endblock %}
-{% block bar_title %}{{ back("Documents", url_for("main.index")) }}{% endblock %}
+{% block bar_title %}{{ back("Documents", url_for("documents.index")) }}{% endblock %}
 {% block pane %}
 <div class="mdguide">
   <h1 class="page-title">What Markdown can do here</h1>

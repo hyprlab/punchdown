@@ -22,7 +22,8 @@
 
     <div class="sidebar-scroll">
       <nav class="nav-primary" aria-label="Library">
-        {{ navitem("Documents", "document", url_for("main.index"), here == "/" or here.startswith("/docs/"), counts.document) }}
+        {{ navitem("Home", "home", url_for("main.index"), here == "/") }}
+        {{ navitem("Documents", "document", url_for("documents.index"), here.startswith("/docs"), counts.document) }}
         {{ navitem("Hardware", "hardware", url_for("assets.hardware"), here == "/hardware" or family == "hardware", counts.hardware) }}
         {{ navitem("Software", "software", url_for("assets.software"), here == "/software" or family == "software", counts.software) }}
         {{ navitem("Tags", "tag", url_for("tags.all_tags"), here == "/tags", counts.tag) }}

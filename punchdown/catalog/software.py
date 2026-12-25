@@ -10,7 +10,7 @@ DATA = Field("data", "Data at", group="Paths", placeholder="/srv/app/data")
 CORES = Field("cores", "Cores", "number", CPU.group)
 DISK = Field("disk", "Disk", "number", CPU.group, unit="GB")
 SCHEDULE = Field("schedule", "Schedule", placeholder="Every night at 02:00")
-RENEWS = Field("renews", "Renews", "date")
+RENEWS = Field("renews", "Renews", "date", due=True)
 AUTOSTART = Field("autostart", "Starts with its host", "select", options=("Yes", "No"))
 # A virtual machine or a system container.
 GUEST = (HOSTNAME, SSH, OS, CORES, RAM, DISK, AUTOSTART)
@@ -151,7 +151,7 @@ KINDS = [
         "TLS for a site or a service",
         Field("covers", "Covers", placeholder="*.home.example.com", own=True),
         Field("issuer", "Issued by", placeholder="Let's Encrypt"),
-        Field("expires", "Expires", "date"),
+        Field("expires", "Expires", "date", due=True),
         Field("renewal", "Renewed by", placeholder="Caddy, DNS challenge"),
         Field("path", "Files at", group="Paths"),
     ),

@@ -9,6 +9,7 @@ from ..hyprvolt import KEY_TEXT, backup, export
 
 @pytest.fixture()
 def import_page(page):
+    page.goto("/")
     page.get_by_role("link", name="Import your library").click()
     expect(page.locator("h1.page-title")).to_have_text("Import from Hyprvolt")
     page.wait_for_load_state()

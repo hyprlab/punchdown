@@ -2,7 +2,7 @@
 {% from "partials/bar.html" import back with context %}
 {% block page_title %}Import from Hyprvolt{% endblock %}
 {% block screen %}import{% endblock %}
-{% block bar_title %}{{ back("Documents", url_for("main.index")) }}{% endblock %}
+{% block bar_title %}{{ back("Documents", url_for("documents.index")) }}{% endblock %}
 {% block pane %}
 <div class="import">
   <header class="labels-head">

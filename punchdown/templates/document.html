@@ -3,7 +3,7 @@
 {% from "partials/rail.html" import links_list, facts %}
 {% block page_title %}{{ record.title }}{% endblock %}
 {% block screen %}document{% endblock %}
-{% block bar_title %}{{ back("Documents", url_for("main.index")) }}{% endblock %}
+{% block bar_title %}{{ back("Documents", url_for("documents.index")) }}{% endblock %}
 {% block bar_actions %}
 {% if current_user.may_edit %}
 {{ record_actions(record) }}

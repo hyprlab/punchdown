@@ -32,6 +32,7 @@
 /assets/form GET assets.new_form
 /assets/models/<kind>/<field> GET assets.models
 /assets/new GET assets.choose
+/docs GET documents.index
 /docs POST documents.create
 /docs/<int:record_id> GET documents.page
 /docs/<int:record_id> POST documents.update

@@ -9,9 +9,6 @@
 {{ view_switch(listing.view) }}
 {% endblock %}
 {% block pane %}
-{% if fresh %}
-{% include "partials/start.html" %}
-{% else %}
 <nav class="filters" aria-label="Filter">
   <a class="filter {{ 'is-active' if not filter }}" href="{{ here(filter=none, page=none) }}">All <span>{{ total }}</span></a>
   {% for key, label, count in filters if count or key == filter %}
@@ -29,6 +26,5 @@
     {%- else %}Write down how something is set up, or how to fix it, and connect it to the hardware and software it is about.{% endif %}</p>
   {% if current_user.may_edit and not filter %}<button class="btn btn--primary" data-panel="{{ url_for('documents.form') }}">New document</button>{% endif %}
 </div>
-{% endif %}
 {% endif %}
 {% endblock %}

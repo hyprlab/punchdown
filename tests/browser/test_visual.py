@@ -11,6 +11,7 @@ anywhere else these tests are skipped.
 
 import sqlite3
 from contextlib import closing
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from playwright.sync_api import expect
@@ -73,6 +74,8 @@ def fill(admin: Api) -> dict[str, int]:
     vm = admin.asset("docker-01", "vm", host_id=pve, interfaces=[{"ip": "10.0.20.31"}])
     logo = admin.post("/artwork/use", {"source": "jellyfin.svg"})["icon"]
     admin.asset("Jellyfin", "service", host_id=vm, tags=["media"], icon=logo, photo=photo(admin))
+    renews = (datetime.now(UTC) + timedelta(days=9)).date().isoformat()
+    admin.asset("example.com", "domain", details={"renews": renews})
     doc = admin.doc("Replace a disk", GUIDE, assets=[pve], tags=["runbook"])
     admin.doc("Backup schedule", "Nightly at two, kept for thirty days.", tags=["backup"])
     admin.doc("Trunks between the switches", "What each port carries.", tags=["network/vlan"])
@@ -175,9 +178,10 @@ def write(page):
 
 
 SCREENS = {
-    "documents": ("/", None),
-    "documents-cards": ("/?view=cards", None),
-    "sort-menu": ("/?sort=title", lambda page: page.locator("#sort-menu .menubtn").click()),
+    "home": ("/", None),
+    "documents": ("/docs", None),
+    "documents-cards": ("/docs?view=cards", None),
+    "sort-menu": ("/docs?sort=title", lambda page: page.locator("#sort-menu .menubtn").click()),
     "hardware": ("/hardware", None),
     "software-cards": ("/software?view=cards", None),
     "document": ("/docs/1", None),
@@ -196,7 +200,17 @@ SCREENS = {
     "import": ("/import", None),
 }
 # On every size, and only on the desktop.
-EVERYWHERE = ["documents", "document", "document-form", "asset", "asset-form", "icons", "search", "labels"]
+EVERYWHERE = [
+    "home",
+    "documents",
+    "document",
+    "document-form",
+    "asset",
+    "asset-form",
+    "icons",
+    "search",
+    "labels",
+]
 
 
 def scene_of(address, act):

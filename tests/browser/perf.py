@@ -80,7 +80,7 @@ def server_times(api) -> dict:
     for name, path, headers in [
         ("index", "/", {"Accept": "text/html"}),
         ("search", "/search?q=page&partial=1", {"Accept": "text/html"}),
-        ("page_2_partial", "/?page=2&partial=1", {"Accept": "text/html"}),
+        ("page_2_partial", "/docs?page=2&partial=1", {"Accept": "text/html"}),
     ]:
         times = []
         for _ in range(REQUESTS):

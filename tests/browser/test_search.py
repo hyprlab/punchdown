@@ -15,7 +15,7 @@ def library(page, api):
     api.doc("Replace a disk", "Run zpool status first.", assets=[server], tags=["zfs"])
     api.doc("Zpool layout", "Two mirrors.", tags=["zfs"])
     api.doc("Router setup", "Trunks and VLANs.")
-    page.goto("/")
+    page.goto("/docs")
     return page
 
 
@@ -53,7 +53,7 @@ def test_results_take_the_pane_and_leave_it(library, server):
     expect(titles(page).first.locator("mark")).to_have_text("Zpool")
     expect(card(page, "Replace a disk").locator(".hit-snippet mark")).to_have_text("zpool")
     page.keyboard.press("Escape")
-    expect(page).to_have_url(server.url + "/")
+    expect(page).to_have_url(server.url + "/docs")
     expect(page.locator(".row-title")).to_have_count(3)
     expect(page.locator("#search-input")).to_have_value("")
 
@@ -63,7 +63,7 @@ def test_clearing_it(library, server):
     search(page, "zpool")
     expect(titles(page)).to_have_count(2)
     page.get_by_role("button", name="Clear the search").click()
-    expect(page).to_have_url(server.url + "/")
+    expect(page).to_have_url(server.url + "/docs")
     expect(page.locator("#search-input")).to_be_focused()
     expect(page.locator("#search-clear")).to_be_hidden()
 
