@@ -56,11 +56,20 @@ keys are only defaults for a fresh install. Once they are changed in Settings
 Everyone who signs in sees the whole library. What else an account can do is its role, which an
 admin gives it in Settings > Users:
 
-| Role | Can |
-| --- | --- |
-| Viewer | Read everything but the sign-ins, which it never sees |
-| Editor | Also add, change and delete, manage tags, and see the saved passwords |
-| Admin | Also run the instance: settings, accounts, backups, the encryption key and imports |
+| | Viewer | Editor | Admin |
+| --- | :-: | :-: | :-: |
+| Read and search the library | ✓ | ✓ | ✓ |
+| Print labels | ✓ | ✓ | ✓ |
+| Make API tokens with their own role | ✓ | ✓ | ✓ |
+| Add, change and delete records | | ✓ | ✓ |
+| See saved usernames and passwords | | ✓ | ✓ |
+| Manage tags | | ✓ | ✓ |
+| Import from Hyprvolt or a spreadsheet | | | ✓ |
+| Set up asset tags and labels | | | ✓ |
+| Manage users and their roles | | | ✓ |
+| Back up and restore | | | ✓ |
+| Download and import the encryption key | | | ✓ |
+| Change instance and security settings | | | ✓ |
 
 When anyone may sign up, they start as viewers, or as editors if you choose so there. An admin's
 own role can only be changed by another admin.

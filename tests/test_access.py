@@ -3,6 +3,9 @@
 import pytest
 from werkzeug.exceptions import Forbidden
 
+from punchdown.admin import PERMISSIONS
+from punchdown.models import ROLES, User, db
+
 ADMIN_POSTS = [
     "/admin/instance",
     "/admin/registration",
@@ -81,3 +84,36 @@ def test_an_account_that_only_reads_changes_nothing(second_user, url):
 )
 def test_an_account_that_only_reads_gets_no_forms_or_files(second_user, url):
     assert second_user[0].get(url).status_code == 403
+
+
+# ———— the table in Settings > Users ————
+
+PROBES = {
+    "Read and search the library": ("GET", "/search?q=x"),
+    "Print labels": ("GET", "/labels"),
+    "Make API tokens with their own role": ("POST", "/account/tokens"),
+    "Add, change and delete records": ("POST", "/docs"),
+    "See saved usernames and passwords": ("POST", "/assets/1/logins/1"),
+    "Manage tags": ("POST", "/tags"),
+    "Import from Hyprvolt or a spreadsheet": ("POST", "/import/csv"),
+    "Set up asset tags and labels": ("POST", "/labels/numbering"),
+    "Manage users and their roles": ("POST", "/admin/users"),
+    "Back up and restore": ("POST", "/admin/backups/x/restore"),
+    "Download and import the encryption key": ("POST", "/admin/key"),
+    "Change instance and security settings": ("POST", "/admin/instance"),
+}
+
+
+@pytest.mark.parametrize("role", ROLES)
+def test_the_table_of_roles_says_what_the_routes_do(app, second_user, role):
+    other, token = second_user
+    with app.app_context():
+        User.query.filter_by(username="other@example.com").one().role = role
+        db.session.commit()
+    refused = {
+        what
+        for what, (method, url) in PROBES.items()
+        if other.open(url, method=method, json={}, headers={"X-CSRF": token}).status_code == 403
+    }
+    assert refused == {what for what, least in PERMISSIONS if ROLES.index(role) < ROLES.index(least)}
+    assert PROBES.keys() == {what for what, _least in PERMISSIONS}

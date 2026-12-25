@@ -1,4 +1,12 @@
-      <p class="hint">A viewer reads the library, but not its passwords. An editor also changes it and sees them. An admin also runs the instance: these settings, the accounts, the backups and the encryption key.</p>
+      <table class="roles">
+        <thead><tr><th scope="col">What each role can do</th>{% for role in roles %}<th scope="col">{{ role|capitalize }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for what, allowed in permissions %}
+          <tr><th scope="row">{{ what }}</th>
+            {%- for role in roles %}<td>{% if role in allowed %}{{ icon("tick", "is-yes") }}<span class="visually-hidden">Yes</span>{% else %}{{ icon("close") }}<span class="visually-hidden">No</span>{% endif %}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
 
       <p class="setting-label setting-label--spaced">Add someone</p>
       <form class="adduser" id="admin-adduser">

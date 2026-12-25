@@ -41,6 +41,15 @@
 .settings-pane .fact { grid-template-columns: 150px minmax(0, 1fr); }
 .select--row { flex: none; width: auto; }
 
+/* Users: what each role may do */
+.roles { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.4; }
+.roles :is(th, td) { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.roles th { font-weight: 500; text-align: left; }
+.roles thead th { font-size: 12.5px; font-weight: 650; }
+.roles :is(td, thead th + th) { width: 68px; text-align: center; }
+.roles td svg { display: block; width: 16px; height: 16px; margin: 0 auto; color: var(--faint); opacity: .6; }
+.roles td .is-yes { color: var(--accent); stroke-width: 2.4; opacity: 1; }
+
 /* Tags: the name is the field that renames it. */
 .tag-new { display: flex; gap: 10px; margin: 14px 0; }
 .tag-new .input { flex: 1; min-width: 0; }

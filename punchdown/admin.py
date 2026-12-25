@@ -27,6 +27,23 @@ INSTANCE_SETTINGS = {
     "items_per_page": (10, 500, "The page size"),
 }
 
+# What Settings > Users says each role may do, and the least role that may.
+# The routes' own guards (security.py) decide; test_access.py compares them.
+PERMISSIONS = (
+    ("Read and search the library", "viewer"),
+    ("Print labels", "viewer"),
+    ("Make API tokens with their own role", "viewer"),
+    ("Add, change and delete records", "editor"),
+    ("See saved usernames and passwords", "editor"),
+    ("Manage tags", "editor"),
+    ("Import from Hyprvolt or a spreadsheet", "admin"),
+    ("Set up asset tags and labels", "admin"),
+    ("Manage users and their roles", "admin"),
+    ("Back up and restore", "admin"),
+    ("Download and import the encryption key", "admin"),
+    ("Change instance and security settings", "admin"),
+)
+
 
 def new_role() -> str:
     """What someone who signs up starts as."""
@@ -41,6 +58,7 @@ def pane_context() -> dict:
         return found
     return found | {
         "roles": ROLES,
+        "permissions": [(what, ROLES[ROLES.index(least) :]) for what, least in PERMISSIONS],
         "new_role": new_role(),
         "admin_users": User.query.order_by(User.created_at).all(),
         "admin_stats": {
