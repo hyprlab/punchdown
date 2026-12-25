@@ -8,7 +8,7 @@
     <button type="button" class="start" data-panel="{{ url_for('assets.choose') }}">{{ icon("hardware") }}<strong>Add what you have</strong><span>Hardware or software, from a list</span></button>
     <button type="button" class="start" data-panel="{{ url_for('documents.form') }}">{{ icon("document") }}<strong>Write a document</strong><span>Markdown, from blank or a starter</span></button>
   </div>
-  {% if current_user.is_admin %}<p class="empty-text">Coming from Hyprvolt? <a class="link" href="{{ url_for('imports.page') }}">Import your library</a>.</p>{% endif %}
+  {% if current_user.is_admin %}<p class="empty-text">Coming from Hyprvolt? <button type="button" class="link" data-open="settings-modal" data-settings-section="import">Import your library</button>.</p>{% endif %}
   {% else %}
   <p class="empty-text">Nothing has been added to this library yet.</p>
   {% endif %}

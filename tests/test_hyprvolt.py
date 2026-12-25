@@ -223,8 +223,9 @@ def test_a_database_too_large_to_take(bring, tmp_path, monkeypatch):
     assert "larger than an import takes" in bring(backup(tmp_path)).get_json()["error"]
 
 
-def test_the_page(client, admin):
-    assert "Import from Hyprvolt" in client.get("/import").get_data(as_text=True)
+def test_it_is_in_the_settings(client, admin):
+    assert 'id="import-form"' in client.get("/").get_data(as_text=True)
+    assert client.get("/import").status_code == 404
 
 
 def test_what_the_file_has_wrong_is_no_obstacle(app, bring):

@@ -225,8 +225,3 @@ def test_a_token(page, api, section):
     wait_for_reload(page, lambda: answer(page, "Revoke"))
     expect(pane.locator("[data-token]")).to_have_count(0)
     assert page.request.get("/api/v1/me", headers=headers).status == 401
-
-
-def test_the_way_to_the_importer(page, section):
-    section("import").get_by_role("link", name="Import from Hyprvolt").click()
-    expect(page.locator("h1.page-title")).to_have_text("Import from Hyprvolt")

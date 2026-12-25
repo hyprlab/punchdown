@@ -162,15 +162,9 @@ html.is-widening, html.is-widening * { cursor: col-resize !important; user-selec
 }
 .panel-preview { display: none; flex: 1; min-height: 0; overflow-y: auto; padding: 20px; }
 
-/* ————— Importing ————— */
+/* ————— Choosing a file ————— */
 .filepick { height: auto; padding: 6px; cursor: pointer; }
 .filepick::file-selector-button {
   height: 28px; margin-right: 12px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 7px;
   background: var(--surface); font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer;
 }
-.import { max-width: 620px; }
-.import .btn { justify-self: start; }
-.import .facts { display: block; columns: 2 220px; column-gap: 40px; }
-.import .fact { grid-template-columns: minmax(0, 1fr) auto; padding: 4px 0; border-bottom: 1px solid var(--line); }
-.import-found { display: grid; gap: 16px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
-.import-left { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }

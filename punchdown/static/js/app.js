@@ -4,8 +4,8 @@
  * window, menus) sets up first, then the app's own modules. Each guards on
  * the elements it needs, and one that nothing else imports is removed by
  * deleting it and its line here. The forms register with panel.js before it
- * reopens what a reload closed. restoreDialogs() runs last, once every dialog
- * has registered what it remembers. Every module URL is versioned by the
+ * reopens what a reload closed. restoreDialogs() runs once every dialog has
+ * registered what it remembers, and a link into the settings comes after it. Every module URL is versioned by the
  * import map in base.html, so a redeploy is never served from a stale cache.
  */
 import "../ui/js/kit.js";
@@ -31,7 +31,9 @@ import "./import.js";
 import "./keys.js";
 import "./pull-to-refresh.js";
 import "./updates.js";
+import { openLinkedSettings } from "./settings-link.js";
 import { restoreDialogs } from "../ui/js/restore.js";
 
 reopenPanel();
 restoreDialogs();
+openLinkedSettings();

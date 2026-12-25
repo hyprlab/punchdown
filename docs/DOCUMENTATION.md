@@ -18,7 +18,7 @@ Changing a password, in Settings > Account or by an admin's reset, signs the
 account out everywhere else; the session that changed it stays signed in.
 
 The wizard's last step leads to a page where you pick the kinds of hardware and
-software you have and give each a name, or to the [importer](#importing-from-hyprvolt).
+software you have and give each a name, or to [Settings > Import](#importing-from-hyprvolt).
 
 From a clone of the repository, `docker compose up -d --build` builds the
 image from source instead: `docker-compose.override.yml` is picked up

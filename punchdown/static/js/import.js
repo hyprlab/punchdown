@@ -1,11 +1,14 @@
-/* Importing from Hyprvolt: the file is checked first, which is the whole
+/* Settings > Import, from Hyprvolt: the file is checked first, which is the whole
  * import made and undone, and then sent again to be kept. */
 import { setBusy } from "../ui/js/api.js";
 import { formError } from "../ui/js/dom.js";
+import { reloadWith, toastError } from "../ui/js/toast.js";
 import { sendFile } from "./files.js";
 
 const form = document.getElementById("import-form");
+const modal = document.getElementById("settings-modal");
 const found = document.getElementById("import-found");
+let saved = false;
 const part = (name) => found.querySelector(`[data-${name}]`);
 
 function row({ what, count }) {
@@ -42,9 +45,13 @@ async function send(button, save) {
   formError(problem);
   setBusy(button, true);
   try {
-    show(await sendFile(form.getAttribute("action"), file.files[0], { key: key.value, restricted: restricted.checked ? "1" : "", save: save ? "1" : "" }));
+    const report = await sendFile(form.getAttribute("action"), file.files[0], { key: key.value, restricted: restricted.checked ? "1" : "", save: save ? "1" : "" });
+    saved ||= report.saved;
+    show(report);
+    if (report.saved && !modal.open) reloadWith("Imported");
   } catch (err) {
     formError(problem, err.message);
+    if (!modal.open) toastError(err);
     if (!save) found.hidden = true;
   }
   setBusy(button, false);
@@ -55,4 +62,6 @@ if (form) {
   // Another file or key: what was found is of the last one.
   form.addEventListener("input", () => { found.hidden = true; });
   part("import").addEventListener("click", () => send(part("import"), true));
+  // The page behind was drawn before what is new.
+  modal.addEventListener("close", () => { if (saved) location.reload(); });
 }

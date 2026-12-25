@@ -52,6 +52,13 @@
 .tag-name:hover { border-color: var(--line); }
 .tag-name:focus { outline: none; background: var(--field); border-color: var(--accent); }
 
+/* Import: what a file would bring */
+.import-found { display: grid; gap: 16px; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+.import-found .btn { justify-self: start; }
+.import-found .facts { display: block; columns: 2 200px; column-gap: 32px; }
+.import-found .fact { grid-template-columns: minmax(0, 1fr) auto; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.import-left { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+
 /* API tokens */
 .token-made { margin-top: 16px; }
 .token-line { display: flex; align-items: center; gap: 8px; margin-top: 6px; }

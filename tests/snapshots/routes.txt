@@ -79,7 +79,6 @@
 /hardware GET assets.hardware
 /healthz GET health.healthz
 /icons.svg GET site.icons
-/import GET imports.page
 /import/hyprvolt POST imports.from_hyprvolt
 /labels GET labels.page
 /labels.pdf GET labels.download

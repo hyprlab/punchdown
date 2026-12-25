@@ -81,7 +81,7 @@
         documents can come later.</p>
       <div class="wiz-ways">
         <a class="btn btn--primary btn--block" id="wiz-guide" href="{{ url_for('assets.hardware', add=1) }}">Add hardware and software</a>
-        <a class="btn btn--block" href="{{ url_for('imports.page') }}">Import from Hyprvolt</a>
+        <a class="btn btn--block" href="{{ url_for('main.index', settings='import') }}">Import from Hyprvolt</a>
         <a class="btn btn--quiet btn--block" href="{{ url_for('main.index') }}">Skip to {{ app_name }}</a>
       </div>
     </section>

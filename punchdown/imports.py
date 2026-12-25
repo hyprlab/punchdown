@@ -1,20 +1,14 @@
-"""The import page: a file from Hyprvolt, what it would bring, then bringing
+"""Settings > Import: a file from Hyprvolt, what it would bring, then bringing
 it. Nothing is kept between the two: the browser sends the file again."""
 
 from flask import Blueprint, jsonify, request
 
-from . import files, hyprvolt, shell, tagging
+from . import files, hyprvolt, tagging
 from .models import db
 from .security import admin_required
 from .validation import refuse
 
 bp = Blueprint("imports", __name__)
-
-
-@bp.get("/import")
-@admin_required
-def page():
-    return shell.page("import.html")
 
 
 @bp.post("/import/hyprvolt")

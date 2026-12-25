@@ -201,7 +201,6 @@ SCREENS = {
     "tag": ("/tags/runbook", None),
     "trash": ("/trash", None),
     "labels": ("/labels", None),
-    "import": ("/import", None),
 }
 # On every size, and only on the desktop.
 EVERYWHERE = [
