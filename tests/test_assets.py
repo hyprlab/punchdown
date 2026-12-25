@@ -197,7 +197,7 @@ def test_the_page_leads_to_every_document_about_it(client, post, admin):
     write(post, "Only the service", assets=[service, vm])
     write(post, "Mentions it", "Runs on [[pve1]].")
     page = html(client, f"/assets/{server}")
-    own, _, below = page.partition("Documents about what runs here")
+    own, _, below = page.partition("Documents connected to apps running on this server")
     assert "Replace a disk" in own and "Transcoding" in own and "Only the service" not in own
     assert below.count("Only the service") == 1 and "Mentions it" in below.partition("Linked from")[2]
 

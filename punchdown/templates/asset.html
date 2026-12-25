@@ -61,10 +61,11 @@
       {% endif %}
     </section>
 
+    {% set this_kind = record.spec.noun|replace("other ", "") %}
     {% if record.live_guests %}
     <section class="block">
       <div class="block-head">
-        <h2 class="block-title">Apps running on this {{ record.spec.noun|replace("other ", "") }} <span>{{ record.live_guests|length }}</span></h2>
+        <h2 class="block-title">Apps running on this {{ this_kind }} <span>{{ record.live_guests|length }}</span></h2>
         {% if may_edit %}<button type="button" class="btn btn--xs" data-panel="{{ url_for('assets.choose', family='software', host=record.id) }}">{{ icon("plus") }}Add</button>{% endif %}
       </div>
       <div class="grid--list grid--runs">{% for guest in record.live_guests %}{{ asset_row(guest) }}{% endfor %}</div>
@@ -73,7 +74,7 @@
 
     {% if below %}
     <section class="block">
-      <div class="block-head"><h2 class="block-title">Documents about what runs here <span>{{ below|length }}</span></h2></div>
+      <div class="block-head"><h2 class="block-title">Documents connected to apps running on this {{ this_kind }} <span>{{ below|length }}</span></h2></div>
       <div class="grid--list">{% for document, _guest in below %}{{ document_row(document, shown=1) }}{% endfor %}</div>
     </section>
     {% endif %}
