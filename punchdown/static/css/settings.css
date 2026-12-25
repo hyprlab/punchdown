@@ -32,7 +32,7 @@
 .setting-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
 .setting-more { margin-top: 18px; }
 .settings-pane .hint + :is(.stack, .seg) { margin-top: 14px; }
-.settings-pane > :is(.inst-grid, .setting-actions):first-child { margin-top: 0; }
+.settings-pane > :is(.inst-grid, .setting-actions, .tag-new):first-child { margin-top: 0; }
 .notice {
   margin: 0 0 18px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; color: var(--ink);
   background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius-sm);
