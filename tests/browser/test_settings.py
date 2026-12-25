@@ -11,8 +11,13 @@ from .conftest import PHONE, SHORT, open_settings, scroll_partway, wait_for_relo
 SECTIONS = [
     ("appearance", "Appearance"),
     ("account", "Account"),
-    ("admin", "Admin"),
+    ("tags", "Tags"),
     ("labels", "Asset tags"),
+    ("import", "Import"),
+    ("admin", "General"),
+    ("users", "Users"),
+    ("backups", "Backups"),
+    ("encryption", "Encryption"),
     ("security", "Security"),
     ("about", "About"),
 ]
@@ -25,7 +30,7 @@ def active(page):
 def test_every_section_on_the_desktop(page):
     open_settings(page)
     modal = page.locator("#settings-modal")
-    expect(modal.locator(".settings-nav-label")).to_have_text(["Preferences", "Instance"])
+    expect(modal.locator(".settings-nav-label")).to_have_text(["Preferences", "Library", "Instance"])
     expect(modal.locator(".settings-navitem")).to_have_text([label for _, label in SECTIONS])
     expect(modal.locator(".settings-nav-foot .settings-navitem")).to_have_text("About")
     expect(modal.locator(".settings-nav-version")).to_have_text(re.compile(r"^Punchdown \d+\.\d+\.\d+"))
@@ -73,7 +78,7 @@ def test_arrow_keys_move_through_the_rail(page):
     page.locator(".settings-navitem.is-active").focus()
     for key, expected in [
         ("ArrowDown", "account"),
-        ("ArrowDown", "admin"),
+        ("ArrowDown", "tags"),
         ("End", "about"),
         ("ArrowDown", "appearance"),
         ("ArrowUp", "about"),
@@ -89,11 +94,11 @@ def test_a_section_keeps_its_scroll_when_chosen_again(new_page, api):
     page = new_page(api, viewport=SHORT)
     page.goto("/")
     open_settings(page)
-    page.locator('.settings-navitem[data-section="admin"]').click()
-    pane = page.locator('.settings-pane[data-pane="admin"]')
+    page.locator('.settings-navitem[data-section="users"]').click()
+    pane = page.locator('.settings-pane[data-pane="users"]')
     scrolled = scroll_partway(pane)
     page.locator('.settings-navitem[data-section="account"]').click()
-    page.locator('.settings-navitem[data-section="admin"]').click()
+    page.locator('.settings-navitem[data-section="users"]').click()
     assert pane.evaluate("p => p.scrollTop") == scrolled
 
 

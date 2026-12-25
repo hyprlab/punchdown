@@ -155,28 +155,36 @@ def test_emails_are_unique_whatever_the_case(post, admin):
 def test_creating_a_user(app, post, admin):
     resp = post(
         "/admin/users",
-        {"username": "  New@Example.COM ", "password": "password1", "name": "  " + "n" * 130, "is_admin": 1},
+        {
+            "username": "  New@Example.COM ",
+            "password": "password1",
+            "name": "  " + "n" * 130,
+            "role": "admin",
+        },
     )
     body = resp.get_json()
     assert resp.status_code == 200 and body["ok"] is True
     created = user(app, "new@example.com")
     assert body["id"] == created.id
-    assert created.name == "n" * 120 and created.is_admin is True
+    assert created.name == "n" * 120 and created.role == "admin"
     assert signs_in(app, "new@example.com", "password1")
 
 
-def test_a_created_user_without_a_name_or_admin_flag(app, post, admin):
-    post("/admin/users", {"username": "plain@example.com", "password": "password1", "name": "  "})
+def test_a_created_user_without_a_name(app, post, admin):
+    post(
+        "/admin/users",
+        {"username": "plain@example.com", "password": "password1", "name": "  ", "role": "viewer"},
+    )
     created = user(app, "plain@example.com")
-    assert created.name is None and created.is_admin is False
+    assert created.name is None and created.role == "viewer"
 
 
 def test_the_user_list(client, post, second_user):
     html = client.get("/").data.decode()
     assert 'data-user="2" data-username="other@example.com"' in html
-    assert "other@example.com · joined" in html and "reads only</span>" in html
+    assert "other@example.com · joined" in html and 'aria-label="Role of other@example.com"' in html
     assert '<span class="chip chip--muted">you</span>' in html
-    assert 'aria-label="Make admin"' in html and 'aria-label="Delete user"' in html
+    assert 'title="Another admin can change your role"' in html and 'aria-label="Delete user"' in html
 
 
 # ———— reset a password ————
@@ -203,19 +211,29 @@ def test_resetting_your_own_password_here_signs_you_out(client, post, admin):
     assert client.get("/?partial=1", headers={"Accept": "application/json"}).status_code == 401
 
 
-# ———— admin flag and deletion ————
+# ———— roles and deletion ————
 
 
-def test_toggling_admin(app, post, second_user):
-    assert post("/admin/users/2/toggle-admin").get_json() == {"ok": True, "is_admin": True}
-    assert user(app, "other@example.com").is_admin is True
-    assert post("/admin/users/2/toggle-admin").get_json() == {"ok": True, "is_admin": False}
+def test_changing_a_role(app, post, second_user):
+    for role in ("editor", "admin", "viewer"):
+        assert post("/admin/users/2/role", {"role": role}).get_json() == {"ok": True, "role": role}
+        assert user(app, "other@example.com").role == role
 
 
-def test_an_admin_cannot_change_their_own_flag(post, admin):
-    resp = post("/admin/users/1/toggle-admin")
+@pytest.mark.parametrize("body", [{}, {"role": "owner"}, {"role": None}, {"role": ["admin"]}])
+def test_a_role_there_is_none_of(app, post, second_user, body):
+    for url in ("/admin/users/2/role", "/admin/new-role"):
+        resp = post(url, body)
+        assert resp.status_code == 400 and resp.get_json() == {"error": "Choose a role from the list."}
+    account = {"username": "b@example.com", "password": "password1", **body}
+    assert post("/admin/users", account).status_code == 400
+    assert user(app, "other@example.com").role == "viewer" and user(app, "b@example.com") is None
+
+
+def test_an_admin_cannot_change_their_own_role(post, admin):
+    resp = post("/admin/users/1/role", {"role": "viewer"})
     assert resp.status_code == 400
-    assert resp.get_json() == {"error": "You can't change your own admin status."}
+    assert resp.get_json() == {"error": "You can't change your own role. Another admin can."}
 
 
 def test_an_admin_cannot_delete_themselves(post, admin):
@@ -226,7 +244,7 @@ def test_an_admin_cannot_delete_themselves(post, admin):
 
 def test_deleting_a_user(app, post, second_user):
     other, token = second_user
-    post("/admin/users/2/toggle-edit")
+    post("/admin/users/2/role", {"role": "editor"})
     mine = other.post("/docs", json={"title": "Theirs"}, headers={"X-CSRF": token}).get_json()["id"]
     assert post("/admin/users/2/delete").get_json() == {"ok": True}
     assert user(app, "other@example.com") is None
@@ -237,30 +255,35 @@ def test_deleting_a_user(app, post, second_user):
 
 
 @pytest.mark.parametrize(
-    "url", ["/admin/users/99/password", "/admin/users/99/toggle-admin", "/admin/users/99/delete"]
+    "url", ["/admin/users/99/password", "/admin/users/99/role", "/admin/users/99/delete"]
 )
 def test_a_missing_user_is_404(post, admin, url):
     assert post(url, {"new": "password1"}).status_code == 404
 
 
-def test_letting_an_account_edit(app, post, second_user):
+def test_what_a_role_may_do(app, post, second_user):
     other, token = second_user
-    headers = {"X-CSRF": token}
-    assert other.post("/docs", json={"title": "x"}, headers=headers).status_code == 403
-    assert post("/admin/users/2/toggle-edit").get_json()["ok"] is True
-    assert other.post("/docs", json={"title": "x"}, headers=headers).status_code == 200
-    post("/admin/users/2/toggle-edit")
-    assert other.post("/docs", json={"title": "x"}, headers=headers).status_code == 403
+
+    def writes():
+        return other.post("/docs", json={"title": "x"}, headers={"X-CSRF": token}).status_code
+
+    assert writes() == 403
+    post("/admin/users/2/role", {"role": "editor"})
+    assert writes() == 200
+    assert other.get("/admin/key", headers={"X-CSRF": token}).status_code == 403
+    post("/admin/users/2/role", {"role": "viewer"})
+    assert writes() == 403
 
 
-def test_the_page_says_where_the_passwords_key_is(app, client, post, admin):
-    from .conftest import add
+def test_what_someone_who_signs_up_starts_as(app, post, admin):
+    def sign_up(username):
+        other = app.test_client()
+        account = {"username": username, "password": "password1", "confirm": "password1"}
+        other.post("/register", data={"_csrf": token_for(other), **account})
+        return user(app, username).role
 
-    add(post, credentials=[{"username": "root", "password": "x"}])
-    assert "<code>secrets.key</code>" in client.get("/").get_data(as_text=True)
-    app.config["SECRETS_KEY"] = "x"
-    assert "in the SECRETS_KEY environment variable" in client.get("/").get_data(as_text=True)
-
-
-def test_an_admin_always_edits(post, admin):
-    assert post("/admin/users/1/toggle-edit").status_code == 400
+    assert sign_up("one@example.com") == "viewer"
+    assert post("/admin/new-role", {"role": "editor"}).get_json() == {"ok": True, "role": "editor"}
+    assert sign_up("two@example.com") == "editor"
+    # Never admin: that is given to someone by name.
+    assert post("/admin/new-role", {"role": "admin"}).status_code == 400

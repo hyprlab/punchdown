@@ -60,7 +60,7 @@ def test_checking_for_updates(page, status, body, says, how):
 def test_only_admins_check_for_updates(new_page, api, server):
     from .conftest import Api
 
-    api.post("/admin/users", {"username": "bob@example.com", "password": "password1"})
+    api.post("/admin/users", {"username": "bob@example.com", "password": "password1", "role": "viewer"})
     page = new_page(Api(server).login("bob@example.com", "password1"))
     page.goto("/")
     pane = about(page)

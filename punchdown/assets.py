@@ -5,7 +5,20 @@ from flask import Blueprint, abort, jsonify, render_template, request
 from flask_login import login_required
 from sqlalchemy import func
 
-from . import asset_form, hostname, links, listing, markdown, numbering, offers, saving, shell, tagging, vault
+from . import (
+    asset_form,
+    encryption,
+    hostname,
+    links,
+    listing,
+    markdown,
+    numbering,
+    offers,
+    saving,
+    shell,
+    tagging,
+    vault,
+)
 from .catalog import FAMILIES, KINDS, Kind, of_family
 from .library import Asset, Document
 from .models import db
@@ -200,7 +213,9 @@ def reveal(record_id, login_id):
     """One password, decrypted for the person who asked to see or copy it."""
     asset = saving.find("asset", record_id)
     login = next((c for c in asset.credentials if c.id == login_id), None) or abort(404)
-    return jsonify(ok=True, password=vault.decrypt(login.password))
+    password = vault.decrypt(login.password)
+    encryption.record(asset, login)
+    return jsonify(ok=True, password=password)
 
 
 @bp.post("/assets/<int:record_id>/documents")

@@ -38,7 +38,8 @@ def page(name):
     also = [tag for tag in request.args.getlist("with") if tag]
     models = (Asset, Document)
     found = {m.type: m.live().filter(tagging.tagged(m, name)).all() for m in models}
-    if not any(found.values()):
+    own = Tag.query.filter_by(name=name).first() is not None
+    if not own and not any(found.values()):
         abort(404)
     for tag in also:
         found = {key: [r for r in rows if _has(r, tag)] for key, rows in found.items()}
@@ -54,7 +55,7 @@ def page(name):
         alongside=[(t, n) for t, n in _others(records, name) if t not in also][:16],
         view=listing.view_mode(),
         # It can be renamed only if it is a tag itself, not just the start of others.
-        own=Tag.query.filter_by(name=name).first() is not None,
+        own=own,
     )
 
 
@@ -64,6 +65,14 @@ def _has(record, name: str) -> bool:
 
 def _others(records, name: str) -> list[tuple[str, int]]:
     return [(t, n) for t, n in tagging.alongside(records, name) if not t.startswith(name + "/")]
+
+
+@bp.post("/tags")
+@editor_required
+def create():
+    tag = tagging.make(json_body().get("name"))
+    db.session.commit()
+    return jsonify(ok=True, name=tag.name)
 
 
 @bp.post("/tags/rename")

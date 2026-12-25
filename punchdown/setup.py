@@ -89,7 +89,7 @@ def submit():
     with _creating:
         db.session.rollback()  # look again, not at what that check saw
         refuse_if_done()
-        admin = User.create(username, password, name=clean_name(data.get("name")), is_admin=True)
+        admin = User.create(username, password, name=clean_name(data.get("name")), role="admin")
         current_app.extensions["setup_done"] = True
     set_setting("registration_open", "1" if data.get("registration_open") else "0")
 

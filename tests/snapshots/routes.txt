@@ -4,7 +4,16 @@
 # url_for() that names it. A new route is a new line here.
 / GET main.index
 /account/password POST account.change_password
+/admin/backups POST backups.create
+/admin/backups/<name> GET backups.download
+/admin/backups/<name>/delete POST backups.delete
+/admin/backups/<name>/restore POST backups.bring_back
+/admin/backups/schedule POST backups.set_schedule
+/admin/backups/upload POST backups.upload
 /admin/instance POST admin.instance
+/admin/key GET encryption.download
+/admin/key POST encryption.put_back
+/admin/new-role POST admin.set_new_role
 /admin/registration POST admin.registration
 /admin/turnstile POST turnstile.enable
 /admin/turnstile/disable POST turnstile.disable
@@ -12,8 +21,7 @@
 /admin/users POST admin.create_user
 /admin/users/<int:user_id>/delete POST admin.delete_user
 /admin/users/<int:user_id>/password POST admin.reset_password
-/admin/users/<int:user_id>/toggle-admin POST admin.toggle_admin
-/admin/users/<int:user_id>/toggle-edit POST admin.toggle_edit
+/admin/users/<int:user_id>/role POST admin.set_role
 /artwork/<int:artwork_id> GET artwork.show
 /artwork/<int:artwork_id>/delete POST artwork.delete
 /artwork/glyphs GET artwork.glyphs
@@ -72,6 +80,7 @@
 /static/<path:filename> GET static
 /suggest/<what> GET search.suggest
 /tags GET tags.all_tags
+/tags POST tags.create
 /tags/<path:name> GET tags.page
 /tags/delete POST tags.delete
 /tags/rename POST tags.rename

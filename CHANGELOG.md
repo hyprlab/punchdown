@@ -25,7 +25,10 @@ All notable changes to Punchdown are documented here. The format follows
 - 4 × 1 inch labels with a QR code, as a PDF or printed from the browser
 - Importing a Hyprvolt backup or export, with a check first of what it would bring
 - A trash that keeps deleted records for 30 days
-- Accounts that only read, which never see sign-ins
+- Viewers, who never see sign-ins, editors and admins, with a choice of what new sign-ups start as
+- All tags in Settings, to add, rename, join and remove
+- Automatic backups with the files and accounts in them, to download, add and restore in Settings
+- A copy of the passwords' encryption key to download and put back, and a list of who looked at which password
 
 ## [0.1.0] — 2026-12-24
 

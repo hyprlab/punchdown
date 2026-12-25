@@ -70,7 +70,9 @@ def _named(model, column, text: str) -> list:
 
 
 def _tags(text: str) -> list[dict]:
-    names = [name for name in tagging.counts() if tagging.clean(text) in name]
+    # The most used first, and what nothing has yet last.
+    known = [*tagging.counts(), *tagging.everything()]
+    names = [name for name in dict.fromkeys(known) if tagging.clean(text) in name]
     start = tagging.clean(text)
     names.sort(key=lambda name: not name.startswith(start))
     return [{"value": name, "label": name} for name in names]

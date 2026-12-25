@@ -43,6 +43,9 @@ CREATE INDEX ix_links_document_id ON links (document_id);
 -- index ix_links_target
 CREATE INDEX ix_links_target ON links (target);
 
+-- index ix_reveals_at
+CREATE INDEX ix_reveals_at ON reveals (at);
+
 -- index ix_users_username
 CREATE UNIQUE INDEX ix_users_username ON users (username);
 
@@ -162,6 +165,18 @@ CREATE TABLE links (
 	FOREIGN KEY(asset_id) REFERENCES assets (id) ON DELETE CASCADE
 );
 
+-- table reveals
+CREATE TABLE reveals (
+	id INTEGER NOT NULL,
+	at DATETIME NOT NULL,
+	who VARCHAR(120) NOT NULL,
+	asset_id INTEGER,
+	asset_name VARCHAR(200) NOT NULL,
+	label VARCHAR(80) NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(asset_id) REFERENCES assets (id) ON DELETE SET NULL
+);
+
 -- table search_index
 CREATE VIRTUAL TABLE search_index USING fts5(
     ref UNINDEXED, title, tags, extra, body,
@@ -194,6 +209,7 @@ CREATE TABLE settings (
 CREATE TABLE tags (
 	id INTEGER NOT NULL,
 	name VARCHAR(80) NOT NULL,
+	kept BOOLEAN DEFAULT 0 NOT NULL,
 	PRIMARY KEY (id),
 	UNIQUE (name)
 );

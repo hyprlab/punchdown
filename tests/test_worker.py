@@ -47,8 +47,9 @@ def test_a_failed_pass_rolls_back_and_raises(app, monkeypatch):
         assert db.session.get(Setting, "half-done") is None
 
 
-def test_the_template_work_changes_nothing(app):
+def test_there_is_nothing_to_do_on_a_new_install_but_the_backup(app):
     with app.app_context():
+        assert worker._work() == 1
         assert worker._work() == 0
 
 

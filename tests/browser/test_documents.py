@@ -182,11 +182,12 @@ def test_copying_code(new_page, api):
     doc = api.doc("Code", "```bash\nzpool status\n```")
     page = new_page(api, permissions=["clipboard-read", "clipboard-write"])
     page.goto(f"/docs/{doc}")
-    page.locator(".code").hover()
-    page.locator("[data-copy-code]").click()
-    expect(page.locator("[data-copy-code]")).to_have_class(re.compile("is-copied"))
+    copy = page.locator(".prose [data-copy-code]")
+    page.locator(".prose .code").hover()
+    copy.click()
+    expect(copy).to_have_class(re.compile("is-copied"))
     assert page.evaluate("navigator.clipboard.readText()").strip() == "zpool status"
-    expect(page.locator("[data-copy-code]")).not_to_have_class(re.compile("is-copied"), timeout=3000)
+    expect(copy).not_to_have_class(re.compile("is-copied"), timeout=3000)
 
 
 def test_text_is_shown_as_text(page, api):

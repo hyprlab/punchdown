@@ -1,4 +1,5 @@
-/* Settings > Admin: registration, instance settings and the users. */
+/* Settings > General and Settings > Users: the instance's fields, who may
+ * sign up, and the accounts with their roles. */
 import { api } from "../ui/js/api.js";
 import { ask } from "../ui/js/ask.js";
 import { formError } from "../ui/js/dom.js";
@@ -12,6 +13,12 @@ if (regOpen) {
     }).catch(toastError);
   });
 }
+
+document.querySelectorAll('#new-role input').forEach(function (input) {
+  input.addEventListener("change", function () {
+    api("/admin/new-role", { role: input.value }).then(function () { toast("Saved"); }).catch(toastError);
+  });
+});
 
 [["inst-worker", "worker_minutes", "Background interval saved"],
  ["inst-perpage", "items_per_page", "Page size saved"]].forEach(function (spec) {
@@ -34,8 +41,7 @@ if (adduserForm) {
       name: document.getElementById("au-name").value.trim(),
       username: document.getElementById("au-email").value.trim(),
       password: document.getElementById("au-password").value,
-      is_admin: document.getElementById("au-admin").checked,
-      can_edit: document.getElementById("au-edit").checked
+      role: document.getElementById("au-role").value
     }).then(function () {
       reloadWith("User created");
     }).catch(function (err) { formError(errEl, err.message); });
@@ -46,7 +52,6 @@ function bindUserRow(item) {
   var userId = item.getAttribute("data-user");
   var username = item.getAttribute("data-username");
   var pwBtn = item.querySelector("[data-admin-password]");
-  var toggleBtn = item.querySelector("[data-admin-toggle]");
   var deleteBtn = item.querySelector("[data-admin-delete]");
   if (pwBtn) {
     pwBtn.addEventListener("click", function () {
@@ -57,21 +62,14 @@ function bindUserRow(item) {
         .catch(toastError);
     });
   }
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", function () {
-      api("/admin/users/" + userId + "/toggle-admin").then(function (data) {
-        reloadWith(username + (data.is_admin ? " is now an admin" : " is no longer an admin"));
-      }).catch(toastError);
-    });
-  }
-  var editBtn = item.querySelector("[data-admin-edit]");
-  if (editBtn) {
-    editBtn.addEventListener("click", function () {
-      api("/admin/users/" + userId + "/toggle-edit").then(function (data) {
-        reloadWith(username + (data.can_edit ? " can edit" : " can only read"));
-      }).catch(toastError);
-    });
-  }
+  var role = item.querySelector("[data-admin-role]");
+  var had = role.value;
+  role.addEventListener("change", function () {
+    api("/admin/users/" + userId + "/role", { role: role.value }).then(function (data) {
+      had = data.role;
+      toast(username + " is now " + (had === "viewer" ? "a viewer" : "an " + had));
+    }).catch(function (err) { role.value = had; toastError(err); });
+  });
   if (deleteBtn) {
     deleteBtn.addEventListener("click", function () {
       ask({

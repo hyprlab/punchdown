@@ -44,18 +44,26 @@ Everything is optional. Put values in a `.env` file next to
 | `ALLOW_REGISTRATION` | `0` | Whether anyone can create an account |
 | `WORKER_MINUTES` | `15` | How often background work runs; `0` turns it off |
 | `ITEMS_PER_PAGE` | `40` | Records per page |
+| `BACKUP_DIR` | `backups` in `DATA_DIR` | Where Settings > Backups keeps them; see [Backups](#backups) |
 | `DATA_DIR` | `/data` | Where the database lives inside the container |
 
 `ALLOW_REGISTRATION`, `WORKER_MINUTES`, `ITEMS_PER_PAGE` and the Turnstile
 keys are only defaults for a fresh install. Once they are changed in Settings
-(under Admin or Security), what is saved there wins.
+(under General, Users or Security), what is saved there wins.
 
 ## Accounts
 
-Everyone who signs in sees the whole library. An account either edits or only
-reads; one that only reads never sees sign-ins. The accounts an admin adds can edit
-unless the admin says otherwise. When registration is open, an account someone creates
-for themselves only reads until an admin lets it edit, in Settings > Admin.
+Everyone who signs in sees the whole library. What else an account can do is its role, which an
+admin gives it in Settings > Users:
+
+| Role | Can |
+| --- | --- |
+| Viewer | Read everything but the sign-ins, which it never sees |
+| Editor | Also add, change and delete, manage tags, and see the saved passwords |
+| Admin | Also run the instance: settings, accounts, backups, the encryption key and imports |
+
+When anyone may sign up, they start as viewers, or as editors if you choose so there. An admin's
+own role can only be changed by another admin.
 
 ## Turnstile
 
@@ -124,7 +132,26 @@ existing install needs something done by hand; the changelog says what.
 
 ## Backups
 
-Everything is in the volume, and a complete backup has three parts:
+Settings > Backups makes a backup every day and keeps the last seven; both can be changed there. A
+backup is one `.tar.gz` with the library, the files put in it, the accounts and the settings. An
+admin can also make one by hand, download it, and restore one.
+
+Restoring replaces everything with what the backup has. What was there is backed up first, so you
+can go back to it. To move to another
+server, set Punchdown up there, add the backup file and restore it.
+
+Two things to see to yourself:
+
+- **Another disk.** Backups are in the volume next to the data, so they are lost with it. Mount a
+  folder from somewhere else and name it in `BACKUP_DIR`, or download one now and then. The app runs
+  as uid 1000 and has to be able to write there.
+- **The key.** A backup leaves out the key to the saved passwords, so one that goes astray gives none
+  away. Download the key in Settings > Encryption and keep it apart from the backups. After a restore
+  on another server, put it back in the same place.
+
+### By hand
+
+Everything is in the volume, and a complete copy has three parts:
 
 | What | Where |
 | --- | --- |
@@ -153,7 +180,7 @@ Run inside the container:
 
 | Command | What it does |
 | --- | --- |
-| `flask create-user EMAIL [--admin] [--name NAME]` | Create an account; asks for the password |
+| `flask create-user EMAIL [--role ROLE] [--name NAME]` | Create an account, an editor unless `--role` says `viewer` or `admin`; asks for the password |
 | `flask reset-password EMAIL` | Set a new password; the way back in for a locked-out admin |
 | `flask backup PATH` | Write a consistent copy of the database |
 | `flask reindex` | Write the search index again, should search ever miss something |
@@ -211,6 +238,12 @@ files can be pasted, dropped or chosen; they are only served to someone signed i
 What is typed is kept in the browser until it is saved, so closing the panel or the
 page loses nothing. Passwords are left out of that.
 
+## Tags
+
+A tag is made by using it. Settings > Tags has all of them: change a name where it stands, and it
+changes everywhere, in the text of documents too. The name of another tag joins the two, after
+asking. A tag added there can be picked in every form before anything has it.
+
 ## Models and hostnames
 
 Type a few letters or numbers of a model, processor or graphics card, in any order ("r730", "ryzen
@@ -260,7 +293,7 @@ address other devices use, not `localhost`, before printing.
 
 ## Importing from Hyprvolt
 
-An admin can bring a Hyprvolt library over in Settings > Admin > Import from Hyprvolt.
+An admin can bring a Hyprvolt library over in Settings > Import.
 It takes either file Hyprvolt writes:
 
 | File | From, in Hyprvolt | Brings |
@@ -313,7 +346,8 @@ clears it. Behind a proxy without `TRUST_PROXY`, every client shares the
 proxy's address.
 
 **"This can't be read with the key in use."** `secrets.key` was replaced or
-lost, or `SECRETS_KEY` changed. Put the old key back, or type the passwords again.
+lost, or `SECRETS_KEY` changed. Put the old key back in Settings > Encryption, or type the
+passwords again.
 
 **The challenge on the sign-in page fails for everyone.** The Turnstile
 widget no longer lists the hostname the app is reached on. Run

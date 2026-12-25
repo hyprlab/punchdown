@@ -23,8 +23,12 @@ from .visual import compare, needs_ci_fonts
 # but not 560, so a media query applied out of order shows up here.
 TABLET = {"width": 820, "height": 1000}
 SMALL = {"width": 640, "height": 900}
-MASKS = [".settings-nav-version", ".about-version", ".about-links", "p:has(code)", ".label-qr"]
-SECTIONS = ["appearance", "account", "admin", "labels", "security", "about"]
+ABOUT = [".about-version", ".about-links"]
+MASKS = [*ABOUT, ".settings-nav-version", "p:has(code)", ".label-qr"]
+SECTIONS = [
+    *("appearance", "account", "tags", "labels", "import"),
+    *("admin", "users", "backups", "encryption", "security", "about"),
+]
 GUIDE = """Swap a failed disk without taking the pool offline. #zfs
 
 > [!WARNING] Check the serial number first

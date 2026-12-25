@@ -84,9 +84,10 @@ def tag_asset(asset: Asset, given: list[str]) -> None:
 
 
 def sweep() -> None:
-    """Forget tags nothing has. Records in the trash still hold theirs."""
+    """Forget tags nothing has, but for those made on purpose. Records in the
+    trash still hold theirs."""
     used = select(document_tags.c.tag_id).union(select(asset_tags.c.tag_id))
-    Tag.query.filter(Tag.id.not_in(used)).delete(synchronize_session=False)
+    Tag.query.filter(Tag.id.not_in(used), Tag.kept.is_(False)).delete(synchronize_session=False)
 
 
 # ———— Finding by tag ————
@@ -117,6 +118,26 @@ def counts() -> dict[str, int]:
         for name, count in rows:
             totals[name] = totals.get(name, 0) + count
     return dict(sorted(totals.items(), key=lambda item: (-item[1], item[0])))
+
+
+def everything() -> dict[str, int]:
+    """Every tag there is by name, with its count: 0 for one made in Settings
+    that nothing has yet."""
+    counted = counts()
+    unused = (tag.name for tag in Tag.query.filter(Tag.kept.is_(True)))
+    return dict(sorted((dict.fromkeys(unused, 0) | counted).items()))
+
+
+def make(raw) -> Tag:
+    """A tag to pick from later, on nothing yet."""
+    name = clean(str(raw or ""))
+    if not name or len(name) > MAX_TAG:
+        refuse("Give the tag a name with at least one letter in it.")
+    tag = ensure([name])[name]
+    if tag.kept or name in counts():
+        refuse(f"There is a tag called {name} already.", 409)
+    tag.kept = True
+    return tag
 
 
 def alongside(records, name: str = "") -> list[tuple[str, int]]:
@@ -179,4 +200,13 @@ def rename(old: str, new: str) -> list[Document | Asset]:
     for asset in Asset.query.filter(tagged(Asset, old)).all():
         tag_asset(asset, sorted({renamed(tag.name) for tag in asset.tags} - {""}))
         changed.append(asset)
+    _rename_kept(old, renamed)
     return changed
+
+
+def _rename_kept(old: str, renamed) -> None:
+    """The same for the tags kept without a record: their new names are."""
+    for tag in Tag.query.filter(under(old), Tag.kept.is_(True)).all():
+        tag.kept = False
+        if name := renamed(tag.name):
+            ensure([name])[name].kept = True

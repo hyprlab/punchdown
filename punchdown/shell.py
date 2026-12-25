@@ -33,5 +33,6 @@ def sidebar() -> dict:
         "side_tags": list(tags.items())[:SIDEBAR_TAGS],
         "side_pins": sorted(pins, key=lambda record: record.title.lower())[:SIDEBAR_PINS],
         "may_edit": current_user.may_edit,
+        "all_tags": tagging.everything() if current_user.may_edit else {},
         "kinds": KINDS,
     }

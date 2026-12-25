@@ -10,9 +10,15 @@ ADMIN_POSTS = [
     "/admin/turnstile/disable",
     "/admin/users",
     "/admin/users/1/password",
-    "/admin/users/1/toggle-admin",
+    "/admin/users/1/role",
     "/admin/users/1/delete",
-    "/admin/users/1/toggle-edit",
+    "/admin/new-role",
+    "/admin/key",
+    "/admin/backups",
+    "/admin/backups/schedule",
+    "/admin/backups/upload",
+    "/admin/backups/x/restore",
+    "/admin/backups/x/delete",
     "/labels/owner",
     "/labels/logo",
     "/labels/logo/remove",
@@ -31,6 +37,7 @@ EDITOR_POSTS = [
     "/records/document/1/restore",
     "/records/document/1/purge",
     "/trash/empty",
+    "/tags",
     "/tags/rename",
     "/tags/delete",
     "/files",
@@ -48,7 +55,7 @@ def test_admin_routes_refuse_a_plain_account(second_user, url):
 
 
 @pytest.mark.parametrize(
-    "url", ["/admin/users/99/delete", "/admin/users/99/password", "/admin/users/99/toggle-admin"]
+    "url", ["/admin/users/99/delete", "/admin/users/99/password", "/admin/users/99/role"]
 )
 def test_the_admin_check_comes_before_looking_up_the_user(second_user, url):
     other, token = second_user
@@ -64,6 +71,9 @@ def test_an_account_that_only_reads_changes_nothing(second_user, url):
     assert other.post(url, json={}, headers={"X-CSRF": token}).status_code == 403
 
 
-@pytest.mark.parametrize("url", ["/docs/form", "/assets/new", "/assets/form?kind=server", "/import"])
-def test_an_account_that_only_reads_gets_no_forms(second_user, url):
+@pytest.mark.parametrize(
+    "url",
+    ["/docs/form", "/assets/new", "/assets/form?kind=server", "/import", "/admin/key", "/admin/backups/x"],
+)
+def test_an_account_that_only_reads_gets_no_forms_or_files(second_user, url):
     assert second_user[0].get(url).status_code == 403

@@ -1,0 +1,34 @@
+      <p class="hint">A backup is the whole instance in one file: the library, its files, the accounts and these settings. Restore it here, or on another server to move there.</p>
+      <div class="setting-actions"><button type="button" class="btn btn--primary" id="backup-make"><span class="btn-label">Back up now</span><span class="btn-busy" hidden>Backing up…</span></button>
+        <label class="btn" for="backup-file" id="backup-upload">{{ icon("upload") }}Add a backup file</label>
+        <input class="visually-hidden" type="file" id="backup-file" accept=".gz,application/gzip"></div>
+      <p class="form-error" id="backup-error" hidden></p>
+      <div class="inst-grid">
+        <label class="field"><span class="field-label">Back up by itself every</span>
+          <select data-backup="backup_hours">
+            {% for hours, label in ((0, "Never"), (6, "6 hours"), (12, "12 hours"), (24, "Day"), (72, "3 days"), (168, "Week")) %}<option value="{{ hours }}" {{ "selected" if hours == backups.backup_hours }}>{{ label }}</option>{% endfor %}
+          </select></label>
+        <label class="field"><span class="field-label">Automatic backups to keep</span>
+          <input type="number" data-backup="backup_keep" min="1" max="365" step="1" value="{{ backups.backup_keep }}"></label>
+      </div>
+      {% if inst_worker == 0 %}<p class="form-error">Background work is paused in General, so none are made by themselves.</p>{% endif %}
+
+      <p class="setting-label setting-label--spaced">Backups</p>
+      <ul class="manage-list" id="backup-list">
+        {% for row in backups.found %}
+        <li class="manage-item" data-backup-name="{{ row.name }}" data-made="{{ row.made.strftime('%b %-d, %Y at %H:%M') }} UTC">
+          <div class="manage-meta">
+            <span class="manage-title">{{ row.made.strftime('%b %-d, %Y %H:%M') }} UTC <span class="chip chip--muted">{{ backups.kinds[row.kind] }}</span></span>
+            <span class="manage-sub">{{ row.size|filesizeformat }}{% if row.version %} · {{ row.documents }} {{ "document" if row.documents == 1 else "documents" }}, {{ row.assets }} hardware and software, {{ row.files }} {{ "file" if row.files == 1 else "files" }}{% else %} · Can't be read{% endif %}</span>
+          </div>
+          <button type="button" class="btn btn--xs" data-backup-restore>Restore</button>
+          <a class="iconbtn iconbtn--sm" href="{{ url_for('backups.download', name=row.name) }}" download aria-label="Download" title="Download">{{ icon("download") }}</a>
+          <button type="button" class="iconbtn iconbtn--sm iconbtn--danger" data-backup-delete aria-label="Delete" title="Delete">{{ icon("delete") }}</button>
+        </li>
+        {% else %}
+        <li class="hint">None yet.</li>
+        {% endfor %}
+      </ul>
+
+      <p class="setting-label setting-label--spaced">Keep them safe</p>
+      <p class="hint">They are in <code>{{ backups.folder }}</code>, which is lost together with the data unless it is on another disk. Download one now and then, and keep the encryption key apart from them: a backup leaves it out, so the passwords in it can't be read without it.</p>

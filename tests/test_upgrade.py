@@ -73,3 +73,17 @@ def test_assets_from_before_icons_and_photos_get_the_columns(tmp_path, app):
     assert {"artwork_id", "photo_id"} <= columns
     references = {row[2:4] for row in rows(old / "punchdown.db", "PRAGMA foreign_key_list(assets)")}
     assert {("artwork", "artwork_id"), ("uploads", "photo_id")} <= references
+
+
+def test_tags_from_before_they_could_be_kept_get_the_column(tmp_path, app):
+    old = tmp_path / "old"
+    old.mkdir()
+    table = re.search(r"CREATE TABLE tags \(.*?\n\);", SCHEMA.read_text(), re.S)[0]
+    before = "\n".join(line for line in table.splitlines() if "kept" not in line)
+    with closing(sqlite3.connect(old / "punchdown.db")) as conn:
+        conn.execute(before)
+        conn.execute("INSERT INTO tags (name) VALUES ('vlan')")
+        conn.commit()
+    boot(old)
+    boot(old)
+    assert rows(old / "punchdown.db", "SELECT name, kept FROM tags") == [("vlan", 0)]

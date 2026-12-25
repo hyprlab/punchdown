@@ -7,8 +7,14 @@
   ('appearance', 'Appearance', 'Preferences', 'sun'),
   ('account', 'Account', 'Preferences', 'account'),
 ] + ([
-  ('admin', 'Admin', 'Instance', 'admin'),
-  ('labels', 'Asset tags', 'Instance', 'label'),
+  ('tags', 'Tags', 'Library', 'tag'),
+] if current_user.may_edit else []) + ([
+  ('labels', 'Asset tags', 'Library', 'label'),
+  ('import', 'Import', 'Library', 'upload'),
+  ('admin', 'General', 'Instance', 'settings'),
+  ('users', 'Users', 'Instance', 'admin'),
+  ('backups', 'Backups', 'Instance', 'kind-database'),
+  ('encryption', 'Encryption', 'Instance', 'key'),
   ('security', 'Security', 'Instance', 'security'),
 ] if current_user.is_admin else []) %}
 {{ settings_window(settings_sections, "partials/settings/") }}

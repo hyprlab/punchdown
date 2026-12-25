@@ -5,8 +5,8 @@
 environment variable). It runs in the web process, so keep it short and let it
 fail loudly: the caller logs the traceback and tries again next cycle.
 
-It empties the trash of what has been there a month and removes uploaded files
-and icons nothing uses any more.
+It makes the automatic backup when one is due, empties the trash of what has
+been there a month and removes uploaded files and icons nothing uses any more.
 """
 
 import logging
@@ -17,7 +17,7 @@ from functools import partial
 
 from flask import Flask
 
-from . import artwork, files, records, saving
+from . import artwork, backups, encryption, files, records, saving
 from .models import db, int_setting
 
 log = logging.getLogger(__name__)
@@ -76,4 +76,7 @@ def run_once(app: Flask) -> None:
 
 def _work() -> int:
     """The actual work. Returns the number of rows it changed, for the log."""
-    return saving.purge_older(records.KEEP_DAYS) + files.sweep() + artwork.sweep()
+    # Before anything is emptied, so the backup still has it.
+    made = backups.scheduled()
+    swept = made + files.sweep() + artwork.sweep() + encryption.forget()
+    return saving.purge_older(records.KEEP_DAYS) + swept

@@ -13,7 +13,7 @@ running it.
 - [Labels](#labels)
 - [Moving from Hyprvolt](#moving-from-hyprvolt)
 - [The interface](#the-interface)
-- [Accounts and the admin panel](#accounts-and-the-admin-panel)
+- [Accounts](#accounts)
 - [Operations](#operations)
 
 ## Hardware and software
@@ -64,6 +64,7 @@ running it.
   each. Writing a `[[link]]` to one connects it too.
 - `[[Links]]` to any record or heading, suggested while typing, that follow a rename.
 - New hardware and software starts with a tag for its kind, such as `server` or `access-point`.
+- All tags in Settings, to rename, join, remove, or add before they are used.
 - Tags in a field or in the text as `#tag`, nested as `#network/vlan`. A tag's page
   shows everything with it and the tags it goes with; renaming one changes it everywhere.
 - Every page lists what links to it, and a document the others most like it.
@@ -103,20 +104,23 @@ running it.
 - A key for everything common ([Keyboard](DOCUMENTATION.md#keyboard)).
 - Light and dark themes, and the whole app on a phone.
 
-## Accounts and the admin panel
+## Accounts
 
 - Email sign-in, a first-run setup wizard and per-user preferences. There is no
   default account or password. The first account is the admin.
-- Accounts that edit, and accounts that only read and never see sign-ins.
+- Viewers, who read and never see sign-ins, editors, and admins ([Accounts](DOCUMENTATION.md#accounts)).
 - A sign-in throttle, and Cloudflare Turnstile on the sign-in and sign-up pages,
   set up from Settings ([Turnstile](DOCUMENTATION.md#turnstile)).
-- The admin panel manages users and passwords, opens or closes registration, and changes
-  instance settings live.
+- Admins manage accounts and roles, open or close registration, and change instance settings live.
+- A copy of the key to the saved passwords to download, a way to put it back, and a list of who
+  looked at which password.
 - In Settings > About, an admin can check GitHub for a newer release and anyone
   can open the release notes.
 
 ## Operations
 
+- A backup of everything each day, kept as long as you choose, and restored, downloaded or added in
+  Settings ([Backups](DOCUMENTATION.md#backups)).
 - gunicorn, and SQLite in WAL mode in one Docker volume.
 - Guarded migrations that run by themselves at startup.
 - A background worker for periodic work, which can be turned off.

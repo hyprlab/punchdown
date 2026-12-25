@@ -20,6 +20,9 @@ db = SQLAlchemy()
 
 # The views of a list of records a person can choose as their default.
 VIEWS = ("cards", "list")
+# What an account may do, each more than the one before: read the library but
+# not its passwords, change it and see them, and run the instance.
+ROLES = ("viewer", "editor", "admin")
 
 
 def utcnow() -> datetime:
@@ -36,8 +39,7 @@ class User(UserMixin, db.Model):
     name = db.Column(db.String(120))
     password_hash = db.Column(db.String(256), nullable=False)
     is_admin = db.Column(db.Boolean, default=False, nullable=False)
-    # May change the library and see its passwords. An account made by signing
-    # up only reads until an admin says otherwise; an admin always may.
+    # The two columns behind role, below.
     can_edit = db.Column(db.Boolean, default=False, nullable=False)
     # Preferences live on the account, not in localStorage, so they follow the
     # user to another browser.
@@ -57,10 +59,9 @@ class User(UserMixin, db.Model):
         username: str,
         password: str,
         name: str | None = None,
-        is_admin: bool = False,
-        can_edit: bool = False,
+        role: str = "viewer",
     ) -> "User":
-        user = cls(username=username, name=name, is_admin=is_admin, can_edit=can_edit)
+        user = cls(username=username, name=name, role=role)
         user.set_password(password)
         db.session.add(user)
         db.session.commit()
@@ -69,6 +70,14 @@ class User(UserMixin, db.Model):
     @property
     def display_name(self) -> str:
         return self.name or self.username
+
+    @property
+    def role(self) -> str:
+        return "admin" if self.is_admin else "editor" if self.can_edit else "viewer"
+
+    @role.setter
+    def role(self, name: str) -> None:
+        self.is_admin, self.can_edit = name == "admin", name != "viewer"
 
     @property
     def may_edit(self) -> bool:

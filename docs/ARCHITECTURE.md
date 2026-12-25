@@ -43,7 +43,9 @@ punchdown/
   auth.py          sign in, sign up, sign out, the sign-in throttle
   setup.py         the first-run wizard and the gate that sends a fresh install to it
   account.py       a person's own preferences and password
-  admin.py         instance settings, registration and users
+  admin.py         instance settings, registration, users and their roles
+  encryption.py    a copy of the passwords' key, putting one back, who looked at what
+  backups.py       making, keeping and restoring backups; backup_files.py is the archive
   security.py      the session CSRF token, who may do what, response headers
   errors.py        JSON errors for the API, error pages for people
   validation.py    reading a JSON body, the shared checks, refusing in words
@@ -89,7 +91,7 @@ question.
 
 | A change | Goes in |
 | --- | --- |
-| A route | The blueprint for its concern: `documents.py`, `assets.py`, `records.py` (what both have), `tags.py`, `find.py`, `labels.py`, `files.py`, `imports.py`, `account.py`, `admin.py`, `auth.py`, `setup.py`, `turnstile.py`, `updates.py`, `health.py`. A new blueprint joins `BLUEPRINTS` in `__init__.py`; a new route, `tests/snapshots/routes.txt` |
+| A route | The blueprint for its concern: `documents.py`, `assets.py`, `records.py` (what both have), `tags.py`, `find.py`, `labels.py`, `files.py`, `imports.py`, `account.py`, `admin.py`, `backups.py`, `encryption.py`, `auth.py`, `setup.py`, `turnstile.py`, `updates.py`, `health.py`. A new blueprint joins `BLUEPRINTS` in `__init__.py`; a new route, `tests/snapshots/routes.txt` |
 | A model, processor or graphics card to choose | `catalog/models/`, one a line under its `[Maker]`; `catalog/makes.py` searches them |
 | How a name becomes a hostname | `hostname.py` and, while typing, `hostname.js` |
 | What a field offers to pick | `catalog/popular.py`; from the rest of the form, `derive.js` and `DERIVED` in `offers.py` |
@@ -166,6 +168,9 @@ take from it, so a search is a URL and every filter can be typed.
 **Passwords apart from their key.** They are encrypted with Fernet under a key that is a file
 or an environment variable, never a row, so a copy of the database alone gives
 nothing away. They are never rendered into a page: a button asks for one.
+
+**A restore copies into the open database.** SQLite's backup API writes page by page under its own locks,
+so nothing has to stop. Then the same steps run as at a start, which brings an older backup up to date.
 
 **A trial import is a real one, undone.** Checking a Hyprvolt file runs the whole import and rolls it
 back, so what the check reports is what the import does. The browser keeps the file and sends it

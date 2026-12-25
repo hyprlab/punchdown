@@ -1,5 +1,4 @@
-/* This app's own settings sections: Security's Turnstile, Account, and
-   Admin's instance fields and users. The window itself is the UI kit's
+/* This app's own settings sections. The window itself is the UI kit's
    (ui/css/settings.css). */
 
 /* Security: Turnstile */
@@ -11,7 +10,6 @@
 
 .account-meta { margin-top: 20px; }
 .admin-stats { margin: 10px 0 18px; }
-.admin-import { margin-top: 8px; }
 .inst-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 .tag-scheme { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 :is(.inst-grid, .tag-scheme) + .hint { margin-top: 8px; }
@@ -25,7 +23,38 @@
 .adduser .btn { justify-self: end; }
 .adduser input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--wash); }
 .adduser + .form-error { margin-bottom: 12px; }
+
+/* An admin's rail has more sections than the kit's height shows. */
+@media (min-width: 701px) { #settings-modal[open] { height: min(730px, calc(100dvh - 48px)); } }
+
+/* What several sections have: buttons in a row, a form that opens under
+   them, something to know first, and facts in a narrower column. */
+.setting-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.setting-more { margin-top: 18px; }
+.settings-pane .hint + :is(.stack, .seg) { margin-top: 14px; }
+.settings-pane > .inst-grid:first-child { margin-top: 0; }
+.notice {
+  margin: 0 0 18px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; color: var(--ink);
+  background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.notice--danger { background: none; border-color: var(--danger); }
+.settings-pane .fact { grid-template-columns: 150px minmax(0, 1fr); }
+.select--row { flex: none; width: auto; }
+
+/* Tags: the name is the field that renames it. */
+.tag-new { display: flex; gap: 10px; margin: 14px 0; }
+.tag-new .input { flex: 1; min-width: 0; }
+.tag-find { width: 100%; margin-bottom: 8px; }
+.tag-name {
+  width: 100%; margin-left: -8px; padding: 5px 7px; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink);
+  background: none; border: 1px solid transparent; border-radius: var(--radius-sm);
+}
+.tag-name:hover { border-color: var(--line); }
+.tag-name:focus { outline: none; background: var(--field); border-color: var(--accent); }
+
 @media (max-width: 700px) {
+  .settings-pane .fact { grid-template-columns: 116px minmax(0, 1fr); }
+  #backup-list :is(.manage-title, .manage-sub) { white-space: normal; overflow: visible; }
   /* Phones: admin fields stack instead of sitting side by side. */
   .inst-grid, .adduser { grid-template-columns: 1fr; }
 }

@@ -1,0 +1,39 @@
+      {% if encryption.unread %}
+      <p class="notice notice--danger"><strong>{% if encryption.problem %}{{ encryption.problem }}{% else %}Some saved passwords can't be read with the key in use.{% endif %}</strong>
+        Put back the key they were saved with.</p>
+      {% elif encryption.source != "none" and not encryption.saved %}
+      <p class="notice"><strong>Keep a copy of the key somewhere else.</strong> Without it nobody can read the saved passwords, not even an admin, and a backup leaves it out on purpose.</p>
+      {% endif %}
+      <dl class="facts">
+        <div class="fact"><dt>Key</dt><dd>{% if encryption.source == "environment" %}In the SECRETS_KEY environment variable
+          {%- elif encryption.source == "file" %}In <code>secrets.key</code>, in the data folder
+          {%- else %}Made when the first password is saved{% endif %}</dd></div>
+        <div class="fact"><dt>Sign-ins saved</dt><dd>{{ encryption.total }}</dd></div>
+        <div class="fact"><dt>Who can see them</dt><dd>{{ encryption.people|join(", ") }}</dd></div>
+        {% if encryption.saved %}<div class="fact"><dt>Key last downloaded</dt><dd>{{ encryption.saved|day }}</dd></div>{% endif %}
+      </dl>
+      <div class="setting-actions">
+        {% if encryption.source != "none" %}<a class="btn btn--primary" href="{{ url_for('encryption.download') }}" download>{{ icon("download") }}Download the key</a>{% endif %}
+        {% if encryption.source != "environment" %}<button type="button" class="btn" id="key-open" aria-expanded="false" aria-controls="key-form">Put a key back</button>{% endif %}
+      </div>
+      {% if encryption.source != "environment" %}
+      <form class="stack setting-more" id="key-form" hidden>
+        <p class="hint">After restoring a backup on another server, put back the key its passwords were saved with. It is tried on them first, and the key it replaces is kept in the data folder.</p>
+        <label class="field"><span class="field-label">Key file</span><input class="input filepick" type="file" id="key-file" accept=".key,text/plain"></label>
+        <label class="field"><span class="field-label">Or paste it</span><input type="password" name="key" maxlength="100" autocomplete="off" spellcheck="false" required></label>
+        <p class="form-error" hidden></p>
+        <button class="btn btn--primary" type="submit">Put it back</button>
+      </form>
+      {% endif %}
+
+      <p class="setting-label setting-label--spaced">Passwords looked at</p>
+      <ul class="manage-list">
+        {% for reveal in encryption.reveals %}
+        <li class="manage-item"><div class="manage-meta">
+          <span class="manage-title">{% if reveal.asset and not reveal.asset.deleted_at %}<a href="{{ reveal.asset|url_of }}">{{ reveal.asset_name }}</a>{% else %}{{ reveal.asset_name }}{% endif %}{% if reveal.label %} · {{ reveal.label }}{% endif %}</span>
+          <span class="manage-sub">{{ reveal.who }}, {{ reveal.at|ago }}</span>
+        </div></li>
+        {% else %}
+        <li class="hint">Nobody has shown or copied a password yet.</li>
+        {% endfor %}
+      </ul>

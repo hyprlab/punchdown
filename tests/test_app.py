@@ -59,12 +59,14 @@ def test_admin_cannot_delete_or_demote_itself(client, csrf, admin):
     h = {"X-CSRF": csrf}
     assert (
         client.post(
-            "/admin/users", json={"username": "b@example.com", "password": "password1"}, headers=h
+            "/admin/users",
+            json={"username": "b@example.com", "password": "password1", "role": "viewer"},
+            headers=h,
         ).status_code
         == 200
     )
     assert client.post("/admin/users/1/delete", headers=h).status_code == 400
-    assert client.post("/admin/users/1/toggle-admin", headers=h).status_code == 400
+    assert client.post("/admin/users/1/role", json={"role": "viewer"}, headers=h).status_code == 400
 
 
 def test_instance_settings_are_range_checked(client, csrf, admin):

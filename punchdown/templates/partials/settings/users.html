@@ -1,0 +1,45 @@
+      <p class="hint">A viewer reads the library, but not its passwords. An editor also changes it and sees them. An admin also runs the instance: these settings, the accounts, the backups and the encryption key.</p>
+
+      <p class="setting-label setting-label--spaced">Add someone</p>
+      <form class="adduser" id="admin-adduser">
+        <input type="text" id="au-name" placeholder="Name" aria-label="Name" autocomplete="off" maxlength="120">
+        <input type="email" id="au-email" placeholder="user@example.com" aria-label="Email address" autocomplete="off" spellcheck="false" maxlength="80" required>
+        <input type="password" id="au-password" placeholder="Temporary password" aria-label="Temporary password" autocomplete="new-password" minlength="8" required>
+        <span class="adduser-actions">
+          <select class="select" id="au-role" aria-label="Role">
+            {% for role in roles %}<option value="{{ role }}" {{ "selected" if role == new_role }}>{{ role|capitalize }}</option>{% endfor %}
+          </select>
+          <button class="btn btn--primary" type="submit">Add user</button>
+        </span>
+      </form>
+      <p class="form-error" id="au-error" hidden></p>
+
+      <p class="setting-label setting-label--spaced">Accounts</p>
+      <ul class="manage-list">
+        {% for u in admin_users %}
+        <li class="manage-item" data-user="{{ u.id }}" data-username="{{ u.username }}">
+          <span class="avatar">{{ u.display_name[0]|upper }}</span>
+          <div class="manage-meta">
+            <span class="manage-title">{{ u.display_name }}
+              {% if u.id == current_user.id %}<span class="chip chip--muted">you</span>{% endif %}
+            </span>
+            <span class="manage-sub">{{ u.username }} · joined {{ u.created_at.strftime('%b %-d, %Y') }}</span>
+          </div>
+          <select class="select select--row" data-admin-role aria-label="Role of {{ u.display_name }}" {% if u.id == current_user.id %}disabled title="Another admin can change your role"{% endif %}>
+            {% for role in roles %}<option value="{{ role }}" {{ "selected" if role == u.role }}>{{ role|capitalize }}</option>{% endfor %}
+          </select>
+          <button class="iconbtn iconbtn--sm" data-admin-password aria-label="Reset password" title="Reset password">{{ icon("key") }}</button>
+          <button class="iconbtn iconbtn--sm iconbtn--danger" data-admin-delete aria-label="Delete user" title="Delete user" {{ "disabled" if u.id == current_user.id }}>{{ icon("delete") }}</button>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <p class="setting-label setting-label--spaced">Signing up</p>
+      <label class="check">
+        <input type="checkbox" id="reg-open" {{ 'checked' if allow_registration }}>
+        <span>Anyone who can reach this page can make an account</span>
+      </label>
+      <p class="hint setting-row">They start as</p>
+      <div class="seg" id="new-role">
+        {% for role in roles[:2] %}<label><input type="radio" name="new_role" value="{{ role }}" {{ "checked" if role == new_role }}><span>{{ role|capitalize }}</span></label>{% endfor %}
+      </div>

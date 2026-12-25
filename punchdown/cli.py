@@ -16,7 +16,6 @@ account; there is no email-based reset, because the app sends no email.
 (its hostname list changed, Cloudflare is unreachable) and nobody can sign in.
 """
 
-import sqlite3
 from pathlib import Path
 
 import click
@@ -25,7 +24,8 @@ from flask.cli import with_appcontext
 
 from . import index
 from . import turnstile as turnstile_feature
-from .models import User, db, set_setting
+from .backup_files import copy_database
+from .models import ROLES, User, db, set_setting
 from .validation import EMAIL_RE, password_problem
 
 
@@ -49,8 +49,9 @@ def _ask_password() -> str:
 @with_appcontext
 @click.argument("username")
 @click.option("--name", default=None, help="Display name.")
-@click.option("--admin", is_flag=True, help="Make the account an admin.")
-def create_user(username, name, admin):
+@click.option("--role", type=click.Choice(ROLES), default="editor", show_default=True)
+@click.option("--admin", is_flag=True, help="The same as --role admin.")
+def create_user(username, name, role, admin):
     """Create an account."""
     username = username.strip().lower()
     # Unlike sign-up, no length limit, and the name is kept as given.
@@ -58,8 +59,8 @@ def create_user(username, name, admin):
         raise click.ClickException("The username must be an email address.")
     if User.find(username):
         raise click.ClickException(f"{username} already exists.")
-    User.create(username, _ask_password(), name=name, is_admin=admin, can_edit=True)
-    click.echo(f"Created {username}{' (admin)' if admin else ''}.")
+    user = User.create(username, _ask_password(), name=name, role="admin" if admin else role)
+    click.echo(f"Created {username}, {user.role}.")
 
 
 @click.command("reset-password")
@@ -82,22 +83,15 @@ def backup(destination: Path):
     """Write a consistent copy of the SQLite database, safe while the app runs.
 
     Uses SQLite's online backup API, so a write in progress can't leave a torn
-    copy the way copying the file (and its -wal) by hand can. Uploaded files
-    and the passwords' key are files beside it (docs/DOCUMENTATION.md).
+    copy the way copying the file (and its -wal) by hand can. Settings >
+    Backups makes whole ones, with the uploaded files.
     """
     uri = current_app.config["SQLALCHEMY_DATABASE_URI"]
     if not uri.startswith("sqlite:///"):
         raise click.ClickException("backup only knows how to copy a SQLite database.")
-    source = uri.removeprefix("sqlite:///")
     if destination.exists():
         raise click.ClickException(f"{destination} already exists.")
-    src = sqlite3.connect(source)
-    dst = sqlite3.connect(destination)
-    try:
-        src.backup(dst)
-    finally:
-        dst.close()
-        src.close()
+    copy_database(Path(uri.removeprefix("sqlite:///")), destination)
     click.echo(f"Backed up to {destination} ({destination.stat().st_size // 1024} KB).")
 
 

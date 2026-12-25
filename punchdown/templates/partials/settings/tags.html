@@ -1,0 +1,21 @@
+      <p class="hint">A new name changes a tag everywhere, in the text of documents too, and the name of another tag joins the two. A slash puts one tag under another: network/vlan is found under network.</p>
+      <form class="tag-new" id="tag-new">
+        <input class="input" name="name" placeholder="New tag" aria-label="New tag" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <button class="btn btn--primary" type="submit">Add</button>
+      </form>
+      <p class="form-error" id="tag-new-error" hidden></p>
+      {% if all_tags|length > 12 %}<input class="input tag-find" id="tag-find" type="search" placeholder="Find a tag" aria-label="Find a tag" autocomplete="off" spellcheck="false">{% endif %}
+      <ul class="manage-list" id="tag-list">
+        {% for name, count in all_tags.items() %}
+        <li class="manage-item" data-tag="{{ name }}">
+          <div class="manage-meta">
+            <input class="tag-name" value="{{ name }}" maxlength="80" aria-label="Name of {{ name }}" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </div>
+          {% if count %}<a class="manage-sub" href="{{ url_for('tags.page', name=name) }}">{{ count }} {{ "record" if count == 1 else "records" }}</a>
+          {% else %}<span class="manage-sub">Not used yet</span>{% endif %}
+          <button type="button" class="iconbtn iconbtn--sm iconbtn--danger" data-tag-remove aria-label="Remove {{ name }}" title="Remove the tag">{{ icon("delete") }}</button>
+        </li>
+        {% else %}
+        <li class="hint">No tags yet.</li>
+        {% endfor %}
+      </ul>

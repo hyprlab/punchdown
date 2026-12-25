@@ -27,9 +27,10 @@ SIGNATURES = {
 }
 
 
-def folder() -> Path:
+def folder(make: bool = True) -> Path:
     path = Path(current_app.config["DATA_DIR"]) / "uploads"
-    path.mkdir(exist_ok=True)
+    if make:
+        path.mkdir(exist_ok=True)
     return path
 
 

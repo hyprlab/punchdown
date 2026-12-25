@@ -4,7 +4,9 @@ import re
 
 from playwright.sync_api import expect
 
-from .conftest import Api, wait_for_reload
+from .conftest import Api, open_settings, wait_for_reload
+
+BOB = {"username": "bob@example.com", "password": "password1", "role": "viewer"}
 
 
 def admin_section(page):
@@ -13,12 +15,17 @@ def admin_section(page):
     expect(page.locator('.settings-pane[data-pane="admin"]')).to_be_visible()
 
 
+def users_section(page):
+    page.goto("/")
+    open_settings(page, "users")
+
+
 def row(page, username):
     return page.locator(f'.manage-item[data-username="{username}"]')
 
 
 def test_registration(page, api, server):
-    admin_section(page)
+    users_section(page)
     page.locator("#reg-open").uncheck()
     expect(page.locator("#toast")).to_have_text("Registration is closed")
     assert "Create an account" not in Api(server).http.get(server.url + "/login").text
@@ -52,29 +59,28 @@ def test_the_instance_counts(page, api):
 
 
 def test_adding_a_user(page, api):
-    admin_section(page)
+    users_section(page)
     page.fill("#au-name", "Grace")
     page.fill("#au-email", "admin@example.com")
     page.fill("#au-password", "password1")
     page.get_by_role("button", name="Add user").click()
     expect(page.locator("#au-error")).to_have_text("An account with that email already exists.")
     page.fill("#au-email", "grace@example.com")
-    page.check("#au-admin")
+    page.select_option("#au-role", "admin")
     wait_for_reload(page, lambda: page.get_by_role("button", name="Add user").click())
     expect(page.locator("#toast")).to_have_text("User created")
     # The reload brings the settings window back where it was.
     expect(page.locator("#settings-modal")).to_be_visible()
-    expect(page.locator("#settings-section-title")).to_have_text("Admin")
+    expect(page.locator("#settings-section-title")).to_have_text("Users")
     grace = row(page, "grace@example.com")
     expect(grace.locator(".manage-title")).to_contain_text("Grace")
-    expect(grace.locator(".chip")).to_have_text("admin")
+    expect(grace.get_by_label("Role of Grace")).to_have_value("admin")
     expect(page.locator(".admin-stats")).to_have_text("0 documents · 0 hardware and software · 2 users")
 
 
 def test_resetting_a_password(page, api, server):
-    api.post("/admin/users", {"username": "bob@example.com", "password": "password1"})
-    page.reload()
-    admin_section(page)
+    api.post("/admin/users", BOB)
+    users_section(page)
     prompts = []
 
     def answer(dialog):
@@ -96,39 +102,34 @@ def test_resetting_a_password(page, api, server):
     Api(server).login("bob@example.com", "password9")
 
 
-def test_toggling_admin(page, api):
-    api.post("/admin/users", {"username": "bob@example.com", "password": "password1"})
+def test_changing_a_role(page, api):
+    api.post("/admin/users", BOB)
+    users_section(page)
+    expect(row(page, "admin@example.com").get_by_label("Role of")).to_be_disabled()
+    role = row(page, "bob@example.com").get_by_label("Role of")
+    expect(role).to_have_value("viewer")
+    for name, words in (("editor", "an editor"), ("admin", "an admin"), ("viewer", "a viewer")):
+        role.select_option(name)
+        expect(page.locator("#toast")).to_have_text(f"bob@example.com is now {words}")
+    role.select_option("editor")
+    expect(page.locator("#toast")).to_contain_text("editor")
     page.reload()
-    admin_section(page)
-    expect(row(page, "admin@example.com").get_by_role("button", name=re.compile("admin"))).to_have_count(0)
-    wait_for_reload(
-        page, lambda: row(page, "bob@example.com").get_by_role("button", name="Make admin").click()
-    )
-    expect(page.locator("#toast")).to_have_text("bob@example.com is now an admin")
-    expect(row(page, "bob@example.com").locator(".chip")).to_have_text("admin")
-    wait_for_reload(
-        page, lambda: row(page, "bob@example.com").get_by_role("button", name="Remove admin").click()
-    )
-    expect(page.locator("#toast")).to_have_text("bob@example.com is no longer an admin")
+    expect(role).to_have_value("editor")
 
 
-def test_letting_an_account_edit(page, api):
-    account = {"username": "bob@example.com", "password": "password1", "can_edit": False}
-    api.post("/admin/users", account)
+def test_what_new_accounts_start_as(page, api):
+    users_section(page)
+    expect(page.locator("#new-role input:checked")).to_have_value("viewer")
+    with page.expect_response("**/admin/new-role"):
+        page.locator("#new-role").get_by_text("Editor").click()
     page.reload()
-    admin_section(page)
-    bob = row(page, "bob@example.com")
-    expect(bob.locator(".chip")).to_have_text("reads only")
-    wait_for_reload(page, lambda: bob.get_by_role("button", name="Let them edit").click())
-    expect(bob.locator(".chip")).to_have_count(0)
-    wait_for_reload(page, lambda: bob.get_by_role("button", name="Only let them read").click())
-    expect(bob.locator(".chip")).to_have_text("reads only")
+    expect(page.locator("#new-role input:checked")).to_have_value("editor")
+    expect(page.locator("#au-role")).to_have_value("editor")
 
 
 def test_deleting_a_user(page, api):
-    api.post("/admin/users", {"username": "bob@example.com", "password": "password1"})
-    page.reload()
-    admin_section(page)
+    api.post("/admin/users", BOB)
+    users_section(page)
     # The kit's own window asks first; Cancel leaves the user be.
     row(page, "bob@example.com").get_by_role("button", name="Delete user").click()
     ask = page.locator("#ask-modal")
@@ -147,7 +148,7 @@ def test_deleting_a_user(page, api):
 
 
 def test_a_plain_account_has_no_admin_sections(new_page, api, server):
-    api.post("/admin/users", {"username": "bob@example.com", "password": "password1"})
+    api.post("/admin/users", BOB)
     bob = Api(server).login("bob@example.com", "password1")
     page = new_page(bob)
     page.goto("/")

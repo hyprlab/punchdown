@@ -202,7 +202,7 @@ def web_port(kind: Kind) -> str:
 
 
 def tags() -> Offer:
-    return Offer("tags", "Tags", _groups(("All tags", sorted(tagging.counts()))), single=False)
+    return Offer("tags", "Tags", _groups(("All tags", tagging.everything())), single=False)
 
 
 def records(name: str, label: str, library: Library, single: bool = False) -> Offer:

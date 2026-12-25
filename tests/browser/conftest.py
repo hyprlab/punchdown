@@ -123,7 +123,7 @@ class Api:
 
     def reader(self, server: Server) -> "Api":
         """An account that can read and not edit, signed in."""
-        bob = {"username": "bob@example.com", "password": "password1", "can_edit": False}
+        bob = {"username": "bob@example.com", "password": "password1", "role": "viewer"}
         self.post("/admin/users", bob)
         return Api(server).login(bob["username"], bob["password"])
 

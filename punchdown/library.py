@@ -44,6 +44,8 @@ class Tag(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(80), unique=True, nullable=False)
+    # Made in Settings before anything had it, so it stays when nothing does.
+    kept = db.Column(db.Boolean, default=False, server_default=db.false(), nullable=False)
 
 
 class Record:

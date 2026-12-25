@@ -43,9 +43,9 @@ def test_create_user_says_what_it_made(app):
     result = runner.invoke(
         args=["create-user", "  Ops@Example.com ", "--admin", "--name", "Ops"], input="password1\npassword1\n"
     )
-    assert result.output.endswith("Created ops@example.com (admin).\n")
+    assert result.output.endswith("Created ops@example.com, admin.\n")
     result = runner.invoke(args=["create-user", "plain@example.com"], input="password1\npassword1\n")
-    assert result.output.endswith("Created plain@example.com.\n")
+    assert result.output.endswith("Created plain@example.com, editor.\n")
     assert users(app) == {"ops@example.com": ("Ops", True), "plain@example.com": (None, False)}
 
 

@@ -65,22 +65,22 @@ def from_environment() -> type:
     class Config:
         APP_NAME = os.environ.get("APP_NAME", "Punchdown")
         APP_TAGLINE = os.environ.get("APP_TAGLINE", "Document your stuff!")
-        # The repository About links to, for the source and, on GitHub, the
-        # release notes, the issues and the update check. Empty hides them.
+        # About's links and the update check (updates.py). Empty hides them.
         SOURCE_URL = os.environ.get("SOURCE_URL", "https://github.com/hyprlab/punchdown")
 
         SECRET_KEY = _secret_key(data_dir)
-        # The uploads, and the passwords' key unless SECRETS_KEY gives one (vault.py).
+        # Uploads, and the passwords' key unless SECRETS_KEY gives one (vault.py).
         DATA_DIR = str(data_dir)
         SECRETS_KEY = os.environ.get("SECRETS_KEY", "").strip()
+        # Another disk is a better place for them (backups.py).
+        BACKUP_DIR = os.environ.get("BACKUP_DIR", "").strip() or str(data_dir / "backups")
         # The largest file a document takes, in megabytes.
         MAX_UPLOAD_MB = _int("MAX_UPLOAD_MB", 25)
         SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL", f"sqlite:///{data_dir / 'punchdown.db'}")
         SQLALCHEMY_TRACK_MODIFICATIONS = False
         SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
 
-        # The session cookie. SESSION_COOKIE_SECURE stays off by default because
-        # the app is often reached over plain HTTP on a LAN; turn it on behind TLS.
+        # Off by default: the app is often reached over plain HTTP on a LAN. For TLS, 1.
         SESSION_COOKIE_NAME = _cookie_name("session", SECRET_KEY)
         REMEMBER_COOKIE_NAME = _cookie_name("remember", SECRET_KEY)
         SESSION_COOKIE_HTTPONLY = True

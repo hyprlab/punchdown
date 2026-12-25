@@ -3,9 +3,9 @@
 from flask import Blueprint, current_app, jsonify
 from flask_login import current_user
 
-from . import brand, numbering, turnstile, vault
+from . import backups, brand, encryption, numbering, turnstile
 from .library import Asset, Document
-from .models import User, db, int_setting, set_setting
+from .models import ROLES, User, db, get_setting, int_setting, set_setting
 from .security import admin_required
 from .validation import (
     bounded_int,
@@ -27,12 +27,19 @@ INSTANCE_SETTINGS = {
 }
 
 
+def new_role() -> str:
+    """What someone who signs up starts as."""
+    return "editor" if get_setting("new_role") == "editor" else "viewer"
+
+
 def pane_context() -> dict:
-    """What the Admin and Security sections need. Empty for anyone else, so
-    the queries never run for an ordinary account."""
+    """What the settings sections only an admin has need, so they cost an
+    ordinary account no query."""
     if not current_user.is_admin:
         return {}
     return {
+        "roles": ROLES,
+        "new_role": new_role(),
         "admin_users": User.query.order_by(User.created_at).all(),
         "admin_stats": {
             "users": User.query.count(),
@@ -42,7 +49,8 @@ def pane_context() -> dict:
         "inst_worker": int_setting("worker_minutes", current_app.config["WORKER_MINUTES"]),
         "inst_per_page": int_setting("items_per_page", 40),
         "turnstile": turnstile.status(),
-        "secrets_source": vault.source(),
+        "encryption": encryption.status(),
+        "backups": backups.status(),
         "tag_scheme": numbering.scheme(),
         "tag_next": numbering.upcoming(),
         "label_owner": brand.owner(),
@@ -59,6 +67,21 @@ def instance():
             # Saved as each passes: a later bad value leaves earlier ones saved.
             set_setting(key, str(bounded_int(data[key], low, high, label)))
     return jsonify(ok=True)
+
+
+def _role(data: dict, allowed=ROLES) -> str:
+    if data.get("role") not in allowed:
+        refuse("Choose a role from the list.")
+    return data["role"]
+
+
+@bp.post("/new-role")
+@admin_required
+def set_new_role():
+    """Never admin: that is given to someone by name."""
+    role = _role(json_body(), ROLES[:2])
+    set_setting("new_role", role)
+    return jsonify(ok=True, role=role)
 
 
 @bp.post("/registration")
@@ -79,13 +102,7 @@ def create_user():
     check(password_problem(password))
     if User.find(username):
         refuse("An account with that email already exists.", 409)
-    user = User.create(
-        username,
-        password,
-        name=clean_name(data.get("name")),
-        is_admin=bool(data.get("is_admin")),
-        can_edit=bool(data.get("can_edit", True)),
-    )
+    user = User.create(username, password, name=clean_name(data.get("name")), role=_role(data))
     return jsonify(ok=True, id=user.id)
 
 
@@ -100,26 +117,15 @@ def reset_password(user_id):
     return jsonify(ok=True)
 
 
-@bp.post("/users/<int:user_id>/toggle-admin")
+@bp.post("/users/<int:user_id>/role")
 @admin_required
-def toggle_admin(user_id):
+def set_role(user_id):
     user = db.get_or_404(User, user_id)
     if user.id == current_user.id:
-        refuse("You can't change your own admin status.")
-    user.is_admin = not user.is_admin
+        refuse("You can't change your own role. Another admin can.")
+    user.role = _role(json_body())
     db.session.commit()
-    return jsonify(ok=True, is_admin=user.is_admin)
-
-
-@bp.post("/users/<int:user_id>/toggle-edit")
-@admin_required
-def toggle_edit(user_id):
-    user = db.get_or_404(User, user_id)
-    if user.is_admin:
-        refuse("An admin can always edit.")
-    user.can_edit = not user.can_edit
-    db.session.commit()
-    return jsonify(ok=True, can_edit=user.can_edit)
+    return jsonify(ok=True, role=user.role)
 
 
 @bp.post("/users/<int:user_id>/delete")

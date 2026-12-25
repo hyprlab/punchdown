@@ -27,7 +27,8 @@ attached to it. It runs in one Docker container with its data in one SQLite volu
 - Search as you type through everything, with filters such as `tag:backup on:pve1`
 - 4 × 1 inch labels with a QR code that opens the page of what it is stuck to
 - An importer for Hyprvolt libraries
-- Accounts that can edit and accounts that only read
+- Viewers, editors and admins
+- Automatic backups, restored from the app
 - Light and dark themes, and the same app on a phone
 
 The full list is in [docs/FEATURES.md](docs/FEATURES.md).

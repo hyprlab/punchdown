@@ -99,7 +99,7 @@ def test_eight_failures_lock_the_pair_even_with_the_right_password(stranger):
 
 
 def test_the_lock_is_per_account(stranger, post):
-    post("/admin/users", {"username": "b@example.com", "password": "password1"})
+    post("/admin/users", {"username": "b@example.com", "password": "password1", "role": "viewer"})
     client, token = stranger
     for _ in range(8):
         login(client, token, password="nope")

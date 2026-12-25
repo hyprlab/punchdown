@@ -14,7 +14,9 @@ def test_a_backdrop_click_closes_a_modal(page):
 
 def test_a_click_inside_does_not(page):
     open_settings(page)
-    box = page.locator("#settings-modal").bounding_box()
+    modal = page.locator("#settings-modal")
+    modal.evaluate("dialog => Promise.all(dialog.getAnimations().map(a => a.finished))")
+    box = modal.bounding_box()
     page.mouse.click(box["x"] + 3, box["y"] + box["height"] - 3)
     expect(page.locator("#settings-modal")).to_be_visible()
 
@@ -51,11 +53,11 @@ def test_the_page_behind_a_dialog_does_not_scroll(page, api):
 def test_settings_come_back_with_their_section_and_scroll(new_page, api):
     page = new_page(api, viewport=SHORT)
     page.goto("/")
-    open_settings(page, "admin")
-    scrolled = scroll_partway(page.locator('.settings-pane[data-pane="admin"]'))
+    open_settings(page, "users")
+    scrolled = scroll_partway(page.locator('.settings-pane[data-pane="users"]'))
     page.reload()
     expect(page.locator("#settings-modal")).to_be_visible()
-    expect(page.locator("#settings-section-title")).to_have_text("Admin")
+    expect(page.locator("#settings-section-title")).to_have_text("Users")
     page.wait_for_function(f"document.querySelector('.settings-pane.is-active').scrollTop === {scrolled}")
 
 

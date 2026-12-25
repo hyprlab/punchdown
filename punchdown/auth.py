@@ -11,7 +11,7 @@ import time
 from flask import Blueprint, Flask, current_app, flash, redirect, render_template, request, url_for
 from flask_login import LoginManager, current_user, login_required, login_user, logout_user
 
-from . import turnstile
+from . import admin, turnstile
 from .errors import json_error, wants_json
 from .models import User, db, get_setting
 from .validation import clean_email, clean_name, email_problem, password_problem
@@ -144,9 +144,8 @@ def register():
     if problem:
         return _refused("auth/register.html", problem, 400)
     # The first account on a fresh instance becomes the admin.
-    user = User.create(
-        username, password, name=clean_name(request.form.get("name")), is_admin=User.query.count() == 0
-    )
+    role = "admin" if User.query.count() == 0 else admin.new_role()
+    user = User.create(username, password, name=clean_name(request.form.get("name")), role=role)
     login_user(user)
     return redirect(url_for("main.index"))
 

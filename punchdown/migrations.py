@@ -34,4 +34,8 @@ def migrate(app: Flask) -> None:
             db.session.execute(text(step))
         db.session.commit()
         app.logger.info("migrated: added assets.artwork_id and assets.photo_id")
+    if "kept" not in {c["name"] for c in inspector.get_columns("tags")}:
+        db.session.execute(text("ALTER TABLE tags ADD COLUMN kept BOOLEAN DEFAULT 0 NOT NULL"))
+        db.session.commit()
+        app.logger.info("migrated: added tags.kept")
     # fmt: on
