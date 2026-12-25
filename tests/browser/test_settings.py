@@ -219,6 +219,25 @@ def test_the_label_s_name_and_logo(page, api):
     expect(page.locator(".label img")).to_have_count(0)
 
 
+def test_an_older_numbering_never_wins(page):
+    sent, held = [], []
+
+    def slow_second(route):
+        sent.append(route)
+        held.append(route) if len(sent) == 2 else route.continue_()
+
+    page.route("**/labels/numbering", slow_second)
+    open_settings(page, "labels")
+    page.get_by_label("Prefix").fill("LAB-")
+    page.get_by_label("Next number").fill("50")
+    page.get_by_label("Digits, at least").fill("3")
+    page.keyboard.press("Tab")
+    page.wait_for_timeout(500)
+    held[0].continue_()
+    page.wait_for_timeout(500)
+    expect(page.locator("#tag-next")).to_have_text("LAB-050")
+
+
 def test_numbering_asset_tags(page, api):
     open_settings(page, "labels")
     page.get_by_label("Prefix").fill("LAB-")
