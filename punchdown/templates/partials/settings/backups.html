@@ -1,4 +1,3 @@
-      <p class="hint">A backup is the whole instance in one file: the library, its files, the accounts and these settings.</p>
       <div class="setting-actions"><button type="button" class="btn btn--primary" id="backup-make"><span class="btn-label">Back up now</span><span class="btn-busy" hidden>Backing up…</span></button></div>
       <div class="inst-grid">
         <label class="field"><span class="field-label">Back up by itself every</span>
@@ -11,7 +10,6 @@
       {% if inst_worker == 0 %}<p class="form-error">Background work is paused in General, so none are made by themselves.</p>{% endif %}
 
       <p class="setting-label setting-label--spaced">Restore from a backup</p>
-      <p class="hint">Pick one below, or a file you downloaded or brought from another server. Everything here is replaced by what it has. What is here now is backed up first, so you can come back to it.</p>
       <div class="setting-actions"><label class="btn" for="backup-file">{{ icon("upload") }}Restore from a file</label>
         <input class="visually-hidden" type="file" id="backup-file" accept=".gz,application/gzip"></div>
       <p class="form-error" id="backup-error" hidden></p>
