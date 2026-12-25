@@ -3,14 +3,11 @@
 
       <p class="setting-label setting-label--spaced">From Hyprvolt</p>
       <form class="stack" id="import-form" action="{{ url_for('imports.from_hyprvolt') }}">
-        <label class="field">
-          <span class="field-label">File from Hyprvolt</span>
-          <input class="input filepick" type="file" name="file" accept=".json,.gz,.tgz,.tar" required>
-        </label>
+        <input class="input filepick" type="file" name="file" accept=".json,.gz,.tgz,.tar" aria-label="File from Hyprvolt" required>
         <p class="form-error" data-error hidden></p>
         <button class="btn" type="submit"><span class="btn-label">Check the file</span><span class="btn-busy" hidden>Reading…</span></button>
         <label class="field">
-          <span class="field-label">Secrets key, to bring the passwords</span>
+          <span class="field-label">Secrets key to unlock passwords stored in the Hyprvolt archive</span>
           <input name="key" type="password" autocomplete="off" spellcheck="false" maxlength="100" placeholder="From Settings > Security there, or secrets.key">
         </label>
         <p class="hint">Used for this import and not kept. Passwords are encrypted again with this app's own key.</p>
