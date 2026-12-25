@@ -12,7 +12,7 @@
     <h2 class="hit-title"><a class="card-link" href="{{ record|url_of }}">{{ hit.title or record.title }}</a>{% if record.type == "asset" %}{{ status(record) }}{% endif %}{{ pin(record) }}</h2>
     <p class="hit-meta">
       {% if record.type == "asset" %}<span>{{ record.spec.label }}{% if record.make %} · {{ record.make }}{% elif record.live_host %} on {{ record.live_host.name }}{% endif %}</span>
-      {% if record.address %}<span class="mono">{{ record.address }}</span>{% endif %}
+      {% if record.address %}<span class="digits">{{ record.address }}</span>{% endif %}
       {% else %}{{ subjects(record) }}{% endif %}
       {{ tags(record) }}
       <time>{{ record.updated_at|ago }}</time>

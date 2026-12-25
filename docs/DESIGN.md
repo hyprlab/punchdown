@@ -68,4 +68,5 @@ them out of the image.
 - Hover styles sit inside `@media (hover: hover)`.
 - Every animation is off under `prefers-reduced-motion`.
 - A reload keeps your place: the open form with what was typed, the settings section, the search.
+- Everything is in Inter, and only code, in a block or in a line, is monospaced. `.digits` gives an address digits of one width.
 - American spelling in everything the interface says.

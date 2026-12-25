@@ -48,7 +48,7 @@ def test_adding_a_server(page, api, server):
     page.keyboard.press("Control+Enter")
     expect(page).to_have_url(re.compile(rf"^{server.url}/assets/\d+$"))
     rail = page.locator(".rail")
-    expect(rail.locator(".address .mono:not(.address-mac)")).to_have_text(["10.0.20.5", "10.0.99.5"])
+    expect(rail.locator(".address .digits:not(.address-mac)")).to_have_text(["10.0.20.5", "10.0.99.5"])
     expect(rail.locator(".address-mac")).to_have_text("d0:94:66:4a:1b:20")
     expect(rail.locator(".fact", has_text="Rack unit")).to_contain_text("U12")
     expect(rail.locator(".fact", has_text="Memory")).to_contain_text("128 GB")
@@ -186,3 +186,14 @@ def test_its_label(page, api):
     expect(page.locator(".topbar")).to_be_hidden()
     box = label.bounding_box()
     assert (round(box["width"]), round(box["height"])) == (384, 96)
+
+
+def test_what_runs_on_it_is_named_in_full(page, api):
+    host = api.asset("Mercury")
+    api.asset("Recipe Index Database", "service", host_id=host)
+    api.asset("docker-vm", "vm", host_id=host, interfaces=[{"ip": "10.0.20.31"}])
+    page.goto(f"/assets/{host}")
+    about = page.locator(".grid--runs .row-about")
+    expect(about).to_have_text(["Virtual machine on Mercury", "App or service on Mercury"])
+    for cell in [*about.all(), *page.locator(".grid--runs .row-title a").all()]:
+        assert cell.evaluate("e => e.scrollWidth <= e.clientWidth")

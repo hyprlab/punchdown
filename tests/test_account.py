@@ -61,7 +61,7 @@ def test_theme(app, client, post, admin, theme, stored):
     assert f'data-theme-pref="{stored}"' in client.get("/").data.decode()
 
 
-@pytest.mark.parametrize("view, stored", [("list", "list"), ("cards", "cards"), ("grid", "cards")])
+@pytest.mark.parametrize("view, stored", [("list", "list"), ("cards", "cards"), ("grid", "list")])
 def test_view_mode(app, post, admin, view, stored):
     post("/settings", {"view_mode": view})
     assert me(app).view_mode == stored

@@ -165,10 +165,10 @@ def test_filters_and_sorts(client, post, admin):
 
 def test_views(client, post, admin):
     write(post, "Shown")
-    assert 'class="grid--cards"' in html(client, "/")
-    post("/settings", {"view_mode": "list"})
     assert 'class="grid--list"' in html(client, "/")
     assert 'class="grid--cards"' in html(client, "/?view=cards")
+    post("/settings", {"view_mode": "cards"})
+    assert 'class="grid--cards"' in html(client, "/")
 
 
 def test_paging(client, post, admin):
@@ -186,5 +186,5 @@ def test_paging(client, post, admin):
 def test_a_card_starts_with_its_sentences(client, post, admin):
     write(post, "Card", "# Heading\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n```sh\nrm\n```\n\nThe point.")
     write(post, "Only code", "```sh\nzpool status\n```")
-    page = html(client, "/?partial=1")
+    page = html(client, "/?partial=1&view=cards")
     assert '<p class="card-dek">The point.</p>' in page and '<p class="card-dek">zpool status</p>' in page

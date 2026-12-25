@@ -17,8 +17,8 @@
 @media (hover: hover) { .asset-chip:hover { border-color: var(--faint); } }
 .quick { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 30px; }
 .quick .btn { max-width: 100%; }
-.quick .btn.mono { font-weight: 500; font-size: 13px; }
-.quick .btn.mono svg { color: var(--faint); }
+.quick .btn.digits { font-weight: 500; font-size: 13px; }
+.quick .btn.digits svg { color: var(--faint); }
 
 /* ————— Rail ————— */
 .rail { position: sticky; top: calc(var(--topbar-h) + 24px); max-height: calc(100dvh - var(--topbar-h) - 48px); overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
@@ -49,7 +49,8 @@
 .address + .address, .login + .login { border-top: 1px solid var(--line); }
 .address-name { font-size: 12.5px; color: var(--faint); }
 .address-mac { color: var(--muted); }
-.login output { overflow-wrap: anywhere; user-select: all; }
+/* A password: I, l and 1, and O and 0, told apart (ss02). */
+.login output { overflow-wrap: anywhere; user-select: all; font-feature-settings: "ss02"; }
 
 @container content (max-width: 960px) {
   .page { grid-template-columns: minmax(0, 760px); gap: 36px; }
@@ -78,7 +79,7 @@
 .search-start .tagline { margin-bottom: 26px; }
 .syntax { display: grid; gap: 7px; margin: 0; font-size: 13.5px; }
 .syntax div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; }
-.syntax dt a { font-family: var(--mono); font-size: 12.5px; padding: 2px 7px; border-radius: 6px; background: var(--field); border: 1px solid var(--line); }
+.syntax dt a { font-size: 13px; padding: 2px 7px; border-radius: 6px; background: var(--field); border: 1px solid var(--line); }
 @media (hover: hover) { .syntax dt a:hover { border-color: var(--line-strong); } }
 .syntax dd { margin: 0; color: var(--muted); }
 @container content (max-width: 860px) {

@@ -29,7 +29,7 @@ def page_number() -> int:
 
 def view_mode() -> str:
     view = request.args.get("view") or current_user.view_mode
-    return view if view in VIEWS else "cards"
+    return view if view in VIEWS else "list"
 
 
 def choice(name: str, allowed, default: str) -> str:

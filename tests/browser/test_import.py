@@ -38,7 +38,7 @@ def test_a_backup(import_page, tmp_path):
     found.get_by_role("button", name="Import").click()
     expect(found.locator("[data-title]")).to_contain_text("Imported")
     found.get_by_role("link", name="See the library").click()
-    expect(page.locator(".card-title", has_text="pve1")).to_be_visible()
+    expect(page.locator(".row-title", has_text="pve1")).to_be_visible()
 
 
 def test_a_second_time_brings_nothing(import_page):

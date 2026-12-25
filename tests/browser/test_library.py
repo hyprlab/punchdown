@@ -21,30 +21,30 @@ def test_the_first_screen_of_an_empty_library(page):
 def test_cards_and_list_views(page, api):
     api.doc("First", "The body of the first")
     page.reload()
+    expect(page.locator(".grid--list .row")).to_have_count(1)
+    page.locator('.viewswitch-btn[title="Cards"]').click()
+    expect(page).to_have_url(re.compile(r"view=cards"))
     expect(page.locator(".grid--cards .card")).to_have_count(1)
     expect(page.locator(".card-dek")).to_have_text("The body of the first")
+    expect(page.locator(".viewswitch-btn.is-active")).to_have_attribute("title", "Cards")
     page.locator('.viewswitch-btn[title="List"]').click()
-    expect(page).to_have_url(re.compile(r"view=list"))
     expect(page.locator(".grid--list .row")).to_have_count(1)
-    expect(page.locator(".viewswitch-btn.is-active")).to_have_attribute("title", "List")
-    page.locator('.viewswitch-btn[title="Cards"]').click()
-    expect(page.locator(".grid--cards .card")).to_have_count(1)
 
 
 def test_the_default_view_is_a_preference(page, api):
     api.doc("First")
     open_settings(page)
-    page.locator(".seg").get_by_text("List").click()
+    page.locator(".seg").get_by_text("Cards").click()
     expect(page.locator("#toast")).to_have_text("Default view saved")
     page.goto("/")
-    expect(page.locator(".grid--list .row")).to_have_count(1)
+    expect(page.locator(".grid--cards .card")).to_have_count(1)
 
 
 def test_the_sort_menu(page, api):
     for title in ("banana", "Apple", "cherry"):
         api.doc(title)
     page.reload()
-    titles = page.locator(".card-title")
+    titles = page.locator(".row-title")
     expect(titles).to_have_text(["cherry", "Apple", "banana"])
     menu = page.locator("#sort-menu")
     menu.locator(".menubtn").click()
@@ -69,7 +69,7 @@ def test_filters_lead_to_what_is_missing(page, api):
     expect(filters.locator(".filter")).to_have_text(["All 2", "Not attached 1", "Untagged 1"])
     filters.get_by_text("Not attached").click()
     expect(page).to_have_url(re.compile("filter=loose"))
-    expect(page.locator(".card-title")).to_have_text(["Loose"])
+    expect(page.locator(".row-title")).to_have_text(["Loose"])
     expect(filters.locator(".is-active")).to_contain_text("Not attached")
 
 
@@ -90,10 +90,10 @@ def test_the_sidebar_counts_and_leads(page, api):
     nav.get_by_role("link", name=re.compile("Hardware")).click()
     expect(page.locator(".context-title")).to_have_text("Hardware")
     expect(page).to_have_title("Hardware · Punchdown")
-    expect(page.locator(".card-title")).to_have_text(["pve1"])
+    expect(page.locator(".row-title")).to_have_text(["pve1"])
     expect(nav.locator(".navitem.is-active")).to_contain_text("Hardware")
     nav.get_by_role("link", name=re.compile("Software")).click()
-    expect(page.locator(".card-title")).to_have_text(["Jellyfin"])
+    expect(page.locator(".row-title")).to_have_text(["Jellyfin"])
     page.locator("#sidebar-section-tags").get_by_text("media").click()
     expect(page.locator("h1.page-title")).to_have_text("#media")
 
@@ -103,7 +103,7 @@ def test_hardware_by_kind(page, api):
     api.asset("core", "switch")
     page.goto("/hardware")
     page.get_by_role("navigation", name="Kind").get_by_text("Switches").click()
-    expect(page.locator(".card-title")).to_have_text(["core"])
+    expect(page.locator(".row-title")).to_have_text(["core"])
     page.wait_for_load_state()
     page.get_by_role("button", name="Add switch").click()
     expect(page.locator("#panel .panel-title")).to_have_text("New switch")
@@ -174,7 +174,7 @@ def test_a_tag_s_page(page, api):
         [re.compile("Hardware and software"), re.compile("Documents")]
     )
     page.get_by_title("Also tagged cisco").click()
-    expect(page.locator(".card-title")).to_have_text(["Trunks"])
+    expect(page.locator(".row-title")).to_have_text(["Trunks"])
 
 
 def test_renaming_a_tag_changes_it_everywhere(page, api, server):

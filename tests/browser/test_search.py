@@ -54,7 +54,7 @@ def test_results_take_the_pane_and_leave_it(library, server):
     expect(card(page, "Replace a disk").locator(".hit-snippet mark")).to_have_text("zpool")
     page.keyboard.press("Escape")
     expect(page).to_have_url(server.url + "/")
-    expect(page.locator(".card-title")).to_have_count(3)
+    expect(page.locator(".row-title")).to_have_count(3)
     expect(page.locator("#search-input")).to_have_value("")
 
 
@@ -155,7 +155,7 @@ def test_the_server_gone(library, server):
     page.route("**/search?*", lambda route: route.abort())
     search(page, "zpool")
     expect(page.locator("#toast")).to_have_text("Can't reach the server.")
-    expect(page.locator(".card-title")).to_have_count(3)
+    expect(page.locator(".row-title")).to_have_count(3)
 
 
 def test_looking_something_up_while_writing(library):

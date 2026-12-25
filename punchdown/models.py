@@ -42,7 +42,7 @@ class User(UserMixin, db.Model):
     # Preferences live on the account, not in localStorage, so they follow the
     # user to another browser.
     theme = db.Column(db.String(10), default="system", nullable=False)  # system|light|dark
-    view_mode = db.Column(db.String(10), default="cards", nullable=False)  # cards|list
+    view_mode = db.Column(db.String(10), default="list", nullable=False)  # cards|list
     infinite_scroll = db.Column(db.Boolean, default=True, nullable=False)
     created_at = db.Column(db.DateTime, default=utcnow, nullable=False)
 

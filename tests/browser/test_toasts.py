@@ -10,7 +10,7 @@ from .conftest import wait_for_reload
 
 def test_a_confirmation_appears_and_leaves(page):
     page.get_by_role("button", name="Settings").click()
-    page.locator(".seg").get_by_text("List").click()
+    page.locator(".seg").get_by_text("Cards").click()
     toast = page.locator("#toast")
     expect(toast).to_have_text("Default view saved")
     expect(toast).to_have_attribute("role", "status")
@@ -20,7 +20,7 @@ def test_a_confirmation_appears_and_leaves(page):
 
 def test_a_toast_raised_in_a_dialog_shows_inside_it(page):
     page.get_by_role("button", name="Settings").click()
-    page.locator(".seg").get_by_text("List").click()
+    page.locator(".seg").get_by_text("Cards").click()
     expect(page.locator("#toast")).to_be_visible()
     assert page.evaluate("document.getElementById('toast').parentNode.id") == "settings-modal"
 
@@ -49,7 +49,7 @@ def test_an_error_is_red_and_says_what_happened(page):
         ),
     )
     page.get_by_role("button", name="Settings").click()
-    page.locator(".seg").get_by_text("List").click()
+    page.locator(".seg").get_by_text("Cards").click()
     toast = page.locator("#toast")
     expect(toast).to_have_text("Something went wrong on the server.")
     expect(toast).to_have_class(re.compile(r"\btoast--error\b"))
@@ -58,13 +58,13 @@ def test_an_error_is_red_and_says_what_happened(page):
 def test_an_error_without_a_body_still_says_something(page):
     page.route("**/settings", lambda route: route.fulfill(status=502, body="Bad gateway"))
     page.get_by_role("button", name="Settings").click()
-    page.locator(".seg").get_by_text("List").click()
+    page.locator(".seg").get_by_text("Cards").click()
     expect(page.locator("#toast")).to_have_text("Something went wrong.")
 
 
 def test_a_new_toast_replaces_the_last(page):
     page.get_by_role("button", name="Settings").click()
-    page.locator(".seg").get_by_text("List").click()
+    page.locator(".seg").get_by_text("Cards").click()
     expect(page.locator("#toast")).to_have_text("Default view saved")
     page.locator("#infinite-scroll").uncheck()
     expect(page.locator("#toast")).to_have_text("Load more records by hand")

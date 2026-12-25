@@ -176,10 +176,10 @@ def write(page):
 
 SCREENS = {
     "documents": ("/", None),
-    "documents-list": ("/?view=list", None),
+    "documents-cards": ("/?view=cards", None),
     "sort-menu": ("/?sort=title", lambda page: page.locator("#sort-menu .menubtn").click()),
     "hardware": ("/hardware", None),
-    "software-list": ("/software?view=list", None),
+    "software-cards": ("/software?view=cards", None),
     "document": ("/docs/1", None),
     "document-form": ("/docs/1", write),
     "asset": ("/assets/1", None),

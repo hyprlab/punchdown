@@ -36,8 +36,8 @@
     {% if record.address or record.details.url or record.details.ssh %}
     <div class="quick">
       {% if record.details.url %}<a class="btn" href="{{ record.details.url }}" target="_blank" rel="noopener noreferrer">{{ icon("external") }}Open</a>{% endif %}
-      {% if record.address %}<button type="button" class="btn mono" data-copy="{{ record.address }}" title="Copy the address">{{ record.address }}{{ icon("copy") }}</button>{% endif %}
-      {% if record.details.ssh %}<button type="button" class="btn mono" data-copy="ssh {{ record.details.ssh }}" title="Copy the command">ssh {{ record.details.ssh }}{{ icon("copy") }}</button>{% endif %}
+      {% if record.address %}<button type="button" class="btn digits" data-copy="{{ record.address }}" title="Copy the address">{{ record.address }}{{ icon("copy") }}</button>{% endif %}
+      {% if record.details.ssh %}<button type="button" class="btn digits" data-copy="ssh {{ record.details.ssh }}" title="Copy the command">ssh {{ record.details.ssh }}{{ icon("copy") }}</button>{% endif %}
     </div>
     {% endif %}
 
@@ -67,7 +67,7 @@
         <h2 class="block-title">Runs here <span>{{ record.live_guests|length }}</span></h2>
         {% if may_edit %}<button type="button" class="btn btn--xs" data-panel="{{ url_for('assets.choose', family='software', host=record.id) }}">{{ icon("plus") }}Add</button>{% endif %}
       </div>
-      <div class="grid--list">{% for guest in record.live_guests %}{{ asset_row(guest) }}{% endfor %}</div>
+      <div class="grid--list grid--runs">{% for guest in record.live_guests %}{{ asset_row(guest) }}{% endfor %}</div>
     </section>
     {% endif %}
 
@@ -94,8 +94,8 @@
       {% for row in record.interfaces %}
       <div class="address">
         {% if row.name %}<span class="address-name">{{ row.name }}</span>{% endif %}
-        {% if row.ip %}<span class="mono">{{ row.ip }}{{ copy(row.ip, "IP address") }}</span>{% endif %}
-        {% if row.mac %}<span class="mono address-mac">{{ row.mac }}{{ copy(row.mac, "MAC address") }}</span>{% endif %}
+        {% if row.ip %}<span class="digits">{{ row.ip }}{{ copy(row.ip, "IP address") }}</span>{% endif %}
+        {% if row.mac %}<span class="digits address-mac">{{ row.mac }}{{ copy(row.mac, "MAC address") }}</span>{% endif %}
       </div>
       {% endfor %}
     </section>
@@ -107,9 +107,9 @@
       {% for login, username in logins %}
       <div class="login" data-login="{{ url_for('assets.reveal', record_id=record.id, login_id=login.id) }}">
         {% if login.label %}<span class="address-name">{{ login.label }}</span>{% endif %}
-        {% if username %}<span class="mono">{{ username }}{{ copy(username, "username") }}</span>{% endif %}
+        {% if username %}<span class="digits">{{ username }}{{ copy(username, "username") }}</span>{% endif %}
         {% if login.password %}
-        <span class="mono login-password"><output>••••••••</output>
+        <span class="digits login-password"><output>••••••••</output>
           <button type="button" class="copybtn" data-login-show aria-label="Show the password" title="Show">{{ icon("eye") }}</button>
           <button type="button" class="copybtn" data-login-copy aria-label="Copy the password" title="Copy">{{ icon("copy") }}</button></span>
         {% endif %}

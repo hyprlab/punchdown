@@ -55,7 +55,7 @@
     <p class="card-sub">{{ record.spec.label }}{% if record.make %} · {{ record.make }}{% elif record.live_host %} on {{ record.live_host.name }}{% endif %}</p>
   </div>
   <p class="card-meta">
-    {% if record.address %}<span class="mono">{{ record.address }}</span>{% else %}{{ tags(record, 2) }}{% endif %}
+    {% if record.address %}<span class="digits">{{ record.address }}</span>{% else %}{{ tags(record, 2) }}{% endif %}
     <span class="doc-count">{{ icon("document") }}{{ count }}<span class="visually-hidden"> {{ "document" if count == 1 else "documents" }}</span></span>
   </p>
 </article>
@@ -67,7 +67,7 @@
   <span class="row-icon">{{ icon(record.icon) }}</span>
   <h3 class="row-title"><a class="card-link" href="{{ record|url_of }}">{{ title or record.name }}</a>{{ status(record) }}{{ pin(record) }}</h3>
   <span class="row-about">{{ record.spec.label }}{% if record.make %} · {{ record.make }}{% elif record.live_host %} on {{ record.live_host.name }}{% endif %}</span>
-  <span class="mono row-address">{{ record.address }}</span>
+  <span class="digits row-address">{{ record.address }}</span>
   <span class="doc-count" title="{{ count }} {{ 'document' if count == 1 else 'documents' }}">{{ icon("document") }}{{ count }}</span>
 </article>
 {% endmacro %}
