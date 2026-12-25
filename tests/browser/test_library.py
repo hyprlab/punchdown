@@ -96,7 +96,7 @@ def test_the_sidebar_counts_and_leads(page, api):
     nav = page.get_by_role("navigation", name="Library")
     expect(nav.locator(".navitem")).to_have_text(
         [
-            re.compile("Home"),
+            re.compile("Dashboard"),
             re.compile(r"Documents\s*1"),
             re.compile(r"Hardware\s*1"),
             re.compile(r"Software\s*1"),

@@ -1,14 +1,23 @@
 {% extends shell %}
 {% from "partials/bar.html" import heading with context %}
 {% from "partials/lists.html" import subjects, pin with context %}
-{% block page_title %}Home{% endblock %}
-{% block screen %}home{% endblock %}
-{% block bar_title %}{{ heading("Home") }}{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block screen %}dashboard{% endblock %}
+{% block bar_title %}{{ heading("Dashboard") }}{% endblock %}
 
 {% macro things(count, one, many, url) %}<a class="link" href="{{ url }}">{{ count or "no" }} {{ one if count == 1 else many }}</a>{% endmacro %}
 
-{# A thing others run on, and their icons, each the way to its page. #}
-{% macro host_card(asset, guests, most=20) %}
+{# Icons, each the way to its page. #}
+{% macro guest_icons(guests, most=20) %}
+<div class="guests">
+  {% set shown = guests if guests|length <= most else guests[:most - 1] %}
+  {% for guest in shown %}<a class="guest" href="{{ guest|url_of }}" title="{{ guest.name }}" aria-label="{{ guest.name }}">{{ icon(guest.icon) }}</a>{% endfor %}
+  {% if guests|length > shown|length %}<span class="guest">+{{ guests|length - shown|length }}</span>{% endif %}
+</div>
+{% endmacro %}
+
+{# A thing others run on, and what runs on it. #}
+{% macro host_card(asset, guests) %}
 <article class="card host">
   <span class="plate">{{ icon(asset.icon) }}</span>
   <div class="card-text">
@@ -16,11 +25,7 @@
     <p class="card-sub">{{ asset.make or asset.spec.label }}{% if asset.live_host %} on {{ asset.live_host.name }}{% endif %}</p>
   </div>
   <span class="host-address digits">{{ asset.address }}</span>
-  <div class="guests">
-    {% set shown = guests if guests|length <= most else guests[:most - 1] %}
-    {% for guest in shown %}<a class="guest" href="{{ guest|url_of }}" title="{{ guest.name }}" aria-label="{{ guest.name }}">{{ icon(guest.icon) }}</a>{% endfor %}
-    {% if guests|length > shown|length %}<span class="guest">+{{ guests|length - shown|length }}</span>{% endif %}
-  </div>
+  {{ guest_icons(guests) }}
 </article>
 {% endmacro %}
 
@@ -33,27 +38,36 @@
 {% include "partials/start.html" %}
 {% else %}
 {% set write = unwritten if current_user.may_edit else [] %}
-<div class="page home {{ 'home--plain' if not (due or write) }}">
+<div class="page dashboard {{ 'dashboard--plain' if not (due or write) }}">
   <div class="page-main">
     <header class="page-head">
       <h2 class="page-title">Welcome back{% if current_user.name %}, {{ current_user.name.split()[0] }}{% endif %}</h2>
-      <p class="page-lede home-lede">Your library has {{ things(hardware, "piece of hardware", "pieces of hardware", url_for("assets.hardware")) }},
+      <p class="page-lede dashboard-lede">Your library has {{ things(hardware, "piece of hardware", "pieces of hardware", url_for("assets.hardware")) }},
         {{ things(software, "of software", "of software", url_for("assets.software")) }} and
         {{ things(documents, "document", "documents", url_for("documents.index")) }}.</p>
     </header>
 
     {% if hosts %}
-    <section class="block" aria-labelledby="home-hosts">
-      <div class="block-head"><h2 class="block-title" id="home-hosts">What runs where</h2></div>
-      <div class="hosts">{% for asset in hosts %}{{ host_card(asset, running[asset.id]) }}{% endfor %}</div>
-      {% if more_hosts %}
-      <p class="home-more">Something also runs on {% for asset in more_hosts %}<a class="link" href="{{ asset|url_of }}">{{ asset.name }}</a>{{ " and " if loop.revindex == 2 else ", " if not loop.last }}{% endfor %}.</p>
-      {% endif %}
+    <section class="block" aria-labelledby="dashboard-hosts">
+      <div class="block-head"><h2 class="block-title" id="dashboard-hosts">Servers and apps</h2></div>
+      <div class="hosts">
+        {% for asset in hosts %}{{ host_card(asset, running[asset.id]) }}{% endfor %}
+        {% if more_hosts %}
+        <article class="card host">
+          <span class="plate">{{ icon("hardware") }}</span>
+          <div class="card-text">
+            <h3 class="card-title">Not matched</h3>
+            <p class="card-sub">{{ more_hosts|length }} more that run{{ 's' if more_hosts|length == 1 }} something</p>
+          </div>
+          {{ guest_icons(more_hosts) }}
+        </article>
+        {% endif %}
+      </div>
     </section>
     {% endif %}
 
-    <section class="block" aria-labelledby="home-recent">
-      <div class="block-head"><h2 class="block-title" id="home-recent">Lately</h2></div>
+    <section class="block" aria-labelledby="dashboard-recent">
+      <div class="block-head"><h2 class="block-title" id="dashboard-recent">Recent updates</h2></div>
       <div class="grid--list grid--recent">
         {% for record in recent %}
         <article class="row">

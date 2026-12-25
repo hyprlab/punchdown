@@ -41,7 +41,7 @@ KIND_PATHS = {
 }
 
 APP_PATHS = {
-    "home": '<path d="M4 11.3 12 4.5l8 6.8V19a1 1 0 0 1-1 1h-4.6v-5.6H9.6V20H5a1 1 0 0 1-1-1Z"/>',
+    "dashboard": '<rect x="4" y="4" width="7" height="9" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="5" rx="1.6"/><rect x="13.5" y="11.5" width="6.5" height="8.5" rx="1.6"/><rect x="4" y="15.5" width="7" height="4.5" rx="1.6"/>',
     "document": '<path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5ZM13.5 3.5v5h5M9 13h6M9 16.5h4"/>',
     "hardware": _BOX + '<path d="M7 7.2v.1M7 16.7v.1"/>',
     "software": '<path d="M12 3 20 7.2v9.6L12 21l-8-4.2V7.2ZM4 7.2l8 4.2 8-4.2M12 11.4V21"/>',

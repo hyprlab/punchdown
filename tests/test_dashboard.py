@@ -1,4 +1,4 @@
-"""The home page: what runs where, what is new, what is due and what nothing
+"""The dashboard: what runs where, what is new, what is due and what nothing
 is written about."""
 
 import re
@@ -11,7 +11,7 @@ from punchdown.models import utcnow
 from .conftest import add, write
 
 
-def home(client) -> str:
+def dashboard(client) -> str:
     resp = client.get("/")
     assert resp.status_code == 200
     return resp.get_data(as_text=True)
@@ -34,7 +34,7 @@ def test_a_library_in_one_sentence(client, post, admin):
     add(post, "pve1")
     add(post, "Jellyfin", "service")
     add(post, "Immich", "service")
-    text = re.sub(r"<[^>]*>|\s+", " ", home(client))
+    text = re.sub(r"<[^>]*>|\s+", " ", dashboard(client))
     assert "Welcome back" in text
     assert re.search(r"1 piece of hardware ?, 2 of software and no documents ?\.", re.sub(r"\s+", " ", text))
 
@@ -47,7 +47,7 @@ def test_what_runs_where(client, post, admin):
     add(post, "Caddy", "service", host_id=quiet)
     gone = add(post, "Gone", "service", host_id=quiet)
     post(f"/records/asset/{gone}/delete")
-    hosts = part(home(client), "What runs where")
+    hosts = part(dashboard(client), "Servers and apps")
     assert names(hosts) == ["beta", "alpha"]  # the one with the most first
     assert re.findall(r'class="guest" href="([^"]*)" title="(\w+)"', hosts)[0] == (f"/assets/{vm}", "docker")
     assert "Jellyfin" in hosts and "Caddy" in hosts and "Gone" not in hosts and "Alone" not in hosts
@@ -58,16 +58,17 @@ def test_more_hosts_and_guests_than_there_is_room_for(client, post, admin):
         host = add(post, f"host{number}")
         for guest in range(21 if number == 0 else 1):
             add(post, f"app{number}-{guest}", "service", host_id=host)
-    hosts = part(home(client), "What runs where")
+    hosts = part(dashboard(client), "Servers and apps")
     assert names(hosts) == [f"host{n}" for n in range(6)]
     assert '<span class="guest">+2</span>' in hosts and hosts.count('title="app0-') == 19
-    rest = re.sub(r"<[^>]*>", "", hosts.partition("Something also runs on")[2])
-    assert rest.strip() == "host6 and host7."
+    rest = hosts.partition("Not matched")[2]
+    assert "2 more that run something" in rest
+    assert re.findall(r'class="guest" href="[^"]*" title="(\w+)"', rest) == ["host6", "host7"]
 
 
 def test_nothing_runs_on_anything(client, post, admin):
     add(post, "pve1")
-    assert "What runs where" not in home(client)
+    assert "Servers and apps" not in dashboard(client)
 
 
 def test_what_changed_lately(client, post, admin):
@@ -75,7 +76,7 @@ def test_what_changed_lately(client, post, admin):
     for number in range(8):
         write(post, f"Note {number}", assets=[first])
     post(f"/assets/{first}", {"name": "pve1", "kind": "server", "version": 1, "notes": "New"})
-    recent = part(home(client), "Lately")
+    recent = part(dashboard(client), "Recent updates")
     assert names(recent) == ["pve1", *(f"Note {n}" for n in range(7, 0, -1))]
     assert f'href="/assets/{first}"' in recent
 
@@ -94,7 +95,7 @@ def test_what_changed_lately(client, post, admin):
 )
 def test_a_date_that_is_near(client, post, admin, days, said):
     add(post, "pve1", details={"warranty": in_days(days)})
-    due = part(home(client), "Coming up")
+    due = part(dashboard(client), "Coming up")
     if said is None:
         assert not due
     else:
@@ -105,7 +106,7 @@ def test_the_nearest_date_is_first_and_what_is_retired_has_none(client, post, ad
     add(post, "Later", details={"warranty": in_days(20)})
     add(post, "Sooner", "certificate", details={"expires": in_days(5)})
     add(post, "Old", details={"warranty": in_days(5), "status": "Retired"})
-    page = home(client)
+    page = dashboard(client)
     assert re.findall(r"<span>(\w+)<small>", part(page, "Coming up")) == ["Sooner", "Later"]
     assert "Old<small>" not in part(page, "Nothing written yet")
 
@@ -117,7 +118,7 @@ def test_a_date_an_import_brought_as_words(client, post, admin, app):
     with app.app_context():
         db.session.get(Asset, asset).details = {"warranty": "next spring"}
         db.session.commit()
-    assert "Coming up" not in home(client)
+    assert "Coming up" not in dashboard(client)
 
 
 def test_what_nothing_is_written_about(client, post, second_user):
@@ -125,18 +126,18 @@ def test_what_nothing_is_written_about(client, post, second_user):
     add(post, "Jellyfin", "service", host_id=host)
     add(post, "core-sw", "switch")
     write(post, "The NAS", assets=[written])
-    waiting = part(home(client), "Nothing written yet")
+    waiting = part(dashboard(client), "Nothing written yet")
     assert re.findall(r"<span>([\w-]+)<small>([^<]*)<", waiting) == [
         ("pve1", "Runs 1 thing"),
         ("core-sw", "Switch"),
     ]
     assert f'data-panel="/docs/form?asset={host}"' in waiting
-    assert "Nothing written yet" not in home(second_user[0])  # who only reads can't write it
+    assert "Nothing written yet" not in dashboard(second_user[0])  # who only reads can't write it
 
 
 def test_a_deleted_document_no_longer_counts(client, post, admin):
     host = add(post, "pve1")
     document = write(post, "About it", assets=[host])
-    assert "Nothing written yet" not in home(client)
+    assert "Nothing written yet" not in dashboard(client)
     post(f"/records/document/{document}/delete")
-    assert "pve1" in part(home(client), "Nothing written yet")
+    assert "pve1" in part(dashboard(client), "Nothing written yet")

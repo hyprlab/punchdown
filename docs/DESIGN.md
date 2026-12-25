@@ -34,9 +34,10 @@ them out of the image.
   point whatever is beside it.
 - **So is adding**: a plus for a document and the hardware icon for hardware or software, at the
   end of the topbar. On a phone a page's own buttons take their place. There is no tool dock.
-- **Home shows the things themselves.** What runs where, as the icons of what is running; what was
-  changed lately; the dates that are near; what nothing is written about. The counts are one
-  sentence: no tiles of numbers, no boxes of widgets, and a part with nothing to say isn't there.
+- **The dashboard shows the things themselves.** What runs where, as the icons of what is running;
+  what was changed lately; the dates that are near; what nothing is written about. The counts are
+  one sentence: no tiles of numbers, no boxes of widgets, and a part with nothing to say isn't
+  there.
 - **Undo, not "Are you sure?"** A question is asked only before what can't be undone.
 - **An icon says what kind of thing it is.** Each kind has its own, on a grey plate where it leads.
   One a person chose takes its place everywhere, in the text's color unless it has its own.
@@ -50,7 +51,7 @@ them out of the image.
 | `.tag`, `.subject`, `.asset-chip` | A tag; what a document is about, in a list and on its page |
 | `.filters`, `.filter`, `.facet` | Filters over a list, and beside search results |
 | `.page`, `.page-main`, `.rail` | A record's page: its column of at most 760px, and the facts and links beside it, or under it when the pane is narrow |
-| `.host`, `.guest` | On the home page, something others run on, and the icon of each |
+| `.host`, `.guest` | On the dashboard, something others run on, and the icon of each |
 | `.block`, `.quick`, `.fact`, `.login` | A list on the page of an asset; its address and link; its fields; a sign-in |
 | `.prose` | Rendered Markdown |
 | `.panel`, `.panel-head`, `.panel-body`, `.panel-foot` | The panel: a third column of the shell that can be dragged wider, over the page under 1180px and over everything under 700px |

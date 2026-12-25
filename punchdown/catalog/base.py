@@ -22,7 +22,7 @@ class Field:
     unit: str = ""
     # No two records share it, so what was typed for one is no help for another.
     own: bool = False
-    # A date to be ready for: the home page says when it is near (main.py).
+    # A date to be ready for: the dashboard says when it is near (main.py).
     due: bool = False
 
     @property

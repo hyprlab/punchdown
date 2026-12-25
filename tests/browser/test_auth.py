@@ -75,7 +75,7 @@ def test_signing_in_and_out(new_page, server):
     page.fill('input[name="password"]', ADMIN["password"])
     page.get_by_role("button", name="Sign in").click()
     expect(page).to_have_url(server.url + "/")
-    expect(page.locator(".context-title")).to_have_text("Home")
+    expect(page.locator(".context-title")).to_have_text("Dashboard")
 
     page.get_by_role("button", name="Sign out").click()
     expect(page).to_have_url(server.url + "/login")

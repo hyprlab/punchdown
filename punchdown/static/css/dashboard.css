@@ -1,11 +1,10 @@
-/* The home page (main.py): what runs where, and what was worked on lately.
+/* The dashboard (main.py): what runs where, and what was worked on lately.
    The rail beside them is that of a record's page. */
 
-.home--plain { grid-template-columns: minmax(0, 760px); }
-.home-lede { font-size: 15px; color: var(--muted); }
-.home-lede .link, .home-more .link { font-weight: 550; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; }
-@media (hover: hover) { :is(.home-lede, .home-more) .link:hover { text-decoration-color: var(--accent); } }
-.home-more { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+.dashboard--plain { grid-template-columns: minmax(0, 760px); }
+.dashboard-lede { font-size: 15px; color: var(--muted); }
+.dashboard-lede .link { font-weight: 550; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; }
+@media (hover: hover) { .dashboard-lede .link:hover { text-decoration-color: var(--accent); } }
 .hosts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
 .host { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-content: start; align-items: center; gap: 14px 12px; }
 .host-address { align-self: start; margin-top: 3px; font-size: 12.5px; color: var(--faint); }

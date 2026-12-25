@@ -92,7 +92,7 @@ running it.
 
 ## The interface
 
-- A home page to land on: each machine with the icons of everything that runs on it, what was
+- A dashboard to land on: each machine with the icons of everything that runs on it, what was
   changed lately, warranties, renewals and certificates that end in the next 60 days or did in the
   last 30, and the hardware nothing is written about yet, with a button to write it.
 - The sidebar on the left, the page in the middle, and forms in a panel on the right whose width

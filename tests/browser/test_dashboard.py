@@ -1,4 +1,4 @@
-"""Landing on the home page, and the ways on from it."""
+"""Landing on the dashboard, and the ways on from it."""
 
 import re
 
@@ -19,7 +19,7 @@ def homelab(api):
 def test_the_app_opens_on_it(page, homelab):
     page.locator(".brand").click()
     expect(page.locator(".page-title")).to_have_text("Welcome back, Ada")
-    expect(page.locator(".sidebar .is-active")).to_have_text("Home")
+    expect(page.locator(".sidebar .is-active")).to_have_text("Dashboard")
     page.locator(".host .guest").click()
     expect(page.locator("#pane h1.page-title")).to_have_text("Jellyfin")
 

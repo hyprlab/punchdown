@@ -1,4 +1,4 @@
-"""The home page: what runs where, what was worked on lately, the dates that
+"""The dashboard: what runs where, what was worked on lately, the dates that
 are near, and what nothing is written about yet. A library with nothing in it
 says how to start instead."""
 
@@ -45,7 +45,7 @@ def index():
     hosts = [asset for asset in busiest if running[asset.id]]
     recent = _recent(assets)
     return shell.page(
-        "home.html",
+        "dashboard.html",
         fresh=not recent,
         hosts=hosts[:HOSTS],
         more_hosts=hosts[HOSTS:],

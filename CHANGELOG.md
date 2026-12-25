@@ -7,7 +7,7 @@ All notable changes to Punchdown are documented here. The format follows
 ## Unreleased
 
 ### Added
-- A home page with what runs where, what changed lately, the renewals and warranties that are near, and what has no document yet
+- A dashboard with what runs where, what changed lately, the renewals and warranties that are near, and what has no document yet
 - Pages for hardware and software, with fields for each of 32 kinds, IP and MAC addresses, and sign-ins stored encrypted
 - Asset tags given to new hardware, PD-1000 and up, with a prefix and numbering of your own in Settings
 - Storage as a row for each sort of drive, with what it is used for to tick and notes

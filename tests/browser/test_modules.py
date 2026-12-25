@@ -14,7 +14,7 @@ def test_every_module_request_is_versioned_and_made_once(new_page, api):
     )
     page.goto("/")
     page.wait_for_load_state("networkidle")
-    expect(page.locator(".context-title")).to_have_text("Home")
+    expect(page.locator(".context-title")).to_have_text("Dashboard")
     assert scripts, "no modules were requested"
     paths = [re.sub(r"\?.*", "", url) for url in scripts]
     assert all(re.search(r"\.js\?v=\d+$", url) for url in scripts), scripts

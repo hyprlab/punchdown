@@ -178,7 +178,7 @@ def write(page):
 
 
 SCREENS = {
-    "home": ("/", None),
+    "dashboard": ("/", None),
     "documents": ("/docs", None),
     "documents-cards": ("/docs?view=cards", None),
     "sort-menu": ("/docs?sort=title", lambda page: page.locator("#sort-menu .menubtn").click()),
@@ -201,7 +201,7 @@ SCREENS = {
 }
 # On every size, and only on the desktop.
 EVERYWHERE = [
-    "home",
+    "dashboard",
     "documents",
     "document",
     "document-form",
