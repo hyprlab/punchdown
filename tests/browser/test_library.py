@@ -32,6 +32,20 @@ def test_cards_and_list_views(page, api):
     expect(page.locator(".grid--list .row")).to_have_count(1)
 
 
+def test_long_names_give_way_to_the_title(page, api):
+    about = [api.asset(f"AirPort Extreme Base Station number {n}", "access_point") for n in range(4)]
+    api.doc("Wi-Fi: which access point goes where", assets=about, tags=["network/wifi", "radio"])
+    page.reload()
+    cut = "e => e.scrollWidth > e.clientWidth"
+    assert not page.locator(".row-title a").evaluate(cut)
+    assert page.locator(".row-about .subject span").first.evaluate(cut)
+    page.goto("/docs?view=cards")
+    kicker = page.locator(".kicker")
+    assert not kicker.evaluate(cut)
+    boxes = [one.bounding_box() for one in kicker.locator(".subject").all()]
+    assert all(a["x"] + a["width"] <= b["x"] for a, b in zip(boxes, boxes[1:], strict=False))
+
+
 def test_the_default_view_is_a_preference(page, api):
     api.doc("First")
     open_settings(page)

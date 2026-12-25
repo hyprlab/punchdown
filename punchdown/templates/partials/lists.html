@@ -14,8 +14,8 @@
 {#- What a document is about. On an asset's own page `but` leaves that one out. -#}
 {% macro subjects(document, limit=3, but=none) -%}
 {%- set assets = document.live_assets|reject("equalto", but)|list %}
-{%- for asset in assets[:limit] %}<span class="subject">{{ icon(asset.icon) }}{{ asset.name }}</span>{% endfor %}
-{%- if assets|length > limit %}<span class="subject">+{{ assets|length - limit }}</span>{% endif %}
+{%- for asset in assets[:limit] %}<span class="subject">{{ icon(asset.icon) }}<span>{{ asset.name }}</span></span>{% endfor %}
+{%- if assets|length > limit %}<span class="subject subject--more">+{{ assets|length - limit }}</span>{% endif %}
 {%- endmacro %}
 
 {% macro pin(record) -%}
