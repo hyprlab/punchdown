@@ -1,4 +1,4 @@
-"""Settings > Tags, Backups and Encryption, in the browser."""
+"""Settings > Tags, Backups, Encryption and API tokens, in the browser."""
 
 from pathlib import Path
 
@@ -170,6 +170,31 @@ def test_the_key(page, api, server, section, tmp_path):
     page.locator("[data-login-show]").click()
     expect(page.locator("[data-login] output").last).to_have_text("hunter2")
     expect(section("encryption")).to_contain_text("pve1 · SSH")
+
+
+# ———— API tokens ————
+
+
+def test_a_token(page, api, section):
+    pane = section("tokens")
+    pane.get_by_label("What it is for").fill("Assistant")
+    pane.get_by_text("Read and change").first.click()
+    pane.get_by_role("button", name="Make a token").click()
+    expect(pane.locator("#token-text")).to_contain_text("pd_")
+    token = pane.locator("#token-text").text_content()
+    expect(pane.locator("#token-setup")).to_contain_text(f"Bearer {token}")
+    headers = {"Authorization": f"Bearer {token}"}
+    made = page.request.post("/api/v1/documents", headers=headers, data={"title": "From a script"})
+    assert made.ok
+    # Closing the window is the end of seeing it.
+    wait_for_reload(page, lambda: page.keyboard.press("Escape"))
+    pane = section("tokens")
+    expect(page.locator("body")).not_to_contain_text(token)
+    expect(pane.locator("[data-token]")).to_contain_text("Assistant")
+    pane.get_by_role("button", name="Revoke").click()
+    wait_for_reload(page, lambda: answer(page, "Revoke"))
+    expect(pane.locator("[data-token]")).to_have_count(0)
+    assert page.request.get("/api/v1/me", headers=headers).status == 401
 
 
 def test_the_way_to_the_importer(page, section):

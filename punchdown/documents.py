@@ -121,12 +121,17 @@ def _apply(document: Document, data: dict) -> None:
     document.assets = Asset.live().filter(Asset.id.in_(ids)).all() + trashed
 
 
-def _save(document: Document, data: dict, renamed_from: str = ""):
+def store(document: Document, data: dict, renamed_from: str = "") -> None:
+    """Put a form's values on a document and save it. The API's way in too."""
     db.session.add(document)
     _apply(document, data)
     db.session.flush()
     tagging.tag_document(document, tagging.clean_list(data.get("tags")))
     saving.saved(document, renamed_from)
+
+
+def _save(document: Document, data: dict, renamed_from: str = ""):
+    store(document, data, renamed_from)
     return jsonify(ok=True, url=links.url_of(document), id=document.id, version=document.version)
 
 

@@ -25,7 +25,8 @@ Only the latest stable release receives security fixes.
 | Password guessing | Salted hashes (Werkzeug's scrypt/pbkdf2); a throttle of eight failures per account and address per fifteen minutes; optional Cloudflare Turnstile, turned on in Settings > Security only after a challenge passes with the new keys |
 | Open redirects | The post-sign-in `next` must be a same-site path |
 | Session theft | `HttpOnly` and `SameSite=Lax` cookies; `Secure` with `SESSION_COOKIE_SECURE=1`; sign-in ids carry a stamp of the password, so changing or resetting it ends every other session and remember-me cookie of the account |
-| Reading the saved passwords | Usernames and passwords are encrypted (Fernet: AES-128-CBC with an HMAC) under a key that is never in the database. A password is sent only when it is asked for, one at a time, to an account that can edit, and who asked is kept for a year; pages, forms, search, drafts and backups never hold one that can be read |
+| Reading the saved passwords | Usernames and passwords are encrypted (Fernet: AES-128-CBC with an HMAC) under a key that is never in the database. A password is sent only when it is asked for, one at a time, to an account that can edit, and who asked is kept for a year; pages, forms, search, drafts, the API and backups never hold one that can be read |
+| API tokens | 256 random bits, of which only a hash is stored. They open the API and the MCP server and nothing else, and those two never look at the session cookie, so another site can't use a sign-in. A token never does more than its account may at that moment, and a restore ends them all |
 | A hostile backup | Only an admin can add one. It is checked before it is kept and again before it is restored: nothing but what a backup has, no links, an intact database with an admin in it, not from a newer version |
 | An account that only reads | Every route that changes something refuses it, and it never sees sign-ins |
 | Files put in documents | Served only to someone signed in, from random names, with `nosniff`; anything but common image types is a download |
@@ -38,6 +39,8 @@ Only the latest stable release receives security fixes.
 
 ## Out of scope
 
+- Changing a password doesn't revoke the account's API tokens; that is done one by one, in Settings >
+  API tokens. Deleting the account does.
 - Everyone who can sign in reads the whole library; there are no private records.
 - Whoever can read the volume has both the database and the generated key, unless
   `SECRETS_KEY` is kept elsewhere.

@@ -11,6 +11,7 @@ from .conftest import PHONE, SHORT, open_settings, scroll_partway, wait_for_relo
 SECTIONS = [
     ("appearance", "Appearance"),
     ("account", "Account"),
+    ("tokens", "API tokens"),
     ("tags", "Tags"),
     ("labels", "Asset tags"),
     ("import", "Import"),
@@ -78,7 +79,7 @@ def test_arrow_keys_move_through_the_rail(page):
     page.locator(".settings-navitem.is-active").focus()
     for key, expected in [
         ("ArrowDown", "account"),
-        ("ArrowDown", "tags"),
+        ("ArrowDown", "tokens"),
         ("End", "about"),
         ("ArrowDown", "appearance"),
         ("ArrowUp", "about"),

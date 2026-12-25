@@ -14,6 +14,7 @@ import "./admin.js";
 import "./label-settings.js";
 import "./encryption.js";
 import "./backups.js";
+import "./tokens.js";
 import "./turnstile.js";
 import "./asset-form.js";
 import "./document-form.js";

@@ -106,7 +106,7 @@ def test_registration_open(new_page, server):
     expect(page).to_have_url(server.url + "/")
     expect(page.locator("#user-name")).to_have_text("Grace")
     page.get_by_role("button", name="Settings").click()
-    expect(page.locator(".settings-navitem")).to_have_text(["Appearance", "Account", "About"])
+    expect(page.locator(".settings-navitem")).to_have_text(["Appearance", "Account", "API tokens", "About"])
 
 
 def test_registration_closed(new_page, server):

@@ -6,6 +6,7 @@
 {% set settings_sections = [
   ('appearance', 'Appearance', 'Preferences', 'sun'),
   ('account', 'Account', 'Preferences', 'account'),
+  ('tokens', 'API tokens', 'Preferences', 'code'),
 ] + ([
   ('tags', 'Tags', 'Library', 'tag'),
 ] if current_user.may_edit else []) + ([

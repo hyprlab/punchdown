@@ -29,6 +29,7 @@ attached to it. It runs in one Docker container with its data in one SQLite volu
 - An importer for Hyprvolt libraries
 - Viewers, editors and admins
 - Automatic backups, restored from the app
+- A REST API and an MCP server, for scripts and assistants, with tokens that can be read only
 - Light and dark themes, and the same app on a phone
 
 The full list is in [docs/FEATURES.md](docs/FEATURES.md).
@@ -49,7 +50,7 @@ Configuration is covered in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 | | |
 | --- | --- |
-| [Documentation](docs/DOCUMENTATION.md) | Configuration, backups, search, Markdown, importing from Hyprvolt |
+| [Documentation](docs/DOCUMENTATION.md) | Configuration, backups, the API and MCP, search, Markdown, importing from Hyprvolt |
 | [Architecture](docs/ARCHITECTURE.md) | How the pieces fit, and why |
 | [Contributing](docs/CONTRIBUTING.md) | Commits, prose style, tests |
 | [Releasing](docs/RELEASING.md) | Versions, the beta and stable channels |

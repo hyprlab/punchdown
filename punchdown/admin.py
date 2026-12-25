@@ -4,6 +4,7 @@ from flask import Blueprint, current_app, jsonify
 from flask_login import current_user
 
 from . import backups, brand, encryption, numbering, turnstile
+from .api import tokens
 from .library import Asset, Document
 from .models import ROLES, User, db, get_setting, int_setting, set_setting
 from .security import admin_required
@@ -33,11 +34,12 @@ def new_role() -> str:
 
 
 def pane_context() -> dict:
-    """What the settings sections only an admin has need, so they cost an
+    """What the settings sections need. Those only an admin has cost an
     ordinary account no query."""
+    found = {"api_tokens": tokens.own()}
     if not current_user.is_admin:
-        return {}
-    return {
+        return found
+    return found | {
         "roles": ROLES,
         "new_role": new_role(),
         "admin_users": User.query.order_by(User.created_at).all(),

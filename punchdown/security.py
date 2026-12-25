@@ -7,7 +7,7 @@ from functools import wraps
 from flask import Flask, abort, request, session
 from flask_login import current_user, login_required
 
-from .errors import json_error
+from .errors import for_programs, json_error
 
 
 def csrf_token() -> str:
@@ -19,7 +19,7 @@ def csrf_token() -> str:
 
 
 def check_csrf():
-    if request.method not in ("POST", "PUT", "PATCH", "DELETE"):
+    if request.method not in ("POST", "PUT", "PATCH", "DELETE") or for_programs():
         return None
     sent = request.headers.get("X-CSRF") or request.form.get("_csrf") or ""
     expected = session.get("_csrf", "")

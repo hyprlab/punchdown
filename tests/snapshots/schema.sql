@@ -1,3 +1,6 @@
+-- index ix_api_tokens_user_id
+CREATE INDEX ix_api_tokens_user_id ON api_tokens (user_id);
+
 -- index ix_asset_tags_tag_id
 CREATE INDEX ix_asset_tags_tag_id ON asset_tags (tag_id);
 
@@ -48,6 +51,21 @@ CREATE INDEX ix_reveals_at ON reveals (at);
 
 -- index ix_users_username
 CREATE UNIQUE INDEX ix_users_username ON users (username);
+
+-- table api_tokens
+CREATE TABLE api_tokens (
+	id INTEGER NOT NULL,
+	user_id INTEGER NOT NULL,
+	name VARCHAR(80) NOT NULL,
+	token_hash VARCHAR(64) NOT NULL,
+	start VARCHAR(8) NOT NULL,
+	read_only BOOLEAN NOT NULL,
+	created_at DATETIME NOT NULL,
+	last_used_at DATETIME,
+	PRIMARY KEY (id),
+	FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE,
+	UNIQUE (token_hash)
+);
 
 -- table artwork
 CREATE TABLE artwork (

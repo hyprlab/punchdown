@@ -153,7 +153,7 @@ def test_a_plain_account_has_no_admin_sections(new_page, api, server):
     page = new_page(bob)
     page.goto("/")
     page.get_by_role("button", name="Settings").click()
-    expect(page.locator(".settings-navitem")).to_have_text(["Appearance", "Account", "About"])
+    expect(page.locator(".settings-navitem")).to_have_text(["Appearance", "Account", "API tokens", "About"])
     expect(page.locator(".settings-nav-label")).to_have_text(["Preferences"])
     expect(page.locator("#reg-open")).to_have_count(0)
     expect(page.locator("#ts-form")).to_have_count(0)

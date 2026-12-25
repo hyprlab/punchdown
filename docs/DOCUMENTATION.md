@@ -137,7 +137,7 @@ backup is one `.tar.gz` with the library, the files put in it, the accounts and 
 admin can also make one by hand, download it, and restore one.
 
 Restoring replaces everything with what the backup has. What was there is backed up first, so you
-can go back to it. To move to another
+can go back to it. API tokens are not restored, so one that was revoked doesn't work again. To move to another
 server, set Punchdown up there, add the backup file and restore it.
 
 Two things to see to yourself:
@@ -315,6 +315,52 @@ Some things take another form here, as this app has only hardware, software and 
   device, service or domain they belong to.
 - People, vendors, contracts, maintenance and changes become documents with a tag.
 - Restricted documents are left out unless you ask for them: here, everyone who signs in can read them.
+
+## API and MCP
+
+A script or an assistant can use the library with a token from Settings > API tokens. A token acts
+as the account that made it, with that account's role, and can be limited to reading. It is shown
+once, works until it is revoked, and never gives or takes a username or password.
+
+```sh
+curl -H "Authorization: Bearer pd_..." http://localhost:8114/api/v1
+```
+
+That address lists everything the API can do, with the arguments each call takes. A `GET` or
+`DELETE` takes them in the address, the others as a JSON object. An error is `{"error": "..."}`,
+in words.
+
+| Call | Does |
+| --- | --- |
+| `GET /me` | Say whose token it is |
+| `GET /search?query=...` | [Search](#search), with the same filters |
+| `GET /kinds`, `GET /kinds/{kind}` | List the kinds, and the fields one has |
+| `GET /assets`, `POST /assets` | List or add hardware and software |
+| `GET`, `PATCH`, `DELETE /assets/{id}` | Read, change or delete one |
+| `POST /assets/{id}/restore` | Bring one back from the trash |
+| The same under `/documents` | For documents |
+| `GET /tags`, `POST /tags/rename`, `POST /tags/remove` | List, rename or remove tags |
+
+`PATCH` changes only what you send. Send the `version` you read with it, and it is refused if
+someone saved in between.
+
+The MCP server is at `/mcp` and offers the same as tools. Assistants that connect to a server over
+HTTP take something like this in their settings, which Settings > API tokens fills in for you:
+
+```json
+{
+  "mcpServers": {
+    "punchdown": {
+      "type": "http",
+      "url": "http://localhost:8114/mcp",
+      "headers": { "Authorization": "Bearer pd_..." }
+    }
+  }
+}
+```
+
+What an assistant reads goes to whoever runs it. Give it a token that only reads unless it should
+write.
 
 ## Keyboard
 

@@ -138,11 +138,11 @@ def form(record_id):
     values, extras, tags = asset.details, asset.extras, [tag.name for tag in asset.tags]
     if kind.key != asset.kind:
         values, extras = asset_form.carried(asset, kind)
-        tags = _retagged(tags, asset.spec.tag, kind.tag)
+        tags = retagged(tags, asset.spec.tag, kind.tag)
     return _form(asset, kind, values, extras, asset.live_host, tags)
 
 
-def _retagged(tags: list[str], old: str, new: str) -> list[str]:
+def retagged(tags: list[str], old: str, new: str) -> list[str]:
     """The tag of the old kind made that of the new one, if it is still there."""
     if old not in tags:
         return tags
@@ -180,7 +180,8 @@ def models(kind, field):
 # ———— Saving ————
 
 
-def _save(asset: Asset, data: dict, renamed_from: str = ""):
+def store(asset: Asset, data: dict, renamed_from: str = "") -> None:
+    """Put a form's values on an asset and save it. The API's way in too."""
     with db.session.no_autoflush:
         asset_form.apply(asset, data)
         if asset.id is None:
@@ -188,6 +189,10 @@ def _save(asset: Asset, data: dict, renamed_from: str = ""):
         db.session.add(asset)
     tagging.tag_asset(asset, tagging.clean_list(data.get("tags")))
     saving.saved(asset, renamed_from)
+
+
+def _save(asset: Asset, data: dict, renamed_from: str = ""):
+    store(asset, data, renamed_from)
     return jsonify(ok=True, url=links.url_of(asset), id=asset.id, version=asset.version)
 
 

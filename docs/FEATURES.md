@@ -14,6 +14,7 @@ running it.
 - [Moving from Hyprvolt](#moving-from-hyprvolt)
 - [The interface](#the-interface)
 - [Accounts](#accounts)
+- [API and MCP](#api-and-mcp)
 - [Operations](#operations)
 
 ## Hardware and software
@@ -116,6 +117,14 @@ running it.
   looked at which password.
 - In Settings > About, an admin can check GitHub for a newer release and anyone
   can open the release notes.
+
+## API and MCP
+
+- Tokens for scripts and assistants, made and revoked by each account, read only if you like.
+- A REST API over the whole library, which describes itself.
+- An MCP server with the same as tools: an assistant can search, read, write documents and fill in
+  hardware and software. Usernames and passwords are out of its reach
+  ([API and MCP](DOCUMENTATION.md#api-and-mcp)).
 
 ## Operations
 

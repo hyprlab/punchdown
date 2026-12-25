@@ -1,0 +1,48 @@
+      <p class="hint">A token lets a script or an assistant use the library as you, with your role. None can see or change a username or password.</p>
+      <form class="stack" id="token-new">
+        <label class="field"><span class="field-label">What it is for</span>
+          <input name="name" maxlength="80" placeholder="Token {{ api_tokens|length + 1 }}" autocomplete="off"></label>
+        {% if current_user.may_edit %}
+        <div class="seg">
+          <label><input type="radio" name="write" value="" checked><span>Read only</span></label>
+          <label><input type="radio" name="write" value="1"><span>Read and change</span></label>
+        </div>
+        {% endif %}
+        <p class="form-error" hidden></p>
+        <button class="btn btn--primary" type="submit">Make a token</button>
+      </form>
+      <div class="notice token-made" id="token-made" role="status" hidden>
+        <strong>Copy it now: it is not shown again.</strong>
+        <span class="token-line"><code id="token-text"></code><button type="button" class="iconbtn iconbtn--sm" data-copy="" aria-label="Copy the token" title="Copy">{{ icon("copy") }}</button></span>
+      </div>
+
+      <p class="setting-label setting-label--spaced">Your tokens</p>
+      <ul class="manage-list" id="token-list">
+        {% for token in api_tokens %}
+        <li class="manage-item" data-token="{{ token.id }}" data-name="{{ token.name }}">
+          <div class="manage-meta">
+            <span class="manage-title">{{ token.name }} <span class="chip chip--muted">{{ "Read and change" if token.may_write else "Read only" }}</span></span>
+            <span class="manage-sub">{{ token.start }}… · {% if token.last_used_at %}used {{ token.last_used_at|ago }}{% else %}not used yet{% endif %}</span>
+          </div>
+          <button type="button" class="btn btn--xs" data-token-revoke>Revoke</button>
+        </li>
+        {% else %}
+        <li class="hint" data-none>None yet.</li>
+        {% endfor %}
+      </ul>
+
+      <p class="setting-label setting-label--spaced">Connect an assistant</p>
+      <p class="hint">Punchdown is an MCP server at <code>{{ request.url_root }}mcp</code>. Most assistants take this in their settings:</p>
+      <div class="code token-setup"><button type="button" class="iconbtn iconbtn--sm code-copy" data-copy-code aria-label="Copy" title="Copy">{{ icon("copy") }}</button><pre><code id="token-setup">{
+  "mcpServers": {
+    "punchdown": {
+      "type": "http",
+      "url": "{{ request.url_root }}mcp",
+      "headers": { "Authorization": "Bearer <span data-token-here>YOUR_TOKEN</span>" }
+    }
+  }
+}</code></pre></div>
+
+      <p class="setting-label setting-label--spaced">Write a script</p>
+      <p class="hint">The API is JSON over HTTP, and <code>/api/v1</code> lists all it can do:</p>
+      <div class="code token-setup"><button type="button" class="iconbtn iconbtn--sm code-copy" data-copy-code aria-label="Copy" title="Copy">{{ icon("copy") }}</button><pre><code>curl -H "Authorization: Bearer <span data-token-here>YOUR_TOKEN</span>" {{ request.url_root }}api/v1</code></pre></div>

@@ -11,6 +11,7 @@ import threading
 from flask import Blueprint, Flask, current_app, jsonify, redirect, render_template, request, url_for
 from flask_login import login_user
 
+from .errors import for_programs, json_error
 from .models import User, db, set_setting
 from .validation import (
     check,
@@ -59,6 +60,8 @@ def steer_to_setup():
     if request.endpoint in OPEN_BEFORE_SETUP:
         return None
     if needs_setup():
+        if for_programs():
+            return json_error("This instance isn't set up yet. Open it in a browser first.", 503)
         return redirect(url_for("setup.wizard"))
     return None
 

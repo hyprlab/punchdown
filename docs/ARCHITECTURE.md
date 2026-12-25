@@ -46,6 +46,7 @@ punchdown/
   admin.py         instance settings, registration, users and their roles
   encryption.py    a copy of the passwords' key, putting one back, who looked at what
   backups.py       making, keeping and restoring backups; backup_files.py is the archive
+  api/             the REST API, the MCP server and their tokens
   security.py      the session CSRF token, who may do what, response headers
   errors.py        JSON errors for the API, error pages for people
   validation.py    reading a JSON body, the shared checks, refusing in words
@@ -115,6 +116,7 @@ question.
 | A template global or filter | `templating.py` |
 | A request guard or header | `security.py`; error pages in `errors.py` |
 | Periodic work | `_work()` in `worker.py` |
+| Something scripts and assistants can do | One `Operation` in `api/operations.py`, which is a REST route and an MCP tool at once |
 | A command | `cli.py` |
 | A test | `tests/test_<concern>.py`; behavior in the browser in `tests/browser/`; a deliberate new look, `UPDATE_BASELINES=1 tools/browser-tests.sh` and commit the screenshots |
 
@@ -168,6 +170,13 @@ take from it, so a search is a URL and every filter can be typed.
 **Passwords apart from their key.** They are encrypted with Fernet under a key that is a file
 or an environment variable, never a row, so a copy of the database alone gives
 nothing away. They are never rendered into a page: a button asks for one.
+
+**One table of operations.** The REST API and the MCP server offer the same things, each described
+once with its arguments. Both save through the same functions as the forms, so a record is checked, tagged,
+linked and indexed the same way whoever writes it.
+
+**MCP without a library.** No tool needs a stream or a session, so the server is one route that answers
+JSON. It speaks the stateless protocol of 2026-07-28 and the older ones that begin with `initialize`.
 
 **A restore copies into the open database.** SQLite's backup API writes page by page under its own locks,
 so nothing has to stop. Then the same steps run as at a start, which brings an older backup up to date.

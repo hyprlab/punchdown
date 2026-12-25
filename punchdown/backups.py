@@ -114,6 +114,9 @@ def restore(path: Path) -> Path:
     db.create_all()
     migrations.migrate(current_app._get_current_object())
     index.ensure()
+    # A token taken back since would work again.
+    db.session.execute(db.text("DELETE FROM api_tokens"))
+    db.session.commit()
     return before
 
 

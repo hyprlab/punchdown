@@ -24,9 +24,9 @@ from .visual import compare, needs_ci_fonts
 TABLET = {"width": 820, "height": 1000}
 SMALL = {"width": 640, "height": 900}
 ABOUT = [".about-version", ".about-links"]
-MASKS = [*ABOUT, ".settings-nav-version", "p:has(code)", ".label-qr"]
+MASKS = [*ABOUT, ".settings-nav-version", "p:has(code)", ".token-setup", ".label-qr"]
 SECTIONS = [
-    *("appearance", "account", "tags", "labels", "import"),
+    *("appearance", "account", "tokens", "tags", "labels", "import"),
     *("admin", "users", "backups", "encryption", "security", "about"),
 ]
 GUIDE = """Swap a failed disk without taking the pool offline. #zfs

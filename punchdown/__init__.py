@@ -4,7 +4,7 @@ create_app() assembles the app from modules that each do one thing: the
 SQLite connection (database), the session CSRF token and headers (security),
 the first-run gate (setup), error pages (errors), what templates see
 (templating), migrations, and the background worker. Blueprints hold the
-routes.
+routes; those for programs are in api/.
 """
 
 import logging
@@ -40,6 +40,7 @@ from . import (
     updates,
     worker,
 )
+from .api import mcp, rest, tokens
 from .config import Config
 from .models import db
 
@@ -67,6 +68,9 @@ BLUEPRINTS = (
     admin.bp,
     encryption.bp,
     backups.bp,
+    tokens.bp,
+    rest.bp,
+    mcp.bp,
     turnstile.bp,
     updates.bp,
     health.bp,

@@ -72,6 +72,7 @@ def test_two_in_one_second(app, post, admin):
 def test_going_back(app, client, csrf, post, admin):
     document = write(post, "Before")
     upload = client.post("/files", data=dict(FILE), headers={"X-CSRF": csrf}).get_json()["url"]
+    token = post("/account/tokens", {"write": True}).get_json()["token"]
     path = back_up(app, post)
     post(f"/docs/{document}", {"title": "Changed since"})
     write(post, "New")
@@ -85,6 +86,9 @@ def test_going_back(app, client, csrf, post, admin):
     assert write(post, "Later")
     assert client.get(upload).data == b"port 22"
     assert "Before" in client.get("/search?q=before").get_data(as_text=True)
+    assert (
+        app.test_client().get("/api/v1/me", headers={"Authorization": f"Bearer {token}"}).status_code == 401
+    )
     # What was here is a backup too.
     before = next(p for p in made(app) if "-before-" in p.name)
     post(f"/admin/backups/{before.name}/restore")

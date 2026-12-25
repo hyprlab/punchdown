@@ -4,6 +4,8 @@
 # url_for() that names it. A new route is a new line here.
 / GET main.index
 /account/password POST account.change_password
+/account/tokens POST tokens.create
+/account/tokens/<int:token_id>/revoke POST tokens.revoke
 /admin/backups POST backups.create
 /admin/backups/<name> GET backups.download
 /admin/backups/<name>/delete POST backups.delete
@@ -22,6 +24,28 @@
 /admin/users/<int:user_id>/delete POST admin.delete_user
 /admin/users/<int:user_id>/password POST admin.reset_password
 /admin/users/<int:user_id>/role POST admin.set_role
+/api/ DELETE,GET,PATCH,POST,PUT api.nothing
+/api/<path:path> DELETE,GET,PATCH,POST,PUT api.nothing
+/api/v1 GET api.contents
+/api/v1/assets GET api.list_assets
+/api/v1/assets POST api.create_asset
+/api/v1/assets/<int:id> DELETE api.delete_asset
+/api/v1/assets/<int:id> GET api.get_asset
+/api/v1/assets/<int:id> PATCH api.update_asset
+/api/v1/assets/<int:id>/restore POST api.restore_asset
+/api/v1/documents GET api.list_documents
+/api/v1/documents POST api.create_document
+/api/v1/documents/<int:id> DELETE api.delete_document
+/api/v1/documents/<int:id> GET api.get_document
+/api/v1/documents/<int:id> PATCH api.update_document
+/api/v1/documents/<int:id>/restore POST api.restore_document
+/api/v1/kinds GET api.list_kinds
+/api/v1/kinds/<kind> GET api.describe_kind
+/api/v1/me GET api.whoami
+/api/v1/search GET api.search
+/api/v1/tags GET api.list_tags
+/api/v1/tags/remove POST api.remove_tag
+/api/v1/tags/rename POST api.rename_tag
 /artwork/<int:artwork_id> GET artwork.show
 /artwork/<int:artwork_id>/delete POST artwork.delete
 /artwork/glyphs GET artwork.glyphs
@@ -66,6 +90,8 @@
 /labels/owner POST labels.save_owner
 /login GET,POST auth.login
 /logout POST auth.logout
+/mcp DELETE,GET mcp.no_stream
+/mcp POST mcp.endpoint
 /records/<record_type>/<int:record_id>/delete POST records.delete
 /records/<record_type>/<int:record_id>/pin POST records.pin
 /records/<record_type>/<int:record_id>/purge POST records.purge
