@@ -1,0 +1,36 @@
+/* Settings > Tiles and its wizard, and the page of what waits. */
+
+/* ————— The wizard ————— */
+.tiles-group + .tiles-group { margin-top: 26px; }
+.tiles-group .rail-title { flex: 1; margin: 0; }
+.tiles-match { grid-template-columns: 18px minmax(0, 1fr) minmax(0, 280px); }
+.tiles-match .check.is-idle { visibility: hidden; }
+.tiles-match .check { margin: 0; }
+.tiles-match .tiles-why { margin-top: 3px; white-space: normal; }
+
+/* ————— What waits ————— */
+.tiles-record { padding: 12px 8px; border-bottom: 1px solid var(--line); }
+.tiles-name { display: flex; align-items: center; gap: 14px; }
+.tiles-record ul { margin: 6px 0 0 32px; padding: 0; list-style: none; }
+.tiles-change { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; min-height: 36px; font-size: 13.5px; }
+.tiles-field { color: var(--faint); }
+.tiles-values { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; color: var(--muted); }
+.tiles-values svg, .row--tiles .row-about svg { flex: none; width: 13px; height: 13px; color: var(--faint); }
+.tiles-value { min-width: 0; color: var(--ink); overflow-wrap: anywhere; }
+.tiles-value.is-none { color: var(--faint); }
+.tiles-edit:not([hidden]) { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 8px; }
+.tiles-edit .input { flex: 1; min-width: 160px; }
+.row--tiles { grid-template-columns: 18px fit-content(40%) minmax(0, 1fr) auto; }
+.row--tiles .row-about { align-items: center; justify-content: flex-start; gap: 6px; }
+.row--tiles .row-about .tiles-value { overflow: hidden; text-overflow: ellipsis; }
+.row--tiles .select { width: 200px; }
+@container content (max-width: 700px) {
+  .tiles-change { grid-template-columns: minmax(0, 1fr); padding: 6px 0; }
+  .tiles-change .row-actions { flex-wrap: wrap; }
+  .tiles-edit:not([hidden]) { grid-column: 1; }
+  .row--tiles { grid-template-columns: 18px minmax(0, 1fr) auto; }
+  .row--tiles .row-actions { grid-column: 2 / -1; flex-wrap: wrap; }
+  .row--tiles .row-about { display: flex; grid-column: 2 / -1; grid-row: 2; }
+  .row--tiles .row-time { grid-column: 3; grid-row: 1; }
+}
+@media (max-width: 700px) { .tiles-match { grid-template-columns: 18px minmax(0, 1fr); } .tiles-match > :last-child { grid-column: 2; } }

@@ -17,6 +17,14 @@
 /admin/key/copy POST encryption.copy
 /admin/new-role POST admin.set_new_role
 /admin/registration POST admin.registration
+/admin/tiles/bring POST tiles_settings.bring_in
+/admin/tiles/connect POST tiles_settings.connect
+/admin/tiles/disconnect POST tiles_settings.disconnect
+/admin/tiles/links/<int:link_id>/unlink POST tiles_settings.unlink
+/admin/tiles/review GET tiles_settings.review
+/admin/tiles/sync POST tiles_settings.sync_now
+/admin/tiles/undo POST tiles_settings.undo
+/admin/tiles/ways POST tiles_settings.set_ways
 /admin/turnstile POST turnstile.enable
 /admin/turnstile/disable POST turnstile.disable
 /admin/updates GET updates.check
@@ -112,5 +120,9 @@
 /tags/<path:name> GET tags.page
 /tags/delete POST tags.delete
 /tags/rename POST tags.rename
+/tiles GET tiles.page
+/tiles/<int:item_id> POST tiles.decide
+/tiles/apply POST tiles.apply
+/tiles/new GET tiles.new
 /trash GET records.trash
 /trash/empty POST records.empty_trash

@@ -29,6 +29,8 @@ import "./tags.js";
 import "./tag-settings.js";
 import "./import.js";
 import "./csv-import.js";
+import "./tiles-wizard.js";
+import "./tiles.js";
 import "./keys.js";
 import "./pull-to-refresh.js";
 import "./updates.js";

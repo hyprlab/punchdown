@@ -27,6 +27,8 @@ attached to it. It runs in one Docker container with its data in one SQLite volu
 - Search as you type through everything, with filters such as `tag:backup on:pve1`
 - 4 × 1 inch labels with a QR code that opens the page of what it is stuck to
 - Importers for spreadsheets (CSV) and Hyprvolt libraries
+- A connection to [Tiles](https://github.com/hyprlab/tiles) that matches its services with your
+  records and keeps both up to date
 - Viewers, editors and admins
 - Automatic backups, restored from the app
 - A REST API and an MCP server, for scripts and assistants, with tokens that can be read only

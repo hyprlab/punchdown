@@ -119,6 +119,7 @@ class InlineThread:
 
 from punchdown import config, create_app, worker
 from punchdown.models import set_setting
+from punchdown.tiles import loop
 logged = []
 class Collect(logging.Handler):
     def emit(self, record):
@@ -133,6 +134,7 @@ def work():
         set_setting("worker_minutes", "0")
     return 0
 worker._work = work
+loop.start = lambda app: None  # that of Tiles sleeps too
 
 class Quiet(config.Config):
     WORKER_MINUTES = 0

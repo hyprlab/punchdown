@@ -3,8 +3,10 @@ the icon libraries (icon_library.py) or uploaded. The one chosen is copied
 here, so a page needs nothing from anywhere else to show it, and a backup of
 the database has it."""
 
+import contextlib
 import re
 import secrets
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
 
@@ -98,11 +100,33 @@ def uploads():
 def use():
     """Keep an icon of a library, and say what to draw for it."""
     data = json_body()
-    source = str(data.get("source") or "")
-    row = Artwork.query.filter_by(source=source).first() or _made(source, str(data.get("tone") or ""))
-    db.session.add(row)
+    row = kept(str(data.get("source") or ""), str(data.get("tone") or ""))
     db.session.commit()
     return jsonify(ok=True, icon=row.icon, name=row.name)
+
+
+def kept(source: str, tone: str = "") -> Artwork:
+    """An icon of a library as it is here, copied if it isn't yet. Not committed."""
+    # In the same batch another may want it, before either is in the database.
+    unsaved = (each for each in db.session.new if isinstance(each, Artwork) and each.source == source)
+    row = next(unsaved, None) or Artwork.query.filter_by(source=source).first() or _made(source, tone)
+    db.session.add(row)
+    return row
+
+
+def fetch(sources: list[str]) -> None:
+    """Have these icons at hand, asked for side by side, so keeping each of
+    them is quick. One that can't be had is found out about then."""
+    here = {source for (source,) in db.session.query(Artwork.source)}
+    wanted, shelf = [source for source in sources if source not in here], library()
+
+    def one(name: str) -> None:
+        with contextlib.suppress(requests.RequestException):
+            shelf.logo(name)
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(one, filter(LOGO.fullmatch, wanted)))
+    shelf.glyphs([found["icon"] for found in map(GLYPH.fullmatch, wanted) if found])
 
 
 def _made(source: str, tone: str) -> Artwork:

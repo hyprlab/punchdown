@@ -15,6 +15,7 @@ SECTIONS = [
     ("tags", "Tags"),
     ("labels", "Asset tags"),
     ("import", "Import"),
+    ("tiles", "Tiles"),
     ("admin", "General"),
     ("users", "Users"),
     ("backups", "Backups"),

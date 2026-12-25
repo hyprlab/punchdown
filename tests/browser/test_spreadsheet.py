@@ -16,7 +16,7 @@ def start(page):
     page.goto("/")
     open_settings(page, "import")
     page.get_by_role("button", name="Import a CSV file").click()
-    slide = page.locator("#csv-import")
+    slide = page.locator("#csv-panel")
     expect(slide.get_by_role("heading", name="Choose the file")).to_be_focused()
     return slide
 
@@ -151,7 +151,7 @@ def test_on_a_phone(new_page, api):
     page = new_page(api, viewport=PHONE)
     page.goto("/?settings=import")
     page.get_by_role("button", name="Import a CSV file").click()
-    slide = page.locator("#csv-import")
+    slide = page.locator("#csv-panel")
     choose(slide)
     assert slide.locator(".slideover-body").evaluate("b => b.scrollWidth <= b.clientWidth")
     page.keyboard.press("Escape")

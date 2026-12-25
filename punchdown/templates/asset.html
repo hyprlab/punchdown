@@ -128,6 +128,7 @@
     </section>
     {% endif %}
     {{ links_list("Linked from", backlinks) }}
+    {% if in_tiles %}<p class="rail-foot">Kept in sync with {{ in_tiles }} in Tiles</p>{% endif %}
     <p class="rail-foot">Edited {{ record.updated_at|ago }}</p>
   </aside>
 </div>

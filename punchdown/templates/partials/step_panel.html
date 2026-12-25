@@ -1,0 +1,33 @@
+{# A panel that slides over the settings window and goes one step at a time
+   (steps.js): importing a spreadsheet, matching with Tiles. The ids of its
+   parts start with the prefix. #}
+{% macro step(name, title) %}
+<section class="csv-step" data-step="{{ name }}" hidden>
+  <h4 class="import-title" tabindex="-1">{{ title }}</h4>
+  {{ caller() }}
+</section>
+{% endmacro %}
+
+{% macro step_panel(prefix, title, steps, see) %}
+<div class="slideover" id="{{ prefix }}-panel" role="group" aria-labelledby="{{ prefix }}-name" hidden>
+  <div class="slideover-scrim" data-steps-close></div>
+  <div class="slideover-panel">
+    <header class="settings-head">
+      <h3 class="settings-head-title" id="{{ prefix }}-name">{{ title }}</h3>
+      <button type="button" class="iconbtn" data-steps-close aria-label="Close" title="Close (Esc)">{{ icon("close") }}</button>
+    </header>
+    <ol class="csv-steps" aria-label="Steps">
+      {% for name, label in steps %}<li data-for="{{ name }}">{{ label }}</li>{% endfor %}
+    </ol>
+    <div class="slideover-body">
+      {{ caller() }}
+    </div>
+    <footer class="slideover-foot">
+      <button type="button" class="btn btn--quiet" id="{{ prefix }}-back">Back</button>
+      <p class="form-error" id="{{ prefix }}-error" role="alert" hidden></p>
+      <button type="button" class="btn btn--primary" id="{{ prefix }}-next"><span class="btn-label">Next</span><span class="btn-busy" hidden>Reading…</span></button>
+      <a class="btn btn--primary" id="{{ prefix }}-see" hidden>{{ see }}</a>
+    </footer>
+  </div>
+</div>
+{% endmacro %}

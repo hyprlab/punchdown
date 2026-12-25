@@ -41,6 +41,7 @@ punchdown/
   hyprvolt/        reading a Hyprvolt library and making records of it
   spreadsheet/     reading a CSV file, matching its columns, making records of it
   imports.py       trying and making an import of either
+  tiles/           matching services in Tiles with assets, and keeping both in step
   auth.py          sign in, sign up, sign out
   throttle.py      counting wrong passwords, and asking someone signed in for theirs again
   setup.py         the first-run wizard and the gate that sends a fresh install to it
@@ -58,6 +59,7 @@ punchdown/
   health.py        /healthz
   cli.py           flask commands: create-user, reset-password, backup, reindex, turnstile
   worker.py        the periodic work and the thread that runs it
+  background.py    starting such a thread once, in one of the processes
   sanitize.py      allowlist HTML sanitizer, stdlib only
   static/ui/       the UI kit, shared by every app: css, js, fonts, kit.json
   static/css/      the app's own styles
@@ -94,7 +96,7 @@ question.
 
 | A change | Goes in |
 | --- | --- |
-| A route | The blueprint for its concern: `documents.py`, `assets.py`, `records.py` (what both have), `tags.py`, `find.py`, `labels.py`, `files.py`, `imports.py`, `account.py`, `admin.py`, `backups.py`, `encryption.py`, `auth.py`, `setup.py`, `turnstile.py`, `updates.py`, `health.py`. A new blueprint joins `BLUEPRINTS` in `__init__.py`; a new route, `tests/snapshots/routes.txt` |
+| A route | The blueprint for its concern: `documents.py`, `assets.py`, `records.py` (what both have), `tags.py`, `find.py`, `labels.py`, `files.py`, `imports.py`, `tiles/routes.py`, `tiles/settings.py`, `account.py`, `admin.py`, `backups.py`, `encryption.py`, `auth.py`, `setup.py`, `turnstile.py`, `updates.py`, `health.py`. A new blueprint joins `BLUEPRINTS` in `__init__.py`; a new route, `tests/snapshots/routes.txt` |
 | A model, processor or graphics card to choose | `catalog/models/`, one a line under its `[Maker]`; `catalog/makes.py` searches them |
 | How a name becomes a hostname | `hostname.py` and, while typing, `hostname.js` |
 | What a field offers to pick | `catalog/popular.py`; from the rest of the form, `derive.js` and `DERIVED` in `offers.py` |
@@ -103,6 +105,8 @@ question.
 | Markdown syntax | `markdown_rules.py`, drawn in `markdown.py`, shown in `markdown_guide.py` |
 | Something Hyprvolt exports | `hyprvolt/shapes.py` for a type or column, `hyprvolt/sections.py` for what becomes text |
 | What a spreadsheet's column can be called | `RULES` in `spreadsheet/names.py`; other words for a kind or an option, `spreadsheet/values.py` |
+| Something Tiles and this app both keep | `tiles/fields.py`: reading it off each side, writing it, and its name in `LABELS` |
+| What tells that a service is an asset | `tiles/marks.py` for reading it, `tiles/matching.py` for what it counts |
 | A model or a column | `library.py`, or `models.py` for accounts and settings; a column on an existing table also needs a migration step |
 | A migration step | The end of `migrate()` in `migrations.py`, inside its `fmt: off` fence |
 | A validation rule or refusal | `validation.py` when more than one route checks it; the route's module otherwise |
@@ -113,8 +117,9 @@ question.
 | A form | The panel on the right: a template in `templates/panels/`, opened by anything with `data-panel="<url>"`; its behavior registered with `onForm()` from `panel.js` |
 | An icon of the app's own | `icons.py`, drawn with `{{ icon("name") }}`. A record's is `{{ icon(record.icon) }}`: its kind's, or the address of the one chosen |
 | A place to search for icons | `SOURCES` in `icon-sources.js`, its tab in `partials/chooser.html`, and `icon_library.py` if it is somewhere new |
+| A wizard in Settings | `Stepper` in `steps.js`, its steps in a `step_panel` from `partials/step_panel.html` |
 | A JavaScript feature | One module in `static/js/` that guards on its own elements, imported by `app.js` |
-| A style | The app's own stylesheet for its part in `static/css/`: `shell`, `lists`, `page`, `pictures`, `prose`, `panel`, `labels`, `settings`, `import` (linked after the kit's) |
+| A style | The app's own stylesheet for its part in `static/css/`: `shell`, `lists`, `page`, `pictures`, `prose`, `panel`, `labels`, `settings`, `import`, `tiles` (linked after the kit's) |
 | A change to the shared look | Hyprapp, never here ([DESIGN.md](DESIGN.md#the-ui-kit)) |
 | A template global or filter | `templating.py` |
 | A request guard or header | `security.py`; error pages in `errors.py` |
@@ -211,6 +216,12 @@ the wrong one.
 **The first account is the admin.** No seeded account, no default password.
 While the instance has no users every request goes to `/setup`.
 
+**Tiles is asked, and never asks.** Only one side of the connection needs to reach the other, and
+Tiles needs no account here. For each field, `TilesLink` keeps what the two last agreed on, so a round
+can tell which side changed. When both did, neither wins by itself: it waits on the Tiles page, as do
+new and removed services and anything that would empty a field. A change sent to Tiles says what was
+there before, so one made in the meantime is refused and read again.
+
 **The changelog is the single record.** A release's notes on GitHub are drafted
 from its section of `CHANGELOG.md`, and the About section links to them, so the
 app carries no copy. GitHub is asked for a newer release only when an admin
@@ -237,6 +248,7 @@ presses Check for updates.
 | `DATA_DIR` (`/data` in Docker, `./var` locally) | The SQLite database, the generated `.secret_key` and `secrets.key`, `uploads/`, and `icon-cache/`, which can be deleted at any time |
 | `users` | Accounts and per-user preferences |
 | `artwork` | A copy of every icon someone chose, and uploaded icons |
+| `tiles_links`, `tiles_items` | Which service in Tiles is which asset, with what both last held; what waits for someone and the latest changes |
 | `settings` | Instance settings an admin changes at runtime |
 | The session cookie | The signed-in user and the CSRF token |
 | The browser's storage | Drafts of what isn't saved (never a password), the panel's width, folded sidebar sections |

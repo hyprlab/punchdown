@@ -12,6 +12,7 @@ from .library import Asset, Credential
 from .models import User, db, get_setting, set_setting, utcnow
 from .security import admin_required
 from .throttle import confirm_password
+from .tiles.client import TOKEN
 from .validation import Refused, json_body, refuse
 
 bp = Blueprint("encryption", __name__, url_prefix="/admin/key")
@@ -47,9 +48,9 @@ def forget() -> int:
 
 
 def _tokens() -> list[str]:
-    """Everything encrypted, usernames and passwords."""
-    rows = db.session.query(Credential.username, Credential.password)
-    return [token for row in rows for token in row if token]
+    """Everything encrypted: usernames, passwords and the way into Tiles."""
+    rows = db.session.query(Credential.username, Credential.password).all()
+    return [token for row in [*rows, (get_setting(TOKEN),)] for token in row if token]
 
 
 def status() -> dict:
@@ -92,5 +93,7 @@ def put_back():
     for login in Credential.query:
         login.username = again.get(login.username, login.username)
         login.password = again.get(login.password, login.password)
+    if (tiles := get_setting(TOKEN)) in again:
+        set_setting(TOKEN, again[tiles])
     db.session.commit()
     return jsonify(ok=True, unread=sum(not vault.readable(token) for token in _tokens()))

@@ -1,0 +1,45 @@
+{% macro way(side, label, options) %}
+        <label class="field"><span class="field-label">{{ label }}</span>
+          <select data-tiles-way="{{ side }}">
+            {% for value, text in options %}<option value="{{ value }}" {{ "selected" if tiles.ways[side] == value }}>{{ text }}</option>{% endfor %}
+          </select></label>
+{% endmacro %}
+{% if not tiles.url %}
+      <p class="hint">Tiles is a dashboard for your services. Connected, a change in one updates the other.</p>
+      <div class="setting-actions"><button type="button" class="btn btn--primary" id="tiles-open">{{ icon("link") }}Connect to Tiles</button></div>
+{% else %}
+      <div class="ts-status">
+        <span class="chip {{ 'chip--muted' if tiles.state.problem or not tiles.ready }}">{{ "Not working" if tiles.state.problem else "Connected" if tiles.ready else "Not finished" }}</span>
+        <a class="link" href="{{ tiles.url }}" target="_blank" rel="noopener noreferrer">{{ tiles.url|replace("https://", "")|replace("http://", "") }}</a>
+        {% if tiles.state.at %}<span class="hint">Synced {{ tiles.state.at|ago }}</span>{% endif %}
+      </div>
+      {% if tiles.state.problem %}<p class="form-error">{{ tiles.state.problem }}</p>{% endif %}
+      <div class="setting-actions">
+        <button type="button" class="btn btn--primary" id="tiles-open" data-connected="{{ 'true' if tiles.ready else 'false' }}">{{ icon("link") }}{{ "Match more services" if tiles.ready else "Match your services" }}</button>
+        {% if tiles.ready %}<button type="button" class="btn" id="tiles-sync"><span class="btn-label">Sync now</span><span class="btn-busy" hidden>Syncing…</span></button>{% endif %}
+        <button type="button" class="btn" id="tiles-end">Disconnect</button>
+      </div>
+      {% if tiles.waiting %}<p class="notice"><a class="link" href="{{ url_for('tiles.page') }}">{{ tiles.waiting }} {{ "change waits" if tiles.waiting == 1 else "changes wait" }} for you</a></p>{% endif %}
+      {% if tiles.ready %}
+      <div class="inst-grid">
+        {{ way("tiles", "When something changes in Tiles", (("auto", "Change it here too"), ("ask", "Ask first"), ("off", "Do nothing"))) }}
+        {{ way("here", "When something changes here", (("auto", "Change it in Tiles too"), ("ask", "Ask first"), ("off", "Do nothing"))) }}
+      </div>
+      {% endif %}
+
+      {% if tiles.matched %}
+      <p class="setting-label setting-label--spaced">Matched <span class="count">{{ tiles.matched|length }}</span></p>
+      <ul class="manage-list" id="tiles-links">
+        {% for link in tiles.matched %}
+        <li class="manage-item" data-link="{{ link.id }}">
+          <div class="manage-meta">
+            <a class="manage-title" href="{{ link.asset|url_of }}">{{ link.asset.name }}</a>
+            {% if link.name != link.asset.name %}<span class="manage-sub">{{ link.name }} in Tiles</span>{% endif %}
+          </div>
+          <button type="button" class="btn btn--xs" data-tiles-unlink>Unlink</button>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+{% endif %}
+      {% include "partials/tiles_wizard.html" %}

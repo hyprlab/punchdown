@@ -8,6 +8,7 @@ from .api import tokens
 from .library import Asset, Document
 from .models import ROLES, User, db, get_setting, int_setting, set_setting
 from .security import admin_required
+from .tiles import settings as tiles
 from .validation import (
     bounded_int,
     check,
@@ -36,7 +37,9 @@ PERMISSIONS = (
     ("Add, change and delete records", "editor"),
     ("See saved usernames and passwords", "editor"),
     ("Manage tags", "editor"),
+    ("Approve changes between Tiles and Punchdown", "editor"),
     ("Import from Hyprvolt or a spreadsheet", "admin"),
+    ("Connect to Tiles and match its services", "admin"),
     ("Set up asset tags and labels", "admin"),
     ("Manage users and their roles", "admin"),
     ("Back up and restore", "admin"),
@@ -71,6 +74,7 @@ def pane_context() -> dict:
         "turnstile": turnstile.status(),
         "encryption": encryption.status(),
         "backups": backups.status(),
+        "tiles": tiles.pane(),
         "tag_scheme": numbering.scheme(),
         "tag_next": numbering.upcoming(),
         "label_owner": brand.owner(),

@@ -1,0 +1,42 @@
+{# Matching the services of Tiles with what is here (tiles-wizard.js). The
+   lists are drawn by tiles-draw.js from the server's answers. #}
+{% from "partials/step_panel.html" import step, step_panel with context %}
+{% macro pick(id, label, options) %}
+<label class="field"><span class="field-label">{{ label }}</span>
+  <select id="{{ id }}">{% for value, text in options %}<option value="{{ value }}">{{ text }}</option>{% endfor %}</select></label>
+{% endmacro %}
+{% call step_panel("tiles", "Connect to Tiles", (("connect", "Connect"), ("match", "Matches"), ("new", "New records"), ("sync", "Keep in sync"), ("check", "Check"), ("done", "Done")), "See the library") %}
+  {% call step("connect", "Paste the connection link") %}
+  <p class="hint">Make one in Tiles under Settings &gt; Punchdown.</p>
+  <label class="field"><span class="field-label">Connection link</span><input class="input" type="text" id="tiles-link" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://192.168.1.10:5005/#tiles_…"></label>
+  {% endcall %}
+
+  {% call step("match", "Check each match") %}
+  <p class="csv-sum" id="tiles-sum" aria-live="polite"></p>
+  <div id="tiles-matches"></div>
+  {% endcall %}
+
+  {% call step("new", "Add the rest") %}
+  <p class="csv-sum" id="tiles-new-sum" aria-live="polite"></p>
+  <label class="check"><input type="checkbox" id="tiles-grouped"><span>Tag them with their group in Tiles</span></label>
+  <div id="tiles-new"></div>
+  {% endcall %}
+
+  {% call step("sync", "Keep in sync") %}
+  {{ pick("tiles-differ", "Where a match differs now", (("fill", "Fill in what is empty here"), ("theirs", "Use what Tiles has"), ("ours", "Use what Punchdown has"))) }}
+  {{ pick("tiles-way-tiles", "When something changes in Tiles", (("auto", "Change it here too"), ("ask", "Ask before changing it here"), ("off", "Do nothing"))) }}
+  {{ pick("tiles-way-here", "When something changes in Punchdown", (("auto", "Change it in Tiles too"), ("ask", "Ask before changing it in Tiles"), ("off", "Do nothing"))) }}
+  {% endcall %}
+
+  {% call step("check", "Check what it does") %}
+  <p class="csv-sum" id="tiles-check-sum" aria-live="polite"></p>
+  <dl class="facts import-facts" id="tiles-made"></dl>
+  <ul class="manage-list" id="tiles-rows"></ul>
+  {% endcall %}
+
+  {% call step("done", "Connected") %}
+  <p class="csv-sum" id="tiles-done"></p>
+  <ul class="import-left" id="tiles-notes"></ul>
+  <button type="button" class="btn" id="tiles-undo">Undo what it added</button>
+  {% endcall %}
+{% endcall %}

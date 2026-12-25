@@ -43,6 +43,9 @@ from . import (
 from .api import mcp, rest, tokens
 from .config import Config
 from .models import db
+from .tiles import loop as tiles_loop
+from .tiles import routes as tiles_routes
+from .tiles import settings as tiles_settings
 
 #: The single source of truth for the version. tools/bump-version.sh edits this
 #: line; the About section, /healthz, the release scripts and the Docker tags all
@@ -63,6 +66,8 @@ BLUEPRINTS = (
     artwork.bp,
     labels.bp,
     imports.bp,
+    tiles_routes.bp,
+    tiles_settings.bp,
     setup.bp,
     account.bp,
     admin.bp,
@@ -106,4 +111,5 @@ def create_app(config_class=Config) -> Flask:
         index.ensure()
 
     worker.start(app)
+    tiles_loop.start(app)
     return app

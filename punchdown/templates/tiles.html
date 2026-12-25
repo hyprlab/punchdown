@@ -1,0 +1,86 @@
+{% extends shell %}
+{% from "partials/bar.html" import heading with context %}
+{% block page_title %}Tiles{% endblock %}
+{% block screen %}tiles{% endblock %}
+{% block bar_title %}{{ heading("Tiles") }}{% endblock %}
+{% block bar_actions %}
+{% if clear > 1 %}<button type="button" class="btn btn--primary" id="tiles-apply"><span class="btn-label">Apply all {{ clear }}</span><span class="btn-busy" hidden>Applying…</span></button>{% endif %}
+{% endblock %}
+
+{% macro act(do, label, primary=false) %}<button type="button" class="btn btn--xs {{ 'btn--primary' if primary }}" data-do="{{ do }}">{{ label }}</button>{% endmacro %}
+{% macro value(text) %}{% if text %}<span class="tiles-value">{{ text }}</span>{% else %}<span class="tiles-value is-none">Nothing</span>{% endif %}{% endmacro %}
+
+{% macro part(title, items) %}
+{% if items %}
+<section class="block">
+  <div class="block-head"><h2 class="block-title">{{ title }} <span>{{ items|length }}</span></h2></div>
+  <div class="grid--list">{{ caller() }}</div>
+</section>
+{% endif %}
+{% endmacro %}
+
+{% macro named(item) %}
+    <span class="row-icon">{{ icon(item.asset.icon if item.asset else "cards") }}</span>
+    <h3 class="row-title">{% if item.asset and not item.asset.deleted_at %}<a class="link" href="{{ item.asset|url_of }}">{{ item.asset.name }}</a>{% else %}{{ item.name }}{% endif %}</h3>
+{% endmacro %}
+
+{% macro change(item) %}
+  <li class="tiles-change" data-item="{{ item.id }}">
+    <span class="tiles-field">{{ labels[item.field] }}</span>
+    {% if item.side == "both" %}
+    <span class="tiles-values">Tiles {{ value(item.theirs) }} Punchdown {{ value(item.ours) }}</span>
+    <span class="row-actions">{{ act("theirs", "Use Tiles'") }}{{ act("ours", "Use Punchdown's") }}
+    {% else %}
+    {% set old, new = (item.ours, item.theirs) if item.side == "tiles" else (item.theirs, item.ours) %}
+    <span class="tiles-values">{{ value(old) }} {{ icon("chevron-right") }} {{ value(new) }} <small>changed in {{ "Tiles" if item.side == "tiles" else "Punchdown" }}</small></span>
+    <span class="row-actions">{{ act("theirs" if item.side == "tiles" else "ours", "Apply", true) }}
+    {% endif %}
+      <button type="button" class="btn btn--xs" data-edit>Edit</button>{{ act("keep", "Leave as it is") }}</span>
+    <form class="tiles-edit" hidden><input class="input" name="value" value="{{ item.ours if item.side == 'here' else item.theirs }}" aria-label="{{ labels[item.field] }}" autocomplete="off" spellcheck="false"><button class="btn btn--xs btn--primary">Use this in both</button><p class="form-error" hidden></p></form>
+  </li>
+{% endmacro %}
+
+{% block pane %}
+{% if state.problem %}<p class="notice notice--danger">{{ state.problem }}</p>{% endif %}
+{% if not (changes or gone or trashed or fresh) %}
+<div class="empty {{ 'empty--slim' if done }}"><h2 class="empty-title">Nothing waits for you</h2><p class="empty-text">{{ "Tiles and Punchdown agree." if url else "Tiles isn't connected." }}</p></div>
+{% endif %}
+
+{% call part("Changes", changes) %}
+  {% for items in changes %}
+  <article class="tiles-record">
+    <div class="tiles-name">{{ named(items[0]) }}</div>
+    <ul>{% for item in items %}{{ change(item) }}{% endfor %}</ul>
+  </article>
+  {% endfor %}
+{% endcall %}
+{% call part("New in Tiles", fresh) %}
+  {% for item in fresh %}
+  <article class="row row--tiles" data-item="{{ item.id }}" data-service="{{ item.service_id }}">
+    {{ named(item) }}
+    <span class="row-about tiles-about"></span>
+    <span class="row-actions"><select class="select" aria-label="{{ item.name }} is" disabled><option>Looking…</option></select>{{ act("chosen", "Apply", true) }}{{ act("leave", "Leave it out") }}</span>
+  </article>
+  {% endfor %}
+{% endcall %}
+{% call part("No longer in Tiles", gone) %}
+  {% for item in gone %}
+  <article class="row row--tiles" data-item="{{ item.id }}">{{ named(item) }}<span></span>
+    <span class="row-actions">{{ act("unlink", "Keep it here") }}{{ act("trash", "Move to the trash") }}</span></article>
+  {% endfor %}
+{% endcall %}
+{% call part("In the trash here", trashed) %}
+  {% for item in trashed %}
+  <article class="row row--tiles" data-item="{{ item.id }}" data-name="{{ item.name }}">{{ named(item) }}<span></span>
+    <span class="row-actions">{{ act("leave", "Keep it in Tiles") }}{{ act("remove", "Remove from Tiles") }}</span></article>
+  {% endfor %}
+{% endcall %}
+{% call part("Latest changes", done) %}
+  {% for item in done %}
+  {% set old, new = (item.ours, item.theirs) if item.side == "tiles" else (item.theirs, item.ours) %}
+  <article class="row row--tiles">{{ named(item) }}
+    <span class="row-about">{{ labels[item.field] }} {% if item.side != "both" %}{{ value(old) }} {{ icon("chevron-right") }} {% endif %}{{ value(new) }} in {{ {"tiles": "Punchdown", "here": "Tiles", "both": "both"}[item.side] }}</span>
+    <time class="row-time" datetime="{{ item.done_at.isoformat() }}Z" title="{{ item.who or 'By itself' }}">{{ item.done_at|ago }}</time></article>
+  {% endfor %}
+{% endcall %}
+{% endblock %}

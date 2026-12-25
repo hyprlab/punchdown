@@ -1,24 +1,8 @@
-{# Importing a spreadsheet: a panel that slides over the settings window and
-   goes one step at a time (csv-import.js). What the steps list is drawn by
+{# Importing a spreadsheet (csv-import.js). What the steps list is drawn by
    csv-draw.js from the server's answers. #}
-{% macro step(name, title) %}
-<section class="csv-step" data-step="{{ name }}" hidden>
-  <h4 class="import-title" tabindex="-1">{{ title }}</h4>
-  {{ caller() }}
-</section>
-{% endmacro %}
-<div class="slideover" id="csv-import" role="group" aria-labelledby="csv-name" hidden>
-  <div class="slideover-scrim" data-csv-close></div>
-  <div class="slideover-panel">
-    <header class="settings-head">
-      <h3 class="settings-head-title" id="csv-name">Import a spreadsheet</h3>
-      <button type="button" class="iconbtn" data-csv-close aria-label="Close the import" title="Close (Esc)">{{ icon("close") }}</button>
-    </header>
-    <ol class="csv-steps" aria-label="Steps">
-      {% for name, label in (("file", "File"), ("columns", "Columns"), ("values", "Values"), ("check", "Check"), ("done", "Done")) %}<li data-for="{{ name }}">{{ label }}</li>{% endfor %}
-    </ol>
-    <div class="slideover-body">
-      {% call step("file", "Choose the file") %}
+{% from "partials/step_panel.html" import step, step_panel with context %}
+{% call step_panel("csv", "Import a spreadsheet", (("file", "File"), ("columns", "Columns"), ("values", "Values"), ("check", "Check"), ("done", "Done")), "See what was added") %}
+{% call step("file", "Choose the file") %}
       <p class="hint">A CSV file, as every spreadsheet and most inventory apps save one. Commas, semicolons or tabs, any columns, in any order.</p>
       <label class="field"><span class="field-label">CSV file</span><input class="input filepick" type="file" id="csv-file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"></label>
       <label class="field"><span class="field-label">Or paste cells copied from a spreadsheet</span><textarea id="csv-paste" rows="6" spellcheck="false" placeholder="Name&#9;Type&#9;IP address"></textarea></label>
@@ -60,12 +44,4 @@
       <p class="csv-sum" id="csv-done"></p>
       <button type="button" class="btn" id="csv-undo">Undo the import</button>
       {% endcall %}
-    </div>
-    <footer class="slideover-foot">
-      <button type="button" class="btn btn--quiet" id="csv-back">Back</button>
-      <p class="form-error" id="csv-error" role="alert" hidden></p>
-      <button type="button" class="btn btn--primary" id="csv-next"><span class="btn-label">Next</span><span class="btn-busy" hidden>Reading…</span></button>
-      <a class="btn btn--primary" id="csv-see" hidden>See what was added</a>
-    </footer>
-  </div>
-</div>
+{% endcall %}

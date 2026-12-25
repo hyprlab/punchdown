@@ -14,7 +14,7 @@ const grouped = (groups) => groups.map((group) => {
   made.append(...options(group.options));
   return made;
 });
-const plural = (count, one, many = `${one}s`) => `${count.toLocaleString()} ${count === 1 ? one : many}`;
+export const plural = (count, one, many = `${one}s`) => `${count.toLocaleString()} ${count === 1 ? one : many}`;
 
 // ———— The columns ————
 
@@ -100,7 +100,7 @@ function summary({ saved, total, changed, already }) {
   return parts.join(" ") || "There is nothing to import in this file.";
 }
 
-const more = (count) => (count ? [el("li", { className: "hint", textContent: `And ${count.toLocaleString()} more.` })] : []);
+export const more = (count) => (count ? [el("li", { className: "hint", textContent: `And ${count.toLocaleString()} more.` })] : []);
 
 export function drawCheck(report) {
   byId("csv-sum").textContent = summary(report);

@@ -10,40 +10,18 @@ been there a month and removes uploaded files and icons nothing uses any more.
 """
 
 import logging
-import os
-import threading
 import time
-from functools import partial
 
 from flask import Flask
 
-from . import artwork, backups, encryption, files, records, saving
+from . import artwork, background, backups, encryption, files, records, saving
 from .models import db, int_setting
 
 log = logging.getLogger(__name__)
 
-# One thread per process, however many apps the process makes.
-_lock = threading.Lock()
-_running = False
-
 
 def start(app: Flask) -> None:
-    """Start the background thread.
-
-    Gunicorn runs one worker with threads on purpose (see the Dockerfile): this
-    thread must start exactly once, and SQLite prefers a single writing process.
-    """
-    global _running
-    if app.config["WORKER_MINUTES"] <= 0 or app.config.get("TESTING"):
-        return
-    # Avoid a double start under the werkzeug reloader's parent process.
-    if app.debug and os.environ.get("WERKZEUG_RUN_MAIN") != "true":
-        return
-    with _lock:
-        if _running:
-            return
-        _running = True
-    threading.Thread(target=partial(_loop, app), daemon=True, name="punchdown-worker").start()
+    background.start(app, "punchdown-worker", _loop)
 
 
 def _loop(app: Flask) -> None:

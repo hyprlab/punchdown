@@ -64,7 +64,9 @@ admin gives it in Settings > Users:
 | Add, change and delete records | | ✓ | ✓ |
 | See saved usernames and passwords | | ✓ | ✓ |
 | Manage tags | | ✓ | ✓ |
+| Approve changes between Tiles and Punchdown | | ✓ | ✓ |
 | Import from Hyprvolt or a spreadsheet | | | ✓ |
+| Connect to Tiles and match its services | | | ✓ |
 | Set up asset tags and labels | | | ✓ |
 | Manage users and their roles | | | ✓ |
 | Back up and restore | | | ✓ |
@@ -358,6 +360,41 @@ Some things take another form here, as this app has only hardware, software and 
 - People, vendors, contracts, maintenance and changes become documents with a tag.
 - Restricted documents are left out unless you ask for them: here, everyone who signs in can read them.
 
+## Tiles
+
+[Tiles](https://github.com/hyprlab/tiles) is a dashboard for the services of a homelab. An admin can
+connect it, so that a service there and its page here are kept the same:
+
+1. In Tiles, make a connection link in Settings > Punchdown.
+2. Here, open Settings > Tiles, choose **Connect to Tiles** and paste it. If the link says `localhost`,
+   put the server's IP address there instead.
+3. Check each match. Services are matched by MAC address, IP address and port, hostname, container
+   and name, and each says why. Nothing is connected until you have looked at it, and any match can
+   be changed to another record.
+4. Choose which of the others to add here, and as what.
+5. Choose what happens when something changes later, and look over what would be done. Nothing is
+   saved before **Connect them**.
+
+Only this app has to reach Tiles; Tiles never calls here. Changes are looked for every 30 seconds, and
+at once after a save here. `WORKER_MINUTES=0` turns that off too.
+
+| Kept the same | Notes |
+| --- | --- |
+| Name, address, IP address | |
+| What it is for | The description in Tiles |
+| Icon | One you uploaded stays in the app it is in |
+| MAC address, container | Only from Tiles to here |
+
+Each direction can change the other app by itself, ask first or do nothing. To begin with, a change in
+Tiles is made here and a change here waits. What waits is on the **Tiles** page in the sidebar, where
+an editor can use either value, write another or leave both as they are. Some things always wait there:
+
+- A value changed in both apps since they last agreed, or emptied in one.
+- A service that is new in Tiles, or no longer there.
+- A record matched with a service that is moved to the trash here. New records here are never added to Tiles.
+
+**Disconnect** in Settings > Tiles ends it. Both apps keep what they have.
+
 ## API and MCP
 
 A script or an assistant can use the library with a token from Settings > API tokens. A token acts
@@ -419,6 +456,9 @@ write.
 | Esc | a form, a search, a dialog | Close it |
 
 ## Troubleshooting
+
+**Settings > Tiles says "Not working".** The reason is beside it. If Tiles moved, or its link was
+removed there, make a new link in Tiles and connect again: the matches are kept.
 
 **"Your session expired. Reload the page and try again."** The CSRF token no
 longer matches, usually because the secret key changed (a new `SECRET_KEY`, or

@@ -49,6 +49,15 @@ CREATE INDEX ix_links_target ON links (target);
 -- index ix_reveals_at
 CREATE INDEX ix_reveals_at ON reveals (at);
 
+-- index ix_tiles_items_asset_id
+CREATE INDEX ix_tiles_items_asset_id ON tiles_items (asset_id);
+
+-- index ix_tiles_items_service_id
+CREATE INDEX ix_tiles_items_service_id ON tiles_items (service_id);
+
+-- index ix_tiles_items_status
+CREATE INDEX ix_tiles_items_status ON tiles_items (status);
+
 -- index ix_users_username
 CREATE UNIQUE INDEX ix_users_username ON users (username);
 
@@ -230,6 +239,39 @@ CREATE TABLE tags (
 	kept BOOLEAN DEFAULT 0 NOT NULL,
 	PRIMARY KEY (id),
 	UNIQUE (name)
+);
+
+-- table tiles_items
+CREATE TABLE tiles_items (
+	id INTEGER NOT NULL,
+	service_id VARCHAR(64) NOT NULL,
+	asset_id INTEGER,
+	name VARCHAR(200) NOT NULL,
+	kind VARCHAR(10) NOT NULL,
+	side VARCHAR(5) NOT NULL,
+	field VARCHAR(20) NOT NULL,
+	theirs TEXT NOT NULL,
+	ours TEXT NOT NULL,
+	status VARCHAR(10) NOT NULL,
+	at DATETIME NOT NULL,
+	done_at DATETIME,
+	who VARCHAR(120) NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(asset_id) REFERENCES assets (id) ON DELETE SET NULL
+);
+
+-- table tiles_links
+CREATE TABLE tiles_links (
+	id INTEGER NOT NULL,
+	service_id VARCHAR(64) NOT NULL,
+	asset_id INTEGER,
+	name VARCHAR(200) NOT NULL,
+	base JSON NOT NULL,
+	spot JSON NOT NULL,
+	PRIMARY KEY (id),
+	UNIQUE (service_id),
+	UNIQUE (asset_id),
+	FOREIGN KEY(asset_id) REFERENCES assets (id) ON DELETE SET NULL
 );
 
 -- table uploads

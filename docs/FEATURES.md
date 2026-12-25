@@ -98,6 +98,14 @@ running it.
   passwords, after showing what it would bring
   ([Importing from Hyprvolt](DOCUMENTATION.md#importing-from-hyprvolt)).
 
+## Tiles
+
+- Matches the services on a [Tiles](https://github.com/hyprlab/tiles) dashboard with the hardware and
+  software here, by MAC and IP address, port, hostname, container and name. You check every match, and
+  can add the services that have no record yet.
+- Keeps both the same afterwards: a change in one is made in the other, or waits for you to approve or
+  edit it, as you choose for each direction ([Tiles](DOCUMENTATION.md#tiles)).
+
 ## The interface
 
 - A dashboard to land on: each machine with the icons of everything that runs on it, what was

@@ -45,7 +45,8 @@ def settle(*records, renamed_from: str = "") -> None:
         touched |= {other.ref: other for other in links.rename(renamed_from, records[0].title)}
     for record in records:
         record.updated_at = utcnow()
-        record.updated_by_id = current_user.id
+        # Nobody is signed in when it is kept in step with Tiles by itself.
+        record.updated_by_id = getattr(current_user, "id", None)
     links.record_links(*records)
     index.put(*touched.values())
     tagging.sweep()

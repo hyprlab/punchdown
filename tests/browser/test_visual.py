@@ -18,6 +18,7 @@ from playwright.sync_api import expect
 from .conftest import DESKTOP, PHONE, Api, Server, open_panel, open_settings
 from .sample import CSV, fill
 from .visual import compare, needs_ci_fonts
+from .waiting import tiles_server  # noqa: F401  (a fixture)
 
 # Between the breakpoints: 820px is past 1060 and 900, 640px past 700 too
 # but not 560, so a media query applied out of order shows up here.
@@ -26,7 +27,7 @@ SMALL = {"width": 640, "height": 900}
 ABOUT = [".about-version", ".about-links"]
 MASKS = [*ABOUT, ".settings-nav-version", "p:has(code)", ".token-setup", ".label-qr"]
 SECTIONS = [
-    *("appearance", "account", "tokens", "tags", "labels", "import"),
+    *("appearance", "account", "tokens", "tags", "labels", "import", "tiles"),
     *("admin", "users", "backups", "encryption", "security", "about"),
 ]
 
@@ -59,9 +60,9 @@ def fresh_server(tmp_path_factory):
 SHOTS = {}
 
 
-def shot(name, viewport=DESKTOP, user="admin", fresh=False):
+def shot(name, viewport=DESKTOP, user="admin", fresh=False, on="shots_server"):
     def register(scene):
-        SHOTS[name] = (viewport, user, fresh, scene)
+        SHOTS[name] = (viewport, user, "fresh_server" if fresh else on, scene)
         return scene
 
     return register
@@ -227,12 +228,29 @@ for _prefix, _size in (("", DESKTOP), ("phone-", PHONE)):
             expect(page.get_by_role("heading", name=step)).to_be_visible()
 
 
+for _prefix, _size in (("", DESKTOP), ("phone-", PHONE)):
+
+    @shot(f"{_prefix}tiles", viewport=_size, on="tiles_server")
+    def _tiles(page):
+        page.goto("/tiles")
+        for select in page.locator(".row--tiles select").all():
+            expect(select).to_be_enabled()
+
+    @shot(f"{_prefix}settings-tiles-matches", viewport=_size, on="tiles_server")
+    def _tiles_matches(page, phone=bool(_prefix)):
+        page.goto("/")
+        settings(page, "tiles", phone=phone)
+        page.locator("#tiles-open").click()
+        expect(page.locator("#tiles-matches li")).to_have_count(2)
+
+
 @pytest.mark.parametrize("theme", ["light", "dark"])
 @needs_ci_fonts
 @pytest.mark.parametrize("name", list(SHOTS))
-def test_looks_unchanged(browser, shots_server, fresh_server, name, theme):
-    viewport, user, fresh, scene = SHOTS[name]
-    server, sessions = (fresh_server, {}) if fresh else shots_server
+def test_looks_unchanged(browser, request, name, theme):
+    viewport, user, on, scene = SHOTS[name]
+    found = request.getfixturevalue(on)
+    server, sessions = (found, {}) if on == "fresh_server" else found
     context = browser.new_context(
         base_url=server.url,
         viewport=viewport,

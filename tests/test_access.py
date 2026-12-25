@@ -30,6 +30,13 @@ ADMIN_POSTS = [
     "/import/csv",
     "/import/csv/columns",
     "/import/csv/undo",
+    "/admin/tiles/connect",
+    "/admin/tiles/disconnect",
+    "/admin/tiles/bring",
+    "/admin/tiles/undo",
+    "/admin/tiles/ways",
+    "/admin/tiles/sync",
+    "/admin/tiles/links/1/unlink",
 ]
 EDITOR_POSTS = [
     "/docs",
@@ -48,6 +55,8 @@ EDITOR_POSTS = [
     "/tags/rename",
     "/tags/delete",
     "/files",
+    "/tiles/1",
+    "/tiles/apply",
 ]
 
 # ———— admin required ————
@@ -80,7 +89,14 @@ def test_an_account_that_only_reads_changes_nothing(second_user, url):
 
 @pytest.mark.parametrize(
     "url",
-    ["/docs/form", "/assets/new", "/assets/form?kind=server", "/admin/backups/x"],
+    [
+        "/docs/form",
+        "/assets/new",
+        "/assets/form?kind=server",
+        "/admin/backups/x",
+        "/admin/tiles/review",
+        "/tiles/new",
+    ],
 )
 def test_an_account_that_only_reads_gets_no_forms_or_files(second_user, url):
     assert second_user[0].get(url).status_code == 403
@@ -95,6 +111,8 @@ PROBES = {
     "Add, change and delete records": ("POST", "/docs"),
     "See saved usernames and passwords": ("POST", "/assets/1/logins/1"),
     "Manage tags": ("POST", "/tags"),
+    "Approve changes between Tiles and Punchdown": ("POST", "/tiles/apply"),
+    "Connect to Tiles and match its services": ("POST", "/admin/tiles/connect"),
     "Import from Hyprvolt or a spreadsheet": ("POST", "/import/csv"),
     "Set up asset tags and labels": ("POST", "/labels/numbering"),
     "Manage users and their roles": ("POST", "/admin/users"),
