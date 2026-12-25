@@ -11,7 +11,7 @@ running it.
 - [Connections](#connections)
 - [Search](#search)
 - [Labels](#labels)
-- [Moving from Hyprvolt](#moving-from-hyprvolt)
+- [Importing](#importing)
 - [The interface](#the-interface)
 - [Accounts](#accounts)
 - [API and MCP](#api-and-mcp)
@@ -87,8 +87,13 @@ running it.
   ([Labels](DOCUMENTATION.md#labels)).
 - A "Property of" line and a logo.
 
-## Moving from Hyprvolt
+## Importing
 
+- Imports a CSV file, or cells pasted from a spreadsheet, one step at a time: the columns are matched to
+  the fields here by their names and what is in them, words such as "Active" are understood or asked
+  about, and you see every row before anything is saved. What is here already can be left alone,
+  filled in or written over, and what was added can be undone
+  ([Importing a spreadsheet](DOCUMENTATION.md#importing-a-spreadsheet)).
 - Imports a Hyprvolt backup or JSON export, with documents, files, tags, connections and
   passwords, after showing what it would bring
   ([Importing from Hyprvolt](DOCUMENTATION.md#importing-from-hyprvolt)).

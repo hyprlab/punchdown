@@ -188,7 +188,7 @@ def store(asset: Asset, data: dict, renamed_from: str = "") -> None:
             numbering.assign(asset)
         db.session.add(asset)
     tagging.tag_asset(asset, tagging.clean_list(data.get("tags")))
-    saving.saved(asset, renamed_from)
+    saving.saved(asset, renamed_from=renamed_from)
 
 
 def _save(asset: Asset, data: dict, renamed_from: str = ""):

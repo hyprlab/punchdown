@@ -1,0 +1,67 @@
+/* Settings > Import: what a file would bring, and the panel a spreadsheet is
+   imported in. */
+
+.import-found { display: grid; gap: 16px; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+.import-found .btn { justify-self: start; }
+.import-facts { display: block; columns: 2 200px; column-gap: 32px; }
+.settings-pane .import-facts .fact, .import-facts .fact { grid-template-columns: minmax(0, 1fr) auto; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.import-left { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+
+/* ————— The panel over the settings window ————— */
+.slideover { position: absolute; inset: 0; z-index: 2; }
+.slideover-scrim { position: absolute; inset: 0; background: var(--scrim); animation: slideover-fade .2s ease both; }
+.slideover-panel {
+  position: absolute; inset: 0 0 0 auto; width: min(720px, calc(100% - 56px));
+  display: flex; flex-direction: column; background: var(--surface);
+  border-left: 1px solid var(--line); box-shadow: var(--shadow-2);
+  animation: slideover-in .28s cubic-bezier(.2, .8, .3, 1);
+}
+@keyframes slideover-in { from { transform: translateX(100%); } }
+@keyframes slideover-fade { from { opacity: 0; } }
+.slideover-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px 26px 28px; }
+.slideover-foot { display: flex; align-items: center; gap: 12px; flex: none; padding: 12px 26px; border-top: 1px solid var(--line); }
+.slideover-foot .btn--quiet { margin-left: -12px; }
+.slideover-foot .btn--primary { min-width: 96px; margin-left: auto; }
+.slideover-foot .form-error { flex: 1; min-width: 0; }
+
+.csv-steps { display: flex; flex: none; gap: 6px; margin: 0; padding: 14px 26px 0; list-style: none; }
+.csv-steps li { flex: 1; padding-top: 8px; border-top: 3px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--faint); transition: border-color .2s; }
+.csv-steps li[hidden] { display: none; }
+.csv-steps li:is(.is-done, [aria-current]) { border-color: var(--accent); }
+.csv-steps li[aria-current] { color: var(--ink); }
+
+.csv-step:not([hidden]) { display: grid; gap: 14px; }
+.csv-step > .btn { justify-self: start; }
+.import-title { font-size: 18px; font-weight: 750; letter-spacing: -0.02em; }
+.import-title:focus { outline: none; }
+.import-title + .hint { margin-top: -8px; }
+.csv-sum { font-size: 15px; line-height: 1.5; }
+
+/* ————— A column of the file, and where it goes ————— */
+.csv-about:not(:has(> :not([hidden]))) { display: none; }
+.csv-about { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.csv-columns { margin: 0; padding: 0; list-style: none; }
+.csv-columns-head, .csv-column { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 240px); align-items: center; gap: 16px; }
+.csv-columns-head { margin-bottom: -10px; font-size: 12px; font-weight: 600; color: var(--faint); }
+.csv-column { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.csv-column:last-child { border-bottom: 0; }
+.csv-column :is(strong, small) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.csv-column strong { font-size: 14px; font-weight: 620; }
+.csv-column small { min-height: 1.4em; font-size: 12.5px; color: var(--faint); }
+.csv-column .select { width: 100%; }
+.csv-column:is([data-target="extra"], [data-target="skip"]) .select { color: var(--muted); }
+.csv-column[data-target="skip"] strong { color: var(--faint); }
+.csv-ask { margin: 0; padding: 0; border: 0; min-width: 0; }
+.csv-ask + .csv-ask { margin-top: 20px; }
+.csv-ask legend { padding: 0; }
+
+.csv-state { flex: none; font-size: 12.5px; font-weight: 600; color: var(--faint); }
+.csv-state:is([data-state="new"], [data-state="changed"]) { color: var(--ink); }
+
+@media (max-width: 700px) {
+  .slideover-panel { width: 100%; border-left: 0; padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom); }
+  .slideover-body, .csv-steps, .slideover-foot { padding-inline: 18px; }
+  .slideover .settings-head { padding-left: 18px; }
+  .csv-columns-head { display: none; }
+  .csv-column { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0; }
+}

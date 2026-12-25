@@ -26,7 +26,7 @@ attached to it. It runs in one Docker container with its data in one SQLite volu
   work anywhere in the text, and each page lists what links to it
 - Search as you type through everything, with filters such as `tag:backup on:pve1`
 - 4 × 1 inch labels with a QR code that opens the page of what it is stuck to
-- An importer for Hyprvolt libraries
+- Importers for spreadsheets (CSV) and Hyprvolt libraries
 - Viewers, editors and admins
 - Automatic backups, restored from the app
 - A REST API and an MCP server, for scripts and assistants, with tokens that can be read only
@@ -50,7 +50,7 @@ Configuration is covered in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 | | |
 | --- | --- |
-| [Documentation](docs/DOCUMENTATION.md) | Configuration, backups, the API and MCP, search, Markdown, importing from Hyprvolt |
+| [Documentation](docs/DOCUMENTATION.md) | Configuration, backups, the API and MCP, search, Markdown, importing |
 | [Architecture](docs/ARCHITECTURE.md) | How the pieces fit, and why |
 | [Contributing](docs/CONTRIBUTING.md) | Commits, prose style, tests |
 | [Releasing](docs/RELEASING.md) | Versions, the beta and stable channels |

@@ -24,6 +24,9 @@ ADMIN_POSTS = [
     "/labels/logo",
     "/labels/logo/remove",
     "/import/hyprvolt",
+    "/import/csv",
+    "/import/csv/columns",
+    "/import/csv/undo",
 ]
 EDITOR_POSTS = [
     "/docs",

@@ -2,7 +2,7 @@
 PD-1000, unless the person gave it a tag of its own. The prefix, the next
 number and its digits are set in Settings > Asset tags."""
 
-from sqlalchemy import cast, func
+from sqlalchemy import cast, func, select
 from sqlalchemy.dialects.sqlite import insert
 
 from .library import Asset
@@ -38,21 +38,26 @@ def written(number: int) -> str:
 
 def upcoming() -> str:
     """The tag the next new record gets."""
-    number = scheme()["next"]
-    while _taken(written(number)):
+    number, taken = scheme()["next"], _taken()
+    while written(number).lower() in taken:
         number += 1
     return written(number)
 
 
-def assign(asset: Asset) -> None:
-    """Give a new asset its tag, if its kind has one and it has none. Not
-    committed: the number is only used up when the asset is saved."""
-    if asset.details.get("asset_tag") or all(field.key != "asset_tag" for field in asset.spec.fields):
-        return
-    tag = written(_take())
-    while _taken(tag):
+def assign(*assets: Asset) -> None:
+    """Give new assets their tags, those whose kind has one and that have
+    none. Not committed: a number is only used up when its asset is saved."""
+    lacking = [
+        asset
+        for asset in assets
+        if not asset.details.get("asset_tag") and any(field.key == "asset_tag" for field in asset.spec.fields)
+    ]
+    taken = _taken() if lacking else set()
+    for asset in lacking:
         tag = written(_take())
-    asset.details = {**asset.details, "asset_tag": tag}
+        while tag.lower() in taken:
+            tag = written(_take())
+        asset.details = {**asset.details, "asset_tag": tag}
 
 
 def _take() -> int:
@@ -64,8 +69,8 @@ def _take() -> int:
     return int(db.session.scalar(counted.returning(Setting.value))) - 1
 
 
-def _taken(tag: str) -> bool:
-    """Someone typed it, or an import brought it. The trash counts too."""
+def _taken() -> set[str]:
+    """What someone typed, or an import brought. The trash counts too."""
     found = func.json_extract(Asset.details, "$.asset_tag")
     with db.session.no_autoflush:
-        return db.session.query(Asset.query.filter(func.lower(found) == tag.lower()).exists()).scalar()
+        return {str(tag).lower() for tag in db.session.scalars(select(found).where(found.is_not(None)))}

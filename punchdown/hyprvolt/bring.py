@@ -66,17 +66,14 @@ class _Import:
             self._make(entity)
         db.session.add_all(self.new)
         db.session.flush()
-        for record in self.new:
-            if record.type == "asset":
-                numbering.assign(record)
+        numbering.assign(*(record for record in self.new if record.type == "asset"))
         self._files()
         fresh = {record.origin for record in self.new}
         for entity_id, record in self.made.items():
             if record.origin in fresh:
                 self._connect(self.entities[entity_id], record)
         self._tags(fresh)
-        for record in self.new:
-            links.record_links(record)
+        links.record_links(*self.new)
         index.put(*self.new)
         self._left_out()
         return self.report

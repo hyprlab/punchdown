@@ -77,11 +77,17 @@ def resolve(names) -> dict[str, Target]:
     return found
 
 
-def record_links(record: Document | Asset) -> None:
-    """Write down what a record's text links to, in place of what it did."""
-    owner = {f"{record.type}_id": record.id}
-    Link.query.filter_by(**owner).delete()
-    db.session.add_all(Link(target=target, **owner) for target in sorted(targets_in(record.body)))
+def record_links(*records: Document | Asset) -> None:
+    """Write down what records' texts link to, in place of what they did."""
+    for owner, column in (("document", Link.document_id), ("asset", Link.asset_id)):
+        ids = [record.id for record in records if record.type == owner]
+        if ids:
+            Link.query.filter(column.in_(ids)).delete(synchronize_session=False)
+    db.session.add_all(
+        Link(target=target, **{f"{record.type}_id": record.id})
+        for record in records
+        for target in sorted(targets_in(record.body))
+    )
 
 
 def linked_from(record: Document | Asset) -> list[Document | Asset]:
@@ -125,8 +131,7 @@ def rename(old: str, new: str) -> list[Document | Asset]:
         else:
             source.notes = text
         changed.append(source)
-    for source in changed:
-        record_links(source)
+    record_links(*changed)
     return changed
 
 

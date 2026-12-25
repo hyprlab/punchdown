@@ -11,12 +11,12 @@ anywhere else these tests are skipped.
 
 import sqlite3
 from contextlib import closing
-from datetime import UTC, datetime, timedelta
 
 import pytest
 from playwright.sync_api import expect
 
-from .conftest import DESKTOP, HERE, PHONE, Api, Server, open_panel, open_settings
+from .conftest import DESKTOP, PHONE, Api, Server, open_panel, open_settings
+from .sample import CSV, fill
 from .visual import compare, needs_ci_fonts
 
 # Between the breakpoints: 820px is past 1060 and 900, 640px past 700 too
@@ -29,64 +29,6 @@ SECTIONS = [
     *("appearance", "account", "tokens", "tags", "labels", "import"),
     *("admin", "users", "backups", "encryption", "security", "about"),
 ]
-GUIDE = """Swap a failed disk without taking the pool offline. #zfs
-
-> [!WARNING] Check the serial number first
-> Pulling the wrong disk degrades the pool twice.
-
-## Find it
-
-Run `zpool status` on [[pve1]] and note the name.
-
-- [x] Order the disk
-- [ ] Put it in bay 4
-
-| Bay | Disk |
-| --- | --- |
-| 3 | IronWolf 8 TB |
-| 4 | IronWolf 8 TB |
-
-## Swap it
-
-Pull the old one, wait ten seconds, and put the new one in.
-"""
-
-
-def photo(admin: Api) -> str:
-    """The address of a photo that was sent, as a form's field holds it."""
-    sent = {"file": (HERE / "rack.png").read_bytes()}
-    headers = {"X-CSRF": admin.token}
-    return admin.http.post(admin.base + "/files/photo", files=sent, headers=headers).json()["url"]
-
-
-def fill(admin: Api) -> dict[str, int]:
-    """A small library: what each page of the app looks like in use."""
-    pve = admin.asset(
-        "pve1",
-        details={
-            "maker": "Dell",
-            "model": "PowerEdge R630",
-            "serial": "7XK2Q13",
-            "ram": "128",
-            "purpose": "Runs the VMs",
-        },
-        interfaces=[{"name": "mgmt", "ip": "10.0.20.5", "mac": "d0:94:66:4a:1b:20"}],
-        credentials=[{"label": "Web", "username": "root", "password": "hunter2"}],
-        tags=["proxmox"],
-    )
-    admin.asset("core-sw", "switch", interfaces=[{"ip": "10.0.20.2"}], details={"maker": "Cisco"})
-    vm = admin.asset("docker-01", "vm", host_id=pve, interfaces=[{"ip": "10.0.20.31"}])
-    logo = admin.post("/artwork/use", {"source": "jellyfin.svg"})["icon"]
-    admin.asset("Jellyfin", "service", host_id=vm, tags=["media"], icon=logo, photo=photo(admin))
-    renews = (datetime.now(UTC) + timedelta(days=9)).date().isoformat()
-    admin.asset("example.com", "domain", details={"renews": renews})
-    doc = admin.doc("Replace a disk", GUIDE, assets=[pve], tags=["runbook"])
-    admin.doc("Backup schedule", "Nightly at two, kept for thirty days.", tags=["backup"])
-    admin.doc("Trunks between the switches", "What each port carries.", tags=["network/vlan"])
-    admin.post(f"/records/document/{doc}/pin", {"pinned": True})
-    gone = admin.doc("Old notes")
-    admin.post(f"/records/document/{gone}/delete")
-    return {"asset": pve, "doc": doc}
 
 
 @pytest.fixture(scope="module")
@@ -261,6 +203,28 @@ for _section in SECTIONS:
     def _phone_section(page, section=_section):
         page.goto("/")
         settings(page, section, phone=True)
+
+
+def import_csv(page, phone):
+    page.goto("/")
+    settings(page, "import", phone=phone)
+    page.get_by_role("button", name="Import a CSV file").click()
+    page.locator("#csv-file").set_input_files({"name": "list.csv", "mimeType": "text/csv", "buffer": CSV})
+    expect(page.locator("#csv-columns li").first).to_be_visible()
+
+
+for _prefix, _size in (("", DESKTOP), ("phone-", PHONE)):
+
+    @shot(f"{_prefix}settings-csv-columns", viewport=_size)
+    def _csv_columns(page, phone=bool(_prefix)):
+        import_csv(page, phone)
+
+    @shot(f"{_prefix}settings-csv-check", viewport=_size)
+    def _csv_check(page, phone=bool(_prefix)):
+        import_csv(page, phone)
+        for step in ("Say what these mean", "Check what it brings"):
+            page.locator("#csv-next").click()
+            expect(page.get_by_role("heading", name=step)).to_be_visible()
 
 
 @pytest.mark.parametrize("theme", ["light", "dark"])

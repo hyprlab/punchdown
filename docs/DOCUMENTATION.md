@@ -294,6 +294,36 @@ actual size. An admin can add a "Property of" line and a logo in Settings > Asse
 The code holds the address the app was opened at when the label was made. Open it by the
 address other devices use, not `localhost`, before printing.
 
+## Importing a spreadsheet
+
+An admin can make records of a CSV file in Settings > Import: hardware, software or documents, one a
+row. Every spreadsheet and most inventory apps save one, and cells copied from a spreadsheet can be
+pasted instead. Any columns do, in any order, with commas, semicolons or tabs between them, up to
+2,000 rows and 10 MB.
+
+1. **File.** Choose it, or paste the cells.
+2. **Columns.** Each is matched to a field by its name and what is in it. Change what is wrong. A column
+   no field fits is kept as a field of its own, or left out. A column can say what each row is
+   (`Server`, `VM`), or you choose one kind for all of them.
+3. **Values.** Only when there are words a list here doesn't have, such as a status of your own: say
+   what each means.
+4. **Check.** What would be added, row by row, and what to look at. Nothing is saved yet.
+5. **Done.** With an undo, which moves what was added to the trash.
+
+Values are written the way the app keeps them: `65536` under `Memory (MB)` becomes 64 GB, dates can be in
+any usual form, and `active` is "In use". What doesn't fit its field is kept as a field of the
+record's own, and listed under **Check**. Passwords are encrypted, and are not shown at any step.
+
+| Column | Becomes |
+| --- | --- |
+| Several of IP or MAC addresses, or several in one cell | An interface each, named after the column |
+| Runs on, Host | A connection to the hardware or software of that name, in the file or here already |
+| Tags | Tags, divided by commas |
+| Connected to, for a document | Connections to the hardware and software of those names |
+
+A row with the kind and name of something here already is left out, unless you choose under **Check** to
+fill in what is missing, write over it or add it again. An empty cell never empties a field.
+
 ## Importing from Hyprvolt
 
 An admin can bring a Hyprvolt library over in Settings > Import.

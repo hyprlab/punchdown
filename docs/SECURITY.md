@@ -33,7 +33,7 @@ Only the latest stable release receives security fixes.
 | Files put in documents | Served only to someone signed in, from random names, with `nosniff`; anything but common image types is a download |
 | Icons and photos | An icon library's drawings go through an allowlist sanitizer. Uploaded icons and logos are only shown as pictures, under a policy that runs no script. A photo is drawn anew, which leaves out what the camera wrote in it, such as where it was taken |
 | Telling others what is in the library | A browser is never sent to another service for icons: the server asks for them, and keeps what it gets ([Icons and photos](DOCUMENTATION.md#icons-and-photos)) |
-| A hostile import | Only an admin can import. Nothing in the archive is unpacked by its own name, the database's size is capped, and a failure rolls everything back |
+| A hostile import | Only an admin can import. Nothing in the archive is unpacked by its own name, the size of a database or a spreadsheet is capped, and a failure rolls everything back |
 | A default password | There is none: the first account is created in the setup wizard |
 | Stale pages | HTML is served `no-store` |
 | Running as root | The container runs as an unprivileged user |

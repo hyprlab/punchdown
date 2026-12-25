@@ -3,6 +3,7 @@
 import { setBusy } from "../ui/js/api.js";
 import { formError } from "../ui/js/dom.js";
 import { reloadWith, toastError } from "../ui/js/toast.js";
+import { el, factRow } from "./csv-draw.js";
 import { sendFile } from "./files.js";
 
 const form = document.getElementById("import-form");
@@ -11,27 +12,12 @@ const found = document.getElementById("import-found");
 let saved = false;
 const part = (name) => found.querySelector(`[data-${name}]`);
 
-function row({ what, count }) {
-  const line = document.createElement("div");
-  line.className = "fact";
-  const term = document.createElement("dt");
-  term.textContent = what;
-  const value = document.createElement("dd");
-  value.textContent = count;
-  line.append(term, value);
-  return line;
-}
-
 function show(report) {
   const already = report.already ? ` ${report.already} are here already.` : "";
   const verb = report.saved ? "Imported" : "This brings";
   part("title").textContent = report.total ? `${verb}:${already}` : `Nothing new in this file.${already}`;
-  part("made").replaceChildren(...report.made.map(row));
-  part("left").replaceChildren(...report.left.map((text) => {
-    const item = document.createElement("li");
-    item.textContent = text;
-    return item;
-  }));
+  part("made").replaceChildren(...report.made.map(factRow));
+  part("left").replaceChildren(...report.left.map((text) => el("li", { textContent: text })));
   part("left-block").hidden = !report.left.length;
   part("import").hidden = report.saved || !report.total;
   part("done").hidden = !report.saved;

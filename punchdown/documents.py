@@ -109,7 +109,7 @@ def preview():
     return jsonify(ok=True, html=markdown.render(text).html, linked=linked)
 
 
-def _apply(document: Document, data: dict) -> None:
+def apply(document: Document, data: dict) -> None:
     document.title = clean_text(data.get("title"), 200, "The title")
     check(None if document.title else "Give it a title.")
     document.body = str(data.get("body") or "").replace("\r\n", "\n").rstrip()
@@ -124,10 +124,10 @@ def _apply(document: Document, data: dict) -> None:
 def store(document: Document, data: dict, renamed_from: str = "") -> None:
     """Put a form's values on a document and save it. The API's way in too."""
     db.session.add(document)
-    _apply(document, data)
+    apply(document, data)
     db.session.flush()
     tagging.tag_document(document, tagging.clean_list(data.get("tags")))
-    saving.saved(document, renamed_from)
+    saving.saved(document, renamed_from=renamed_from)
 
 
 def _save(document: Document, data: dict, renamed_from: str = ""):

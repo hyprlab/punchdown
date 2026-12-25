@@ -23,6 +23,7 @@ All notable changes to Punchdown are documented here. The format follows
 - Hardware and software linked in a document's text is connected to the document by itself
 - Search on every screen, with results while typing and filters by type, kind, tag and what a document is about
 - 4 × 1 inch labels with a QR code, as a PDF or printed from the browser
+- Importing a CSV file or cells pasted from a spreadsheet, with its columns matched to the fields, a check of every row first, and an undo
 - Importing a Hyprvolt backup or export, with a check first of what it would bring
 - A trash that keeps deleted records for 30 days
 - Viewers, who never see sign-ins, editors and admins, with a choice of what new sign-ups start as

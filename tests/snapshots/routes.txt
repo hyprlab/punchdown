@@ -79,6 +79,9 @@
 /hardware GET assets.hardware
 /healthz GET health.healthz
 /icons.svg GET site.icons
+/import/csv POST imports.from_csv
+/import/csv/columns POST imports.csv_columns
+/import/csv/undo POST imports.undo_csv
 /import/hyprvolt POST imports.from_hyprvolt
 /labels GET labels.page
 /labels.pdf GET labels.download

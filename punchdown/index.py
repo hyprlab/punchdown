@@ -8,6 +8,8 @@ record; rebuild() writes all of them again, at the first start of a version
 whose rows hold something new.
 """
 
+import json
+
 from sqlalchemy import text
 
 from .library import Asset, Document
@@ -46,14 +48,16 @@ def rebuild() -> int:
 def put(*records) -> None:
     """Index records again; one in the trash only leaves. Not committed."""
     db.session.flush()
+    drop(*(record.ref for record in records))
     for record in records:
-        drop(record.ref)
         if record.deleted_at is None:
             _insert(record)
 
 
-def drop(ref: str) -> None:
-    db.session.execute(text("DELETE FROM search_index WHERE ref = :ref"), {"ref": ref})
+def drop(*refs: str) -> None:
+    """All at once: finding rows by ref reads the whole index each time."""
+    gone = text("DELETE FROM search_index WHERE ref IN (SELECT value FROM json_each(:refs))")
+    db.session.execute(gone, {"refs": json.dumps(refs)})
 
 
 def _insert(record) -> None:

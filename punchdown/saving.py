@@ -29,19 +29,26 @@ def check_version(record, data: dict) -> None:
         refuse("This was changed somewhere else since you opened it.", 409)
 
 
-def saved(record, renamed_from: str = "") -> None:
-    """Finish a create or an update, and commit it."""
-    db.session.add(record)
-    db.session.flush()
-    others = neighbors(record)
-    if renamed_from:
-        others += links.rename(renamed_from, record.title)
-    record.updated_at = utcnow()
-    record.updated_by_id = current_user.id
-    links.record_links(record)
-    index.put(record, *others)
-    tagging.sweep()
+def saved(*records, renamed_from: str = "") -> None:
+    """Finish a create or an update, and commit it. An import finishes all of
+    its records at once."""
+    settle(*records, renamed_from=renamed_from)
     db.session.commit()
+
+
+def settle(*records, renamed_from: str = "") -> None:
+    """The same without the commit, for an import that is only tried."""
+    db.session.add_all(records)
+    db.session.flush()
+    touched = {other.ref: other for record in records for other in [record, *neighbors(record)]}
+    if renamed_from:
+        touched |= {other.ref: other for other in links.rename(renamed_from, records[0].title)}
+    for record in records:
+        record.updated_at = utcnow()
+        record.updated_by_id = current_user.id
+    links.record_links(*records)
+    index.put(*touched.values())
+    tagging.sweep()
 
 
 def neighbors(record) -> list:
@@ -51,9 +58,10 @@ def neighbors(record) -> list:
     return list(record.documents) + list(record.guests)
 
 
-def trash(record) -> None:
-    record.deleted_at = utcnow()
-    index.put(record, *neighbors(record))
+def trash(*records) -> None:
+    for record in records:
+        record.deleted_at = utcnow()
+    index.put(*{each.ref: each for record in records for each in [record, *neighbors(record)]}.values())
     db.session.commit()
 
 

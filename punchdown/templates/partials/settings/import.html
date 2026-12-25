@@ -1,4 +1,9 @@
-      <p class="setting-label">From Hyprvolt</p>
+      <p class="setting-label">From a spreadsheet</p>
+      <p class="hint">A CSV file of hardware, software or documents, from a spreadsheet or another app. Its columns are matched to the fields here, and you see what it brings before anything is saved.</p>
+      <div class="setting-actions"><button type="button" class="btn btn--primary" id="csv-open">{{ icon("upload") }}Import a CSV file</button></div>
+      {% include "partials/csv_import.html" %}
+
+      <p class="setting-label setting-label--spaced">From Hyprvolt</p>
       <p class="hint">Hardware, software, networks, documents, tags and what connects them. Nothing already here is changed, and importing the same library again adds only what is new.</p>
       <form class="stack" id="import-form" action="{{ url_for('imports.from_hyprvolt') }}">
         <label class="field">
@@ -14,11 +19,11 @@
         <p class="hint">Used for this import and not kept. Passwords are encrypted again with this app's own key.</p>
         <label class="check"><input type="checkbox" name="restricted" value="1"><span>Bring restricted documents too. Everyone who can sign in here can read them.</span></label>
         <p class="form-error" data-error hidden></p>
-        <button class="btn btn--primary" type="submit"><span class="btn-label">Check the file</span><span class="btn-busy" hidden>Reading…</span></button>
+        <button class="btn" type="submit"><span class="btn-label">Check the file</span><span class="btn-busy" hidden>Reading…</span></button>
       </form>
       <section class="import-found" id="import-found" aria-live="polite" hidden>
-        <h3 class="block-title" data-title></h3>
-        <dl class="facts" data-made></dl>
+        <h3 class="import-title" data-title></h3>
+        <dl class="facts import-facts" data-made></dl>
         <div data-left-block>
           <h4 class="rail-title">Left out</h4>
           <ul class="import-left" data-left></ul>

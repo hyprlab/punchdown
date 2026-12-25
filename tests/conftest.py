@@ -4,6 +4,8 @@ Every test gets its own temporary data directory and database, so nothing
 touches the developer's var/ and the tests run in any order.
 """
 
+import io
+import json
 import re
 
 import pytest
@@ -109,3 +111,27 @@ def second_user(app, admin):
     )
     assert resp.status_code == 302
     return other, token
+
+
+@pytest.fixture()
+def send_csv(client, csrf, admin):
+    """POST a CSV file and what was chosen about it."""
+
+    def post(text, plan=None, url="/import/csv", name="list.csv", **form):
+        data = text if isinstance(text, bytes) else text.encode()
+        form |= {"file": (io.BytesIO(data), name), "plan": json.dumps(plan or {})}
+        return client.post(url, data=form, headers={"X-CSRF": csrf})
+
+    return post
+
+
+@pytest.fixture()
+def bring_csv(send_csv):
+    """The same, to be saved. Returns the report."""
+
+    def make(text, plan=None, **form):
+        resp = send_csv(text, plan, save="1", **form)
+        assert resp.status_code == 200, resp.get_json()
+        return resp.get_json()
+
+    return make

@@ -28,6 +28,7 @@ import "./attach.js";
 import "./tags.js";
 import "./tag-settings.js";
 import "./import.js";
+import "./csv-import.js";
 import "./keys.js";
 import "./pull-to-refresh.js";
 import "./updates.js";

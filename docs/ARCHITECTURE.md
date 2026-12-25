@@ -39,7 +39,8 @@ punchdown/
   svg.py           a library's drawing made safe; pictures.py reads what people upload
   labels.py        4 x 1 inch labels; brand.py has the owner and logo, pdf.py the PDF
   hyprvolt/        reading a Hyprvolt library and making records of it
-  imports.py       trying and making an import
+  spreadsheet/     reading a CSV file, matching its columns, making records of it
+  imports.py       trying and making an import of either
   auth.py          sign in, sign up, sign out
   throttle.py      counting wrong passwords, and asking someone signed in for theirs again
   setup.py         the first-run wizard and the gate that sends a fresh install to it
@@ -101,6 +102,7 @@ question.
 | A search filter | `OPERATORS` in `query.py`, its condition in `search.py`, its line in `search_operators()` in `find.py` |
 | Markdown syntax | `markdown_rules.py`, drawn in `markdown.py`, shown in `markdown_guide.py` |
 | Something Hyprvolt exports | `hyprvolt/shapes.py` for a type or column, `hyprvolt/sections.py` for what becomes text |
+| What a spreadsheet's column can be called | `RULES` in `spreadsheet/names.py`; other words for a kind or an option, `spreadsheet/values.py` |
 | A model or a column | `library.py`, or `models.py` for accounts and settings; a column on an existing table also needs a migration step |
 | A migration step | The end of `migrate()` in `migrations.py`, inside its `fmt: off` fence |
 | A validation rule or refusal | `validation.py` when more than one route checks it; the route's module otherwise |
@@ -112,7 +114,7 @@ question.
 | An icon of the app's own | `icons.py`, drawn with `{{ icon("name") }}`. A record's is `{{ icon(record.icon) }}`: its kind's, or the address of the one chosen |
 | A place to search for icons | `SOURCES` in `icon-sources.js`, its tab in `partials/chooser.html`, and `icon_library.py` if it is somewhere new |
 | A JavaScript feature | One module in `static/js/` that guards on its own elements, imported by `app.js` |
-| A style | The app's own stylesheet for its part in `static/css/`: `shell`, `lists`, `page`, `pictures`, `prose`, `panel`, `labels`, `settings` (linked after the kit's) |
+| A style | The app's own stylesheet for its part in `static/css/`: `shell`, `lists`, `page`, `pictures`, `prose`, `panel`, `labels`, `settings`, `import` (linked after the kit's) |
 | A change to the shared look | Hyprapp, never here ([DESIGN.md](DESIGN.md#the-ui-kit)) |
 | A template global or filter | `templating.py` |
 | A request guard or header | `security.py`; error pages in `errors.py` |
@@ -182,10 +184,10 @@ JSON. It speaks the stateless protocol of 2026-07-28 and the older ones that beg
 **A restore copies into the open database.** SQLite's backup API writes page by page under its own locks,
 so nothing has to stop. Then the same steps run as at a start, which brings an older backup up to date.
 
-**A trial import is a real one, undone.** Checking a Hyprvolt file runs the whole import and rolls it
+**A trial import is a real one, undone.** Checking a file runs the whole import and rolls it
 back, so what the check reports is what the import does. The browser keeps the file and sends it
 again to save. Each record remembers where it came from (`origin`), which is what
-makes a second import add only what is new.
+makes a second import from Hyprvolt add only what is new, and what undoing a spreadsheet goes by.
 
 **Session CSRF, not an extension.** A token in the session goes back as a
 hidden `_csrf` field from forms and an `X-CSRF` header from `fetch`, compared
