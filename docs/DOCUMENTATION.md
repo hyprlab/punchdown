@@ -362,8 +362,9 @@ It takes either file Hyprvolt writes:
 | A backup (`.tar.gz`) | Settings > Backups | Everything, attached files included |
 | The JSON export | Settings > Admin | Everything but files and passwords |
 
-To bring the passwords, use a backup and give Hyprvolt's secrets key with it. The key is
-used for that import only, and the passwords are encrypted again with this app's own key.
+To bring the passwords, use a backup and give Hyprvolt's secrets key with it:
+Settings > Secrets there downloads it. The key is used for that import only, and the passwords
+are encrypted again with this app's own key.
 
 **Check the file** first shows what would be made and what would be left out, without
 saving anything. **Import** then saves it. Importing the same library again adds only

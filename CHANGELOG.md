@@ -6,6 +6,9 @@ All notable changes to Punchdown are documented here. The format follows
 
 ## Unreleased
 
+### Fixed
+- Settings > Import says where Hyprvolt keeps its secrets key: Settings > Secrets, not Settings > Security
+
 ## [1.0.1] — 2026-12-26
 
 ### Security
