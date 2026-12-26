@@ -1,7 +1,7 @@
 {# Importing a spreadsheet (csv-import.js). What the steps list is drawn by
    csv-draw.js from the server's answers. #}
 {% from "partials/step_panel.html" import step, step_panel with context %}
-{% call step_panel("csv", "Import a spreadsheet", (("file", "File"), ("columns", "Columns"), ("values", "Values"), ("check", "Check"), ("done", "Done")), "See what was added") %}
+{% call step_panel("csv", "Import", "Import a spreadsheet", (("file", "File"), ("columns", "Columns"), ("values", "Values"), ("check", "Check"), ("done", "Done")), "See what was added") %}
 {% call step("file", "Choose the file") %}
       <p class="hint">A CSV file, as every spreadsheet and most inventory apps save one. Commas, semicolons or tabs, any columns, in any order.</p>
       <label class="field"><span class="field-label">CSV file</span><input class="input filepick" type="file" id="csv-file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"></label>

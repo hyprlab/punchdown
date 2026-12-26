@@ -5,7 +5,7 @@
 <label class="field"><span class="field-label">{{ label }}</span>
   <select id="{{ id }}">{% for value, text in options %}<option value="{{ value }}">{{ text }}</option>{% endfor %}</select></label>
 {% endmacro %}
-{% call step_panel("tiles", "Connect to Tiles", (("connect", "Connect"), ("match", "Matches"), ("new", "New records"), ("sync", "Keep in sync"), ("check", "Check"), ("done", "Done")), "See the library") %}
+{% call step_panel("tiles", "Tiles", "Connect to Tiles", (("connect", "Connect"), ("match", "Matches"), ("new", "New records"), ("sync", "Keep in sync"), ("check", "Check"), ("done", "Done")), "See the library") %}
   {% call step("connect", "Paste the connection link") %}
   <p class="hint">Make one in Tiles under Settings &gt; Punchdown.</p>
   <label class="field"><span class="field-label">Connection link</span><input class="input" type="text" id="tiles-link" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://192.168.1.10:5005/#tiles_…"></label>

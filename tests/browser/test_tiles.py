@@ -71,7 +71,7 @@ def test_from_the_link_to_everything_matched(new_page, api, tiles, library, view
     slide.get_by_label("Plex is right").check()
     slide.get_by_label("Add Sonarr").check()
     expect(slide.locator("#tiles-sum")).to_have_text("2 matched, 1 to add.")
-    assert slide.locator(".slideover-body").evaluate("b => b.scrollWidth <= b.clientWidth")
+    assert slide.locator(".steps-body").evaluate("b => b.scrollWidth <= b.clientWidth")
     forward(slide, "Next", "Add the rest")
     pick(page, slide.get_by_role("button", name="Sonarr is a"), "docker st", "Docker stack")
     forward(slide, "Next", "Keep in sync")

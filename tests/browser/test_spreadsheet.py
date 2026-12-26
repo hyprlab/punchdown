@@ -4,7 +4,7 @@ window, from choosing the file to undoing the import."""
 import pytest
 from playwright.sync_api import expect
 
-from .conftest import PHONE, open_settings
+from .conftest import PHONE, open_settings, wait_for_reload
 
 LIST = """Name,Type,RAM (MB),Status,Location,Password
 pve9,Server,65536,Active,Rack 1,hunter2
@@ -57,7 +57,7 @@ def test_from_the_file_to_the_records(page, slide):
     expect(slide.locator(".manage-item", has_text="box9")).to_contain_text("NAS")
 
     # Back and forth, what was chosen stays.
-    slide.get_by_role("button", name="Back").click()
+    slide.get_by_role("button", name="Back", exact=True).click()
     expect(slide.get_by_label("Appliance")).to_have_value("nas")
     next_step(slide, "Check what it brings")
     slide.get_by_role("button", name="Import 2").click()
@@ -73,9 +73,8 @@ def test_undoing_it(page, slide):
     slide.get_by_role("button", name="Undo the import").click()
     expect(slide.locator("#csv-done")).to_contain_text("in the trash")
     expect(slide.get_by_role("link", name="See what was added")).to_be_hidden()
-    page.keyboard.press("Escape")
-    page.keyboard.press("Escape")
-    expect(page.locator("#settings-modal")).to_be_hidden()
+    wait_for_reload(page, lambda: slide.get_by_role("button", name="Back to Import").click())
+    expect(page.locator("#import-form")).to_be_visible()
     expect(page.get_by_role("navigation", name="Library").locator(".count")).to_have_count(0)
 
 
@@ -120,15 +119,26 @@ def test_what_is_here_already(api, page):
     expect(slide.get_by_role("button", name="Undo the import")).to_be_hidden()
 
 
-def test_escape_closes_the_panel_and_then_the_window(page, slide):
+def test_going_back_to_the_section_and_from_there(page, slide):
     choose(slide)
     page.keyboard.press("Escape")
     expect(slide).to_be_hidden()
     expect(page.get_by_role("button", name="Import a CSV file")).to_be_focused()
     page.get_by_role("button", name="Import a CSV file").click()  # where it was left
     expect(slide.get_by_role("heading", name="Match the columns")).to_be_visible()
-    slide.locator(".slideover-scrim").click(position={"x": 5, "y": 5})
+    slide.get_by_role("button", name="Back to Import").click()
     expect(slide).to_be_hidden()
+    # The rail works as ever, and the steps are where they were left.
+    page.get_by_role("button", name="Import a CSV file").click()
+    page.get_by_role("tab", name="Backups").click()
+    expect(slide).to_be_hidden()
+    expect(page.locator("#settings-section-title")).to_have_text("Backups")
+    page.get_by_role("tab", name="Import").click()
+    page.get_by_role("button", name="Import a CSV file").click()
+    expect(slide.get_by_role("heading", name="Match the columns")).to_be_visible()
+    slide.get_by_role("button", name="Close").click()
+    expect(page.locator("#settings-modal")).to_be_hidden()
+    open_settings(page, "import")
     page.keyboard.press("Escape")
     expect(page.locator("#settings-modal")).to_be_hidden()
 
@@ -153,7 +163,7 @@ def test_on_a_phone(new_page, api):
     page.get_by_role("button", name="Import a CSV file").click()
     slide = page.locator("#csv-panel")
     choose(slide)
-    assert slide.locator(".slideover-body").evaluate("b => b.scrollWidth <= b.clientWidth")
+    assert slide.locator(".steps-body").evaluate("b => b.scrollWidth <= b.clientWidth")
     page.keyboard.press("Escape")
     expect(slide).to_be_hidden()
     expect(page.locator("#import-form")).to_be_visible()  # not back to the list of sections

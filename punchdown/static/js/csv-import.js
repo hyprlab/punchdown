@@ -1,4 +1,4 @@
-/* Settings > Import, a spreadsheet: a panel over the settings window that goes
+/* Settings > Import, a spreadsheet: the steps that go
  * from the file to the records. The server reads the file at each step and
  * keeps nothing, so the browser holds it and what was chosen (plan). */
 import { api } from "../ui/js/api.js";

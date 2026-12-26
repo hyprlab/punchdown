@@ -1,6 +1,7 @@
-/* A panel over the settings window that goes one step at a time: importing a
- * spreadsheet (csv-import.js), matching with Tiles (tiles-wizard.js). Its
- * markup is partials/step_panel.html. */
+/* What takes the place of a settings section and goes one step at a time, with
+ * the rail beside it as ever: importing a spreadsheet (csv-import.js),
+ * matching with Tiles (tiles-wizard.js). Its markup is
+ * partials/step_panel.html. */
 import { setBusy } from "../ui/js/api.js";
 import { formError } from "../ui/js/dom.js";
 import { toastError } from "../ui/js/toast.js";
@@ -17,20 +18,22 @@ export class Stepper {
     this.modal = byId("settings-modal");
     this.slide = byId(`${prefix}-panel`);
     this.button = this.part("next");
-    this.modal.append(this.slide); // over the whole window, not inside its pane
+    this.modal.querySelector(".settings-main").append(this.slide); // beside the panes, not inside one
     this.listen();
   }
 
   part(name) { return byId(`${this.prefix}-${name}`); }
 
   listen() {
-    this.slide.querySelectorAll("[data-steps-close]").forEach((part) => part.addEventListener("click", () => this.close()));
-    // Escape is for the panel first. On the document, so it is before the window's own.
+    this.part("return").addEventListener("click", () => this.leave());
+    // Choosing a section in the rail shows it. The steps stay where they were.
+    this.modal.addEventListener("settings:pane", () => { this.slide.hidden = true; });
+    // Escape goes back to the section first. On the document, so it is before the window's own.
     document.addEventListener("cancel", (event) => {
       if (event.target !== this.modal || this.slide.hidden) return;
       event.preventDefault();
       event.stopPropagation();
-      this.close();
+      this.leave();
     }, true);
     // The page behind was drawn before what is new.
     this.modal.addEventListener("close", () => { if (this.stale) location.reload(); });
@@ -40,13 +43,13 @@ export class Stepper {
 
   open(step) {
     this.slide.hidden = false;
-    this.modal.querySelector(".settings").inert = true;
     this.go(step || this.at);
   }
 
-  close() {
+  // Back to the section, which was drawn before what the last step made.
+  leave() {
+    if (this.stale && this.at === this.steps.at(-1)) { location.reload(); return; }
     this.slide.hidden = true;
-    this.modal.querySelector(".settings").inert = false;
     this.opener.focus();
   }
 
@@ -67,7 +70,7 @@ export class Stepper {
     this.part("back").hidden = !this.back[step];
     if (!last) this.part("see").hidden = true;
     this.fail("");
-    this.slide.querySelector(".slideover-body").scrollTop = 0;
+    this.slide.querySelector(".steps-body").scrollTop = 0;
     this.slide.querySelector(`[data-step="${step}"] .import-title`).focus({ preventScroll: true });
   }
 
