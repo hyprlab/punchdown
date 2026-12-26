@@ -6,6 +6,8 @@ All notable changes to Punchdown are documented here. The format follows
 
 ## Unreleased
 
+## [1.0.0] — 2026-12-26
+
 ### Added
 - A setup guide that shows how the library works while you add your first hardware, software and documents, or bring them from Tiles, a spreadsheet or Hyprvolt
 - A dashboard with what runs where, what changed lately, the renewals and warranties that are near, and what has no document yet
