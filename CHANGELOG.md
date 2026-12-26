@@ -18,10 +18,10 @@ All notable changes to Punchdown are documented here. The format follows
 - An icon of your own on hardware and software, from the logos of thousands of apps, Material, Font Awesome, all of Iconify or an upload, with the logos that match a name offered in the form
 - A photo of each piece of hardware or software
 - A featured image for each document, at the top of its page and on its card, and a gallery of photos under its text
-- Photos open over the window to look at closely: the wheel, a pinch or a click goes closer, and the others come before and after
+- Photos and the images in a text open over the window to look at closely: the wheel, a pinch or a click goes closer, and the others come before and after
 - Port maps, outlet maps and reserved addresses as numbered rows
 - Documents in Markdown with a live preview, starters, checklists, pasted images and drafts, each attached to any number of pieces of hardware and software
-- Tables drawn as tables in the editor, with a menu to add, move, align and delete rows and columns, the keys of a spreadsheet, and cells pasted from one
+- Tables drawn as tables in the editor of documents and notes, with a menu to add, move, align and delete rows and columns, the keys of a spreadsheet, and cells pasted from one
 - `[[Links]]` and nested `#tags` in any text, with suggestions while typing, and on every page a list of what links to it
 - Hardware and software linked in a document's text is connected to the document by itself
 - Search on every screen, with results while typing and filters by type, kind, tag and what a document is about

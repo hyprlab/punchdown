@@ -6,7 +6,7 @@ import { setUpChoices } from "./choices.js";
 import { followLinks } from "./connected.js";
 import { smallOf } from "./files.js";
 import { photosIn, setUpGallery } from "./gallery-field.js";
-import { setUpDocument } from "./editor.js";
+import { setUpEditor } from "./editor.js";
 import { onForm } from "./panel.js";
 import { setUpPhoto } from "./picture-fields.js";
 
@@ -102,7 +102,7 @@ function renderer(form, title, prose) {
 }
 
 onForm("document", (form) => {
-  const flow = setUpDocument(form.elements.body);
+  const flow = setUpEditor(form.elements.body);
   setUpChoices(form);
   setUpStarters(form, flow);
   setUpPhoto(form, form.querySelector("[data-photo-field]"));

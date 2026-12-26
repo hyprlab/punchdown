@@ -5,7 +5,7 @@ import re
 import pytest
 from playwright.sync_api import expect
 
-from .conftest import open_panel
+from .conftest import open_panel, wait_for_reload
 
 TEXT = "Who is where.\n\n| Machine | For |\n|:--|--:|\n| [[pve1]] | VMs |\n| nas | Files |\n\nAnd so on."
 
@@ -252,3 +252,19 @@ def test_each_table_by_itself(page, api):
     form.get_by_role("button", name="Show as a table").click()
     expect(form.locator(".editor-table")).to_have_count(0)
     says(form, "Who is where.\n\nAnd so on.\n\nNo table now\n\nEnd.")
+
+
+def test_a_table_in_the_notes_of_hardware(page, api):
+    asset = api.asset("pve1", notes="Bays:\n\n| Bay | Disk |\n| --- | --- |\n| 1 | 8 TB |")
+    page.goto(f"/assets/{asset}")
+    form = open_panel(page, "e", "asset")
+    cell(form, 1, 1).fill("12 TB")
+    form.locator(".editor").get_by_label("Notes", exact=True).first.press("End")
+    page.keyboard.type(" as built")
+    form.get_by_role("button", name="Table", exact=True).click()
+    page.keyboard.type("Fan")
+    wait_for_reload(page, lambda: page.keyboard.press("Control+s"))
+    notes = page.locator(".prose--notes")
+    expect(notes.locator("p")).to_have_text("Bays: as built")
+    expect(notes.locator("th")).to_have_text(["Fan", "", "Bay", "Disk"])
+    expect(notes.locator("td").last).to_have_text("12 TB")

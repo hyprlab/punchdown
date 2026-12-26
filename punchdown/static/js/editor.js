@@ -55,7 +55,7 @@ function onKey(area, event, flow) {
   if (tool) {
     event.preventDefault();
     wrap(area, WRAPS[tool]);
-  } else if (!flow?.key(area, event) && !flow?.viewOf(area)) {
+  } else if (!flow.key(area, event) && !flow.viewOf(area)) {
     // In a table Enter and Tab are the table's.
     writeOn(area, event);
   }
@@ -115,8 +115,8 @@ function copiedCells(data) {
 
 function onPaste(event, current, flow) {
   const { files } = event.clipboardData;
-  const view = flow?.viewOf(event.target);
-  const cells = flow && !view && copiedCells(event.clipboardData);
+  const view = flow.viewOf(event.target);
+  const cells = !view && copiedCells(event.clipboardData);
   if (view?.paste(event.target, event)) return;
   if (!cells && !files.length) return;
   event.preventDefault();
@@ -124,11 +124,12 @@ function onPaste(event, current, flow) {
   else addFiles(current, [...files]);
 }
 
-// What any field that takes Markdown has, whether it is one field (root) or several in it.
-function listen(root, current, flow) {
-  const box = root.closest(".editor") || root;
+// What all of its fields have alike.
+function listen(flow, current) {
+  const root = flow.el;
+  const box = root.closest(".editor");
   root.addEventListener("keydown", (event) => { if (event.target.matches("textarea")) onKey(event.target, event, flow); });
-  root.addEventListener("input", (event) => { flow?.typed(event.target, event); offer(current()); });
+  root.addEventListener("input", (event) => { flow.typed(event.target, event); offer(current()); });
   root.addEventListener("focusout", endSuggest);
   root.addEventListener("scroll", endSuggest);
   root.addEventListener("paste", (event) => onPaste(event, current, flow));
@@ -144,20 +145,17 @@ function listen(root, current, flow) {
   });
 }
 
-// A field for Markdown as it is typed, with no toolbar.
-export const setUpEditor = (area) => listen(area, () => area);
-
-// The text of a document: its field gives way to one that has tables in it.
-export function setUpDocument(area) {
+// The field in the form gives way to one that has tables in it.
+export function setUpEditor(area) {
   const box = area.closest(".editor");
   const store = Object.assign(document.createElement("input"), { type: "hidden", name: area.name, value: area.value });
-  store.placeholder = area.placeholder;
+  Object.assign(store, { placeholder: area.placeholder, label: area.getAttribute("aria-label") });
   const flow = new Flow(store, () => store.dispatchEvent(new Event("input", { bubbles: true })));
   area.replaceWith(store, flow.el, flow.menu);
   flow.shareMenu();
   selectsAll(flow);
   const current = () => flow.field();
-  listen(flow.el, current, flow);
+  listen(flow, current);
   flow.el.addEventListener("beforeinput", (event) => {
     const way = { historyUndo: -1, historyRedo: 1 }[event.inputType];
     if (way) { event.preventDefault(); flow.undo(way); }

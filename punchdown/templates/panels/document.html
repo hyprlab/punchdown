@@ -2,10 +2,8 @@
    (document-form.js); on a phone the two take turns. #}
 {% from "panels/frame.html" import head, foot, chips, popover %}
 {% from "panels/fields.html" import photo_field, gallery_field %}
+{% from "panels/editor.html" import editor with context %}
 {% set new = not record.id %}
-{% set tools = [("heading", "Heading", ""), ("bold", "Bold", "Ctrl+B"), ("italic", "Italic", "Ctrl+I"), ("code", "Code", "Ctrl+E"),
-  ("list", "List", ""), ("numbered", "Numbered list", ""), ("tasks", "Checklist", ""), ("quote", "Callout", ""), ("table", "Table", ""),
-  ("link", "Link to a record", "[["), ("image", "Image or file", "")] %}
 <form class="panel-form panel-form--document" data-form="document" data-key="{{ 'document:' ~ (record.id or 'new') }}" data-version="{{ record.version }}"
       data-preview="{{ url_for('documents.preview') }}"
       action="{{ url_for('documents.update', record_id=record.id) if record.id else url_for('documents.create') }}" novalidate>
@@ -29,16 +27,7 @@
       {% for name, icon_name, text in starters %}<button type="button" class="filter" data-starter="{{ text }}">{{ icon(icon_name) }}{{ name }}</button>{% endfor %}
     </div>
     {% endif %}
-    <div class="editor">
-      <div class="editor-tools" role="toolbar" aria-label="Formatting">
-        {% for name, label, keys in tools %}
-        <button type="button" class="iconbtn iconbtn--sm" data-tool="{{ name }}" aria-label="{{ label }}" title="{{ label }}{% if keys %} ({{ keys }}){% endif %}">{{ icon(name) }}</button>
-        {% endfor %}
-        <input type="file" id="editor-file" multiple hidden>
-        <a class="iconbtn iconbtn--sm editor-help" href="{{ url_for('documents.guide') }}" target="_blank" aria-label="What Markdown can do here" title="What Markdown can do here">{{ icon("help") }}</a>
-      </div>
-      <textarea name="body" data-editor aria-label="Text" placeholder="Write in Markdown. [[ links to a record, # adds a tag, and images can be pasted.">{{ record.body }}</textarea>
-    </div>
+    {{ editor("body", "Text", record.body, "Write in Markdown. [[ links to a record, # adds a tag, and images can be pasted.") }}
     {% for offer in offers.values() %}{{ popover(offer) }}{% endfor %}
   </div>
   {{ foot(new) }}

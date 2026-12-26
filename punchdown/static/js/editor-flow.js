@@ -1,4 +1,4 @@
-/* The text of a document as it is written: Markdown in one or more text
+/* The text of a document, or of notes, as it is written: Markdown in one or more text
  * fields, and between them its tables, drawn as tables (editor-table.js) or,
  * for those a person switched over, in Markdown too.
  * All of it together is Markdown in the form's own field, kept up to date. */
@@ -11,11 +11,11 @@ import { EMPTY, addRow, partsOf, writeTable } from "./tables.js";
 const MENU = "table-menu";
 
 // The text beside a table, without the blank line that sets the two apart.
-function textBlock(raw, afterTable, beforeTable) {
+function textBlock(raw, afterTable, beforeTable, label) {
   const before = (afterTable && raw.match(/^\n([ \t]*\n)?/)?.[0]) || "";
   const after = (beforeTable && raw.slice(before.length).match(/(\n[ \t]*)?\n$/)?.[0]) || "";
   const first = raw.slice(before.length, raw.length - after.length);
-  const el = growing(first, "Text");
+  const el = growing(first, label);
   const area = el.firstElementChild;
   const gap = (kept) => (kept.length > 1 ? kept : "\n\n");
   const source = () => {
@@ -111,7 +111,7 @@ export class Flow {
   draw(text) {
     const scrolled = this.el.scrollTop;
     const parts = partsOf(text);
-    this.blocks = parts.map((part, at) => (typeof part === "string" ? textBlock(part, at > 0, at < parts.length - 1)
+    this.blocks = parts.map((part, at) => (typeof part === "string" ? textBlock(part, at > 0, at < parts.length - 1, this.store.label)
       : this.written.has((at - 1) / 2) ? this.writtenBlock(part, at) : this.tableBlock(part, at)));
     if (parts.length === 1) this.blocks[0].area.placeholder = this.store.placeholder;
     this.el.replaceChildren(...this.blocks.map(({ el }) => el));

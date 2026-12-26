@@ -1,0 +1,17 @@
+{# Writing Markdown (editor.js): the toolbar and the text, whose tables are drawn as
+   tables. field: one of a form's fields, as tall as its text, rather than the rest of the panel. #}
+{% set tools = [("heading", "Heading", ""), ("bold", "Bold", "Ctrl+B"), ("italic", "Italic", "Ctrl+I"), ("code", "Code", "Ctrl+E"),
+  ("list", "List", ""), ("numbered", "Numbered list", ""), ("tasks", "Checklist", ""), ("quote", "Callout", ""), ("table", "Table", ""),
+  ("link", "Link to a record", "[["), ("image", "Image or file", "")] %}
+{% macro editor(name, label, text, placeholder, field=false) %}
+<div class="editor {{ 'editor--field' if field }}">
+  <div class="editor-tools" role="toolbar" aria-label="Formatting">
+    {% for tool, words, keys in tools %}
+    <button type="button" class="iconbtn iconbtn--sm" data-tool="{{ tool }}" aria-label="{{ words }}" title="{{ words }}{% if keys %} ({{ keys }}){% endif %}">{{ icon(tool) }}</button>
+    {% endfor %}
+    <input type="file" id="editor-file" multiple hidden>
+    <a class="iconbtn iconbtn--sm editor-help" href="{{ url_for('documents.guide') }}" target="_blank" aria-label="What Markdown can do here" title="What Markdown can do here">{{ icon("help") }}</a>
+  </div>
+  <textarea name="{{ name }}" data-editor aria-label="{{ label }}" placeholder="{{ placeholder }}">{{ text or "" }}</textarea>
+</div>
+{% endmacro %}

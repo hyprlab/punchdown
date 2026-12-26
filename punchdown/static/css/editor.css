@@ -1,10 +1,15 @@
-/* Writing a document: the editor in its panel, and the page that shows how it will look. */
+/* Writing: the editor in its panel, and the page that shows how a document will look. */
 
 .panel-form--document .panel-body { gap: 14px; padding-bottom: 0; }
 .starters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .starters .field-label { margin: 0 4px 0 0; }
-.editor { flex: 1; min-height: 320px; display: flex; flex-direction: column; margin: 0 -20px; border-top: 1px solid var(--line); }
-.editor-tools { display: flex; flex-wrap: wrap; gap: 1px; padding: 5px 14px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.editor { --side: 20px; flex: 1; min-height: 320px; display: flex; flex-direction: column; margin: 0 -20px; border-top: 1px solid var(--line); }
+.editor-tools { display: flex; flex-wrap: wrap; gap: 1px; padding: 5px calc(var(--side) - 6px); border-bottom: 1px solid var(--line); background: var(--panel); }
+/* Among a form's other fields it looks like one, and is as tall as its text. */
+.editor--field { --side: 14px; flex: none; min-height: 0; margin: 0; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--field); transition: border-color .15s, box-shadow .15s; }
+.editor--field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--wash); }
+.editor--field .editor-tools { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.editor--field .editor-flow { min-height: 128px; padding: 10px 0; overflow: visible; font-size: 14px; }
 .editor-help { margin-left: auto; }
 .editor.is-dropping { box-shadow: inset 0 0 0 2px var(--accent); }
 .editor-tools .iconbtn:disabled { opacity: .3; }
@@ -16,13 +21,13 @@
 /* A field as tall as its text: the copy after it makes the room, so the two are set alike. */
 .grow { display: grid; min-width: 0; }
 .grow::after { content: attr(data-text) " "; visibility: hidden; pointer-events: none; }
-.grow::after, .grow > textarea { grid-area: 1 / 1; min-width: 0; padding: 0 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.grow::after, .grow > textarea { grid-area: 1 / 1; min-width: 0; padding: 0 var(--side); white-space: pre-wrap; overflow-wrap: anywhere; }
 .grow > textarea { width: 100%; border: 0; outline: none; resize: none; background: none; font: inherit; text-align: inherit; overflow: hidden; }
 .grow > textarea::placeholder { color: var(--faint); }
 .editor-flow.is-all { background: var(--wash); }
 .editor-flow.is-all textarea::selection { background: none; color: inherit; }
 
-.editor-table { position: relative; flex: none; margin: 4px 0 10px; padding: 8px 30px 18px 20px; font-size: 14px; line-height: 1.5; }
+.editor-table { position: relative; flex: none; margin: 4px 0 10px; padding: 8px 30px 18px var(--side); font-size: 14px; line-height: 1.5; }
 .editor-table-scroll { overflow-x: auto; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
 .editor-table table { width: 100%; border-collapse: collapse; }
 .editor-table :is(th, td) { min-width: 84px; padding: 0; cursor: text; text-align: left; vertical-align: top; }
@@ -43,15 +48,16 @@
 .editor-table:is(:hover, :focus-within) > button, .table-handle[aria-expanded="true"], .is-written > .table-toggle { opacity: 1; }
 @media (hover: none) { .table-toggle { opacity: 1; } }
 .table-add { background: var(--field); }
+.editor--field .table-add { background: var(--tint); }
 .table-add svg { width: 12px; height: 12px; }
 .table-toggle { top: 8px; right: 5px; width: 24px; height: 24px; background: var(--surface); border: 1px solid var(--line-strong); }
 .table-toggle svg { width: 15px; height: 15px; }
 .table-add--column { top: 38px; right: 9px; bottom: 18px; width: 16px; }
-.table-add--row { left: 20px; right: 30px; bottom: 0; height: 14px; }
+.table-add--row { left: var(--side); right: 30px; bottom: 0; height: 14px; }
 .table-handle { z-index: 1; width: 26px; height: 16px; background: var(--surface); border: 1px solid var(--line-strong); }
 .table-handle svg { width: 14px; height: 14px; }
 .table-handle--column { top: 0; left: 0; transform: translateX(-50%); }
-.table-handle--row { top: 0; left: 20px; transform: translate(-50%, -50%) rotate(90deg); }
+.table-handle--row { top: 0; left: var(--side); transform: translate(-50%, -50%) rotate(90deg); }
 @media (hover: hover) { :is(.table-add, .table-handle, .table-toggle):hover { color: var(--ink); background: var(--pressed); } }
 .table-menu { min-width: 180px; padding: 5px; }
 @media (pointer: coarse) {

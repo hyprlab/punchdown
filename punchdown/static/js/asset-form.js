@@ -38,7 +38,7 @@ onForm("asset", (form) => {
   setUpChoices(form);
   setUpPictures(form);
   setUpHostname(form);
-  form.querySelectorAll("textarea[data-editor]").forEach(setUpEditor);
+  setUpEditor(form.elements.notes);
   form.addEventListener("click", (event) => onRowClick(form, event));
   const kind = form.querySelector("[data-change-kind]");
   // The server renders the other kind's form with what carries over.

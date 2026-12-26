@@ -1,5 +1,6 @@
 {# The form of a piece of hardware or software, built from its kind's fields. #}
 {% from "panels/frame.html" import head, foot, chips, popover %}
+{% from "panels/editor.html" import editor with context %}
 {% from "panels/fields.html" import field, rows_of, interface_row, login_row, extra_row, pictures %}
 {% set new = not record.id %}
 <form class="panel-form" data-form="asset" data-key="{{ 'asset:' ~ (record.id or 'new') }}" data-version="{{ record.version }}"
@@ -49,10 +50,10 @@
       {% for row in extras %}{{ extra_row(row) }}{% endfor %}<template>{{ extra_row({}) }}</template>
     {% endcall %}
     {{ chips("tags", "Tags", tags|map("as_chip")|list, "tag", "Add a tag") }}
-    <label class="field">
+    <div>
       <span class="field-label">Notes</span>
-      <textarea name="notes" rows="5" data-editor placeholder="Markdown. [[ links to another record.">{{ record.notes or "" }}</textarea>
-    </label>
+      {{ editor("notes", "Notes", record.notes, "Markdown. [[ links to another record.", field=true) }}
+    </div>
     {% for offer in offers.values() %}{{ popover(offer, domains, web_port) }}{% endfor %}
   </div>
   {{ foot(new) }}

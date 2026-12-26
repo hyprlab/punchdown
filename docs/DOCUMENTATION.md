@@ -303,7 +303,7 @@ A document has a featured image, shown at the top of its page and on its card, a
 number of photos under its text. Choose or drop several at once, then drag them into order or use the
 arrow keys.
 
-A photo on a page opens over the window when it is clicked, with the others before and after it. The
+A photo or an image in a text opens over the window when it is clicked, with the others before and after it. The
 wheel, a pinch, a click or `+` and `-` go closer, dragging moves it, and `0` shows all of it again.
 
 ## Labels
