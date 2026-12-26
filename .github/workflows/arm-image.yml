@@ -1,0 +1,59 @@
+name: ARM image
+
+# The linux/arm64 Docker image, built on GitHub's ARM machines from the tag's
+# files (git archive, as tools/publish-image.sh builds amd64 on the
+# maintainer's machine) and started once to see that it works. Nothing is
+# pushed from here: the image is kept as an OCI archive, and
+# tools/publish-image.sh downloads it and pushes both architectures under the
+# release's tags. A release tag starts it. Started by hand, it builds the tag
+# it is given, one from before this workflow included.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release tag to build, such as v1.0.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: docker/setup-buildx-action@v3
+      - name: The image
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' punchdown/__init__.py)
+          mkdir "$RUNNER_TEMP/src"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/src"
+          build() {
+            docker buildx build --platform linux/arm64 \
+              --label "org.opencontainers.image.version=$version" \
+              --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" \
+              --label "org.opencontainers.image.source=https://github.com/hyprlab/punchdown" \
+              "$@" "$RUNNER_TEMP/src"
+          }
+          build --output type=oci,dest=punchdown-arm64.tar
+          build --load -t punchdown:arm64
+      - name: It starts, and draws a PDF
+        run: |
+          docker run -d --name punchdown punchdown:arm64
+          docker exec punchdown python -c "import platform, weasyprint; assert platform.machine() == 'aarch64'; assert weasyprint.HTML(string='<p>PD-1000').write_pdf()[:4] == b'%PDF'"
+          for _ in $(seq 60); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' punchdown)" != healthy ] || exit 0
+            sleep 1
+          done
+          docker logs punchdown
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-arm64
+          path: punchdown-arm64.tar
+          if-no-files-found: error
+          retention-days: 14

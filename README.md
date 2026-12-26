@@ -67,7 +67,7 @@ docker compose up -d
 ```
 
 Then open http://localhost:8114. The first visit opens the setup wizard. The image is for
-64-bit Intel and AMD machines.
+64-bit Intel, AMD and ARM machines, such as a Raspberry Pi 4 or 5 with a 64-bit system.
 Configuration is covered in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Documentation

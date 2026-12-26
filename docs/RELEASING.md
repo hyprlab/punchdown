@@ -193,8 +193,21 @@ first time this comes up in a project.
 ## Docker images
 
 `tools/publish-image.sh` builds from the tag with `git archive`, not from the
-working tree, so the image is exactly what was released. It pushes
-`linux/amd64` only, built on this machine; arm64 is never built or emulated
-here, only on GitHub's ARM runners (a workflow like Tiles' `arm-image.yml`).
+working tree, so the image is exactly what was released. Each architecture is
+built on its own kind of machine, never emulated:
+
+- `linux/amd64` is built here, on a `docker-container` buildx builder
+  (`punchdown-builder`), created on first use.
+- `linux/arm64` is built on GitHub's ARM runners by
+  `.github/workflows/arm-image.yml`, which pushing the tag starts. It starts the
+  image once to see that it works, and pushes nothing: the script waits for that
+  run, downloads the image and pushes it from here, so GitHub needs no Docker
+  Hub login.
+
+Both are pushed by digest and then joined under the release's tags, and the
+script checks that the tag lists both. `DRY_RUN=1` stops before any tag changes.
+When the tag's run is missing or failed, start one by hand
+(`gh workflow run arm-image.yml -f tag=vX.Y.Z`) and pass it as `ARM_RUN=<id>`.
+
 Users pick a channel with `IMAGE_TAG` in their `.env`: `latest` (default),
 `beta`, or a version to pin.
