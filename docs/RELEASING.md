@@ -185,10 +185,15 @@ full sentences; the release page does not repeat them.
 Keep it short: the newest release of each `X.Y` line, plus the current beta.
 When a new patch supersedes `X.Y.Z`, or a new beta supersedes the previous one,
 delete the superseded release and its tag, but only after the new one is
-published, `releases/latest` points at it, and its notes were generated (the
-notes diff against the previous tag of the same kind). Docker image tags are
-never deleted: someone may have pinned one. Confirm with the maintainer the
-first time this comes up in a project.
+published, `releases/latest` points at it, and its notes were generated. Before
+deleting a tag, check its commit is reachable from a branch that stays.
+
+A patch's notes keep the lists of the releases it supersedes, since theirs is
+the only page left of that line, and compare from the last release of the line
+before. After deleting a tag, run `tools/check-release-links.sh --fix`, which
+repoints any compare link that started from it. In the first line there is
+nothing to compare from: link to `commits/vX.Y.Z`. Docker image tags are never
+deleted: someone may have pinned one.
 
 ## Docker images
 
