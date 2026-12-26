@@ -27,8 +27,7 @@
       <div>
         <h1 class="page-title">{{ record.name }}</h1>
         <p class="page-meta">
-          <span>{{ record.spec.label }}{% if record.make %} · {{ record.make }}{% endif %}</span>
-          {%- if record.live_host %}<span>on <a class="link" href="{{ record.live_host|url_of }}">{{ record.live_host.name }}</a></span>{% endif %}
+          <span>{{ record.spec.label }}{% if record.make %} · {{ record.make }}{% endif %}{% if record.live_host %} on <a class="link" href="{{ record.live_host|url_of }}">{{ record.live_host.name }}</a>{% endif %}</span>
           {{ status(record) }}
           {% for tag in record.tags %}<a class="tag" href="{{ url_for('tags.page', name=tag.name) }}">{{ tag.name }}</a>{% endfor %}
         </p>
