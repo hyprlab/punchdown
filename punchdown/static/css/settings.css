@@ -1,6 +1,9 @@
 /* This app's own settings sections. The window itself is the UI kit's
    (ui/css/settings.css). */
 
+/* Tiles: the link in its description stays on one line */
+#settings-tiles > .hint .link { white-space: nowrap; }
+
 /* Security: Turnstile */
 .ts-status { display: flex; align-items: center; gap: 10px; margin: 14px 0 18px; }
 .ts-challenge { display: flex; flex-direction: column; gap: 10px; width: 100%; }
