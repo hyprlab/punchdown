@@ -27,10 +27,8 @@
 
 /* How Punchdown works: each is tied to the one over it. */
 .guide-map { display: grid; gap: 22px; padding: 0; list-style: none; }
-.guide-map li { position: relative; display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: center; gap: 24px; }
+.guide-map li { position: relative; display: grid; grid-template-columns: 310px minmax(0, 1fr); align-items: center; gap: 24px; }
 .guide-map li + li::before { content: ""; position: absolute; bottom: 100%; left: 34px; height: 22px; border-left: 2px solid var(--line-strong); }
-.guide-map h5 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
-.guide-map h5 svg { width: 17px; height: 17px; color: var(--muted); }
 .guide-map p { font-size: 13.5px; color: var(--muted); }
 .guide-card { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 14px; }
 .guide-card :is(strong, small) { display: block; line-height: 1.4; }
@@ -71,7 +69,6 @@
   #guide-modal .settings-main { display: flex; }
   #guide-title { padding-left: 6px; }
   .guide-map li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .guide-map li > :last-child { order: -1; }
   .guide-map li + li::before { display: none; }
   .guide-way { grid-template-columns: auto minmax(0, 1fr); }
   .guide-way .btn { grid-column: 2; justify-self: start; }
