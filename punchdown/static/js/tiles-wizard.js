@@ -5,7 +5,7 @@ import { api, get } from "../ui/js/api.js";
 import { reloadWith, toast, toastError } from "../ui/js/toast.js";
 import { byId, plural } from "./csv-draw.js";
 import { assetGroups, Picker } from "./picker.js";
-import { drawCheck, drawDone, drawKind, drawMatches, drawNew, drawNewSum, drawRow, drawSum, isMatch, KINDS, kindsOf, NEW, RECORDS, SKIP } from "./tiles-draw.js";
+import { drawCheck, drawDone, drawKind, drawMatches, drawNew, drawNewSum, drawRow, drawSum, fold, isMatch, KINDS, kindsOf, NEW, RECORDS, SKIP } from "./tiles-draw.js";
 import { Stepper } from "./steps.js";
 
 const opener = byId("tiles-open");
@@ -48,6 +48,15 @@ function put(services, change) {
   }
   drawSum(review.services);
   wizard.relabel();
+}
+
+// Done with, a group makes room for the next.
+function allRight(group) {
+  put([...group.querySelectorAll("[data-service]")].map(serviceOf), { seen: true });
+  fold(group, false);
+  const following = group.nextElementSibling ?? group;
+  if (following !== group) fold(following, true);
+  following.querySelector(".tiles-fold").focus({ preventScroll: true });
 }
 
 // Something here is one service at most: chosen for another, it leaves the first.
@@ -145,8 +154,9 @@ if (opener) {
     else put(review.services.filter(({ match, choice }) => !match && choice === (checked ? SKIP : NEW)), { choice: checked ? NEW : SKIP });
   });
   byId("tiles-matches").addEventListener("click", ({ target }) => {
-    const group = target.closest("[data-all]")?.closest("[data-group]");
-    if (group) put([...group.querySelectorAll("[data-service]")].map(serviceOf), { seen: true });
+    const group = target.closest("[data-group]"), toggle = target.closest(".tiles-fold");
+    if (toggle) fold(group, toggle.ariaExpanded !== "true");
+    else if (target.closest("[data-all]")) allRight(group);
   });
   byId("tiles-undo").addEventListener("click", ({ target }) => {
     target.disabled = true;

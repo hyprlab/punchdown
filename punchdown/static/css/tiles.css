@@ -1,8 +1,16 @@
 /* Settings > Tiles and its wizard, and the page of what waits. */
 
 /* ————— The wizard ————— */
-.tiles-group + .tiles-group { margin-top: 26px; }
-.tiles-group .rail-title { flex: 1; margin: 0; }
+.tiles-group { border-bottom: 1px solid var(--line); }
+/* In view for as long as its rows are. */
+.tiles-group .block-head { position: sticky; top: -20px; z-index: 1; min-height: 48px; margin: 0; background: var(--surface); }
+.tiles-group .rail-title { flex: 1; min-width: 0; margin: 0; }
+.tiles-fold, .tiles-fold > span { display: flex; align-items: center; gap: 0 8px; }
+.tiles-fold > span { flex-wrap: wrap; min-width: 0; }
+.tiles-fold { width: 100%; min-height: 48px; text-align: left; font-size: 14px; font-weight: 680; color: var(--ink); }
+.tiles-fold svg { flex: none; width: 15px; height: 15px; color: var(--faint); transition: transform .15s; }
+.tiles-fold[aria-expanded="true"] svg { transform: rotate(90deg); }
+.tiles-fold small { font-size: 12.5px; font-weight: 550; color: var(--faint); }
 .tiles-match { grid-template-columns: 18px minmax(0, 1fr) minmax(0, 280px); }
 .tiles-group .block-head .check { gap: 8px; font-size: 13px; font-weight: 600; }
 .tiles-match .check.is-idle { visibility: hidden; }

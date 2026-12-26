@@ -37,6 +37,12 @@ def slide_of(page):
     return page.locator("#tiles-panel")
 
 
+def unfold(slide, name):
+    toggle = slide.get_by_role("button", name=name)
+    expect(toggle).to_have_attribute("aria-expanded", "false")
+    toggle.click()
+
+
 def pick(page, button, typed, name):
     """Find something in the popover of a button with the keys alone."""
     button.click()
@@ -68,7 +74,11 @@ def test_from_the_link_to_everything_matched(new_page, api, tiles, library, view
     expect(slide.locator("#tiles-sum")).to_have_text("2 matched, 1 skipped. 2 matches left to check.")
     expect(slide.get_by_role("button", name="Next")).to_be_disabled()
     slide.get_by_label("Karakeep is right").check()
+    expect(slide.get_by_role("button", name="Look closely 1 of 1 checked")).to_be_visible()
+    expect(slide.get_by_label("Plex is right")).to_be_hidden()
+    unfold(slide, "Very likely the same")
     slide.get_by_label("Plex is right").check()
+    unfold(slide, "Nothing like it here")
     slide.get_by_label("Add Sonarr").check()
     expect(slide.locator("#tiles-sum")).to_have_text("2 matched, 1 to add.")
     assert slide.locator(".steps-body").evaluate("b => b.scrollWidth <= b.clientWidth")
@@ -89,6 +99,7 @@ def test_choosing_another_match_frees_the_first(page, tiles, library):
     slide = slide_of(page)
     slide.get_by_label("Connection link").fill(tiles.link)
     page.keyboard.press("Enter")
+    unfold(slide, "Nothing like it here")
     slide.get_by_role("button", name="Sonarr is: Skip").click()
     pop = page.locator("#tiles-records")
     expect(pop.get_by_role("group", name="Matched already")).to_contain_text("With Plex")
@@ -97,6 +108,7 @@ def test_choosing_another_match_frees_the_first(page, tiles, library):
     page.keyboard.press("Escape")
     expect(slide).to_be_visible()
     pick(page, slide.get_by_role("button", name="Sonarr is: Skip"), "plex", "Plex")
+    unfold(slide, "Very likely the same")
     expect(slide.get_by_role("button", name="Plex is: Skip")).to_be_visible()
     expect(slide.locator('[data-service="s"] .tiles-why')).to_contain_text("http://10.0.0.5:32400")
     expect(slide.get_by_label("Add Sonarr")).to_be_checked()
@@ -104,6 +116,35 @@ def test_choosing_another_match_frees_the_first(page, tiles, library):
     page.keyboard.press("Escape")
     expect(slide).to_be_hidden()
     expect(page.locator("#settings-modal")).to_be_visible()
+
+
+def test_a_group_that_is_right_makes_room_for_the_next(page, api, tiles):
+    for at in range(2):
+        tiles.services[f"n{at}"] = service(f"n{at}", f"Notes {at}", f"https://notes{at}.example.com")
+        api.asset(f"Notes {at}", "service")
+    slide = slide_of(page)
+    slide.get_by_label("Connection link").fill(tiles.link)
+    forward(slide, "Connect", "Check each match")
+    expect(slide.get_by_label("Notes 1 is right")).to_be_visible()
+    slide.get_by_role("button", name="All 2 are right").click()
+    expect(slide.get_by_label("Notes 1 is right")).to_be_hidden()
+    expect(slide.get_by_role("button", name="All 2 are right")).to_be_hidden()
+    expect(slide.get_by_role("button", name="Look closely 2 of 2 checked")).to_be_visible()
+    expect(slide.get_by_role("button", name="Nothing like it here 3 of 3 skipped")).to_be_focused()
+    expect(slide.get_by_label("Add Sonarr")).to_be_visible()
+
+
+def test_a_long_group_closes_to_its_name(page, api, tiles):
+    for at in range(12):
+        tiles.services[f"n{at}"] = service(f"n{at}", f"Notes {at}", f"https://notes{at}.example.com")
+    slide = slide_of(page)
+    slide.get_by_label("Connection link").fill(tiles.link)
+    forward(slide, "Connect", "Check each match")
+    toggle = slide.get_by_role("button", name="Nothing like it here")
+    slide.get_by_label("Add Notes 11").check()
+    toggle.click()  # its name stayed in view
+    expect(toggle).to_have_attribute("aria-expanded", "false")
+    expect(toggle).to_be_in_viewport()
 
 
 def test_what_matches_nothing_is_skipped_until_it_is_added(new_page, api, tiles):
@@ -119,6 +160,7 @@ def test_what_matches_nothing_is_skipped_until_it_is_added(new_page, api, tiles)
     expect(said).to_have_text("0 matched, 6 to add.")
     slide.get_by_label("Add Extra 1").uncheck()
     assert everything.evaluate("box => box.indeterminate")
+    expect(slide.get_by_role("button", name="Nothing like it here 1 of 6 skipped")).to_be_visible()
     everything.check()
     everything.uncheck()
     slide.get_by_label("Add Extra 2").check()

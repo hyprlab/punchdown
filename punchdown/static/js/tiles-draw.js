@@ -2,6 +2,7 @@
  * server's answers. Every name is set as text. */
 import { byId, el, factRow, more, plural } from "./csv-draw.js";
 import { pickerButton, sayPicked } from "./picker.js";
+import { iconOf } from "./suggest.js";
 
 export const NEW = "new";
 export const SKIP = "skip";
@@ -52,15 +53,31 @@ function allOf(key, count) {
   return all;
 }
 
+// Opened and closed by its name, which says how far it is.
+function groupHead(key, label, count) {
+  const toggle = el("button", { type: "button", className: "tiles-fold" }, iconOf("chevron-right"), el("span", {}, el("span", { textContent: label }), " ", el("small")));
+  toggle.setAttribute("aria-controls", `tiles-group-${key}`);
+  return el("div", { className: "block-head" }, el("h5", { className: "rail-title" }, toggle), ...(count > 1 ? [allOf(key, count)] : []));
+}
+
+export function fold(group, open) {
+  group.querySelector(".tiles-fold").ariaExpanded = String(open);
+  group.querySelector("ul").hidden = !open;
+  // Closed from far down, its name is still in view.
+  const top = (part) => part.getBoundingClientRect().top;
+  if (top(group) < top(group.closest(".steps-body"))) group.scrollIntoView({ block: "start" });
+}
+
 export function drawMatches(review) {
   byId("tiles-matches").replaceChildren(...GROUPS.flatMap(([key, label, test]) => {
     const rows = review.services.filter(test);
     if (!rows.length) return [];
-    const head = el("div", { className: "block-head" }, el("h5", { className: "rail-title", textContent: label }), ...(rows.length > 1 ? [allOf(key, rows.length)] : []));
-    const group = el("section", { className: "tiles-group" }, head, el("ul", { className: "csv-columns" }, ...rows.map((service) => matchRow(service, review))));
+    const list = el("ul", { className: "csv-columns", id: `tiles-group-${key}` }, ...rows.map((service) => matchRow(service, review)));
+    const group = el("section", { className: "tiles-group" }, groupHead(key, label, rows.length), list);
     group.dataset.group = key;
     return [group];
   }));
+  byId("tiles-matches").querySelectorAll(".tiles-group").forEach((group, at) => fold(group, at === 0));
   drawSum(review.services);
 }
 
@@ -71,9 +88,23 @@ export function drawSum(services) {
   const parts = [`${matched.toLocaleString()} matched`, ...(added ? [`${added.toLocaleString()} to add`] : []), ...(skipped ? [`${skipped.toLocaleString()} skipped`] : [])];
   const wait = left ? ` ${plural(left, "match", "matches")} left to check.` : "";
   byId("tiles-sum").textContent = services.length ? `${parts.join(", ")}.${wait}` : "Every service in Tiles is matched.";
+  for (const [key, , test] of GROUPS) drawGroupSum(key, services.filter(test));
+}
+
+function drawGroupSum(key, services) {
+  const group = byId("tiles-matches").querySelector(`[data-group="${key}"]`);
+  if (!group) return;
+  const some = (count, what) => `${count.toLocaleString()} of ${services.length.toLocaleString()} ${what}`;
+  const seen = services.filter((service) => service.seen).length, skipped = services.filter(({ choice }) => choice === SKIP).length;
+  group.querySelector(".tiles-fold small").textContent = key === "none" ? some(skipped, "skipped") : some(seen, "checked");
+  const button = group.querySelector("[data-all]");
+  if (button) button.hidden = seen === services.length;
+  if (key === "none") drawAddAll(services);
+}
+
+function drawAddAll(rest) {
   const all = byId("tiles-add-all");
   if (!all) return;
-  const rest = services.filter(({ match }) => !match);
   all.checked = rest.every(({ choice }) => choice !== SKIP);
   all.indeterminate = !all.checked && rest.some(({ choice }) => choice !== SKIP);
 }
