@@ -2,7 +2,7 @@
    (tiles-sync.js). How the two differ is asked for when it opens. #}
 {% from "ui/popover.html" import popover %}
 {% macro sync_button(link, waits) %}
-<button type="button" class="iconbtn sync-open {{ 'has-dot' if waits }}" id="sync-open" popovertarget="sync-pop" aria-label="Sync with Tiles" title="Sync with Tiles">{{ icon("sync") }}</button>
+<button type="button" class="iconbtn sync-open {{ 'has-dot' if waits }}" id="sync-open" popovertarget="sync-pop" aria-label="Sync with Tiles" title="Sync with Tiles">{{ icon("tiles") }}</button>
 {% endmacro %}
 
 {% macro sync_popover(link, record, ways) %}
