@@ -54,7 +54,7 @@ STEPS = (
     Step("hardware", "Hardware", "hardware", "Add your hardware"),
     Step("software", "Software", "software", "Software and apps"),
     Step("documents", "Documents", "document", "Document your stuff!"),
-    Step("find", "Find it", "search", "Find it again"),
+    Step("find", "Finish", "tick", "Setup complete"),
 )
 
 

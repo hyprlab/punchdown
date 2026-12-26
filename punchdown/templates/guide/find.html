@@ -16,7 +16,7 @@
 </section>
 {% endblock %}
 {% block tips %}
-{% call tip("The dashboard") %}Shows what runs where, renewals that are near and what has no document yet.{% endcall %}
-{% call tip("Backups") %}{% if current_user.is_admin %}Made for you, in <button type="button" class="link" data-open="settings-modal" data-settings-section="backups">Settings</button>. Keep a copy somewhere else.{% else %}Deleted records stay in the trash for 30 days.{% endif %}{% endcall %}
-{% call tip("This guide") %}Comes back from Settings, under About.{% endcall %}
+{% call tip("Dashboard") %}Shows an overview of all your hardware, software and documents, including what items still lack documentation.{% endcall %}
+{% call tip("Backups") %}Daily backups are turned on by default and are stored for 7 days before being purged.{% if current_user.is_admin %} Manage backups in <button type="button" class="link" data-open="settings-modal" data-settings-section="backups">Settings</button>.{% endif %}{% endcall %}
+{% call tip("This guide") %}Return to this guide at any time from Settings &gt; About.{% endcall %}
 {% endblock %}

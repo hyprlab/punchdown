@@ -57,8 +57,9 @@ def test_filling_a_library(new_page, api, server, viewport):
     add(page, "title", "Set up pve1")
     expect(page.locator(".guide")).not_to_contain_text("Nothing written about these yet")
 
-    onward(page, "Find it again")
-    page.get_by_role("button", name="Finish").click()
+    onward(page, "Setup complete")
+    expect(page.locator("#guide-next")).to_have_text("Finish")
+    page.locator("#guide-next").click()
     expect(page.locator(".page-title")).to_have_text("Welcome back, Ada")
     expect(page.locator(".host .guest")).to_have_count(1)
     expect(page.locator("#guide-modal")).to_be_hidden()
