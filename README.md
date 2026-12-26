@@ -7,6 +7,11 @@
 <p align="center"><strong>Document your stuff!</strong></p>
 
 <p align="center">
+  <a href="docs/FEATURES.md">Features</a> ·
+  <a href="docs/DOCUMENTATION.md">Documentation</a> ·
+  <a href="https://github.com/hyprlab/punchdown/releases">Releases</a> ·
+  <a href="https://hub.docker.com/r/hyprlab/punchdown">Docker Hub</a>
+  <br>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="AGPL-3.0 license"></a>
 </p>
 
@@ -14,7 +19,7 @@ Punchdown is a self-hosted web app for documenting a homelab or a small network.
 Every server, switch, service and VLAN gets a page, and the documents about it are
 attached to it. It runs in one Docker container with its data in one SQLite volume.
 
-![The page of a server: its documents, what runs on it, its addresses and sign-ins](data/repo/screenshot-server.png)
+![The dashboard: what runs on each server, what is due, and what was changed lately](data/repo/screenshot-dashboard.png)
 
 ## Features
 
@@ -36,7 +41,23 @@ attached to it. It runs in one Docker container with its data in one SQLite volu
 
 The full list is in [docs/FEATURES.md](docs/FEATURES.md).
 
-![Writing a document, with its preview beside it](data/repo/screenshot-writing.png)
+## Screenshots
+
+The documents, with what each is connected to and its tags:
+
+![The list of documents, each with the hardware and software it is about](data/repo/screenshot-documents.png)
+
+Adding hardware starts from a list of kinds, and each has its own form:
+
+![The panel for adding hardware or software, with the kinds to choose from](data/repo/screenshot-add-hardware.png)
+
+The page of a server has its documents, what runs on it, its addresses and its sign-ins:
+
+![The page of a server](data/repo/screenshot-server.png)
+
+Writing a document, with its preview beside it:
+
+![The editor of a document next to its preview](data/repo/screenshot-writing.png)
 
 ## Install with Docker Compose
 
@@ -45,7 +66,8 @@ curl -O https://raw.githubusercontent.com/hyprlab/punchdown/main/docker-compose.
 docker compose up -d
 ```
 
-Then open http://localhost:8114. The first visit opens the setup wizard.
+Then open http://localhost:8114. The first visit opens the setup wizard. The image is for
+64-bit Intel and AMD machines.
 Configuration is covered in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Documentation

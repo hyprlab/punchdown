@@ -382,7 +382,7 @@ Some things take another form here, as this app has only hardware, software and 
 [Tiles](https://github.com/hyprlab/tiles) is a dashboard for the services of a homelab. An admin can
 connect it, so that a service there and its page here are kept the same:
 
-1. In Tiles, make a connection link in Settings > Punchdown.
+1. In Tiles 2.23.0 or later, make a connection link in Settings > Punchdown.
 2. Here, open Settings > Tiles, choose **Connect to Tiles** and paste it. If the link says `localhost`,
    put the server's IP address there instead.
 3. Check each match. Services are matched by MAC address, IP address and port, hostname, container
