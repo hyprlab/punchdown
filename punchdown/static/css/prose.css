@@ -1,14 +1,13 @@
 /* Rendered Markdown (markdown.py): long-form text, code, tables, callouts. */
 
-/* The colors of callouts, which the kit has none of. */
-html[data-theme="light"] { --note: #2F5FA8; --tip: #2C7748; --warn: #8A5A00; --important: #8A3A8F; }
-html[data-theme="dark"] { --note: #86B0EC; --tip: #7DC698; --warn: #E3B25C; --important: #D59BDA; }
-/* A block of code is a terminal in either theme, in Dracula's colors: its
-   gray and red are lighter here, to be read on its background. */
-.code {
-  --field: #282A36; --line: #3A3D4E; --line-strong: #565A73; --tint: #3A3D4E; --pressed: #44475A;
-  --ink: #F8F8F2; --muted: #B4B8CE; --faint: #8E9AC8; --accent: #BD93F9; --accent-ink: #282A36;
-  --red: #FF7B7B; --green: #50FA7B; --yellow: #F1FA8C; --orange: #FFB86C; --pink: #FF79C6; --purple: #BD93F9; --cyan: #8BE9FD;
+/* The colors of callouts and of code, which the kit has none of. */
+html[data-theme="light"] {
+  --note: #2F5FA8; --tip: #2C7748; --warn: #8A5A00;
+  --code-key: #8A3A8F; --code-text: #2C7748; --code-num: #A04B12; --code-name: #2F5FA8;
+}
+html[data-theme="dark"] {
+  --note: #86B0EC; --tip: #7DC698; --warn: #E3B25C;
+  --code-key: #D59BDA; --code-text: #93CDA6; --code-num: #E7A97C; --code-name: #8FB6EE;
 }
 
 .prose { font-size: 16px; line-height: 1.7; overflow-wrap: break-word; }
@@ -45,11 +44,11 @@ html[data-theme="dark"] { --note: #86B0EC; --tip: #7DC698; --warn: #E3B25C; --im
 .prose code { font-family: var(--mono); font-size: .88em; padding: 2px 5px; border-radius: 5px; background: var(--field); border: 1px solid var(--line); }
 
 .code { position: relative; margin: 0 0 1.1em; }
-.code pre { margin: 0; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--field); color: var(--ink); font-size: 13.5px; line-height: 1.6; tab-size: 4; }
+.code pre { margin: 0; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--field); font-size: 13.5px; line-height: 1.6; tab-size: 4; }
 .code pre code { padding: 0; border: 0; background: none; font-size: 1em; }
 .code-lang { position: absolute; top: 8px; right: 42px; font-size: 11.5px; line-height: 24px; padding: 0 6px; margin-right: -6px; border-radius: 6px; background: var(--field); color: var(--faint); pointer-events: none; }
 .code-copy { position: absolute; top: 6px; right: 6px; background: var(--field); }
-.code-copy.is-copied { color: var(--green); }
+.code-copy.is-copied { color: var(--tip); }
 
 .table-scroll { margin: 0 0 1.1em; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
@@ -62,7 +61,7 @@ html[data-theme="dark"] { --note: #86B0EC; --tip: #7DC698; --warn: #E3B25C; --im
 .callout--tip { --tone: var(--tip); }
 .callout--warning { --tone: var(--warn); }
 .callout--danger { --tone: var(--danger); }
-.callout--important { --tone: var(--important); }
+.callout--important { --tone: var(--code-key); }
 .prose .callout-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14.5px; font-weight: 700; color: var(--tone); }
 .callout-title svg { width: 18px; height: 18px; }
 .callout-title + * { margin-top: 5px !important; }
@@ -75,15 +74,12 @@ html[data-theme="dark"] { --note: #86B0EC; --tip: #7DC698; --warn: #E3B25C; --im
 
 /* ————— Code, by Pygments' token names ————— */
 :is(.hl-c, .hl-c1, .hl-cm, .hl-ch, .hl-cp, .hl-cs) { color: var(--faint); font-style: italic; }
-:is(.hl-k, .hl-kd, .hl-kn, .hl-kr, .hl-o, .hl-ow, .hl-se) { color: var(--pink); }
-:is(.hl-s, .hl-s1, .hl-s2, .hl-sb, .hl-sd, .hl-sh, .hl-si, .hl-l) { color: var(--yellow); }
-:is(.hl-m, .hl-mi, .hl-mf, .hl-mh, .hl-il, .hl-no, .hl-kc) { color: var(--purple); }
-:is(.hl-nb, .hl-nc, .hl-nn, .hl-nt, .hl-kt) { color: var(--cyan); }
-:is(.hl-nf, .hl-na, .hl-gi) { color: var(--green); }
-:is(.hl-nv, .hl-py) { color: var(--orange); }
-.hl-gd { color: var(--red); }
-/* Paper has no dark background to read light text on. */
-@media print { .code :is(pre, pre *) { background: none; color: #000; } .code :is(.code-lang, .code-copy) { display: none; } }
+:is(.hl-k, .hl-kc, .hl-kd, .hl-kn, .hl-kr, .hl-kt, .hl-o, .hl-ow, .hl-nt) { color: var(--code-key); }
+:is(.hl-s, .hl-s1, .hl-s2, .hl-sb, .hl-sd, .hl-se, .hl-sh, .hl-si, .hl-l) { color: var(--code-text); }
+:is(.hl-m, .hl-mi, .hl-mf, .hl-mh, .hl-il, .hl-no) { color: var(--code-num); }
+:is(.hl-nb, .hl-nf, .hl-nc, .hl-nn, .hl-na, .hl-nv, .hl-py) { color: var(--code-name); }
+.hl-gd { color: var(--danger); }
+.hl-gi { color: var(--tip); }
 
 /* ————— What Markdown can do: typed on the left, as it looks on the right ————— */
 .mdguide { max-width: 940px; margin: 0 auto; }
