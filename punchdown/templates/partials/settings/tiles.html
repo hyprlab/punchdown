@@ -4,7 +4,7 @@
             {% for value, text in options %}<option value="{{ value }}" {{ "selected" if tiles.ways[side] == value }}>{{ text }}</option>{% endfor %}
           </select></label>
 {% endmacro %}
-      <p class="hint">Tiles is a companion app built for managing a dynamic homelab dashboard. <a class="link" href="https://hyprlab.co/tiles" target="_blank" rel="noopener">Learn more about Tiles</a></p>
+      <p class="hint">Tiles is a companion app built for managing a dynamic homelab dashboard. <a class="link" href="https://hyprlab.co/tiles" target="_blank" rel="noopener">Learn more</a></p>
 {% if not tiles.url %}
       <div class="setting-actions"><button type="button" class="btn btn--primary" id="tiles-open">{{ icon("link") }}Connect to Tiles</button></div>
 {% else %}
