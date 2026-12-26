@@ -50,7 +50,7 @@ class Step(NamedTuple):
 
 STEPS = (
     Step("basics", "How it works", "guide", "How Punchdown works"),
-    Step("bring", "Bring it in", "upload", "Bring in what you already have"),
+    Step("bring", "Import", "download", "Import from outside sources"),
     Step("hardware", "Hardware", "hardware", "Add your hardware"),
     Step("software", "Software", "software", "Add what runs on it"),
     Step("documents", "Documents", "document", "Write it down"),

@@ -19,6 +19,7 @@
 .guide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; font-size: 14.5px; line-height: 1.55; }
 .guide > *, .guide > .block, .guide h5 { margin: 0; }
 .guide-lede { color: var(--muted); }
+.guide-lede:empty { display: none; }
 .guide > .btn { justify-self: start; }
 .guide-tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px 24px; padding-top: 18px; border-top: 1px solid var(--line); }
 .guide-tips:not(:has(section)) { display: none; }
@@ -45,7 +46,7 @@
 /* Bringing it in */
 .guide-ways { padding: 0; list-style: none; }
 .guide-way { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.guide-way:first-child { border-top: 1px solid var(--line); }
+.guide-way:first-child { padding-top: 0; }
 .guide-way h5 { font-size: 14.5px; font-weight: 680; }
 .guide-way p { margin-top: 2px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 

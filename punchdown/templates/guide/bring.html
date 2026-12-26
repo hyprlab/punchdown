@@ -1,5 +1,4 @@
 {% extends "guide/step.html" %}
-{% block lede %}Each one shows what it would add before it adds anything. They are in Settings too, under Library.{% endblock %}
 {% macro way(icon_name, title, about) %}
 <li class="guide-way">
   <span class="plate">{{ icon(icon_name) }}</span>
@@ -16,7 +15,7 @@
   {% call way("table", "A spreadsheet", "A CSV file or pasted cells, with its columns matched to the fields.") %}
   <button type="button" class="btn" data-steps="csv">Import a CSV file</button>
   {% endcall %}
-  {% call way("upload", "Hyprvolt", "A backup or export, with its documents, files and saved passwords.") %}
+  {% call way("bolt", "Hyprvolt", "A backup or export, with its documents, files and saved passwords.") %}
   <button type="button" class="btn" data-open="settings-modal" data-settings-section="import">Import from Hyprvolt</button>
   {% endcall %}
 </ul>

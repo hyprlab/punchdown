@@ -131,7 +131,7 @@ def through_tiles(page, tiles):
 
 
 def test_connecting_to_tiles(page, tiles):
-    at(page, "bring", "Bring in what you already have")
+    at(page, "bring", "Import from outside sources")
     page.get_by_role("button", name="Connect to Tiles").click()
     expect(page.locator("#guide-modal #tiles-panel")).to_be_visible()
     expect(page.locator("#guide-next")).to_be_hidden()
@@ -150,7 +150,7 @@ def test_connecting_to_tiles(page, tiles):
 
 
 def test_leaving_tiles_half_way(page, tiles):
-    at(page, "bring", "Bring in what you already have")
+    at(page, "bring", "Import from outside sources")
     page.get_by_role("button", name="Connect to Tiles").click()
     page.get_by_label("Connection link").fill(tiles.link)
     page.locator("#tiles-next").click()
@@ -163,7 +163,7 @@ def test_leaving_tiles_half_way(page, tiles):
 
 
 def test_the_settings_still_have_tiles(page, tiles):
-    at(page, "bring", "Bring in what you already have")
+    at(page, "bring", "Import from outside sources")
     page.get_by_role("button", name="Connect to Tiles").click()
     page.locator("#tiles-panel [data-close]").click()
     expect(page.locator("#guide-modal")).to_be_hidden()
@@ -177,7 +177,7 @@ def test_the_settings_still_have_tiles(page, tiles):
 
 
 def test_a_spreadsheet(page):
-    at(page, "bring", "Bring in what you already have")
+    at(page, "bring", "Import from outside sources")
     page.get_by_role("button", name="Import a CSV file").click()
     page.locator("#csv-paste").fill("Name,Type\nnas1,NAS")
     forward = page.locator("#csv-next")
@@ -192,12 +192,12 @@ def test_a_spreadsheet(page):
 
 
 def test_hyprvolt_is_in_the_settings_over_it(page):
-    at(page, "bring", "Bring in what you already have")
+    at(page, "bring", "Import from outside sources")
     page.get_by_role("button", name="Import from Hyprvolt").click()
     expect(page.locator("#import-form")).to_be_visible()
     page.keyboard.press("Escape")
     expect(page.locator("#settings-modal")).to_be_hidden()
-    step(page, "Bring in what you already have")
+    step(page, "Import from outside sources")
 
 
 def test_the_way_back_to_it(page):

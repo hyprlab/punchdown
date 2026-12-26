@@ -53,6 +53,7 @@ APP_PATHS = {
     "label": '<rect x="2.5" y="7" width="19" height="10" rx="1.8"/><path d="M6 10.5h6M6 13.5h4M15 10h4v4h-4Z"/>',
     "download": '<path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/>',
     "upload": '<path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9M5 20h14"/>',
+    "bolt": '<path d="M13 3 5 13.8h6.2L10.5 21 19 10.2h-6.3Z"/>',
     "zoom-in": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2M10.5 7.8v5.4M7.8 10.5h5.4"/>',
     "zoom-out": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2M7.8 10.5h5.4"/>',
     "dots": '<path d="M6 12h.1M12 12h.1M18 12h.1" stroke-width="2.6"/>',
