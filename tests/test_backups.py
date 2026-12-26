@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from punchdown import backup_files, backups, worker
+from punchdown import __version__, backup_files, backups, worker
 from punchdown.library import Document
 from punchdown.models import db, set_setting, utcnow
 
@@ -139,7 +139,7 @@ NOT_ONE = "This isn't a Punchdown backup."
         (archive(**{"punchdown.db": b"x" * 5000}), "The database in this backup is damaged."),
         (
             archive({"version": "9.0.0"}),
-            "It was made by version 9.0.0, and this is 0.1.0. Update this one first.",
+            f"It was made by version 9.0.0, and this is {__version__}. Update this one first.",
         ),
     ],
 )
