@@ -1,9 +1,10 @@
-"""An instance connected to a stand-in for Tiles, for the pictures of it."""
+"""What the pictures wait for: an instance connected to a stand-in for Tiles, and a form from a starter."""
 
 import pytest
+from playwright.sync_api import expect
 
 from ..tiles import FakeTiles, Served, container, service
-from .conftest import Api, Server
+from .conftest import Api, Server, open_panel
 
 
 @pytest.fixture(scope="module")
@@ -30,3 +31,9 @@ def tiles_server(tmp_path_factory):
         del fake.services["n"]
         admin.post("/admin/tiles/sync")
         yield server, {"admin": admin}
+
+
+def start_from(page, name="How-to"):
+    """A new document from a starter, with its preview drawn."""
+    open_panel(page, "n", "document").locator("#starters").get_by_role("button", name=name).click()
+    expect(page.locator(".prose h2").last).to_be_attached()

@@ -54,7 +54,7 @@ running it.
 - A form beside the page, which shows the document as it will look while it is written.
 - A toolbar and the usual keys; lists that go on by themselves; images and files pasted,
   dropped or chosen.
-- Starters for the common ones, such as a how-to, a runbook or a change log.
+- Starters for the common ones, such as a how-to, a runbook or a change log. Go between them at any time: what you wrote in one is kept.
 - Checkboxes ticked on the page, without opening the form.
 - "On this page" for longer documents, following what is being read.
 - What is typed is kept as a draft until it is saved. Two people editing the same document are

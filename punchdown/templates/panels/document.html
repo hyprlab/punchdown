@@ -22,8 +22,10 @@
       {{ gallery_field("photos", "Photos", record.photos) }}
     </div>
     {% if starters %}
-    <div class="starters" id="starters">
+    <div class="starters" id="starters" role="group" aria-label="Start from">
+      <input type="hidden" name="starter">
       <span class="field-label">Start from</span>
+      <button type="button" class="filter" data-starter="">{{ icon("document") }}Blank</button>
       {% for name, icon_name, text in starters %}<button type="button" class="filter" data-starter="{{ text }}">{{ icon(icon_name) }}{{ name }}</button>{% endfor %}
     </div>
     {% endif %}

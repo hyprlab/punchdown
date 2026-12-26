@@ -9,6 +9,7 @@ import { photosIn, setUpGallery } from "./gallery-field.js";
 import { setUpEditor } from "./editor.js";
 import { onForm } from "./panel.js";
 import { setUpPhoto } from "./picture-fields.js";
+import { setUpStarters } from "./starters.js";
 
 const WAIT = 220;
 const pane = document.getElementById("pane");
@@ -47,18 +48,6 @@ function follow(text, box) {
   const share = room > 0 ? text.scrollTop / room : 0;
   if (box.closest(".panel")) box.scrollTop = share * (box.scrollHeight - box.clientHeight);
   else window.scrollTo(0, share * (document.documentElement.scrollHeight - window.innerHeight));
-}
-
-function setUpStarters(form, flow) {
-  const starters = form.querySelector("#starters");
-  if (!starters) return;
-  const sync = () => { starters.hidden = Boolean(flow.store.value.trim()); };
-  starters.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-starter]");
-    if (button) flow.write(button.dataset.starter);
-  });
-  form.addEventListener("input", sync);
-  sync();
 }
 
 // The pane as it was before anything was written.

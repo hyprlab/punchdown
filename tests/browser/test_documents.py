@@ -116,15 +116,72 @@ def test_a_change_made_elsewhere_is_not_lost(page, api):
     expect(page.locator("#prose")).to_have_text("Mine")
 
 
-def test_starting_from_a_starter(page):
+def starting(page):
+    """The form of a new document, its starters by name, and which is chosen."""
     form = open_panel(page, "n", "document")
-    starters = form.locator("#starters")
-    expect(starters).to_be_visible()
-    starters.locator("button").first.click()
-    expect(form.locator("textarea")).not_to_have_value("")
-    expect(starters).to_be_hidden()
-    form.locator("textarea").fill("")
-    expect(starters).to_be_visible()
+    row = form.locator("#starters")
+    return form, lambda name: row.get_by_role("button", name=name), row.locator("[aria-pressed=true]")
+
+
+def test_going_between_the_starters(page):
+    form, starter, chosen = starting(page)
+    text = form.locator("textarea").first
+    expect(chosen).to_have_text("Blank")
+    starter("How-to").evaluate("button => button.click()")  # a real click may scroll to it first
+    expect(text).to_have_value(re.compile("^## Before you start"))
+    expect(chosen).to_have_text("How-to")
+    for box in (".panel-body", ".editor-flow"):
+        expect(form.locator(box)).to_have_js_property("scrollTop", 0)
+    # Nothing was written, so there is nothing to keep.
+    starter("Change log").click()
+    expect(form.locator(".editor-table")).to_have_count(1)
+    starter("Runbook").click()
+    expect(text).to_have_value(re.compile("^> .!WARNING"))
+    expect(form.locator(".is-kept")).to_have_count(0)
+    starter("Blank").click()
+    expect(text).to_have_value("")
+
+
+def test_what_was_written_in_a_starter_is_kept(page):
+    form, starter, chosen = starting(page)
+    text = form.locator("textarea").first
+    text.fill("My own")
+    starter("How-to").click()
+    text.fill("Plug it in")
+    starter("Runbook").click()
+    expect(page.locator(".toast")).to_contain_text("Your text is kept under “How-to”")
+    expect(form.locator(".is-kept")).to_have_text(["Blank", "How-to"])
+    page.locator(".toast").get_by_role("button", name="Go back").click()
+    expect(text).to_have_value("Plug it in")
+    expect(chosen).to_have_text("How-to")
+    starter("Blank").click()
+    expect(text).to_have_value("My own")
+    # The draft has all of them.
+    page.keyboard.press("Escape")
+    expect(form).to_have_count(0)
+    open_panel(page, "n", "document")
+    expect(text).to_have_value("My own")
+    starter("How-to").click()
+    expect(text).to_have_value("Plug it in")
+    # Emptied, it can start afresh.
+    text.fill("")
+    starter("How-to").click()
+    expect(text).to_have_value(re.compile("^## Before you start"))
+
+
+def test_a_step_back_from_a_starter(page):
+    form, starter, chosen = starting(page)
+    text = form.locator("textarea").first
+    starter("How-to").click()
+    text.fill("Plug it in")
+    starter("Runbook").click()
+    page.keyboard.press("Control+z")
+    expect(text).to_have_value("Plug it in")
+    expect(chosen).to_have_text("How-to")
+    page.keyboard.press("Control+Shift+z")
+    expect(chosen).to_have_text("Runbook")
+    starter("How-to").click()
+    expect(text).to_have_value("Plug it in")
 
 
 def test_a_link_to_what_is_not_written_yet(page, api, server):

@@ -22,6 +22,7 @@ All notable changes to Punchdown are documented here. The format follows
 - Photos and the images in a text open over the window to look at closely: the wheel, a pinch or a click goes closer, and the others come before and after
 - Port maps, outlet maps and reserved addresses as numbered rows
 - Documents in Markdown with a live preview, starters, checklists, pasted images and drafts, each attached to any number of pieces of hardware and software
+- Starters for a new document to go between at any time, each keeping what you wrote in it
 - Tables drawn as tables in the editor of documents and notes, with a menu to add, move, align and delete rows and columns, the keys of a spreadsheet, and cells pasted from one
 - `[[Links]]` and nested `#tags` in any text, with suggestions while typing, and on every page a list of what links to it
 - Hardware and software linked in a document's text is connected to the document by itself

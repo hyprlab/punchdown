@@ -18,7 +18,7 @@ from playwright.sync_api import expect
 from .conftest import DESKTOP, PHONE, Api, Server, open_panel, open_settings
 from .sample import CSV, fill
 from .visual import compare, needs_ci_fonts
-from .waiting import tiles_server  # noqa: F401  (a fixture)
+from .waiting import start_from, tiles_server  # noqa: F401  (a fixture)
 
 # Between the breakpoints: 820px is past 1060 and 900, 640px past 700 too
 # but not 560, so a media query applied out of order shows up here.
@@ -145,6 +145,7 @@ SCREENS = {
     "software-cards": ("/software?view=cards", None),
     "document": ("/docs/1", None),
     "document-form": ("/docs/1", write),
+    "document-new": ("/docs", start_from),
     "asset": ("/assets/1", None),
     "asset-pictures": ("/assets/4", None),
     "icons": ("/assets/2", choose_icon),
@@ -165,6 +166,7 @@ EVERYWHERE = [
     "documents",
     "document",
     "document-form",
+    "document-new",
     "asset",
     "asset-form",
     "icons",

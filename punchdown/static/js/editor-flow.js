@@ -143,6 +143,7 @@ export class Flow {
 
   // Everything new at once: a starter, a step back.
   write(text, place = { block: 0, from: 0, to: 0 }) {
+    this.written.clear();
     this.draw(text);
     this.goTo(place);
     this.changed();

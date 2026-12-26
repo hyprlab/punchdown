@@ -3,6 +3,7 @@
 .panel-form--document .panel-body { gap: 14px; padding-bottom: 0; }
 .starters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .starters .field-label { margin: 0 4px 0 0; }
+.starters .is-kept::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .editor { --side: 20px; flex: 1; min-height: 320px; display: flex; flex-direction: column; margin: 0 -20px; border-top: 1px solid var(--line); }
 .editor-tools { display: flex; flex-wrap: wrap; gap: 1px; padding: 5px calc(var(--side) - 6px); border-bottom: 1px solid var(--line); background: var(--panel); }
 /* Among a form's other fields it looks like one, and is as tall as its text. */
