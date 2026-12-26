@@ -10,10 +10,10 @@
 </div>
 {% endif %}
 {{ kind_picks(common, "software", host) }}
-{{ added_block(added, total, url_for("assets.software")) }}
 {% endblock %}
 {% block tips %}
 {% call tip("Runs on") %}The page of what it runs on lists it, with every document about it.{% endcall %}
 {% call tip("Machines in machines") %}An app can run on a virtual machine, which runs on a server.{% endcall %}
 {% call tip("Icons") %}Type a name such as Jellyfin and its logo is offered.{% endcall %}
 {% endblock %}
+{% block library %}{{ added_block(added, total, url_for("assets.software")) }}{% endblock %}
