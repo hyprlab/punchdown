@@ -1,8 +1,9 @@
 /* The text of a document as it is written: Markdown in one or more text
- * fields, and between them its tables, drawn as tables (editor-table.js).
+ * fields, and between them its tables, drawn as tables (editor-table.js) or,
+ * for those a person switched over, in Markdown too.
  * All of it together is Markdown in the form's own field, kept up to date. */
 import { History } from "./editor-history.js";
-import { TableView } from "./editor-table.js";
+import { TableView, button } from "./editor-table.js";
 import { atEdge, growing } from "./editor-text.js";
 import { shareAmong } from "./shared-popover.js";
 import { EMPTY, addRow, partsOf, writeTable } from "./tables.js";
@@ -30,6 +31,7 @@ export class Flow {
     Object.assign(this, { store, announce });
     this.el = document.createElement("div");
     this.el.className = "editor-flow";
+    this.written = new Set(); // which of its tables are shown in Markdown: the first is 0
     this.menu = document.createElement("div");
     Object.assign(this.menu, { className: "popover table-menu", id: MENU, popover: "auto" });
     this.draw(store.value);
@@ -60,6 +62,11 @@ export class Flow {
 
   viewOf(area) { return this.blocks[this.blockOf(area)]?.view; }
 
+  inTable(area) {
+    const { view, written } = this.blocks[this.blockOf(area)] || {};
+    return Boolean(view || written);
+  }
+
   tableBlock(table, at) {
     const view = new TableView(table, {
       menu: MENU,
@@ -67,13 +74,45 @@ export class Flow {
       leave: (way) => this.enter(at + way, -way),
       remove: () => this.removeTable(at),
     });
+    view.el.append(this.toggle(at, "Show as Markdown", "code"));
     return { el: view.el, view, source: () => table.source ?? writeTable(table) };
   }
+
+  // The same table as its Markdown, to type in like the text around it.
+  writtenBlock(table, at) {
+    const el = growing(table.source ?? writeTable(table), "Table in Markdown");
+    const area = el.firstElementChild;
+    const box = document.createElement("div");
+    box.className = "editor-table is-written";
+    box.append(el, this.toggle(at, "Show as a table", "table"));
+    return { el: box, area, written: true, source: () => area.value };
+  }
+
+  toggle(at, label, icon) {
+    const made = button("toggle", label, icon);
+    made.addEventListener("click", () => this.switchOver(at));
+    return made;
+  }
+
+  // From a table to its Markdown, or back. What is no table any more joins the text.
+  switchOver(at) {
+    const nth = (at - 1) / 2;
+    const before = this.blocks.length;
+    if (!this.written.delete(nth)) this.written.add(nth);
+    this.draw(this.value());
+    this.shiftWritten(nth + 1, (this.blocks.length - before) / 2);
+    this.enter(Math.min(at, this.blocks.length - 1));
+    this.changed();
+  }
+
+  // Tables came (or went) before the ones from this on.
+  shiftWritten(from, by) { this.written = new Set([...this.written].map((nth) => (nth < from ? nth : nth + by))); }
 
   draw(text) {
     const scrolled = this.el.scrollTop;
     const parts = partsOf(text);
-    this.blocks = parts.map((part, at) => (typeof part === "string" ? textBlock(part, at > 0, at < parts.length - 1) : this.tableBlock(part, at)));
+    this.blocks = parts.map((part, at) => (typeof part === "string" ? textBlock(part, at > 0, at < parts.length - 1)
+      : this.written.has((at - 1) / 2) ? this.writtenBlock(part, at) : this.tableBlock(part, at)));
     if (parts.length === 1) this.blocks[0].area.placeholder = this.store.placeholder;
     this.el.replaceChildren(...this.blocks.map(({ el }) => el));
     this.el.scrollTop = scrolled;
@@ -91,7 +130,8 @@ export class Flow {
   place() {
     const area = this.field();
     const block = Math.max(0, this.blockOf(area));
-    return { block, cell: this.blocks[block].view?.placeOf(area), from: area.selectionStart, to: area.selectionEnd };
+    const { selectionStart: from, selectionEnd: to } = area;
+    return { block, cell: this.blocks[block].view?.placeOf(area), from, to, written: [...this.written] };
   }
 
   goTo({ block, cell, from, to }) {
@@ -117,6 +157,7 @@ export class Flow {
   undo(by) {
     const step = this.history.move(by);
     if (!step) return;
+    this.written = new Set(step.place.written);
     this.draw(step.value);
     this.goTo(step.place);
     this.store.value = step.value;
@@ -125,9 +166,9 @@ export class Flow {
 
   // Typed in one of the fields. A table written out in the text becomes one once the cursor is past it.
   typed(area, { inputType, data }) {
-    const view = this.viewOf(area);
+    const { view, written } = this.blocks[this.blockOf(area)];
     if (view) view.typed(area);
-    else if (this.split(area, inputType === "insertFromPaste")) return;
+    else if (!written && this.split(area, inputType === "insertFromPaste")) return;
     this.changed(data?.length > 1 ? "written" + this.history.at : `${inputType} ${this.blockOf(area)}`);
   }
 
@@ -137,6 +178,7 @@ export class Flow {
     const [block, caret] = [this.blockOf(area), area.selectionStart];
     const { at, from } = partAt(parts, caret, pasted);
     if (typeof parts[at] !== "string") return false;
+    this.shiftWritten(block / 2, (parts.length - 1) / 2);
     this.draw(this.value());
     // Its heading was just written: on to its first row.
     if (at && caret === from + 1 && parts[at - 1].rows.length === 1) {
@@ -156,10 +198,11 @@ export class Flow {
   insertTable(source = EMPTY) {
     const area = this.field();
     const block = this.blockOf(area);
-    if (this.blocks[block].view) return;
+    if (this.inTable(area)) return;
     const { value, selectionStart: from, selectionEnd: to } = area;
     const [before, after] = [value.slice(0, from).trimEnd(), value.slice(to).trimStart()];
     const nth = partsOf(before).length;
+    this.shiftWritten(block / 2, 1);
     area.value = [before, source, after].filter(Boolean).join("\n\n");
     this.draw(this.value());
     this.goTo({ block: block + nth, cell: [0, 0], from: 0, to: 0 });
@@ -171,6 +214,7 @@ export class Flow {
     const text = [before, after].filter(Boolean).join("\n\n");
     const around = (from, to) => this.blocks.slice(from, to).map((block) => block.source()).join("");
     const [first, last] = [around(0, at - 1), around(at + 2)];
+    this.shiftWritten((at + 1) / 2, -1);
     this.draw([first && `${first}\n\n`, text, last && `\n\n${last}`].filter(Boolean).join(""));
     this.goTo({ block: at - 1, from: before.length, to: before.length });
     this.changed();

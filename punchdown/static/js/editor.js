@@ -171,7 +171,7 @@ export function setUpDocument(area) {
   }
   // A cell is one line of text: no heading, list or table goes in it.
   flow.el.addEventListener("focusin", ({ target }) => {
-    const inTable = Boolean(flow.viewOf(target));
+    const inTable = flow.inTable(target);
     for (const button of buttons) button.disabled = inTable && (button.dataset.tool in PREFIXES || button.dataset.tool === "table");
   });
   return flow;

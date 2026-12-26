@@ -251,7 +251,7 @@ files can be pasted, dropped or chosen; they are only served to someone signed i
 
 A table is drawn as one while you write. The buttons at a row and a column add, move, align and
 delete them, and the + at its edges adds one more. Cells copied from a spreadsheet can be pasted,
-into a table or as a new one.
+into a table or as a new one. The button at the corner of a table shows it in Markdown, and back.
 
 What is typed is kept in the browser until it is saved, so closing the panel or the
 page loses nothing. Passwords are left out of that.
@@ -301,7 +301,10 @@ and kept without what the camera wrote in it, such as the place.
 
 A document has a featured image, shown at the top of its page and on its card, and a gallery of any
 number of photos under its text. Choose or drop several at once, then drag them into order or use the
-arrow keys. On the page, one that is clicked opens large above the others.
+arrow keys.
+
+A photo on a page opens over the window when it is clicked, with the others before and after it. The
+wheel, a pinch, a click or `+` and `-` go closer, dragging moves it, and `0` shows all of it again.
 
 ## Labels
 

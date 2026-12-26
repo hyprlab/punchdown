@@ -36,17 +36,23 @@
 .editor-table .grow > textarea { width: 0; min-width: 100%; }
 .editor-table .grow::after, .editor-table .grow > textarea { padding: 7px 10px; overflow-wrap: break-word; }
 
-.table-add, .table-handle { position: absolute; display: grid; place-items: center; border-radius: 6px; color: var(--faint); opacity: 0; transition: opacity .12s, background .12s, color .12s; }
-.editor-table:is(:hover, :focus-within) :is(.table-add, .table-handle), .table-handle[aria-expanded="true"] { opacity: 1; }
+/* Shown in Markdown: a box for its text. */
+.is-written > .grow { border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--field); }
+
+.table-add, .table-handle, .table-toggle { position: absolute; display: grid; place-items: center; border-radius: 6px; color: var(--faint); opacity: 0; transition: opacity .12s, background .12s, color .12s; }
+.editor-table:is(:hover, :focus-within) > button, .table-handle[aria-expanded="true"], .is-written > .table-toggle { opacity: 1; }
+@media (hover: none) { .table-toggle { opacity: 1; } }
 .table-add { background: var(--field); }
 .table-add svg { width: 12px; height: 12px; }
-.table-add--column { top: 8px; right: 9px; bottom: 18px; width: 16px; }
+.table-toggle { top: 8px; right: 5px; width: 24px; height: 24px; background: var(--surface); border: 1px solid var(--line-strong); }
+.table-toggle svg { width: 15px; height: 15px; }
+.table-add--column { top: 38px; right: 9px; bottom: 18px; width: 16px; }
 .table-add--row { left: 20px; right: 30px; bottom: 0; height: 14px; }
 .table-handle { z-index: 1; width: 26px; height: 16px; background: var(--surface); border: 1px solid var(--line-strong); }
 .table-handle svg { width: 14px; height: 14px; }
 .table-handle--column { top: 0; left: 0; transform: translateX(-50%); }
 .table-handle--row { top: 0; left: 20px; transform: translate(-50%, -50%) rotate(90deg); }
-@media (hover: hover) { :is(.table-add, .table-handle):hover { color: var(--ink); background: var(--pressed); } }
+@media (hover: hover) { :is(.table-add, .table-handle, .table-toggle):hover { color: var(--ink); background: var(--pressed); } }
 .table-menu { min-width: 180px; padding: 5px; }
 @media (pointer: coarse) {
   .editor-flow, .editor-table { font-size: 16px; }

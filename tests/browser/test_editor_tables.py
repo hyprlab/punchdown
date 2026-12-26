@@ -217,3 +217,38 @@ def test_a_draft_brings_its_table_back(page, blank):
     again = open_panel(page, "n", "document")
     expect(cell(again, 0, 0)).to_have_value("Port")
     expect(page.locator("#toast")).to_contain_text(re.compile("unsaved changes"))
+
+
+def test_from_a_table_to_its_markdown_and_back(page, form):
+    table = form.locator(".editor-table")
+    table.hover()
+    table.get_by_role("button", name="Show as Markdown").click()
+    written = form.get_by_label("Table in Markdown")
+    expect(written).to_have_value("| Machine | For |\n|:--|--:|\n| [[pve1]] | VMs |\n| nas | Files |")
+    expect(written).to_be_focused()
+    says(form, TEXT)
+    page.keyboard.press("Control+End")
+    page.keyboard.type("\n| ups | Power |")
+    says(form, TEXT.replace("| Files |", "| Files |\n| ups | Power |"))
+    expect(page.locator("#preview td").last).to_have_text("Power")
+    page.keyboard.press("Control+z")
+    expect(written).to_be_visible()  # a step back leaves it as it is shown
+    page.keyboard.press("Control+Shift+z")
+    form.get_by_role("button", name="Show as a table").click()
+    expect(cell(form, 3, 1)).to_have_value("Power")
+    expect(written).to_have_count(0)
+
+
+def test_each_table_by_itself(page, api):
+    two = f"{TEXT}\n\n| Port |\n| --- |\n| 22 |\n\nEnd."
+    page.goto(f"/docs/{api.doc('Two', two)}")
+    form = open_panel(page, "e", "document")
+    form.locator(".editor-table").nth(1).hover()
+    form.get_by_role("button", name="Show as Markdown").nth(1).click()
+    written = form.get_by_label("Table in Markdown")
+    menu(page, form, 0, 0, "Row", "Delete table")  # the one before it goes
+    expect(written).to_have_value("| Port |\n| --- |\n| 22 |")
+    written.fill("No table now")
+    form.get_by_role("button", name="Show as a table").click()
+    expect(form.locator(".editor-table")).to_have_count(0)
+    says(form, "Who is where.\n\nAnd so on.\n\nNo table now\n\nEnd.")

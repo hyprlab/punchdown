@@ -5,7 +5,7 @@ import { atEdge, growing } from "./editor-text.js";
 import { iconOf } from "./suggest.js";
 import { addColumn, addRow, dropColumn, dropRow, moveColumn, moveRow, putCells } from "./tables.js";
 
-function button(name, label, icon) {
+export function button(name, label, icon) {
   const made = document.createElement("button");
   made.type = "button";
   made.className = `table-${name}`;
