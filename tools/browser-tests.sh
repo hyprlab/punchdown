@@ -5,6 +5,7 @@
 #
 #   tools/browser-tests.sh                                   # the whole suite
 #   tools/browser-tests.sh tests/browser/test_visual.py      # any pytest arguments
+#   BROWSER=firefox tools/browser-tests.sh tests/browser/test_editor.py
 #   UPDATE_BASELINES=1 tools/browser-tests.sh tests/browser/test_visual.py
 #
 # The repository is mounted read-only but for the baselines and the diffs.
@@ -25,7 +26,7 @@ exec "$ENGINE" run --rm --init --ipc=host --security-opt label=disable \
     -v "$PWD/$shots/baselines:/w/$shots/baselines" \
     -v "$PWD/$shots/visual-diffs:/w/$shots/visual-diffs" \
     -v punchdown-browser-pip:/root/.cache/pip \
-    -w /w -e UPDATE_BASELINES -e DATA_DIR=/tmp/punchdown -e PYTHONDONTWRITEBYTECODE=1 \
+    -w /w -e UPDATE_BASELINES -e BROWSER -e DATA_DIR=/tmp/punchdown -e PYTHONDONTWRITEBYTECODE=1 \
     "$IMAGE" sh -c '
         pip install -q --break-system-packages --root-user-action=ignore \
             --disable-pip-version-check -r requirements-dev.txt &&

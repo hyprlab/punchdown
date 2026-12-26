@@ -120,7 +120,7 @@ def test_adding_an_image_and_a_file(page, area):
         ]
     )
     expect(area).to_have_value(re.compile(r"!\[rack.*\]\(/files/.+\)\n\[notes\.pdf\]\(/files/.+\)\n"))
-    expect(page.locator("#preview img")).to_have_js_property("naturalWidth", 1)
+    expect(page.locator("#preview .prose img")).to_have_js_property("naturalWidth", 1)
 
 
 def test_a_file_that_is_refused_says_why(page, area):

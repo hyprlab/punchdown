@@ -8,6 +8,7 @@ the browser is only used for what a person would do.
 A page fails its test if any uncaught JavaScript error happens on it.
 """
 
+import os
 import re
 import socket
 import subprocess
@@ -53,8 +54,6 @@ class Server:
         self.env = {"DATA_DIR": str(data_dir), "SECRET_KEY": "browser-tests", "WORKER_MINUTES": "0", **env}
 
     def __enter__(self):
-        import os
-
         env = {**os.environ, **self.env}
         env.pop("WERKZEUG_RUN_MAIN", None)
         self.proc = subprocess.Popen(
@@ -142,7 +141,8 @@ def playwright():
 
 @pytest.fixture(scope="session")
 def browser(playwright):
-    browser = playwright.chromium.launch()
+    """Chromium, or the one BROWSER names: firefox or webkit."""
+    browser = getattr(playwright, os.environ.get("BROWSER") or "chromium").launch()
     yield browser
     browser.close()
 
@@ -161,8 +161,6 @@ def api(server) -> Api:
 
 @pytest.fixture(scope="session")
 def css_usage():
-    import os
-
     from .css_usage import CssUsage
 
     usage = CssUsage(os.environ.get("CSS_COVERAGE"))

@@ -61,6 +61,8 @@ export class TableView {
     wider.addEventListener("click", () => this.shape(() => addColumn(table, table.aligns.length), 0, table.aligns.length));
     longer.addEventListener("click", () => this.shape(() => addRow(table, table.rows.length), table.rows.length, 0));
     for (const type of ["pointerover", "focusin"]) this.grid.addEventListener(type, (event) => this.point(event.target.closest("th, td")));
+    // Under the text of a cell that is lower than its row.
+    this.grid.addEventListener("click", ({ target }) => { if (target.matches("th, td")) this.focus(...this.placeOf(target)); });
     this.scroller.addEventListener("scroll", () => this.point(this.cell(...this.at).closest("th, td")));
     this.draw();
   }
