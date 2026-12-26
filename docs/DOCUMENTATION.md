@@ -76,6 +76,9 @@ admin gives it in Settings > Users:
 | Download and import the encryption key | | | ✓ |
 | Change instance and security settings | | | ✓ |
 
+Anyone can add a photo of themselves in Settings > Account: click the square beside the name, or drop an
+image on it.
+
 When anyone may sign up, they start as viewers, or as editors if you choose so there. An admin's
 own role can only be changed by another admin.
 

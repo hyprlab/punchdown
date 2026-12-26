@@ -46,7 +46,10 @@ class User(UserMixin, db.Model):
     theme = db.Column(db.String(10), default="system", nullable=False)  # system|light|dark
     view_mode = db.Column(db.String(10), default="list", nullable=False)  # cards|list
     infinite_scroll = db.Column(db.Boolean, default=True, nullable=False)
+    photo_id = db.Column(db.ForeignKey("uploads.id", ondelete="SET NULL"))
     created_at = db.Column(db.DateTime, default=utcnow, nullable=False)
+
+    photo = db.relationship("Upload")
 
     @classmethod
     def find(cls, username: str) -> "User | None":

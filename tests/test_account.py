@@ -1,8 +1,15 @@
 """Per-user preferences (POST /settings) and changing one's own password."""
 
-import pytest
+import io
+import re
+from datetime import timedelta
 
-from punchdown.models import User
+import pytest
+from PIL import Image
+
+from punchdown import files
+from punchdown.library import Upload
+from punchdown.models import User, db, utcnow
 
 
 def me(app) -> User:
@@ -147,3 +154,58 @@ def test_a_session_without_remember_me_gets_no_cookie(app, client, csrf, admin):
     )
     assert resp.status_code == 200
     assert client.get_cookie(client.application.config["REMEMBER_COOKIE_NAME"]) is None
+
+
+def face(client) -> str:
+    """The photo on the account card in the sidebar."""
+    return "".join(
+        re.findall(r'<aside class="sidebar has-face"[^>]*url\(\'([^\']+)\'\)', client.get("/docs").text)
+    )
+
+
+@pytest.mark.parametrize("role", ["viewer", "editor"])
+def test_a_photo_of_oneself(app, client, second_user, role):
+    other, token = second_user
+    with app.app_context():
+        User.query.filter_by(username="other@example.com").one().role = role
+        db.session.commit()
+    picture = io.BytesIO()
+    Image.new("RGB", (1200, 900), "green").save(picture, "JPEG")
+
+    def send(data):
+        sent = {"file": (io.BytesIO(data), "me ') red.jpg")}
+        return other.post("/account/photo", data=sent, headers={"X-CSRF": token}).get_json()
+
+    assert send(b"text") == {"error": "A photo must be a JPEG, PNG or WebP image."}
+    url = send(picture.getvalue())["url"]
+    assert not face(other)  # not until it is saved
+    other.post("/settings", json={"photo": url}, headers={"X-CSRF": token})
+    assert face(other) == url and not face(client)
+    with Image.open(io.BytesIO(other.get(url).data)) as image:
+        assert image.size == (512, 384)
+    # The admin sees it in the list of users.
+    assert re.search(rf'manage-item has-face" data-user="2"[^>]*{url}', client.get("/docs").text)
+    with app.app_context():
+        Upload.query.update({"created_at": utcnow() - timedelta(days=8)})
+        db.session.commit()
+        assert files.sweep() == 0
+    other.post("/settings", json={"name": "Bo"}, headers={"X-CSRF": token})
+    assert face(other) == url
+    other.post("/settings", json={"photo": ""}, headers={"X-CSRF": token})
+    assert not face(other)
+    with app.app_context():
+        assert files.sweep() == 1
+
+
+def test_the_photo_of_an_account_that_is_gone(app, client, csrf, post, second_user):
+    other, token = second_user
+    picture = io.BytesIO()
+    Image.new("RGB", (9, 9)).save(picture, "PNG")
+    picture.seek(0)
+    sent = other.post("/account/photo", data={"file": (picture, "a.png")}, headers={"X-CSRF": token})
+    other.post("/settings", json={"photo": sent.get_json()["url"]}, headers={"X-CSRF": token})
+    assert post("/admin/users/2/delete").status_code == 200
+    with app.app_context():
+        Upload.query.update({"created_at": utcnow() - timedelta(days=8)})
+        db.session.commit()
+        assert files.sweep() == 1

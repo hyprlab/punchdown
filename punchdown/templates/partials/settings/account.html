@@ -1,8 +1,12 @@
+{% from "panels/fields.html" import photo_field with context %}
       <p class="setting-label">Profile</p>
-      <label class="field field--narrow">
-        <span class="field-label">Name</span>
-        <input id="acct-name" maxlength="120" placeholder="Your name" autocomplete="name" value="{{ current_user.name or '' }}">
-      </label>
+      <div class="profile" id="profile">
+        {{ photo_field("photo", "Photo", current_user.photo, url_for("account.photo")) }}
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input id="acct-name" maxlength="120" placeholder="Your name" autocomplete="name" value="{{ current_user.name or '' }}">
+        </label>
+      </div>
       <p class="setting-label setting-label--spaced">Change password</p>
       <form id="password-form" class="stack">
         <label class="field"><span class="field-label">Current password</span>

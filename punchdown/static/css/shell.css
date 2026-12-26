@@ -68,6 +68,9 @@
 .sideitem .count { margin-left: auto; }
 .nav-last { margin-top: 18px; }
 
+/* An account's photo, over its initial (account-photo.js) */
+.has-face .avatar { background: var(--face) center / cover; color: transparent; }
+
 /* ————— Pull to refresh (touch) ————— */
 html { overscroll-behavior-y: contain; }  /* keep the browser's own pull-to-refresh out of the way */
 .ptr {

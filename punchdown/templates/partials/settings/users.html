@@ -25,7 +25,8 @@
       <p class="setting-label setting-label--spaced">Accounts</p>
       <ul class="manage-list">
         {% for u in admin_users %}
-        <li class="manage-item" data-user="{{ u.id }}" data-username="{{ u.username }}">
+        {% set face = u|face_url %}
+        <li class="manage-item {{ 'has-face' if face }}" data-user="{{ u.id }}" data-username="{{ u.username }}" {{ "data-own-face" if u.id == current_user.id }} {% if face %}style="--face: url('{{ face }}')"{% endif %}>
           <span class="avatar">{{ u.display_name[0]|upper }}</span>
           <div class="manage-meta">
             <span class="manage-title">{{ u.display_name }}

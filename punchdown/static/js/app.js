@@ -10,6 +10,7 @@
  */
 import "../ui/js/kit.js";
 import "./preferences.js";
+import "./account-photo.js";
 import "./admin.js";
 import "./label-settings.js";
 import "./encryption.js";

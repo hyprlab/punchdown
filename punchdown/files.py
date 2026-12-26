@@ -13,7 +13,7 @@ from sqlalchemy import or_
 
 from . import pictures
 from .library import Asset, Document, DocumentPhoto, Upload
-from .models import db, utcnow
+from .models import User, db, utcnow
 from .security import editor_required
 from .validation import refuse
 
@@ -73,14 +73,19 @@ def photo():
     """A photo of hardware or software, or for a document, made small enough to
     load quickly and large enough to read a label in."""
     sent = request.files.get("file")
+    return jsonify(
+        ok=True, url=url_of(kept_photo(sent, PHOTO_FIT, Path(sent.filename or "").stem if sent else ""))
+    )
+
+
+def kept_photo(sent, fit: tuple[int, int], name: str) -> Upload:
     data = pictures.read(sent, current_app.config["MAX_UPLOAD_MB"], "a photo")
-    refusal = "A photo must be a JPEG, PNG or WebP image."
-    data = pictures.raster(data, PHOTO_FIT, "WEBP", refusal)
-    row = describe(f"{Path(sent.filename or 'photo').stem}.webp", data)
+    data = pictures.raster(data, fit, "WEBP", "A photo must be a JPEG, PNG or WebP image.")
+    row = describe(f"{name or 'photo'}.webp", data)
     store(row.token, data)
     db.session.add(row)
     db.session.commit()
-    return jsonify(ok=True, url=url_of(row))
+    return row
 
 
 def photo_id(raw) -> int | None:
@@ -110,6 +115,11 @@ def store(token: str, data: bytes) -> None:
 
 def url_of(row: Upload, small: bool = False) -> str:
     return url_for("files.show", token=row.token, name=row.name, small=1 if small else None)
+
+
+def face_url(user: User) -> str:
+    """An account's photo. It goes into a style, so a file's own name is not in it."""
+    return url_for("files.show", token=user.photo.token, name="photo.webp") if user.photo else ""
 
 
 def markdown_for(row: Upload) -> str:
@@ -147,7 +157,7 @@ def sweep() -> int:
         in_document = or_(Document.body.contains(row.token), Document.cover_id == row.id, in_gallery)
         used = Document.query.filter(in_document).first()
         mentions = or_(Asset.notes.contains(row.token), Asset.photo_id == row.id)
-        used = used or Asset.query.filter(mentions).first()
+        used = used or Asset.query.filter(mentions).first() or User.query.filter_by(photo_id=row.id).first()
         if used is None:
             (folder() / row.token).unlink(missing_ok=True)
             db.session.delete(row)

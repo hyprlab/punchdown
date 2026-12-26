@@ -1,8 +1,9 @@
-"""The signed-in person's own preferences and password."""
+"""The signed-in person's own preferences, photo and password."""
 
 from flask import Blueprint, current_app, jsonify, request, session
 from flask_login import current_user, login_required, login_user
 
+from . import files
 from .models import VIEWS, db
 from .throttle import confirm_password
 from .validation import check, clean_name, json_body, password_problem
@@ -10,6 +11,7 @@ from .validation import check, clean_name, json_body, password_problem
 bp = Blueprint("account", __name__)
 
 THEMES = ("system", "light", "dark")
+PHOTO_FIT = (512, 512)
 
 
 @bp.post("/settings")
@@ -24,8 +26,19 @@ def settings():
         current_user.view_mode = data["view_mode"]
     if "infinite_scroll" in data:
         current_user.infinite_scroll = bool(data["infinite_scroll"])
+    if "photo" in data:
+        current_user.photo_id = files.photo_id(data["photo"])
     db.session.commit()
     return jsonify(ok=True)
+
+
+@bp.post("/account/photo")
+@login_required
+def photo():
+    """Keep a photo for an account, whatever its role. It is theirs once saved
+    with the other settings, like a record's photo is with its form."""
+    row = files.kept_photo(request.files.get("file"), PHOTO_FIT, "photo")
+    return jsonify(ok=True, url=files.url_of(row))
 
 
 @bp.post("/account/password")

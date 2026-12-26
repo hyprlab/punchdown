@@ -35,6 +35,7 @@ All notable changes to Punchdown are documented here. The format follows
 - A sync button on each record that is connected to Tiles, to see what differs, pull or push it, choose how that record is kept in sync or disconnect it
 - A trash that keeps deleted records for 30 days
 - Viewers, who never see sign-ins, editors and admins, with a choice of what new sign-ups start as
+- A photo for each account, beside its name in the sidebar and in the list of users
 - All tags in Settings, to add, rename, join and remove
 - Automatic backups with the files and accounts in them, to download in Settings and restore from the list or a file
 - A copy of the passwords' encryption key to download, after giving your password again, and to import, and a list of who looked at which password

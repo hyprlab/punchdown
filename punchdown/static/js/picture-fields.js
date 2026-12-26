@@ -44,7 +44,7 @@ async function sendPhoto(form, field, file) {
   const spot = field.querySelector(".photo-spot");
   spot.classList.add("is-sending");
   try {
-    set(form, field, (await sendFile("/files/photo", file)).url);
+    set(form, field, (await sendFile(field.dataset.photoField, file)).url);
   } catch (problem) {
     toastError(problem);
   }

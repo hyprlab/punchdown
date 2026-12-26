@@ -61,6 +61,7 @@ them out of the image.
 | `.picture`, `.logos` | The icon and the photo in a form, and the logos offered for a name |
 | `.iconchooser`, `.iconpick` | The window where an icon is chosen, one of the few that float, and an icon in it |
 | `.doc-cover`, `.card-cover`, `.gallery` | A document's featured image on its page and card, and its photos |
+| `.has-face` | Whatever shows an account that has a photo: its `.avatar` is `--face` in place of the initial |
 | `.lightbox` | Photos over the window, to look at closely |
 | `.art`, `.photo` | A chosen icon wherever one is drawn, and the photo on a page |
 | `.editor` | The Markdown editor |

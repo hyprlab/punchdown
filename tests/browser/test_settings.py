@@ -6,7 +6,7 @@ import re
 import pytest
 from playwright.sync_api import expect
 
-from .conftest import PHONE, SHORT, open_settings, scroll_partway, wait_for_reload
+from .conftest import HERE, PHONE, SHORT, open_settings, scroll_partway, wait_for_reload
 
 SECTIONS = [
     ("appearance", "Appearance"),
@@ -118,6 +118,34 @@ def test_changing_the_name(page):
     expect(page.locator("#user-name")).to_have_text("admin@example.com")
     expect(page.locator("#user-avatar")).to_have_text("A")
     expect(page.locator("#user-email")).to_be_hidden()
+
+
+def test_a_photo_of_oneself(page):
+    open_settings(page, "account")
+    avatar, toast = page.locator("#user-avatar"), page.locator("#toast")
+    field = page.locator("#profile [data-photo-field]")
+    field.locator("input[type=file]").set_input_files(HERE / "rack.png")
+    expect(toast).to_have_text("Photo saved")
+    expect(field.locator("img")).to_be_visible()
+    photo = re.compile(r"url\(.*/files/\w+/photo.webp")
+    expect(avatar).to_have_css("background-image", photo)
+    page.reload()
+    expect(avatar).to_have_css("background-image", photo)
+    page.locator('.settings-navitem[data-section="users"]').click()
+    expect(page.locator(".manage-item[data-own-face] .avatar")).to_have_css("background-image", photo)
+    page.locator('.settings-navitem[data-section="account"]').click()
+    field.hover()
+    field.get_by_role("button", name="Remove: Photo").click()
+    expect(toast).to_contain_text("Photo removed")
+    expect(avatar).to_have_css("background-image", "none")
+    toast.get_by_role("button", name="Undo").click()
+    expect(avatar).to_have_css("background-image", photo)
+    expect(field.locator("img")).to_be_visible()
+    field.locator("input[type=file]").set_input_files(
+        {"name": "a.png", "mimeType": "image/png", "buffer": b"no"}
+    )
+    expect(toast).to_have_text("A photo must be a JPEG, PNG or WebP image.")
+    expect(avatar).to_have_css("background-image", photo)
 
 
 def test_changing_the_password(page, api):

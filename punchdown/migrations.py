@@ -47,4 +47,9 @@ def migrate(app: Flask) -> None:
         db.session.execute(text(step))
         db.session.commit()
         app.logger.info("migrated: added documents.cover_id")
+    if "photo_id" not in {c["name"] for c in inspector.get_columns("users")}:
+        step = "ALTER TABLE users ADD COLUMN photo_id INTEGER REFERENCES uploads (id) ON DELETE SET NULL"
+        db.session.execute(text(step))
+        db.session.commit()
+        app.logger.info("migrated: added users.photo_id")
     # fmt: on

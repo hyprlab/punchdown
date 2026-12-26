@@ -12,6 +12,9 @@
 .ts-recovery { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
 
 .account-meta { margin-top: 20px; }
+.profile { display: flex; gap: 16px; max-width: 394px; }
+.profile .photo-frame { width: 58px; }
+.profile .field { flex: 1; }
 .admin-stats { margin: 10px 0 18px; }
 .inst-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 .tag-scheme { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }

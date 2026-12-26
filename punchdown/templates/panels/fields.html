@@ -30,8 +30,8 @@
 {% endmacro %}
 
 {# One photo, sent as soon as it is chosen or dropped (picture-fields.js). #}
-{% macro photo_field(name, label, photo) %}
-<div class="photo-field" data-photo-field>
+{% macro photo_field(name, label, photo, to="/files/photo") %}
+<div class="photo-field" data-photo-field="{{ to }}">
   <span class="field-label">{{ label }}</span>
   <input type="hidden" name="{{ name }}" value="{{ photo|file_url if photo }}">
   <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="{{ label }} file" hidden>

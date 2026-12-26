@@ -17,7 +17,8 @@
 {% endmacro %}
 {% set here = request.path %}
 {% set family = record.spec.family if record and record.type == "asset" else none %}
-  <aside class="sidebar" id="sidebar">
+  {% set face = current_user|face_url %}
+  <aside class="sidebar {{ 'has-face' if face }}" id="sidebar" data-own-face {% if face %}style="--face: url('{{ face }}')"{% endif %}>
     {{ sidebar_head(url_for("main.index")) }}
 
     <div class="sidebar-scroll">

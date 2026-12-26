@@ -314,6 +314,8 @@ CREATE TABLE users (
 	theme VARCHAR(10) NOT NULL,
 	view_mode VARCHAR(10) NOT NULL,
 	infinite_scroll BOOLEAN NOT NULL,
+	photo_id INTEGER,
 	created_at DATETIME NOT NULL,
-	PRIMARY KEY (id)
+	PRIMARY KEY (id),
+	FOREIGN KEY(photo_id) REFERENCES uploads (id) ON DELETE SET NULL
 );

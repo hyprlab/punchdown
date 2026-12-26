@@ -4,6 +4,7 @@
 # url_for() that names it. A new route is a new line here.
 / GET main.index
 /account/password POST account.change_password
+/account/photo POST account.photo
 /account/tokens POST tokens.create
 /account/tokens/<int:token_id>/revoke POST tokens.revoke
 /admin/backups POST backups.create

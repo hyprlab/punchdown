@@ -156,6 +156,7 @@ def init_app(app: Flask, version: str) -> None:
     app.add_template_filter(drives.parse, "drives")
     app.add_template_filter(maps.parse, "map_rows")
     app.add_template_filter(files.url_of, "file_url")
+    app.add_template_filter(files.face_url, "face_url")
     app.add_template_filter(markdown.summary, "summary")
     app.add_template_filter(links.url_of, "url_of")
     app.add_template_global(find.operators, "search_operators")
