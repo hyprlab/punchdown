@@ -1,19 +1,32 @@
 {% extends "guide/step.html" %}
-{% macro piece(name, icon_name, about, example) %}
+{% macro type(name, icon_name, about) %}
 <li>
-  <div class="card guide-card">
-    <span class="plate">{{ icon(icon_name) }}</span>
-    <div><strong>{{ name }}</strong><small>{{ about }}</small></div>
-  </div>
-  <p>For example, {{ example }}</p>
+  <h5>{{ icon(icon_name) }}{{ name }}</h5>
+  <p>{{ about }}</p>
+</li>
+{% endmacro %}
+{% macro piece(name, icon_name, about) %}
+<li class="card guide-card">
+  <span class="plate">{{ icon(icon_name) }}</span>
+  <div><strong>{{ name }}</strong><small>{{ about }}</small></div>
 </li>
 {% endmacro %}
 {% block lede %}Everything in your library is one of these three, connected to each other.{% endblock %}
 {% block part %}
-<ul class="guide-map">
-  {{ piece("Hardware", "hardware", "Servers, switches, routers, UPS", "a server") }}
-  {{ piece("Software", "software", "Virtual machines, containers, apps", "Jellyfin on that server") }}
-  {{ piece("Documents", "document", "How to set up, fix and restore", "how to restore Jellyfin") }}
-</ul>
-<p>In this example, the server's page shows Jellyfin and how to restore it, and Jellyfin's page shows where it runs.</p>
+<div class="guide-map">
+  <ul class="guide-types">
+    {{ type("Hardware", "hardware", "Servers, switches, routers, UPS") }}
+    {{ type("Software", "software", "Virtual machines, containers, apps") }}
+    {{ type("Documents", "document", "How to set up, fix and restore") }}
+  </ul>
+  <section class="guide-example" aria-labelledby="guide-setup">
+    <h5 id="guide-setup">Example setup</h5>
+    <ul>
+      {{ piece("pve1", "kind-server", "Server, 10.0.20.5") }}
+      {{ piece("Jellyfin", "kind-service", "App on pve1") }}
+      {{ piece("Restore Jellyfin", "document", "Connected to Jellyfin") }}
+    </ul>
+  </section>
+</div>
+<p>Open pve1 and you see Jellyfin and how to restore it. Open Jellyfin and you see where it runs.</p>
 {% endblock %}

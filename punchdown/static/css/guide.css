@@ -25,12 +25,17 @@
 .guide-tips h5 { font-size: 13.5px; font-weight: 680; }
 .guide-tips p { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
-/* How Punchdown works: each is tied to the one over it. */
-.guide-map { display: grid; gap: 22px; padding: 0; list-style: none; }
-.guide-map li { position: relative; display: grid; grid-template-columns: 310px minmax(0, 1fr); align-items: center; gap: 24px; }
-.guide-map li + li::before { content: ""; position: absolute; bottom: 100%; left: 34px; height: 22px; border-left: 2px solid var(--line-strong); }
-.guide-map p { font-size: 13.5px; color: var(--muted); }
-.guide-card { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 14px; }
+/* How Punchdown works: an example in a box of its own, each card in line with what it is one of. */
+.guide-map { display: grid; grid-template: auto repeat(3, auto) / 290px minmax(0, 1fr); gap: 0 28px; }
+.guide-map ul { display: grid; grid-row: 2 / span 3; grid-template-rows: subgrid; row-gap: 22px; margin: 0; padding: 0; list-style: none; }
+.guide-map .guide-types { grid-column: 2; align-items: center; padding-bottom: 16px; }
+.guide-types h5 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.guide-types svg { width: 17px; height: 17px; color: var(--muted); }
+.guide-types p { font-size: 13.5px; color: var(--muted); }
+.guide-example { display: grid; grid-area: 1 / 1 / span 4; grid-template-rows: subgrid; padding: 0 16px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--field); }
+.guide-example h5 { padding: 12px 2px 10px; font-size: 13px; font-weight: 650; color: var(--muted); }
+.guide-card { position: relative; display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 14px; }
+.guide-card + .guide-card::before { content: ""; position: absolute; bottom: 100%; left: 34px; height: 24px; border-left: 2px solid var(--line-strong); }
 .guide-card :is(strong, small) { display: block; line-height: 1.4; }
 .guide-card small { font-size: 13px; color: var(--muted); }
 
@@ -68,8 +73,8 @@
   #guide-modal .settings-navitem.is-done svg:first-child { color: var(--accent); }
   #guide-modal .settings-main { display: flex; }
   #guide-title { padding-left: 6px; }
-  .guide-map li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .guide-map li + li::before { display: none; }
+  .guide-map { display: block; }
+  .guide-map .guide-types { row-gap: 14px; padding-bottom: 20px; }
   .guide-way { grid-template-columns: auto minmax(0, 1fr); }
   .guide-way .btn { grid-column: 2; justify-self: start; }
   .guide-write { grid-template-columns: minmax(0, 1fr); }
