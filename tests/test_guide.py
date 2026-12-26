@@ -89,7 +89,21 @@ def test_what_was_added_is_listed(html, post):
     assert re.findall(r'class="card-link" href="[^"]*">(\w+)<', page) == [
         f"server{n}" for n in range(6, 0, -1)
     ]
-    assert "The next one is PD-1007" in page
+
+
+def test_what_is_worth_knowing_is_over_the_form(client, html, post):
+    """And not on the step it is opened from."""
+    pve = add(post, "pve1")
+
+    def tips(address):
+        return re.findall(r"<section>\s*<h5>([^<]+)</h5>", client.get(address).text.replace("&#39;", "'"))
+
+    assert tips("/start/hardware") == tips("/start/software") == []
+    assert tips("/assets/form?kind=server") == ["Pick, don't type", "Asset tags", "Sign-ins"]
+    assert "The next one is PD-1001" in client.get("/assets/form?kind=server").text
+    assert tips("/assets/form?kind=service") == ["Runs on", "Machines in machines", "Icons"]
+    assert tips("/assets/form?kind=domain") == ["Icons"]
+    assert tips(f"/assets/{pve}/form") == []
 
 
 def test_writing_about_what_is_there(html, post):

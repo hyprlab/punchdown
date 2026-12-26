@@ -37,6 +37,7 @@ def test_filling_a_library(new_page, api, server, viewport):
     expect(page).to_have_url(server.url + "/")
     page.locator(".guide .kind", has_text="Server").click()
     expect(page.locator("#guide-next")).to_be_hidden()
+    expect(page.locator("#panel .guide-tips")).to_contain_text("The next one is PD-1000")
     add(page, "name", "pve1")
 
     onward(page, "Add what runs on it")
@@ -63,6 +64,14 @@ def test_filling_a_library(new_page, api, server, viewport):
     expect(page.locator(".page-title")).to_have_text("Welcome back, Ada")
     expect(page.locator(".host .guest")).to_have_count(1)
     expect(page.locator("#guide-modal")).to_be_hidden()
+
+
+def test_the_tips_are_for_the_guide_only(page, api):
+    page.goto("/hardware")
+    page.keyboard.press("a")
+    page.locator("#panel .kind", has_text="Server").first.click()
+    expect(page.locator('#panel [name="name"]')).to_be_visible()
+    expect(page.locator("#panel .guide-tips")).to_be_hidden()
 
 
 def test_writing_a_document_in_it(page, api):

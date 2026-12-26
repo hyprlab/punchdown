@@ -1,0 +1,15 @@
+{#- What is worth knowing over the form of a new asset. Shown in the setup guide only (guide.css). -#}
+{% from "guide/parts.html" import tip with context %}
+<div class="guide-tips">
+  {% if kind.family == "hardware" %}
+  {% call tip("Pick, don't type") %}Most fields open a list. Choose a model and its maker is filled in.{% endcall %}
+  {% call tip("Asset tags") %}Each piece gets a number. The next one is {{ next_tag }}. Print it on a label with a QR code that opens its page.{% endcall %}
+  {% call tip("Sign-ins") %}Saved usernames and passwords are encrypted.{% endcall %}
+  {% else %}
+  {% if kind.hosted %}
+  {% call tip("Runs on") %}The page of what it runs on lists it, with every document about it.{% endcall %}
+  {% call tip("Machines in machines") %}An app can run on a virtual machine, which runs on a server.{% endcall %}
+  {% endif %}
+  {% call tip("Icons") %}Type a name such as Jellyfin and its logo is offered.{% endcall %}
+  {% endif %}
+</div>

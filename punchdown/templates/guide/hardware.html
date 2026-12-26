@@ -1,11 +1,6 @@
 {% extends "guide/step.html" %}
-{% from "guide/parts.html" import tip, kind_picks, added_block with context %}
+{% from "guide/parts.html" import kind_picks, added_block with context %}
 {% block part %}
 {{ kind_picks(common, "hardware") }}
+{{ added_block(added, total, url_for("assets.hardware")) }}
 {% endblock %}
-{% block tips %}
-{% call tip("Pick, don't type") %}Most fields open a list. Choose a model and its maker is filled in.{% endcall %}
-{% call tip("Asset tags") %}Each piece gets a number. The next one is {{ next_tag }}. Print it on a <a class="link" href="{{ url_for('labels.page') }}">label</a> with a QR code that opens its page.{% endcall %}
-{% call tip("Sign-ins") %}Saved usernames and passwords are encrypted.{% endcall %}
-{% endblock %}
-{% block library %}{{ added_block(added, total, url_for("assets.hardware")) }}{% endblock %}

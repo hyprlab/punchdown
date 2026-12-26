@@ -108,6 +108,11 @@ def guided(page):
     expect(page.locator("#guide-body .guide")).to_be_visible()
 
 
+def guided_form(page):
+    page.locator("#guide-body .kind", has_text="Server").click()
+    expect(page.locator("#panel .guide-tips")).to_be_visible()
+
+
 GUIDE = ("basics", "bring", "hardware", "software", "documents", "find")
 
 
@@ -152,6 +157,7 @@ SCREENS = {
     "trash": ("/trash", None),
     "labels": ("/labels", None),
     **{f"guide-{step}": (f"/?guide={step}", guided) for step in GUIDE},
+    "guide-form": ("/?guide=hardware", guided_form),
 }
 # On every size, and only on the desktop.
 EVERYWHERE = [
@@ -165,6 +171,7 @@ EVERYWHERE = [
     "search",
     "labels",
     "guide-basics",
+    "guide-form",
     "guide-software",
 ]
 

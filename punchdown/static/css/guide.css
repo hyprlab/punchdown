@@ -23,8 +23,12 @@
 .guide > .btn { justify-self: start; }
 .guide-tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px 24px; padding-top: 18px; border-top: 1px solid var(--line); }
 .guide-tips:not(:has(section)) { display: none; }
-.guide-tips h5 { font-size: 13.5px; font-weight: 680; }
+.guide-tips h5 { margin: 0; font-size: 13.5px; font-weight: 680; }
 .guide-tips p { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* Over the form of something new, and only in this window. */
+.panel .guide-tips { display: none; }
+#guide-modal .panel .guide-tips { display: grid; padding: 0 0 18px; border-top: 0; border-bottom: 1px solid var(--line); }
 
 /* How Punchdown works: an example in a box of its own, each card in line with what it is one of. */
 .guide-map { display: grid; grid-template: auto repeat(3, auto) auto / 290px minmax(0, 1fr); gap: 0 28px; }

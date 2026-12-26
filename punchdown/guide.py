@@ -8,7 +8,7 @@ from typing import NamedTuple
 from flask import Blueprint, abort, jsonify, redirect, render_template, request, url_for
 from flask_login import current_user
 
-from . import main, markdown, numbering
+from . import main, markdown
 from .catalog import KINDS, of_family
 from .library import Asset, Document
 from .models import get_setting, set_setting
@@ -109,10 +109,6 @@ def _family(family: str) -> dict:
     }
 
 
-def _hardware() -> dict:
-    return _family("hardware") | {"next_tag": numbering.upcoming()}
-
-
 def _hosts() -> list[Asset]:
     """The newest things something can run on."""
     query = Asset.live().filter(Asset.kind.in_(HOSTS))
@@ -156,7 +152,7 @@ def _find() -> dict:
 
 CONTEXT = {
     "bring": lambda: {"tiles": tiles.pane()},
-    "hardware": _hardware,
+    "hardware": lambda: _family("hardware"),
     "software": _software,
     "documents": _documents,
     "find": _find,

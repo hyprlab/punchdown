@@ -9,6 +9,7 @@
   {% if new %}<button type="button" class="btn btn--xs btn--quiet" data-panel="{{ url_for('assets.choose', family=kind.family) }}">Change kind</button>{% endif %}
   {% endcall %}
   <div class="panel-body">
+    {% if new %}{% include "guide/tips.html" %}{% endif %}
     <input type="hidden" name="kind" value="{{ kind.key }}">
     {% set hostname = kind.fields|selectattr("type", "equalto", "hostname")|first %}
     <div class="{{ 'group' if hostname }}">
