@@ -4,8 +4,11 @@
 import { api } from "../ui/js/api.js";
 import { setUpChoices } from "./choices.js";
 import { followLinks } from "./connected.js";
+import { smallOf } from "./files.js";
+import { photosIn, setUpGallery } from "./gallery-field.js";
 import { setUpDocument } from "./editor.js";
 import { onForm } from "./panel.js";
+import { setUpPhoto } from "./picture-fields.js";
 
 const WAIT = 220;
 const pane = document.getElementById("pane");
@@ -19,7 +22,21 @@ function article() {
   title.className = "page-title page-head";
   const prose = document.createElement("div");
   prose.className = "prose";
-  return { note, title, prose };
+  const cover = Object.assign(document.createElement("img"), { className: "doc-cover", alt: "" });
+  const gallery = document.createElement("div");
+  gallery.className = "gallery-grid gallery-grid--preview";
+  return { note, cover, title, prose, gallery };
+}
+
+// The featured image and the photos, as the form has them.
+function drawPictures(form, cover, gallery) {
+  const url = form.elements.cover.value;
+  cover.hidden = !url;
+  if (url && cover.getAttribute("src") !== url) cover.src = url;
+  const urls = photosIn(form).map(smallOf);
+  if (gallery.dataset.urls === urls.join()) return;
+  gallery.dataset.urls = urls.join();
+  gallery.replaceChildren(...urls.map((src) => Object.assign(document.createElement("img"), { src, alt: "" })));
 }
 
 // The preview keeps level with the text: as far down as the text is.
@@ -86,8 +103,10 @@ onForm("document", (form) => {
   const flow = setUpDocument(form.elements.body);
   setUpChoices(form);
   setUpStarters(form, flow);
+  setUpPhoto(form, form.querySelector("[data-photo-field]"));
+  setUpGallery(form.querySelector("[data-gallery]"));
   setUpToggle(form.querySelector("#preview-toggle"));
-  const { note, title, prose } = article();
+  const { note, cover, title, prose, gallery } = article();
   const narrow = window.matchMedia("(max-width: 1180px)");
   const inPanel = document.createElement("div");
   inPanel.className = "panel-preview";
@@ -97,16 +116,18 @@ onForm("document", (form) => {
 
   const place = () => {
     const home = narrow.matches ? inPanel : preview;
-    home.replaceChildren(note, title, prose);
+    home.replaceChildren(note, cover, title, prose, gallery);
     preview.hidden = narrow.matches;
     pane.hidden = !narrow.matches;
     if (!narrow.matches) document.documentElement.classList.remove("shows-preview");
   };
   const soon = () => { clearTimeout(timer); timer = setTimeout(render, WAIT); };
-  form.addEventListener("input", soon);
+  const pictures = () => drawPictures(form, cover, gallery);
+  form.addEventListener("input", () => { soon(); pictures(); });
   flow.el.addEventListener("scroll", () => follow(flow.el, narrow.matches ? inPanel : preview), { passive: true });
   narrow.addEventListener("change", place);
   place();
+  pictures();
   render();
   // Saved right after a link was written, it is connected all the same.
   form.ready = () => { clearTimeout(timer); return render(); };

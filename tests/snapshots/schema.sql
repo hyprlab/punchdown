@@ -25,6 +25,9 @@ CREATE INDEX ix_credentials_asset_id ON credentials (asset_id);
 -- index ix_document_assets_asset_id
 CREATE INDEX ix_document_assets_asset_id ON document_assets (asset_id);
 
+-- index ix_document_photos_document_id
+CREATE INDEX ix_document_photos_document_id ON document_photos (document_id);
+
 -- index ix_document_tags_tag_id
 CREATE INDEX ix_document_tags_tag_id ON document_tags (tag_id);
 
@@ -146,6 +149,17 @@ CREATE TABLE document_assets (
 	FOREIGN KEY(asset_id) REFERENCES assets (id) ON DELETE CASCADE
 );
 
+-- table document_photos
+CREATE TABLE document_photos (
+	id INTEGER NOT NULL,
+	document_id INTEGER NOT NULL,
+	upload_id INTEGER NOT NULL,
+	position INTEGER NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(document_id) REFERENCES documents (id) ON DELETE CASCADE,
+	FOREIGN KEY(upload_id) REFERENCES uploads (id) ON DELETE CASCADE
+);
+
 -- table document_tags
 CREATE TABLE document_tags (
 	document_id INTEGER NOT NULL,
@@ -161,6 +175,7 @@ CREATE TABLE documents (
 	title VARCHAR(200) NOT NULL,
 	body TEXT NOT NULL,
 	updated_by_id INTEGER,
+	cover_id INTEGER,
 	id INTEGER NOT NULL,
 	pinned BOOLEAN NOT NULL,
 	version INTEGER NOT NULL,
@@ -169,7 +184,8 @@ CREATE TABLE documents (
 	deleted_at DATETIME,
 	origin VARCHAR(80),
 	PRIMARY KEY (id),
-	FOREIGN KEY(updated_by_id) REFERENCES users (id) ON DELETE SET NULL
+	FOREIGN KEY(updated_by_id) REFERENCES users (id) ON DELETE SET NULL,
+	FOREIGN KEY(cover_id) REFERENCES uploads (id) ON DELETE SET NULL
 );
 
 -- table label_logo

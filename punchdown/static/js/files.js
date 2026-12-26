@@ -1,4 +1,7 @@
 /* Sending a file: the one call that isn't JSON (../ui/js/api.js has the rest). */
+// A photo as a card or a form shows it (files.py).
+export const smallOf = (url) => `${url}?small=1`;
+
 export async function sendFile(url, file, more = {}) {
   const body = new FormData();
   if (file) body.append("file", file);

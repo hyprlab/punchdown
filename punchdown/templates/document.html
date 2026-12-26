@@ -13,6 +13,7 @@
 {% block pane %}
 <div class="page">
   <article class="page-main" data-record="{{ record.ref }}" data-version="{{ record.version }}">
+    {% if record.cover %}<a href="{{ record.cover|file_url }}" target="_blank" title="Open the photo"><img class="doc-cover" src="{{ record.cover|file_url }}" alt=""></a>{% endif %}
     <header class="page-head">
       {% if record.live_assets %}
       <p class="page-about">
@@ -29,11 +30,19 @@
     </header>
     {% if rendered.html %}
     <div class="prose" id="prose" {% if current_user.may_edit %}data-tasks="{{ url_for('documents.task', record_id=record.id) }}"{% endif %}>{{ rendered.html }}</div>
-    {% else %}
+    {% elif not record.gallery %}
     <div class="empty empty--slim">
       <p class="empty-text">This document has a title and nothing else yet.</p>
       {% if current_user.may_edit %}<button class="btn" data-panel="{{ url_for('documents.form', record_id=record.id) }}">Write it</button>{% endif %}
     </div>
+    {% endif %}
+    {% if record.gallery %}
+    <section class="block gallery" aria-labelledby="gallery-title">
+      <div class="block-head"><h2 class="block-title" id="gallery-title">Photos <span>{{ record.gallery|length }}</span></h2></div>
+      <div class="gallery-grid">
+        {% for photo in record.photos %}<a class="gallery-thumb" href="{{ photo|file_url }}" target="_blank"><img src="{{ photo|file_url(true) }}" alt="Photo {{ loop.index }}: {{ photo.name|replace('.webp', '') }}" loading="lazy"></a>{% endfor %}
+      </div>
+    </section>
     {% endif %}
   </article>
 

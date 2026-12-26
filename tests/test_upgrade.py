@@ -75,6 +75,20 @@ def test_assets_from_before_icons_and_photos_get_the_columns(tmp_path, app):
     assert {("artwork", "artwork_id"), ("uploads", "photo_id")} <= references
 
 
+def test_documents_from_before_a_featured_image_get_the_column(tmp_path, app):
+    old = tmp_path / "old"
+    old.mkdir()
+    table = re.search(r"CREATE TABLE documents \(.*?\n\);", SCHEMA.read_text(), re.S)[0]
+    before = "\n".join(line for line in table.splitlines() if "cover_id" not in line)
+    before = before.replace("ON DELETE SET NULL,\n)", "ON DELETE SET NULL\n)")
+    with closing(sqlite3.connect(old / "punchdown.db")) as conn:
+        conn.execute(before)
+    boot(old)
+    boot(old)
+    references = {row[2:4] for row in rows(old / "punchdown.db", "PRAGMA foreign_key_list(documents)")}
+    assert ("uploads", "cover_id") in references
+
+
 def test_tags_from_before_they_could_be_kept_get_the_column(tmp_path, app):
     old = tmp_path / "old"
     old.mkdir()

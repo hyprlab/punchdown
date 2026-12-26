@@ -37,6 +37,7 @@ running it.
   and the rest of Iconify at once, in any color, or upload your own. The form offers the logos
   that match the name, the system or the maker ([Icons and photos](DOCUMENTATION.md#icons-and-photos)).
 - A photo of the thing itself, at the top of its page.
+- A featured image and a gallery of photos for each document.
 - Every tag, and every piece of hardware and software a record can name, in a list to tick.
 - Port maps, outlet maps and reserved addresses as rows that number themselves.
 - Sign-ins, as many as needed, with the username and password stored encrypted

@@ -11,6 +11,29 @@ html[data-theme="dark"] .art--dark, html[data-theme="dark"] .plate--dark img { b
 .photo img { display: block; width: 100%; max-height: 300px; object-fit: cover; }
 .photo + .rail-block { margin-top: 24px; }
 
+/* A document's featured image, on its page and its card. */
+.doc-cover { display: block; width: 100%; max-height: 320px; margin-bottom: 24px; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); }
+.card-cover { display: block; width: calc(100% + 32px); max-width: none; aspect-ratio: 16 / 8; margin: -14px -16px 6px; object-fit: cover; border-bottom: 1px solid var(--line); border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; }
+
+/* ————— A document's photos (gallery.js) ————— */
+.gallery { margin-top: 38px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.gallery-grid--preview { margin-top: 28px; }
+.gallery-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); }
+.gallery-grid--preview img, .gallery-thumb { border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.gallery-thumb { overflow: hidden; transition: border-color .12s; }
+@media (hover: hover) { .gallery-thumb:hover { border-color: var(--line-strong); } }
+.gallery-thumb[aria-current] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gallery-stage { position: relative; margin-bottom: 12px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.gallery-stage a, .gallery-stage img { display: block; width: 100%; }
+.gallery-stage img { height: min(560px, 68dvh); object-fit: contain; }
+.gallery-stage .iconbtn { position: absolute; background: var(--surface); border: 1px solid var(--line); }
+.gallery-close { top: 10px; right: 10px; }
+.gallery-back, .gallery-next { top: calc(50% - 17px); }
+.gallery-back { left: 10px; }
+.gallery-next { right: 10px; }
+.gallery-count { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); padding: 2px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
 /* ————— In the form ————— */
 .pictures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .picture { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 0 12px; }
@@ -20,6 +43,23 @@ html[data-theme="dark"] .art--dark, html[data-theme="dark"] .plate--dark img { b
 .photo-spot:has(img) { border-style: solid; }
 .photo-spot img { width: 100%; height: 100%; object-fit: cover; }
 @media (hover: hover) { .picture .plate:hover, .photo-spot:hover { border-color: var(--accent); } }
+.pictures--document { grid-template-columns: max-content minmax(0, 1fr); gap: 20px; }
+.picture--wide { grid-template-columns: 100px auto; }
+.picture--wide .photo-spot { width: 100px; }
+.gallery-field { min-width: 0; }
+.gallery-items { display: flex; gap: 8px; margin: -3px; padding: 3px; overflow-x: auto; }
+.gallery-items .photo-spot { flex: none; }
+.gallery-more svg { width: 18px; height: 18px; }
+.gallery-item { position: relative; flex: none; width: 58px; height: 58px; border: 1px solid var(--line-strong); border-radius: 15px; background: var(--field); cursor: grab; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+.gallery-item img:not([src]) { visibility: hidden; }
+.gallery-item.is-sending { animation: pulse 1.2s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: .45; } }
+.gallery-item.is-held { opacity: .4; }
+.gallery-remove { position: absolute; top: 3px; right: 3px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong); }
+.gallery-remove svg { width: 11px; height: 11px; }
+@media (hover: hover) { .gallery-item:not(:hover, :focus-within, :focus) .gallery-remove { opacity: 0; } }
+@container panel (max-width: 340px) { .pictures--document { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 .picture-buttons { display: grid; justify-items: start; gap: 2px; }
 .logos { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--faint); }
 .logos div { display: flex; flex-wrap: wrap; gap: 6px; }

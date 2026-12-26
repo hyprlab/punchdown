@@ -1,13 +1,14 @@
 """Files in documents: what is kept, how it is served, and when it goes."""
 
 import io
+import re
 from datetime import timedelta
 
 import pytest
 from PIL import Image
 
 from punchdown import files
-from punchdown.library import Asset, Upload
+from punchdown.library import Asset, Document, Upload
 from punchdown.models import db, utcnow
 
 from .conftest import add, write
@@ -130,3 +131,34 @@ def test_a_photo_that_is_none(app, upload, photo):
     conf = upload(b"a", "a.conf").get_json()["url"]
     with app.app_context():
         assert [files.photo_id(raw) for raw in (conf, "/files/none/x.png", None)] == [None] * 3
+
+
+def test_the_pictures_of_a_document(app, client, post, photo):
+    cover, *urls = [photo(phone_photo(), f"IMG {n}.jpg").get_json()["url"] for n in range(4)]
+    rows = [{"url": url} for url in [urls[2], urls[0], urls[2], "/files/none/x.png", urls[1]]] + ["odd"]
+    ident = write(post, "Rack", cover=cover, photos=rows)
+    page = client.get(f"/docs/{ident}").text
+    assert f'<img class="doc-cover" src="{cover}"' in page
+    shown = re.findall(r'class="gallery-thumb" href="([^"]+)"', page)
+    assert shown == [urls[2], urls[0], urls[1]]
+    assert "a title and nothing else" not in page
+    assert f'class="card-cover" src="{cover}?small=1"' in client.get("/docs?view=cards").text
+    form = client.get(f"/docs/{ident}/form").text
+    assert f'name="cover" value="{cover}"' in form and form.index(urls[2]) < form.index(urls[0])
+    with Image.open(io.BytesIO(client.get(f"{cover}?small=1").data)) as image:
+        assert image.size == (320, 640)
+    with app.app_context():
+        Upload.query.update({"created_at": utcnow() - timedelta(days=8)})
+        db.session.commit()
+        assert files.sweep() == 0
+    post(f"/docs/{ident}", {"title": "Rack", "body": "Text", "version": 1})  # as the API saves one
+    assert len(re.findall("gallery-thumb", client.get(f"/docs/{ident}").text)) == 3
+    post(f"/docs/{ident}", {"title": "Rack", "version": 2, "cover": "", "photos": [{"url": urls[1]}]})
+    with app.app_context():
+        assert files.sweep() == 3
+        assert [row.position for row in db.session.get(Document, ident).gallery] == [0]
+
+
+def test_a_file_that_is_no_photo_is_never_made_smaller(client, upload):
+    url = upload().get_json()["url"]
+    assert client.get(f"{url}?small=1").data == client.get(url).data

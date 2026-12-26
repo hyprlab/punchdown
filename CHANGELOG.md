@@ -17,6 +17,7 @@ All notable changes to Punchdown are documented here. The format follows
 - A tag for its kind on everything new, such as `server`, to keep or take off
 - An icon of your own on hardware and software, from the logos of thousands of apps, Material, Font Awesome, all of Iconify or an upload, with the logos that match a name offered in the form
 - A photo of each piece of hardware or software
+- A featured image for each document, at the top of its page and on its card, and a gallery of photos under its text
 - Port maps, outlet maps and reserved addresses as numbered rows
 - Documents in Markdown with a live preview, starters, checklists, pasted images and drafts, each attached to any number of pieces of hardware and software
 - Tables drawn as tables in the editor, with a menu to add, move, align and delete rows and columns, the keys of a spreadsheet, and cells pasted from one

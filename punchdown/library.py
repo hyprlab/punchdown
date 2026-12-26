@@ -142,6 +142,7 @@ class Document(Record, db.Model):
     title = db.Column(db.String(200), nullable=False)
     body = db.Column(db.Text, default="", nullable=False)
     updated_by_id = db.Column(db.ForeignKey("users.id", ondelete="SET NULL"))
+    cover_id = db.Column(db.ForeignKey("uploads.id", ondelete="SET NULL"))
 
     # Written by tagging.py, which knows the inline ones from the given.
     tags = db.relationship(
@@ -149,10 +150,31 @@ class Document(Record, db.Model):
     )
     assets = db.relationship(Asset, secondary=document_assets, order_by=Asset.name, backref="documents")
     editor = db.relationship(User)
+    cover = db.relationship("Upload")
+    gallery = db.relationship(
+        "DocumentPhoto", order_by="DocumentPhoto.position", cascade="all, delete-orphan", passive_deletes=True
+    )
 
     @property
     def live_assets(self) -> list[Asset]:
         return [a for a in self.assets if a.deleted_at is None]
+
+    @property
+    def photos(self) -> list["Upload"]:
+        return [row.photo for row in self.gallery]
+
+
+class DocumentPhoto(db.Model):
+    """One photo of a document's gallery, and its place in it."""
+
+    __tablename__ = "document_photos"
+
+    id = db.Column(db.Integer, primary_key=True)
+    document_id = db.Column(db.ForeignKey("documents.id", **CASCADE), nullable=False, index=True)
+    upload_id = db.Column(db.ForeignKey("uploads.id", **CASCADE), nullable=False)
+    position = db.Column(db.Integer, nullable=False)
+
+    photo = db.relationship("Upload")
 
 
 class Credential(db.Model):
@@ -190,8 +212,8 @@ class Link(db.Model):
 
 
 class Upload(db.Model):
-    """A file put in a document: an image, a manual, a config. The bytes are
-    in DATA_DIR/uploads under the token."""
+    """A file put in a document: an image, a manual, a config; or a photo. The
+    bytes are in DATA_DIR/uploads under the token."""
 
     __tablename__ = "uploads"
 

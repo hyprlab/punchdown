@@ -24,6 +24,7 @@ import "./paging.js";
 import "./fit.js";
 import "./records.js";
 import "./copy.js";
+import "./gallery.js";
 import "./document-page.js";
 import "./attach.js";
 import "./tags.js";

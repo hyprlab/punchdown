@@ -5,8 +5,8 @@ from flask import Blueprint, jsonify, render_template, request
 from flask_login import login_required
 from sqlalchemy import func
 
-from . import links, listing, markdown, offers, saving, shell, tagging
-from .library import Asset, Document
+from . import files, links, listing, markdown, offers, saving, shell, tagging
+from .library import Asset, Document, DocumentPhoto
 from .markdown_guide import GUIDE
 from .markdown_rules import TASK
 from .models import db
@@ -115,6 +115,11 @@ def apply(document: Document, data: dict) -> None:
     document.body = str(data.get("body") or "").replace("\r\n", "\n").rstrip()
     if len(document.body) > MAX_BODY:
         refuse("This is too long for one document. Split it into several and link them.")
+    if "cover" in data:
+        document.cover_id = files.photo_id(data["cover"])
+    if "photos" in data:
+        found = files.photo_ids(data["photos"])
+        document.gallery = [DocumentPhoto(upload_id=photo, position=at) for at, photo in enumerate(found)]
     ids = [value for value in data.get("assets") or [] if isinstance(value, int)]
     # One in the trash isn't in the form. It stays, for when it is restored.
     trashed = [asset for asset in document.assets if asset.deleted_at is not None]

@@ -24,6 +24,7 @@
 
 {% macro document_card(record, title=none, snippet=none) %}
 <article class="card">
+  {% if record.cover %}<img class="card-cover" src="{{ record.cover|file_url(true) }}" alt="" loading="lazy">{% endif %}
   <p class="kicker">{% if record.live_assets %}{{ subjects(record, 2) }}{% else %}<span>Document</span>{% endif %}{{ pin(record) }}</p>
   <h3 class="card-title"><a class="card-link" href="{{ record|url_of }}">{{ title or record.title }}</a></h3>
   <p class="card-dek">{{ snippet or record.body|summary }}</p>

@@ -299,6 +299,10 @@ Without a way out, uploads and the icons already chosen still work.
 A photo is a JPEG, PNG or WebP up to `MAX_UPLOAD_MB`. It is turned upright, made to fit 2000 pixels,
 and kept without what the camera wrote in it, such as the place.
 
+A document has a featured image, shown at the top of its page and on its card, and a gallery of any
+number of photos under its text. Choose or drop several at once, then drag them into order or use the
+arrow keys. On the page, one that is clicked opens large above the others.
+
 ## Labels
 
 The label button over the hardware list prints a label for each thing in it, and the one on a

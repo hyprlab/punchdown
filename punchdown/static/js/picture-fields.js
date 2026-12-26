@@ -1,9 +1,10 @@
-/* The icon and the photo of a piece of hardware or software, in its form.
- * Each field's hidden input holds an address the server gave (artwork.py,
- * files.py), so a draft has them too. */
+/* The icon and the photo of a piece of hardware or software, or a document's
+ * featured image, in its form. Each field's hidden input holds an address the
+ * server gave (artwork.py, files.py), so a draft has them too. */
 import { setBusy } from "../ui/js/api.js";
 import { toastError } from "../ui/js/toast.js";
-import { sendFile } from "./files.js";
+import { sendFile, smallOf } from "./files.js";
+import { showGallery } from "./gallery-field.js";
 import { openChooser, useIcon } from "./icon-chooser.js";
 import { make, paint } from "./icon-draw.js";
 import { logosFor } from "./icon-sources.js";
@@ -14,15 +15,21 @@ const NAMES = ["name", "details.platform", "details.engine", "details.tool", "de
 const WAIT = 350;
 
 export function showPictures(form) {
-  const icon = form.querySelector("[data-icon-field]");
-  const photo = form.querySelector("[data-photo-field]");
-  if (!icon) return;
+  form.querySelectorAll("[data-icon-field]").forEach(showIcon);
+  form.querySelectorAll("[data-photo-field]").forEach(showPhoto);
+  form.querySelectorAll("[data-gallery]").forEach(showGallery);
+}
+
+function showIcon(icon) {
   const chosen = icon.querySelector("input").value;
   icon.querySelector(".plate").replaceChildren(iconOf(chosen || icon.dataset.iconField));
   icon.querySelector("[data-clear]").hidden = !chosen;
+}
+
+function showPhoto(photo) {
   const url = photo.querySelector("input").value;
   const spot = photo.querySelector(".photo-spot");
-  spot.replaceChildren(url ? make("img", { src: url, alt: "The photo" }) : iconOf("image"));
+  spot.replaceChildren(url ? make("img", { src: smallOf(url), alt: "The photo" }) : iconOf("image"));
   photo.querySelector("[data-clear]").hidden = !url;
 }
 
@@ -45,7 +52,7 @@ async function sendPhoto(form, field, file) {
   setBusy(button, false);
 }
 
-function setUpPhoto(form, field) {
+export function setUpPhoto(form, field) {
   const file = field.querySelector("input[type=file]");
   field.addEventListener("click", (event) => {
     if (event.target.closest("[data-choose]")) file.click();

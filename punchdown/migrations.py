@@ -42,4 +42,9 @@ def migrate(app: Flask) -> None:
         db.session.execute(text("ALTER TABLE tiles_links ADD COLUMN way VARCHAR(10) DEFAULT '' NOT NULL"))
         db.session.commit()
         app.logger.info("migrated: added tiles_links.way")
+    if "cover_id" not in {c["name"] for c in inspector.get_columns("documents")}:
+        step = "ALTER TABLE documents ADD COLUMN cover_id INTEGER REFERENCES uploads (id) ON DELETE SET NULL"
+        db.session.execute(text(step))
+        db.session.commit()
+        app.logger.info("migrated: added documents.cover_id")
     # fmt: on
