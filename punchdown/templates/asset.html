@@ -58,7 +58,7 @@
         {% endif %}
       </div>
       {% if documents %}
-      <div class="grid--list">{% for document in documents %}{{ document_row(document, but=record, shown=1) }}{% endfor %}</div>
+      <div class="grid--list grid--documents">{% for document in documents %}{{ document_row(document, but=record) }}{% endfor %}</div>
       {% else %}
       <p class="block-empty">Nothing is written about {{ record.name }} yet.</p>
       {% endif %}
@@ -78,7 +78,7 @@
     {% if below %}
     <section class="block">
       <div class="block-head"><h2 class="block-title">Documents connected to apps running on this {{ this_kind }} <span>{{ below|length }}</span></h2></div>
-      <div class="grid--list">{% for document, _guest in below %}{{ document_row(document, shown=1) }}{% endfor %}</div>
+      <div class="grid--list grid--documents">{% for document, _guest in below %}{{ document_row(document) }}{% endfor %}</div>
     </section>
     {% endif %}
 

@@ -32,18 +32,50 @@ def test_cards_and_list_views(page, api):
     expect(page.locator(".grid--list .row")).to_have_count(1)
 
 
-def test_long_names_give_way_to_the_title(page, api):
-    about = [api.asset(f"AirPort Extreme Base Station number {n}", "access_point") for n in range(4)]
+def test_long_names_stay_in_their_column(page, api):
+    about = [api.asset(f"AirPort Extreme Base Station with a long name, number {n}") for n in range(4)]
     api.doc("Wi-Fi: which access point goes where", assets=about, tags=["network/wifi", "radio"])
     page.reload()
     cut = "e => e.scrollWidth > e.clientWidth"
     assert not page.locator(".row-title a").evaluate(cut)
     assert page.locator(".row-about .subject span").first.evaluate(cut)
+    expect(page.locator(".row-about .tag--more")).to_have_text("+3")
     page.goto("/docs?view=cards")
     kicker = page.locator(".kicker")
     assert not kicker.evaluate(cut)
     boxes = [one.bounding_box() for one in kicker.locator(".subject").all()]
     assert all(a["x"] + a["width"] <= b["x"] for a, b in zip(boxes, boxes[1:], strict=False))
+
+
+def test_what_does_not_fit_a_column_is_in_a_popover(page, api):
+    about = [api.asset(f"Server {n}") for n in range(9)]
+    api.doc("Everything", assets=about, tags=[f"a-longer-tag-{n}" for n in range(6)])
+    api.doc("One thing", assets=about[:1], tags=["backup"])
+    page.reload()
+    rows = page.locator(".row--document")
+    many, one = rows.filter(has_text="Everything"), rows.filter(has_text="One thing")
+    for column in (".row-about", ".row-tags"):
+        lefts = {row.locator(f"{column} a").first.bounding_box()["x"] for row in (many, one)}
+        assert len(lefts) == 1
+        expect(one.locator(f"{column} .tag--more")).to_be_hidden()
+    more = many.locator(".row-about .tag--more")
+    before = many.locator(".row-about .subject:visible").count()
+    expect(more).to_have_text(f"+{9 - before}")
+    more.click()
+    pop = page.locator("#more-pop")
+    expect(pop.locator(".popover-title")).to_have_text("Connected to")
+    expect(pop.locator(".subject:visible")).to_have_count(9)
+    # Straight on to another one, with this one open.
+    many.locator(".row-tags .tag--more").click()
+    expect(pop.locator(".popover-title")).to_have_text("Tags")
+    expect(pop.locator(".tag:visible")).to_have_count(6)
+    page.keyboard.press("Escape")
+    page.set_viewport_size({"width": 1900, "height": 800})
+    expect(more).not_to_have_text(f"+{9 - before}")
+    assert many.locator(".row-about .subject:visible").count() > before
+    more.click()
+    pop.get_by_text("Server 8").click()
+    expect(page.locator(".page-title")).to_contain_text("Server 8")
 
 
 def test_the_default_view_is_a_preference(page, api):

@@ -21,6 +21,7 @@ import "./document-form.js";
 import { reopenPanel } from "./panel.js";
 import "./search.js";
 import "./paging.js";
+import "./fit.js";
 import "./records.js";
 import "./copy.js";
 import "./document-page.js";

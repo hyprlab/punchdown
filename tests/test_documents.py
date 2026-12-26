@@ -181,7 +181,7 @@ def test_filters_and_sorts(client, post, admin):
 
 def test_views(client, post, admin):
     write(post, "Shown")
-    assert 'class="grid--list"' in html(client, "/docs")
+    assert 'class="grid--list grid--documents"' in html(client, "/docs")
     assert 'class="grid--cards"' in html(client, "/docs?view=cards")
     post("/settings", {"view_mode": "cards"})
     assert 'class="grid--cards"' in html(client, "/docs")

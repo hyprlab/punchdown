@@ -3,6 +3,7 @@
     partial.html when the client asks for the pane alone (shell.py). -#}
 {% extends "base.html" %}
 {% from "ui/sidebar.html" import menu_button with context %}
+{% from "ui/popover.html" import popover %}
 {% block title %}{% block page_title %}{% endblock %} · {{ app_name }}{% endblock %}
 {% block body %}
 <div class="shell" id="shell">
@@ -35,6 +36,9 @@
 
 {% include "partials/settings.html" %}
 {% if current_user.may_edit %}{% include "partials/chooser.html" %}{% endif %}
+
+{# What a column of a list had no room for (fit.js). #}
+{% call popover("more-pop", "Connected to") %}<div class="more-list"></div>{% endcall %}
 
 <div class="ptr" id="ptr" aria-hidden="true">
   {{ icon("refresh") }}

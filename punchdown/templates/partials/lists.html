@@ -31,12 +31,19 @@
 </article>
 {% endmacro %}
 
-{% macro document_row(record, title=none, but=none, shown=2) %}
-<article class="row">
+{#- A column of a row: as many of its names or tags as fit on one line, and
+    the rest behind +N, which opens more-pop with all of them (fit.js). -#}
+{% macro fitted(title) -%}
+<span class="fit" data-title="{{ title }}">{{ caller() }}<button type="button" class="tag tag--more" popovertarget="more-pop" hidden>+0</button></span>
+{%- endmacro %}
+
+{% macro document_row(record, but=none) %}
+{% set assets = record.live_assets|reject("equalto", but)|list %}
+<article class="row row--document">
   <span class="row-icon">{{ icon("document") }}</span>
-  <h3 class="row-title"><a class="card-link" href="{{ record|url_of }}">{{ title or record.title }}</a>{{ pin(record) }}</h3>
-  <span class="row-about">{{ subjects(record, but=but) }}</span>
-  <span class="row-tags">{{ tags(record, shown) }}</span>
+  <h3 class="row-title"><a class="card-link" href="{{ record|url_of }}">{{ record.title }}</a>{{ pin(record) }}</h3>
+  <span class="row-about">{% if assets %}{% call fitted("Connected to") %}{% for asset in assets %}<a class="subject" href="{{ asset|url_of }}">{{ icon(asset.icon) }}<span>{{ asset.name }}</span></a>{% endfor %}{% endcall %}{% endif %}</span>
+  <span class="row-tags">{% if record.tags %}{% call fitted("Tags") %}{% for tag in record.tags %}<a class="tag" href="{{ url_for('tags.page', name=tag.name) }}">{{ tag.name }}</a>{% endfor %}{% endcall %}{% endif %}</span>
   <time class="row-time" datetime="{{ record.updated_at.isoformat() }}Z">{{ record.updated_at|ago }}</time>
 </article>
 {% endmacro %}
@@ -73,7 +80,7 @@
 {% endmacro %}
 
 {% macro listing_of(records, view) %}
-<div class="{{ 'grid--list' if view == 'list' else 'grid--cards' }}" data-list>
+<div class="{{ 'grid--cards' if view != 'list' else 'grid--list grid--documents' if records[0].type == 'document' else 'grid--list' }}" data-list>
   {% for record in records %}
   {% if view == "list" %}{{ asset_row(record) if record.type == "asset" else document_row(record) }}
   {% else %}{{ asset_card(record) if record.type == "asset" else document_card(record) }}{% endif %}

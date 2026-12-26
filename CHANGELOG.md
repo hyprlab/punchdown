@@ -22,6 +22,7 @@ All notable changes to Punchdown are documented here. The format follows
 - `[[Links]]` and nested `#tags` in any text, with suggestions while typing, and on every page a list of what links to it
 - Hardware and software linked in a document's text is connected to the document by itself
 - Search on every screen, with results while typing and filters by type, kind, tag and what a document is about
+- Lists of documents with columns for what each is connected to and its tags, and a `+3` that opens all of them where they don't fit
 - 4 × 1 inch labels with a QR code, as a PDF or printed from the browser
 - Importing a CSV file or cells pasted from a spreadsheet, with its columns matched to the fields, a check of every row first, and an undo
 - Importing a Hyprvolt backup or export, with a check first of what it would bring

@@ -72,10 +72,8 @@
 .doc-count svg { width: 14px; height: 14px; }
 
 /* ————— Rows ————— */
-/* The title is whole while there is room for it; the names beside it give way. */
 .row {
   position: relative; display: grid; align-items: center; gap: 14px; min-height: 44px; padding: 7px 8px;
-  grid-template-columns: 18px fit-content(65%) minmax(0, 1fr) minmax(0, max-content) 80px;
   border-bottom: 1px solid var(--line); transition: background .12s;
 }
 @media (hover: hover) { .row:hover { background: var(--hover); } }
@@ -84,10 +82,30 @@
 .row-title { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
 .row-title a { padding-right: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-about { display: flex; justify-content: flex-end; gap: 12px; min-width: 0; font-size: 13px; color: var(--muted); overflow: hidden; white-space: nowrap; }
-.row-tags { display: flex; min-width: 0; }
-.row .tagline { flex-wrap: nowrap; }
 .row-time { font-size: 12.5px; color: var(--faint); text-align: right; white-space: nowrap; }
 .row-address { font-size: 12.5px; color: var(--muted); }
+/* A document's columns start at the same place in every row. They go by the
+   width of the list, which on a record's page is beside the rail. */
+.grid--documents { container: documents / inline-size; }
+.row--document { grid-template-columns: 18px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .75fr) 76px; gap: 20px; }
+.row--document .row-title { margin-left: -6px; }
+.row--document .row-about { display: block; }
+.row-tags { min-width: 0; }
+/* One line: what doesn't fit is on a line below it, out of sight, until fit.js hides it. */
+.fit { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; height: 24px; overflow: hidden; }
+.fit.is-fitted { flex-wrap: nowrap; }
+.fit > * { max-width: 100%; height: 24px; }
+.fit > .tag:not(.tag--more) { display: block; min-width: 0; overflow: hidden; line-height: 22px; text-overflow: ellipsis; }
+.fit > .tag::before { margin-right: 2px; }
+.fit > .tag--more { flex: none; cursor: pointer; }
+.fit > [hidden] { display: none !important; }
+.row-about .fit { column-gap: 14px; }
+a.subject { position: relative; z-index: 1; transition: color .12s; }
+@media (hover: hover) { a.subject:hover { color: var(--ink); } button.tag:hover { color: var(--ink); background: var(--pressed); } }
+#more-pop { width: max-content; max-width: min(320px, calc(100vw - 16px)); }
+.more-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; max-height: 50dvh; overflow-y: auto; }
+.more-list:has(.subject) { display: grid; gap: 0; margin-top: 2px; }
+.more-list .subject { gap: 9px; padding: 5px 0; font-size: 13.5px; }
 .row--asset { grid-template-columns: 18px minmax(0, 1.2fr) minmax(0, 1fr) 130px 36px; }
 .row--asset .row-about { display: block; text-overflow: ellipsis; }
 /* What runs on a thing is beside the rail, so each column is only as wide as the widest in it.
@@ -97,9 +115,6 @@
 .row--trash { grid-template-columns: 18px minmax(0, 1fr) auto auto; }
 .row-actions { display: flex; align-items: center; gap: 6px; }
 @container content (max-width: 820px) {
-  .row { grid-template-columns: 18px fit-content(65%) minmax(0, 1fr) 80px; }
-  .row-tags { display: none; }
-  .row-tags + .row-time { grid-column: 4; }
   .row--asset { grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1fr) 36px; }
   .row-address { display: none; }
   .grid--runs { grid-template-columns: 26px minmax(0, 1fr) fit-content(50%) 44px; }
@@ -107,11 +122,18 @@
   .row--trash .row-about { display: none; }
 }
 @container content (max-width: 560px) {
-  .row, .row--asset { grid-template-columns: 18px minmax(0, 1fr) auto; }
+  .row--asset, .row--trash { grid-template-columns: 18px minmax(0, 1fr) auto; }
   .grid--runs { grid-template-columns: 26px minmax(0, 1fr) auto; }
   .row-about, .row--asset .row-about { display: none; }
-  .row-tags + .row-time { grid-column: 3; }
   .grid--cards { grid-template-columns: minmax(0, 1fr); }
+}
+@container documents (max-width: 740px) {
+  .row--document { grid-template-columns: 18px minmax(0, 1.2fr) minmax(0, 1fr) 76px; }
+  .row-tags { display: none; }
+}
+@container documents (max-width: 520px) {
+  .row--document { grid-template-columns: 18px minmax(0, 1fr) auto; }
+  .row--document .row-about { display: none; }
 }
 
 /* ————— Blocks: a list under a heading, on a record's page ————— */
