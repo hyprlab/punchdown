@@ -1,6 +1,5 @@
 {% extends "guide/step.html" %}
 {% from "guide/parts.html" import tip, kind_picks, added_block with context %}
-{% block lede %}Pick what it is and give it a name. The rest can wait.{% endblock %}
 {% block part %}
 {{ kind_picks(common, "hardware") }}
 {{ added_block(added, total, url_for("assets.hardware")) }}
