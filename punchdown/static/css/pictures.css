@@ -44,8 +44,9 @@ html[data-theme="dark"] .art--dark, html[data-theme="dark"] .plate--dark img { b
 .photo-spot img { width: 100%; height: 100%; object-fit: cover; }
 @media (hover: hover) { .picture .plate:hover, .photo-spot:hover { border-color: var(--accent); } }
 .pictures--document { grid-template-columns: max-content minmax(0, 1fr); gap: 20px; }
-.picture--wide { grid-template-columns: 100px auto; }
-.picture--wide .photo-spot { width: 100px; }
+.cover-field { position: relative; width: 116px; }
+.cover-field .photo-spot { width: 100%; }
+.cover-field .gallery-remove { top: auto; bottom: 35px; }
 .gallery-field { min-width: 0; }
 .gallery-items { display: flex; gap: 8px; margin: -3px; padding: 3px; overflow-x: auto; }
 .gallery-items .photo-spot { flex: none; }
@@ -53,12 +54,12 @@ html[data-theme="dark"] .art--dark, html[data-theme="dark"] .plate--dark img { b
 .gallery-item { position: relative; flex: none; width: 58px; height: 58px; border: 1px solid var(--line-strong); border-radius: 15px; background: var(--field); cursor: grab; }
 .gallery-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
 .gallery-item img:not([src]) { visibility: hidden; }
-.gallery-item.is-sending { animation: pulse 1.2s ease-in-out infinite alternate; }
+:is(.gallery-item, .photo-spot).is-sending { animation: pulse 1.2s ease-in-out infinite alternate; }
 @keyframes pulse { to { opacity: .45; } }
 .gallery-item.is-held { opacity: .4; }
 .gallery-remove { position: absolute; top: 3px; right: 3px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong); }
 .gallery-remove svg { width: 11px; height: 11px; }
-@media (hover: hover) { .gallery-item:not(:hover, :focus-within, :focus) .gallery-remove { opacity: 0; } }
+@media (hover: hover) { .gallery-item:not(:hover, :focus-within, :focus) .gallery-remove, .cover-field:not(:hover, :focus-within) .gallery-remove { opacity: 0; } }
 @container panel (max-width: 340px) { .pictures--document { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 .picture-buttons { display: grid; justify-items: start; gap: 2px; }
 .logos { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--faint); }

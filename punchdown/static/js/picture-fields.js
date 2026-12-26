@@ -42,14 +42,18 @@ function set(form, field, value) {
 
 async function sendPhoto(form, field, file) {
   if (!file) return;
-  const button = field.querySelector("[data-choose].btn");
-  setBusy(button, true);
+  const button = field.querySelector("[data-choose].btn"); // the featured image has only its spot
+  const busy = (on) => {
+    field.querySelector(".photo-spot").classList.toggle("is-sending", on);
+    if (button) setBusy(button, on);
+  };
+  busy(true);
   try {
     set(form, field, (await sendFile("/files/photo", file)).url);
   } catch (problem) {
     toastError(problem);
   }
-  setBusy(button, false);
+  busy(false);
 }
 
 export function setUpPhoto(form, field) {

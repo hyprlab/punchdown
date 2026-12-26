@@ -30,16 +30,30 @@
 {% endmacro %}
 
 {# One photo, sent as soon as it is chosen (picture-fields.js). #}
-{% macro photo_field(name, label, photo, wide=false) %}
-<div class="picture {{ 'picture--wide' if wide }}" data-photo-field>
+{% macro photo_input(name, label, photo) %}
+<input type="hidden" name="{{ name }}" value="{{ photo|file_url if photo }}">
+<input type="file" accept="image/jpeg,image/png,image/webp" aria-label="{{ label }} file" hidden>
+{% endmacro %}
+{% macro photo_spot(label, photo) %}
+<button type="button" class="photo-spot" data-choose aria-label="Choose: {{ label }}" title="Choose or drop a photo">{% if photo %}<img src="{{ photo|file_url(true) }}" alt="The photo">{% else %}{{ icon("image") }}{% endif %}</button>
+{% endmacro %}
+{% macro photo_field(name, label, photo) %}
+<div class="picture" data-photo-field>
   <span class="field-label">{{ label }}</span>
-  <input type="hidden" name="{{ name }}" value="{{ photo|file_url if photo }}">
-  <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="{{ label }} file" hidden>
-  <button type="button" class="photo-spot" data-choose aria-label="Choose: {{ label }}">{% if photo %}<img src="{{ photo|file_url(true) }}" alt="The photo">{% else %}{{ icon("image") }}{% endif %}</button>
+  {{ photo_input(name, label, photo) }}
+  {{ photo_spot(label, photo) }}
   <span class="picture-buttons">
     <button type="button" class="btn btn--xs" data-choose><span class="btn-label">Upload</span><span class="btn-busy" hidden>Sending…</span></button>
     <button type="button" class="btn btn--quiet btn--xs" data-clear aria-label="Remove: {{ label }}" {{ "hidden" if not photo }}>Remove</button>
   </span>
+</div>
+{% endmacro %}
+{% macro cover_field(name, label, photo) %}
+<div class="cover-field" data-photo-field>
+  <span class="field-label">{{ label }}</span>
+  {{ photo_input(name, label, photo) }}
+  {{ photo_spot(label, photo) }}
+  <button type="button" class="gallery-remove" data-clear aria-label="Remove: {{ label }}" title="Remove" {{ "hidden" if not photo }}>{{ icon("close") }}</button>
 </div>
 {% endmacro %}
 

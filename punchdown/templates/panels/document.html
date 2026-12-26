@@ -1,7 +1,7 @@
 {# Writing a document. The pane beside it shows the document as it will look
    (document-form.js); on a phone the two take turns. #}
 {% from "panels/frame.html" import head, foot, chips, popover %}
-{% from "panels/fields.html" import photo_field, gallery_field %}
+{% from "panels/fields.html" import cover_field, gallery_field %}
 {% set new = not record.id %}
 {% set tools = [("heading", "Heading", ""), ("bold", "Bold", "Ctrl+B"), ("italic", "Italic", "Ctrl+I"), ("code", "Code", "Ctrl+E"),
   ("list", "List", ""), ("numbered", "Numbered list", ""), ("tasks", "Checklist", ""), ("quote", "Callout", ""), ("table", "Table", ""),
@@ -20,7 +20,7 @@
     {{ chips("assets", "Connected to", assets|map("as_chip")|list, "asset", "Find hardware or software") }}
     {{ chips("tags", "Tags", tags|map("as_chip")|list, "tag", "Add a tag") }}
     <div class="pictures pictures--document">
-      {{ photo_field("cover", "Featured image", record.cover, wide=true) }}
+      {{ cover_field("cover", "Featured image", record.cover) }}
       {{ gallery_field("photos", "Photos", record.photos) }}
     </div>
     {% if starters %}
