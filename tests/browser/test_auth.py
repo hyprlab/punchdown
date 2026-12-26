@@ -45,7 +45,7 @@ def test_the_setup_wizard(new_page, server):
     wizard_account(page)
     wizard_instance(page)
     # On to the guide, which waits in the sidebar.
-    expect(page.locator("#guide-title")).to_have_text("How it fits together")
+    expect(page.locator("#guide-title")).to_have_text("How Punchdown works")
     expect(page).to_have_url(server.url + "/")
     page.keyboard.press("Escape")
     expect(page.locator("#guide-modal")).to_be_hidden()

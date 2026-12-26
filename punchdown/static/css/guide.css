@@ -25,7 +25,7 @@
 .guide-tips h5 { font-size: 13.5px; font-weight: 680; }
 .guide-tips p { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
-/* How it fits together: each is tied to the one over it. */
+/* How Punchdown works: each is tied to the one over it. */
 .guide-map { display: grid; gap: 22px; padding: 0; list-style: none; }
 .guide-map li { position: relative; display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: center; gap: 24px; }
 .guide-map li + li::before { content: ""; position: absolute; bottom: 100%; left: 34px; height: 22px; border-left: 2px solid var(--line-strong); }

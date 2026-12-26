@@ -14,9 +14,9 @@
 {% block lede %}Everything in your library is one of these three, connected to each other.{% endblock %}
 {% block part %}
 <ul class="guide-map">
-  {{ piece("Hardware", "hardware", "What you own: servers, switches, a UPS.", "kind-server", "pve1", "Server, 10.0.20.5") }}
-  {{ piece("Software", "software", "What runs on it: machines, containers, apps.", "kind-service", "Jellyfin", "App on pve1") }}
-  {{ piece("Documents", "document", "What you know: how to set up, fix and restore.", "document", "Restore Jellyfin", "Connected to Jellyfin") }}
+  {{ piece("Hardware", "hardware", "Servers, switches, routers, UPS", "kind-server", "pve1", "Server, 10.0.20.5") }}
+  {{ piece("Software", "software", "Virtual machines, containers, apps", "kind-service", "Jellyfin", "App on pve1") }}
+  {{ piece("Documents", "document", "How to set up, fix and restore", "document", "Restore Jellyfin", "Connected to Jellyfin") }}
 </ul>
 <p>Open pve1 and you see Jellyfin and how to restore it. Open Jellyfin and you see where it runs.</p>
 {% endblock %}

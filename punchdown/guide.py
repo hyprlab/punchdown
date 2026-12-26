@@ -49,7 +49,7 @@ class Step(NamedTuple):
 
 
 STEPS = (
-    Step("basics", "How it works", "guide", "How it fits together"),
+    Step("basics", "How it works", "guide", "How Punchdown works"),
     Step("bring", "Bring it in", "upload", "Bring in what you already have"),
     Step("hardware", "Hardware", "hardware", "Add your hardware"),
     Step("software", "Software", "software", "Add what runs on it"),

@@ -19,7 +19,7 @@ def test_the_first_screen_of_an_empty_library(page):
     expect(page).to_have_url(re.compile(r"/$"))
     page.keyboard.press("Escape")
     page.get_by_role("button", name="Start the setup guide").click()
-    expect(page.locator("#guide-title")).to_have_text("How it fits together")
+    expect(page.locator("#guide-title")).to_have_text("How Punchdown works")
 
 
 def test_cards_and_list_views(page, api):

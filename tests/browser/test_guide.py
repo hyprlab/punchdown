@@ -203,7 +203,7 @@ def test_hyprvolt_is_in_the_settings_over_it(page):
 def test_the_way_back_to_it(page):
     open_settings(page, "about")
     page.get_by_role("button", name="Setup guide").click()
-    step(page, "How it fits together")
+    step(page, "How Punchdown works")
     expect(page.locator("#settings-modal")).to_be_hidden()
     wait_for_reload(page, page.get_by_role("button", name="Close the guide").click)
     expect(page.locator("#guide-modal")).to_be_hidden()
