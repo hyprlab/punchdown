@@ -10,7 +10,7 @@ from ..models import db, utcnow
 from ..validation import Refused, refuse
 from . import client
 from .client import OFF, Client
-from .compare import Pair, Waiting
+from .compare import Pair, Waiting, ways_of
 from .models import WAITING, TilesItem, TilesLink
 
 KEPT = 100  # changes to look back on
@@ -62,11 +62,22 @@ def _round(tiles: Client) -> None:
     db.session.commit()
 
 
+def one(link: TilesLink) -> None:
+    """The same for a single match, when someone asks for it."""
+    tiles = Client.saved()
+    services = tiles.services()
+    if not services:
+        refuse(EMPTY, client.DOWN)
+    _link(tiles, link, services.get(link.service_id), client.ways(), Waiting())
+    db.session.commit()
+
+
 def _link(tiles: Client, link: TilesLink, service: dict | None, ways: dict, waiting: Waiting) -> None:
     if link.asset_id is None:
         if service is None:
             db.session.delete(link)
         return
+    ways = ways_of(link, ways)
     ident, trashed = link.service_id, link.asset.deleted_at is not None
     if service is None:
         if trashed:

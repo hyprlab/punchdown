@@ -393,7 +393,16 @@ an editor can use either value, write another or leave both as they are. Some th
 - A service that is new in Tiles, or no longer there.
 - A record matched with a service that is moved to the trash here. New records here are never added to Tiles.
 
-**Disconnect** in Settings > Tiles ends it. Both apps keep what they have.
+A record that is connected has a sync button at the top of its page, with a dot when something of it
+waits. It opens what differs from Tiles right now, and there an editor can:
+
+- Sync it at once, or pull from Tiles or push to it, a single field or everything that differs. Pulling
+  or pushing everything never empties a field.
+- Choose how this record is kept in sync, whatever is set for the rest: both ways, one way, asking first,
+  or only by hand.
+- Disconnect it from Tiles. Both keep what they have.
+
+**Disconnect** in Settings > Tiles ends it for all. Both apps keep what they have.
 
 ## API and MCP
 

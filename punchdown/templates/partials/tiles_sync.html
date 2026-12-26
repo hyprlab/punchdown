@@ -1,0 +1,26 @@
+{# The connection of the record on screen with its service in Tiles
+   (tiles-sync.js). How the two differ is asked for when it opens. #}
+{% from "ui/popover.html" import popover %}
+{% macro sync_button(link, waits) %}
+<button type="button" class="iconbtn sync-open {{ 'has-dot' if waits }}" id="sync-open" popovertarget="sync-pop" aria-label="Sync with Tiles" title="Sync with Tiles">{{ icon("sync") }}</button>
+{% endmacro %}
+
+{% macro sync_popover(link, record, ways) %}
+{% call popover("sync-pop", label="Sync with Tiles") %}
+  <div data-sync="{{ url_for('tiles.record', asset_id=record.id) }}" data-name="{{ record.name }}">
+    <div class="sync-head">
+      <p class="popover-title">{{ link.name }} in Tiles</p>
+      <button type="button" class="btn btn--xs" data-do="sync" {{ "disabled" if link.way == "hand" }}><span class="btn-label">Sync now</span><span class="btn-busy" hidden>Syncing…</span></button>
+    </div>
+    <p class="sync-said" aria-live="polite">Checking…</p>
+    <ul class="sync-differs"></ul>
+    <div class="sync-all">
+      <button type="button" class="btn" data-do="pull" disabled><span class="btn-label">Pull from Tiles</span><span class="btn-busy" hidden>Pulling…</span></button>
+      <button type="button" class="btn" data-do="push" disabled><span class="btn-label">Push to Tiles</span><span class="btn-busy" hidden>Pushing…</span></button>
+    </div>
+    <label class="field"><span class="field-label">Keep in sync</span>
+      <select data-sync-way>{% for value, text in ways %}<option value="{{ value }}" {{ "selected" if link.way == value }}>{{ text }}</option>{% endfor %}</select></label>
+    <button type="button" class="btn btn--quiet btn--xs sync-part" data-do="part">Disconnect from Tiles</button>
+  </div>
+{% endcall %}
+{% endmacro %}

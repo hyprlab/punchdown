@@ -23,8 +23,7 @@ from .catalog import FAMILIES, KINDS, Kind, of_family
 from .library import Asset, Document
 from .models import db
 from .security import editor_required
-from .tiles import client
-from .tiles.models import TilesLink
+from .tiles import record
 from .validation import json_body
 
 bp = Blueprint("assets", __name__)
@@ -72,6 +71,7 @@ def page(record_id):
     asset = saving.find("asset", record_id)
     documents = [d for d in asset.documents if d.deleted_at is None]
     documents.sort(key=lambda d: (not d.pinned, d.title.lower()))
+    in_tiles = record.of(asset)
     return shell.page(
         "asset.html",
         record=asset,
@@ -79,15 +79,11 @@ def page(record_id):
         below=_below(asset, {d.id for d in documents}),
         notes=markdown.render(asset.notes),
         logins=[(c, vault.peek(c.username)) for c in asset.credentials],
-        in_tiles=_in_tiles(asset),
+        in_tiles=in_tiles,
+        tiles_waits=record.waiting(in_tiles) if in_tiles else 0,
+        tiles_ways=record.WAYS,
         backlinks=[r for r in links.linked_from(asset) if r not in documents],
     )
-
-
-def _in_tiles(asset: Asset) -> str:
-    """What the service is called that is matched with it."""
-    link = TilesLink.query.filter_by(asset_id=asset.id).first() if client.ready() else None
-    return link.name if link else ""
 
 
 def _below(asset: Asset, shown: set[int]) -> list[tuple[Document, Asset]]:

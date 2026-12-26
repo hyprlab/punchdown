@@ -114,4 +114,4 @@ def test_a_container_is_noted_on_what_runs_on_something(tiles, post, connect, cl
     ident = add(post, "Plex", "service")
     connect({"p": ident})
     page = client.get(f"/assets/{ident}").get_data(as_text=True)
-    assert "<dt>Container</dt><dd>plex</dd>" in page and "in sync with Plex in Tiles" in page
+    assert "<dt>Container</dt><dd>plex</dd>" in page and ">Plex in Tiles</p>" in page

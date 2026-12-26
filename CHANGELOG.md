@@ -26,6 +26,7 @@ All notable changes to Punchdown are documented here. The format follows
 - Importing a CSV file or cells pasted from a spreadsheet, with its columns matched to the fields, a check of every row first, and an undo
 - Importing a Hyprvolt backup or export, with a check first of what it would bring
 - A connection to Tiles: its services matched with the hardware and software here or added, every match checked by you, and changes in either app made in the other or held for you to approve
+- A sync button on each record that is connected to Tiles, to see what differs, pull or push it, choose how that record is kept in sync or disconnect it
 - A trash that keeps deleted records for 30 days
 - Viewers, who never see sign-ins, editors and admins, with a choice of what new sign-ups start as
 - All tags in Settings, to add, rename, join and remove

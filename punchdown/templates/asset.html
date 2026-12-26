@@ -2,11 +2,13 @@
 {% from "partials/bar.html" import back, record_actions, panel_button with context %}
 {% from "partials/rail.html" import links_list, facts, copy %}
 {% from "partials/lists.html" import document_row, asset_row, status %}
+{% from "partials/tiles_sync.html" import sync_button, sync_popover %}
 {% set family = record.spec.family %}
 {% block page_title %}{{ record.name }}{% endblock %}
 {% block screen %}asset{% endblock %}
 {% block bar_title %}{{ back(family|capitalize, url_for("assets.hardware") if family == "hardware" else url_for("assets.software")) }}{% endblock %}
 {% block bar_actions %}
+{% if in_tiles and current_user.may_edit %}{{ sync_button(in_tiles, tiles_waits) }}{% endif %}
 {% if record.spec.family == "hardware" %}
 <a class="iconbtn" href="{{ url_for('labels.page', id=record.id) }}" aria-label="Print a label" title="Print a label">{{ icon("label") }}</a>
 {% endif %}
@@ -17,6 +19,7 @@
 {% endblock %}
 {% block pane %}
 {% set may_edit = current_user.may_edit %}
+{% if in_tiles and may_edit %}{{ sync_popover(in_tiles, record, tiles_ways) }}{% endif %}
 <div class="page">
   <article class="page-main" data-record="{{ record.ref }}">
     <header class="page-head page-head--asset">
@@ -128,7 +131,7 @@
     </section>
     {% endif %}
     {{ links_list("Linked from", backlinks) }}
-    {% if in_tiles %}<p class="rail-foot">Kept in sync with {{ in_tiles }} in Tiles</p>{% endif %}
+    {% if in_tiles and not may_edit %}<p class="rail-foot">Kept in sync with {{ in_tiles.name }} in Tiles</p>{% endif %}
     <p class="rail-foot">Edited {{ record.updated_at|ago }}</p>
   </aside>
 </div>

@@ -9,6 +9,21 @@ from .client import ASK, AUTO, OFF, Client, Moved
 from .models import APPLIED, WAITING, TilesItem, TilesLink
 
 THERE, HERE, BOTH = "tiles", "here", "both"
+# What one record can have instead of what Settings says for all:
+# what is done with a change in Tiles, and with one here.
+OWN_WAYS = {
+    "": None,
+    "both": (AUTO, AUTO),
+    "pull": (AUTO, OFF),
+    "push": (OFF, AUTO),
+    "ask": (ASK, ASK),
+    "hand": (OFF, OFF),
+}
+
+
+def ways_of(link: TilesLink, usual: dict[str, str]) -> dict[str, str]:
+    own = OWN_WAYS.get(link.way)
+    return {THERE: own[0], HERE: own[1]} if own else usual
 
 
 class Waiting:

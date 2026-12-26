@@ -6,7 +6,7 @@ from flask import Blueprint, jsonify, request
 from ..models import db, set_setting
 from ..security import admin_required
 from ..validation import json_body, refuse
-from . import bring, client, kinds, loop, matching, sync
+from . import bring, client, kinds, loop, matching, record, sync
 from .client import ASK, AUTO, IN, OUT, WAYS, Client
 from .models import TilesItem, TilesLink
 
@@ -175,8 +175,7 @@ def sync_now():
 @bp.post("/links/<int:link_id>/unlink")
 @admin_required
 def unlink(link_id):
-    """The two go their own ways. Nobody is asked about it as a new service."""
     with sync.LOCK:
-        db.get_or_404(TilesLink, link_id).asset_id = None
+        record.part(db.get_or_404(TilesLink, link_id))
         db.session.commit()
     return jsonify(ok=True)

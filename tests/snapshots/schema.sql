@@ -268,6 +268,7 @@ CREATE TABLE tiles_links (
 	name VARCHAR(200) NOT NULL,
 	base JSON NOT NULL,
 	spot JSON NOT NULL,
+	way VARCHAR(10) DEFAULT '' NOT NULL,
 	PRIMARY KEY (id),
 	UNIQUE (service_id),
 	UNIQUE (asset_id),

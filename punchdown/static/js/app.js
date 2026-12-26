@@ -31,6 +31,7 @@ import "./import.js";
 import "./csv-import.js";
 import "./tiles-wizard.js";
 import "./tiles.js";
+import "./tiles-sync.js";
 import "./keys.js";
 import "./pull-to-refresh.js";
 import "./updates.js";

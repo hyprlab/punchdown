@@ -105,6 +105,8 @@ running it.
   can add the services that have no record yet.
 - Keeps both the same afterwards: a change in one is made in the other, or waits for you to approve or
   edit it, as you choose for each direction ([Tiles](DOCUMENTATION.md#tiles)).
+- A sync button on each connected record, to see what differs, pull or push it, give that record a way of
+  its own or disconnect it.
 
 ## The interface
 

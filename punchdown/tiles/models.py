@@ -22,6 +22,9 @@ class TilesLink(db.Model):
     # Which of the asset's addresses is the service's, and of how many.
     spot = db.Column(db.JSON, default=list, nullable=False)
 
+    # How this one is kept in sync (compare.OWN_WAYS), "" as Settings says.
+    way = db.Column(db.String(10), default="", server_default="", nullable=False)
+
     asset = db.relationship(Asset)
 
     @classmethod

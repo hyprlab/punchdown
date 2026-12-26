@@ -29,6 +29,21 @@
 .picker .menuopt.is-current { background: var(--selected); color: var(--ink); }
 .picker .choices-list > .hint { grid-column: 1 / -1; padding: 8px 10px; }
 
+/* ————— The connection of one record ————— */
+.sync-open { position: relative; }
+.sync-open.has-dot::after { content: ""; position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border: 1.5px solid var(--bg); border-radius: 50%; background: var(--accent); }
+#sync-pop { width: 400px; max-width: calc(100vw - 16px); }
+.sync-head { display: flex; align-items: center; gap: 10px; }
+.sync-head .popover-title { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sync-said { margin-top: 2px; font-size: 13px; color: var(--muted); }
+.sync-differs { max-height: 34dvh; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.sync-differs li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.sync-differs li:first-child { margin-top: 10px; }
+.sync-side { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 8px; margin-top: 4px; }
+.sync-side small { color: var(--faint); }
+.sync-all { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 14px; }
+.sync-part { margin: 10px 0 -4px -10px; }
+
 /* ————— What waits ————— */
 .tiles-record { padding: 12px 8px; border-bottom: 1px solid var(--line); }
 .tiles-name { display: flex; align-items: center; gap: 14px; }

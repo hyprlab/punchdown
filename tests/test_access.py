@@ -57,6 +57,8 @@ EDITOR_POSTS = [
     "/files",
     "/tiles/1",
     "/tiles/apply",
+    "/tiles/records/1",
+    "/tiles/records/1/join",
 ]
 
 # ———— admin required ————
@@ -96,6 +98,7 @@ def test_an_account_that_only_reads_changes_nothing(second_user, url):
         "/admin/backups/x",
         "/admin/tiles/review",
         "/tiles/new",
+        "/tiles/records/1",
     ],
 )
 def test_an_account_that_only_reads_gets_no_forms_or_files(second_user, url):

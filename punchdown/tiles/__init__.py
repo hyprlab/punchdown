@@ -13,5 +13,6 @@ sync      one round: what changed on either side since the last;
           compare, one service and its asset
 tank      what waits, and deciding it
 loop      the thread that goes round
+record    the connection of one record, managed on its page
 settings  Settings > Tiles and its wizard; routes: the page of what waits
 """

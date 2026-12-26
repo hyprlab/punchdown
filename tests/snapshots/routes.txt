@@ -124,5 +124,8 @@
 /tiles/<int:item_id> POST tiles.decide
 /tiles/apply POST tiles.apply
 /tiles/new GET tiles.new
+/tiles/records/<int:asset_id> GET tiles.record
+/tiles/records/<int:asset_id> POST tiles.change_record
+/tiles/records/<int:asset_id>/join POST tiles.join_record
 /trash GET records.trash
 /trash/empty POST records.empty_trash
