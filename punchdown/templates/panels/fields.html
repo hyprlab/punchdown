@@ -29,37 +29,22 @@
 {% endif %}
 {% endmacro %}
 
-{# One photo, sent as soon as it is chosen (picture-fields.js). #}
-{% macro photo_input(name, label, photo) %}
-<input type="hidden" name="{{ name }}" value="{{ photo|file_url if photo }}">
-<input type="file" accept="image/jpeg,image/png,image/webp" aria-label="{{ label }} file" hidden>
-{% endmacro %}
-{% macro photo_spot(label, photo) %}
-<button type="button" class="photo-spot" data-choose aria-label="Choose: {{ label }}" title="Choose or drop a photo">{% if photo %}<img src="{{ photo|file_url(true) }}" alt="The photo">{% else %}{{ icon("image") }}{% endif %}</button>
-{% endmacro %}
+{# One photo, sent as soon as it is chosen or dropped (picture-fields.js). #}
 {% macro photo_field(name, label, photo) %}
-<div class="picture" data-photo-field>
+<div class="photo-field" data-photo-field>
   <span class="field-label">{{ label }}</span>
-  {{ photo_input(name, label, photo) }}
-  {{ photo_spot(label, photo) }}
-  <span class="picture-buttons">
-    <button type="button" class="btn btn--xs" data-choose><span class="btn-label">Upload</span><span class="btn-busy" hidden>Sending…</span></button>
-    <button type="button" class="btn btn--quiet btn--xs" data-clear aria-label="Remove: {{ label }}" {{ "hidden" if not photo }}>Remove</button>
+  <input type="hidden" name="{{ name }}" value="{{ photo|file_url if photo }}">
+  <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="{{ label }} file" hidden>
+  <span class="photo-frame">
+    <button type="button" class="photo-spot" data-choose aria-label="Choose: {{ label }}" title="Choose or drop a photo">{% if photo %}<img src="{{ photo|file_url(true) }}" alt="The photo">{% else %}{{ icon("image") }}{% endif %}</button>
+    <button type="button" class="photo-remove" data-clear aria-label="Remove: {{ label }}" title="Remove" {{ "hidden" if not photo }}>{{ icon("close") }}</button>
   </span>
-</div>
-{% endmacro %}
-{% macro cover_field(name, label, photo) %}
-<div class="cover-field" data-photo-field>
-  <span class="field-label">{{ label }}</span>
-  {{ photo_input(name, label, photo) }}
-  {{ photo_spot(label, photo) }}
-  <button type="button" class="gallery-remove" data-clear aria-label="Remove: {{ label }}" title="Remove" {{ "hidden" if not photo }}>{{ icon("close") }}</button>
 </div>
 {% endmacro %}
 
 {# Any number of photos, in the order they are shown (gallery-field.js). #}
 {% macro gallery_photo(photo) %}
-<span class="gallery-item" data-row draggable="true" tabindex="0" role="group" aria-label="Photo. Arrow keys move it, Delete removes it."><input type="hidden" data-name="url" value="{{ photo|file_url if photo }}"><img {% if photo %}src="{{ photo|file_url(true) }}"{% endif %} alt="" draggable="false"><button type="button" class="gallery-remove" aria-label="Remove this photo" title="Remove" tabindex="-1">{{ icon("close") }}</button></span>
+<span class="gallery-item" data-row draggable="true" tabindex="0" role="group" aria-label="Photo. Arrow keys move it, Delete removes it."><input type="hidden" data-name="url" value="{{ photo|file_url if photo }}"><img {% if photo %}src="{{ photo|file_url(true) }}"{% endif %} alt="" draggable="false"><button type="button" class="photo-remove" aria-label="Remove this photo" title="Remove" tabindex="-1">{{ icon("close") }}</button></span>
 {% endmacro %}
 {% macro gallery_field(name, label, photos) %}
 <div class="gallery-field" data-gallery>

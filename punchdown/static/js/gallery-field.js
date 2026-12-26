@@ -86,7 +86,7 @@ export function setUpGallery(field) {
   const chooser = field.querySelector("input[type=file]");
   field.addEventListener("click", ({ target }) => {
     if (target.closest(".gallery-more")) chooser.click();
-    else if (target.closest(".gallery-remove")) remove(field, target.closest("[data-row]"));
+    else if (target.closest(".photo-remove")) remove(field, target.closest("[data-row]"));
   });
   chooser.addEventListener("change", () => { send(field, [...chooser.files]); chooser.value = ""; });
   field.addEventListener("keydown", (event) => onKey(field, event));

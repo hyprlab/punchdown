@@ -138,8 +138,8 @@ def test_the_pictures_of_a_document(app, client, post, photo):
     rows = [{"url": url} for url in [urls[2], urls[0], urls[2], "/files/none/x.png", urls[1]]] + ["odd"]
     ident = write(post, "Rack", cover=cover, photos=rows)
     page = client.get(f"/docs/{ident}").text
-    assert f'<img class="doc-cover" src="{cover}"' in page
-    shown = re.findall(r'class="gallery-thumb" href="([^"]+)"', page)
+    assert f'data-photo href="{cover}"' in page and f'<img src="{cover}"' in page
+    shown = re.findall(r'class="gallery-thumb" data-photo href="([^"]+)"', page)
     assert shown == [urls[2], urls[0], urls[1]]
     assert "a title and nothing else" not in page
     assert f'class="card-cover" src="{cover}?small=1"' in client.get("/docs?view=cards").text

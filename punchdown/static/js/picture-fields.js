@@ -1,7 +1,6 @@
 /* The icon and the photo of a piece of hardware or software, or a document's
  * featured image, in its form. Each field's hidden input holds an address the
  * server gave (artwork.py, files.py), so a draft has them too. */
-import { setBusy } from "../ui/js/api.js";
 import { toastError } from "../ui/js/toast.js";
 import { sendFile, smallOf } from "./files.js";
 import { showGallery } from "./gallery-field.js";
@@ -42,18 +41,14 @@ function set(form, field, value) {
 
 async function sendPhoto(form, field, file) {
   if (!file) return;
-  const button = field.querySelector("[data-choose].btn"); // the featured image has only its spot
-  const busy = (on) => {
-    field.querySelector(".photo-spot").classList.toggle("is-sending", on);
-    if (button) setBusy(button, on);
-  };
-  busy(true);
+  const spot = field.querySelector(".photo-spot");
+  spot.classList.add("is-sending");
   try {
     set(form, field, (await sendFile("/files/photo", file)).url);
   } catch (problem) {
     toastError(problem);
   }
-  busy(false);
+  spot.classList.remove("is-sending");
 }
 
 export function setUpPhoto(form, field) {

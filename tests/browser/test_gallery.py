@@ -7,7 +7,7 @@ import pytest
 from PIL import Image
 from playwright.sync_api import expect
 
-from .conftest import PHONE, open_panel, wait_for_reload
+from .conftest import open_panel, wait_for_reload
 
 
 def shot(name: str, color: str) -> dict:
@@ -44,7 +44,7 @@ def test_a_featured_image(page, form):
     form.get_by_label("Featured image file").set_input_files(THREE[0])
     expect(page.locator("#preview .doc-cover")).to_be_visible()
     save(page)
-    assert page.locator("#pane .doc-cover").evaluate("e => e.naturalWidth") == 900
+    assert page.locator("#pane .doc-cover img").evaluate("e => e.naturalWidth") == 900
     page.goto("/docs?view=cards")
     expect(page.locator(".card-cover")).to_have_js_property("naturalWidth", 640)
     page.go_back()
@@ -73,24 +73,79 @@ def test_a_gallery(page, form):
     expect(page.locator(".gallery .block-title")).to_have_text("Photos 2")
 
 
-@pytest.mark.parametrize("size", [None, PHONE])
-def test_looking_at_the_photos(new_page, api, size):
-    page = new_page(api, viewport=size)
+@pytest.fixture()
+def rack(page, api):
+    """A document with a featured image and three photos, on its page."""
     page.goto(f"/docs/{api.doc('The rack')}")
-    add_photos(open_panel(page, "e", "document"), *THREE)
+    form = open_panel(page, "e", "document")
+    form.get_by_label("Featured image file").set_input_files(shot("front", "navy"))
+    expect(page.locator("#preview .doc-cover")).to_be_visible()
+    add_photos(form, *THREE)
     save(page)
-    page.locator(".gallery-thumb").nth(2).click()
-    stage, count = page.locator(".gallery-stage"), page.locator(".gallery-count")
-    expect(count).to_have_text("3 of 3")
-    expect(stage.locator("img")).to_have_js_property("naturalWidth", 900)
-    stage.get_by_role("button", name="Next photo").click()
-    expect(count).to_have_text("1 of 3")
+    return page.locator("#lightbox")
+
+
+def test_looking_through_the_photos(page, rack):
+    count, photo = rack.locator(".lightbox-count"), rack.locator("img")
+    page.locator(".doc-cover").click()
+    expect(count).to_have_text("1 of 4")
+    expect(photo).to_have_js_property("naturalWidth", 900)
+    rack.get_by_role("button", name="Photo before").click()
+    expect(count).to_have_text("4 of 4")
     page.keyboard.press("ArrowLeft")
-    expect(count).to_have_text("3 of 3")
-    expect(page.locator("dialog[open], :popover-open")).to_have_count(0)  # in the page, not over it
-    stage.get_by_role("button", name="Close").click()
-    expect(stage).to_have_count(0)
-    expect(page.locator(".gallery-thumb").nth(2)).to_be_focused()
+    expect(count).to_have_text("3 of 4")
+    page.keyboard.press("Escape")
+    expect(rack).to_be_hidden()
+    thumb = page.locator(".gallery-thumb").nth(1)
+    thumb.click()
+    expect(count).to_have_text("3 of 4")
+    page.mouse.click(30, 700)  # beside the photo
+    expect(rack).to_be_hidden()
+
+
+SCALE = "e => Math.round(e.getBoundingClientRect().width / e.offsetWidth * 100) / 100"
+
+
+def test_zooming(page, rack):
+    page.locator(".gallery-thumb").first.click()
+    photo = rack.locator("img")
+    expect(photo).to_have_js_property("naturalWidth", 900)
+    closer, farther = (rack.get_by_role("button", name=f"Zoom {way}") for way in ("in", "out"))
+    expect(farther).to_be_disabled()
+    box = photo.bounding_box()
+    corner = (box["x"] + 330, box["y"] + 260)
+    page.mouse.click(*corner)
+    page.wait_for_timeout(350)
+    assert photo.evaluate(SCALE) == 2
+    # What was clicked is still under the pointer.
+    now = photo.bounding_box()
+    assert abs(now["x"] + 660 - corner[0]) < 2 and abs(now["y"] + 520 - corner[1]) < 2
+    page.mouse.down()
+    page.mouse.move(corner[0] - 90, corner[1] - 40, steps=4)
+    page.mouse.up()
+    assert abs(photo.bounding_box()["x"] - (now["x"] - 90)) < 2
+    page.keyboard.press("0")
+    page.wait_for_timeout(350)
+    assert photo.evaluate(SCALE) == 1
+    page.mouse.wheel(0, -200)
+    page.wait_for_timeout(100)
+    assert 1.4 < photo.evaluate(SCALE) < 2.2
+    for _ in range(4):
+        closer.click(force=True)
+    expect(closer).to_be_disabled()
+    page.keyboard.press("ArrowRight")  # the next one starts whole
+    expect(rack.locator(".lightbox-count")).to_have_text("3 of 4")
+    expect(farther).to_be_disabled()
+
+
+def test_a_swipe_goes_to_the_next(page, rack):
+    page.locator(".gallery-thumb").first.click()
+    expect(rack.locator(".lightbox-count")).to_have_text("2 of 4")
+    page.mouse.move(700, 400)
+    page.mouse.down()
+    page.mouse.move(560, 410, steps=4)
+    page.mouse.up()
+    expect(rack.locator(".lightbox-count")).to_have_text("3 of 4")
 
 
 def test_a_draft_keeps_its_photos(page, form):

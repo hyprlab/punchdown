@@ -1,0 +1,13 @@
+{# The photos of a page, over all of the window (lightbox.js). #}
+<dialog class="lightbox" id="lightbox" aria-label="Photos">
+  <div class="lightbox-frame" data-lightbox="frame" tabindex="-1"><img data-lightbox="photo" alt="" draggable="false"></div>
+  <span class="lightbox-count" data-lightbox="count" aria-live="polite"></span>
+  <div class="lightbox-tools">
+    <button type="button" class="iconbtn" data-lightbox="out" aria-label="Zoom out" title="Zoom out (-)">{{ icon("zoom-out") }}</button>
+    <button type="button" class="iconbtn" data-lightbox="in" aria-label="Zoom in" title="Zoom in (+)">{{ icon("zoom-in") }}</button>
+    <a class="iconbtn" data-lightbox="whole" target="_blank" aria-label="Open in a new tab" title="Open in a new tab">{{ icon("external") }}</a>
+    <button type="button" class="iconbtn" data-close aria-label="Close" title="Close (Esc)">{{ icon("close") }}</button>
+  </div>
+  <button type="button" class="iconbtn lightbox-back" data-lightbox="back" aria-label="Photo before" title="Photo before (←)">{{ icon("back") }}</button>
+  <button type="button" class="iconbtn lightbox-next" data-lightbox="next" aria-label="Next photo" title="Next photo (→)">{{ icon("chevron-right") }}</button>
+</dialog>

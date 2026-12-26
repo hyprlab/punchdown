@@ -12,10 +12,12 @@ html[data-theme="dark"] .art--dark, html[data-theme="dark"] .plate--dark img { b
 .photo + .rail-block { margin-top: 24px; }
 
 /* A document's featured image, on its page and its card. */
-.doc-cover { display: block; width: 100%; max-height: 320px; margin-bottom: 24px; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); }
+.doc-cover { display: block; margin-bottom: 24px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); }
+.doc-cover img { display: block; width: 100%; max-height: 320px; object-fit: cover; }
+a:is(.doc-cover, .gallery-thumb, .photo) { cursor: zoom-in; }
 .card-cover { display: block; width: calc(100% + 32px); max-width: none; aspect-ratio: 16 / 8; margin: -14px -16px 6px; object-fit: cover; border-bottom: 1px solid var(--line); border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; }
 
-/* ————— A document's photos (gallery.js) ————— */
+/* ————— A document's photos ————— */
 .gallery { margin-top: 38px; }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
 .gallery-grid--preview { margin-top: 28px; }
@@ -23,16 +25,28 @@ html[data-theme="dark"] .art--dark, html[data-theme="dark"] .plate--dark img { b
 .gallery-grid--preview img, .gallery-thumb { border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .gallery-thumb { overflow: hidden; transition: border-color .12s; }
 @media (hover: hover) { .gallery-thumb:hover { border-color: var(--line-strong); } }
-.gallery-thumb[aria-current] { outline: 2px solid var(--accent); outline-offset: 1px; }
-.gallery-stage { position: relative; margin-bottom: 12px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
-.gallery-stage a, .gallery-stage img { display: block; width: 100%; }
-.gallery-stage img { height: min(560px, 68dvh); object-fit: contain; }
-.gallery-stage .iconbtn { position: absolute; background: var(--surface); border: 1px solid var(--line); }
-.gallery-close { top: 10px; right: 10px; }
-.gallery-back, .gallery-next { top: calc(50% - 17px); }
-.gallery-back { left: 10px; }
-.gallery-next { right: 10px; }
-.gallery-count { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); padding: 2px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ————— Over all of the window (lightbox.js) ————— */
+/* Dark in either theme, as a photo is looked at. */
+.lightbox {
+  --surface: #26262a; --line: #3d3d43; --ink: #f4f4f5; --muted: #d0d0d4; --tint: #3a3a40; --pressed: #46464d;
+  inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: 0; overflow: hidden; background: rgb(12 12 14 / .94); color: var(--ink);
+}
+.lightbox[open] { animation: scrim-in .18s ease backwards; }
+.lightbox::backdrop { background: none; }
+.lightbox-frame { display: grid; place-items: center; width: 100%; height: 100%; padding: 64px 24px 24px; outline: none; touch-action: none; user-select: none; }
+.lightbox-frame img { max-width: 100%; max-height: calc(100dvh - 88px); border-radius: 6px; cursor: zoom-in; }
+.lightbox-frame img.is-smooth { transition: transform .2s cubic-bezier(.2, .8, .3, 1); }
+.lightbox-frame.is-zoomed img { cursor: grab; }
+.lightbox-frame.is-zoomed img:active { cursor: grabbing; }
+.lightbox .iconbtn { background: var(--surface); border: 1px solid var(--line); }
+.lightbox-tools { position: absolute; top: 14px; right: 16px; display: flex; gap: 6px; }
+.lightbox-count { position: absolute; top: 20px; left: 20px; padding: 1px 10px; border-radius: 99px; background: var(--surface); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lightbox-count:empty { display: none; }
+.lightbox-back, .lightbox-next { position: absolute; top: calc(50% - 21px); width: 42px; height: 42px; }
+.lightbox-back { left: 16px; }
+.lightbox-next { right: 16px; }
+@media (pointer: coarse) { .lightbox-back, .lightbox-next { top: auto; bottom: 20px; } .lightbox-frame { padding: 64px 0 76px; } .lightbox-frame img { max-height: calc(100dvh - 140px); } }
 
 /* ————— In the form ————— */
 .pictures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -44,9 +58,8 @@ html[data-theme="dark"] .art--dark, html[data-theme="dark"] .plate--dark img { b
 .photo-spot img { width: 100%; height: 100%; object-fit: cover; }
 @media (hover: hover) { .picture .plate:hover, .photo-spot:hover { border-color: var(--accent); } }
 .pictures--document { grid-template-columns: max-content minmax(0, 1fr); gap: 20px; }
-.cover-field { position: relative; width: 116px; }
-.cover-field .photo-spot { width: 100%; }
-.cover-field .gallery-remove { top: auto; bottom: 35px; }
+.photo-frame { position: relative; display: block; width: 116px; }
+.photo-frame .photo-spot { width: 100%; }
 .gallery-field { min-width: 0; }
 .gallery-items { display: flex; gap: 8px; margin: -3px; padding: 3px; overflow-x: auto; }
 .gallery-items .photo-spot { flex: none; }
@@ -57,9 +70,9 @@ html[data-theme="dark"] .art--dark, html[data-theme="dark"] .plate--dark img { b
 :is(.gallery-item, .photo-spot).is-sending { animation: pulse 1.2s ease-in-out infinite alternate; }
 @keyframes pulse { to { opacity: .45; } }
 .gallery-item.is-held { opacity: .4; }
-.gallery-remove { position: absolute; top: 3px; right: 3px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong); }
-.gallery-remove svg { width: 11px; height: 11px; }
-@media (hover: hover) { .gallery-item:not(:hover, :focus-within, :focus) .gallery-remove, .cover-field:not(:hover, :focus-within) .gallery-remove { opacity: 0; } }
+.photo-remove { position: absolute; top: 3px; right: 3px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong); }
+.photo-remove svg { width: 11px; height: 11px; }
+@media (hover: hover) { .gallery-item:not(:hover, :focus-within, :focus) .photo-remove, .photo-frame:not(:hover, :focus-within) .photo-remove { opacity: 0; } }
 @container panel (max-width: 340px) { .pictures--document { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 .picture-buttons { display: grid; justify-items: start; gap: 2px; }
 .logos { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--faint); }

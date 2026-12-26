@@ -22,7 +22,8 @@ function article() {
   title.className = "page-title page-head";
   const prose = document.createElement("div");
   prose.className = "prose";
-  const cover = Object.assign(document.createElement("img"), { className: "doc-cover", alt: "" });
+  const cover = Object.assign(document.createElement("div"), { className: "doc-cover" });
+  cover.append(document.createElement("img"));
   const gallery = document.createElement("div");
   gallery.className = "gallery-grid gallery-grid--preview";
   return { note, cover, title, prose, gallery };
@@ -32,7 +33,8 @@ function article() {
 function drawPictures(form, cover, gallery) {
   const url = form.elements.cover.value;
   cover.hidden = !url;
-  if (url && cover.getAttribute("src") !== url) cover.src = url;
+  const img = cover.firstElementChild;
+  if (url && img.getAttribute("src") !== url) img.src = url;
   const urls = photosIn(form).map(smallOf);
   if (gallery.dataset.urls === urls.join()) return;
   gallery.dataset.urls = urls.join();

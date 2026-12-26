@@ -13,7 +13,7 @@
 {% block pane %}
 <div class="page">
   <article class="page-main" data-record="{{ record.ref }}" data-version="{{ record.version }}">
-    {% if record.cover %}<a href="{{ record.cover|file_url }}" target="_blank" title="Open the photo"><img class="doc-cover" src="{{ record.cover|file_url }}" alt=""></a>{% endif %}
+    {% if record.cover %}<a class="doc-cover" data-photo href="{{ record.cover|file_url }}" target="_blank" aria-label="Look at the featured image"><img src="{{ record.cover|file_url }}" alt=""></a>{% endif %}
     <header class="page-head">
       {% if record.live_assets %}
       <p class="page-about">
@@ -40,7 +40,7 @@
     <section class="block gallery" aria-labelledby="gallery-title">
       <div class="block-head"><h2 class="block-title" id="gallery-title">Photos <span>{{ record.gallery|length }}</span></h2></div>
       <div class="gallery-grid">
-        {% for photo in record.photos %}<a class="gallery-thumb" href="{{ photo|file_url }}" target="_blank"><img src="{{ photo|file_url(true) }}" alt="Photo {{ loop.index }}: {{ photo.name|replace('.webp', '') }}" loading="lazy"></a>{% endfor %}
+        {% for photo in record.photos %}<a class="gallery-thumb" data-photo href="{{ photo|file_url }}" target="_blank"><img src="{{ photo|file_url(true) }}" alt="Photo {{ loop.index }}: {{ photo.name|replace('.webp', '') }}" loading="lazy"></a>{% endfor %}
       </div>
     </section>
     {% endif %}
