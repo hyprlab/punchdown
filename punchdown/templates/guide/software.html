@@ -1,14 +1,6 @@
 {% extends "guide/step.html" %}
 {% from "guide/parts.html" import kind_picks, added_block with context %}
-{% block lede %}Say where it runs and pick what it is.{% endblock %}
 {% block part %}
-{% if hosts %}
-<div class="filters" role="group" aria-label="Runs on">
-  <span class="guide-on">Runs on</span>
-  {% for asset in hosts %}<button type="button" class="filter {{ 'is-active' if asset.id == host }}" aria-pressed="{{ 'true' if asset.id == host else 'false' }}" data-guide-show="{{ url_for('guide.page', key='software', host=asset.id) }}">{{ asset.name }}</button>{% endfor %}
-  <button type="button" class="filter {{ 'is-active' if not host }}" aria-pressed="{{ 'false' if host else 'true' }}" data-guide-show="{{ url_for('guide.page', key='software', host=0) }}">Somewhere else</button>
-</div>
-{% endif %}
 {{ kind_picks(common, "software", host) }}
 {{ added_block(added, total, url_for("assets.software")) }}
 {% endblock %}

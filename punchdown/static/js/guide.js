@@ -80,9 +80,8 @@ async function end(to) {
 }
 
 function onClick(event) {
-  const { target } = event, item = target.closest("[data-guide-step]"), shown = target.closest("[data-guide-show]");
+  const { target } = event, item = target.closest("[data-guide-step]");
   if (item) go(addressOf(item.dataset.guideStep));
-  else if (shown) show(shown.dataset.guideShow);
   else if (target.closest("[data-guide-end]")) end();
   // A cross in here is the window's, whatever it is on.
   else if (target.closest(".panel-head [data-panel-close]:not(.panel-back), .steps-panel [data-close]")) {

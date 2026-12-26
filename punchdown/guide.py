@@ -5,7 +5,7 @@ finished or skipped; after that Settings > About has it."""
 
 from typing import NamedTuple
 
-from flask import Blueprint, abort, jsonify, redirect, render_template, request, url_for
+from flask import Blueprint, abort, jsonify, redirect, render_template, url_for
 from flask_login import current_user
 
 from . import main, markdown
@@ -52,7 +52,7 @@ STEPS = (
     Step("basics", "How it works", "guide", "How Punchdown works"),
     Step("bring", "Import", "download", "Import from outside sources"),
     Step("hardware", "Hardware", "hardware", "Add your hardware"),
-    Step("software", "Software", "software", "Add what runs on it"),
+    Step("software", "Software", "software", "Software and apps"),
     Step("documents", "Documents", "document", "Write it down"),
     Step("find", "Find it", "search", "Find it again"),
 )
@@ -117,9 +117,8 @@ def _hosts() -> list[Asset]:
 
 def _software() -> dict:
     hosts = _hosts()
-    # The newest, until another is chosen or, with 0, none.
-    chosen = request.args.get("host", hosts[0].id if hosts else 0, type=int)
-    return _family("software") | {"hosts": hosts, "host": next((h.id for h in hosts if h.id == chosen), None)}
+    # Where it runs is filled in while there is only one place for it.
+    return _family("software") | {"host": hosts[0].id if len(hosts) == 1 else None}
 
 
 def _documents() -> dict:

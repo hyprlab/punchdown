@@ -40,7 +40,7 @@ def test_filling_a_library(new_page, api, server, viewport):
     expect(page.locator("#panel .guide-tips")).to_contain_text("The next one is PD-1000")
     add(page, "name", "pve1")
 
-    onward(page, "Add what runs on it")
+    onward(page, "Software and apps")
     page.locator(".guide .kind", has_text="App or service").click()
     expect(page.locator('#panel [data-chips="host_id"] .chipin')).to_have_text("pve1")
     add(page, "name", "Jellyfin")
@@ -50,9 +50,7 @@ def test_filling_a_library(new_page, api, server, viewport):
     expect(page.locator('#panel [data-chips="host_id"] .chipin')).to_have_text("pve1")
     # Escape goes back to the step, and not out of the window.
     page.keyboard.press("Escape")
-    step(page, "Add what runs on it")
-    page.get_by_role("button", name="Somewhere else").click()
-    expect(page.get_by_role("button", name="Somewhere else")).to_have_attribute("aria-pressed", "true")
+    step(page, "Software and apps")
 
     onward(page, "Write it down")
     page.get_by_role("button", name="Write about pve1").click()
@@ -152,7 +150,7 @@ def test_connecting_to_tiles(page, tiles):
     through_tiles(page, tiles)
     page.get_by_role("link", name="Continue").click()
     step(page, "Add your hardware")
-    onward(page, "Add what runs on it")
+    onward(page, "Software and apps")
     expect(page.locator(".guide .row .card-link")).to_have_text("Karakeep")
     page.locator('[data-guide-step="bring"]').click()
     expect(page.locator(".guide-way").first).to_contain_text("Connected, 1 service matched.")

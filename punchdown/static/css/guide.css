@@ -56,8 +56,6 @@
 
 /* Adding */
 .guide .guide-kinds { margin: 0 -8px; }
-.guide .filters { align-items: center; margin-bottom: -8px; }
-.guide-on { margin-right: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .guide-write { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 36px; }
 .guide .mdguide-row { padding: 14px 0 0; border-top: 1px solid var(--line); border-bottom: 0; }
 .guide .syntax div { align-items: baseline; }

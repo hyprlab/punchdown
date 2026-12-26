@@ -65,19 +65,19 @@ def test_a_step_that_is_not_there(client, admin):
     assert client.get("/start/nothing").status_code == 404
 
 
-def test_adding_software_to_the_newest_host(html, post):
-    assert "Runs on</span>" not in html("software")
-    first, second = add(post, "pve1"), add(post, "nas", "nas")
+def test_software_goes_on_the_only_host(html, post):
+    def offered():
+        return set(re.findall(r'data-panel="/assets/form\?kind=service([^"]*)"', html("software")))
+
+    assert offered() == {""}
+    pve = add(post, "pve1")
     add(post, "switch", "switch")
-
-    def offered(page):
-        return set(re.findall(r'data-panel="/assets/form\?kind=service([^"]*)"', page))
-
-    assert offered(html("software")) == {f"&amp;host={second}"}
-    assert offered(html(f"software?host={first}")) == {f"&amp;host={first}"}
-    assert offered(html("software?host=0")) == {""} == offered(html("software?host=999"))
+    assert offered() == {f"&amp;host={pve}"}
     # A domain runs on nothing.
     assert 'data-panel="/assets/form?kind=domain"' in html("software")
+    # With more than one, the form is where to say it.
+    add(post, "nas", "nas")
+    assert offered() == {""}
 
 
 def test_what_was_added_is_listed(html, post):
