@@ -19,6 +19,7 @@ All notable changes to Punchdown are documented here. The format follows
 - A photo of each piece of hardware or software
 - Port maps, outlet maps and reserved addresses as numbered rows
 - Documents in Markdown with a live preview, starters, checklists, pasted images and drafts, each attached to any number of pieces of hardware and software
+- Blocks of code that look like a terminal in Dracula's colors, in the light theme too
 - `[[Links]]` and nested `#tags` in any text, with suggestions while typing, and on every page a list of what links to it
 - Hardware and software linked in a document's text is connected to the document by itself
 - Search on every screen, with results while typing and filters by type, kind, tag and what a document is about
