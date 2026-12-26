@@ -53,7 +53,7 @@ STEPS = (
     Step("bring", "Import", "download", "Import from outside sources"),
     Step("hardware", "Hardware", "hardware", "Add your hardware"),
     Step("software", "Software", "software", "Software and apps"),
-    Step("documents", "Documents", "document", "Write it down"),
+    Step("documents", "Documents", "document", "Document your stuff!"),
     Step("find", "Find it", "search", "Find it again"),
 )
 

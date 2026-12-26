@@ -1,7 +1,7 @@
 {% extends "guide/step.html" %}
 {% from "guide/parts.html" import tip, added_block with context %}
 {% from "partials/lists.html" import unwritten_row with context %}
-{% block lede %}Documents are written in Markdown, from a blank page or a starter such as a how-to or a runbook.{% endblock %}
+{% block lede %}Documents are written in Markdown. Start from a blank page or a starter such as a how-to or a runbook.{% endblock %}
 {% block part %}
 <button type="button" class="btn btn--primary" data-panel="{{ url_for('documents.form') }}">{{ icon("plus") }}New document</button>
 {% if write %}

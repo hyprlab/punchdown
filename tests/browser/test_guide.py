@@ -52,7 +52,7 @@ def test_filling_a_library(new_page, api, server, viewport):
     page.keyboard.press("Escape")
     step(page, "Software and apps")
 
-    onward(page, "Write it down")
+    onward(page, "Document your stuff!")
     page.get_by_role("button", name="Write about pve1").click()
     add(page, "title", "Set up pve1")
     expect(page.locator(".guide")).not_to_contain_text("Nothing written about these yet")
@@ -75,7 +75,7 @@ def test_the_tips_are_for_the_guide_only(page, api):
 def test_writing_a_document_in_it(page, api):
     """What the form shows beside the page has its place in the window."""
     api.asset("Jellyfin", "service")
-    at(page, "documents", "Write it down")
+    at(page, "documents", "Document your stuff!")
     page.locator(".guide").get_by_role("button", name="New document").click()
     page.locator('#panel [name="title"]').fill("Films")
     page.locator("#panel .editor-flow textarea").first.press_sequentially("Runs [[Jel")
