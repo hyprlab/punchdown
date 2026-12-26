@@ -1,55 +1,41 @@
 /* What the steps of connecting to Tiles show (tiles-wizard.js), drawn from the
  * server's answers. Every name is set as text. */
 import { byId, el, factRow, more, plural } from "./csv-draw.js";
+import { pickerButton, sayPicked } from "./picker.js";
 
 export const NEW = "new";
 export const SKIP = "skip";
-const WORDS = { [NEW]: "Not here yet: add it", [SKIP]: "Leave it out" };
+// The popovers.
+export const RECORDS = "tiles-records";
+export const KINDS = "tiles-kinds";
+
+export const isMatch = ({ choice }) => typeof choice === "number";
+export const kindsOf = (review) => review.kinds.flatMap(({ options }) => options);
+const kindOf = (review, service) => kindsOf(review).find(({ value }) => value === service.kind);
 
 const words = (name, about) => el("div", {}, el("strong", { textContent: name }), el("small", { textContent: about }));
+const told = ({ name, about, group }) => words(name, [about, group].filter(Boolean).join(" · "));
 
 // ———— Matches ————
 
-/* The list of everything here is put in a row's select when it is used:
- * a hundred rows of a hundred options each is slow to draw. */
-function fill(select, assets) {
-  if (select.dataset.filled) return;
-  select.dataset.filled = "true";
-  const { value } = select;
-  select.replaceChildren(
-    ...Object.entries(WORDS).map(([key, label]) => new Option(label, key)),
-    el("optgroup", { label: "Is the same as" }, ...assets.map(({ id, name, about }) => new Option(about ? `${name} (${about})` : name, id))),
-  );
-  select.value = value;
-}
-
-function chosen(row, { choice }, assets) {
-  const asset = assets.find(({ id }) => id === choice);
-  row.querySelector("select").replaceChildren(new Option(asset ? asset.name : WORDS[choice], choice));
-  delete row.querySelector("select").dataset.filled;
-  row.querySelector(".tiles-why").textContent = asset ? [asset.about, row.dataset.why].filter(Boolean).join(" · ") : "";
-}
-
-function matchRow(service, assets) {
-  const select = el("select", { className: "select" }), tick = el("input", { type: "checkbox" });
-  select.setAttribute("aria-label", `${service.name} is`);
-  tick.setAttribute("aria-label", `${service.name} is right`);
-  const row = el("li", { className: "csv-column tiles-match" },
-    el("label", { className: "check", title: "This is right" }, tick),
-    words(service.name, [service.about, service.group].filter(Boolean).join(" · ")),
-    el("div", {}, select, el("small", { className: "tiles-why" })));
+// The tick of a match says it is right; of the rest, that it comes along.
+function matchRow(service, review) {
+  const tick = el("input", { type: "checkbox", ariaLabel: service.match ? `${service.name} is right` : `Add ${service.name}` });
+  const row = el("li", { className: "csv-column tiles-match" }, el("label", { className: "check" }, tick), told(service),
+    el("div", {}, pickerButton(RECORDS, `${service.name} is`), el("small", { className: "tiles-why" })));
   row.dataset.service = service.id;
-  for (const type of ["pointerdown", "focus", "keydown"]) select.addEventListener(type, () => fill(select, assets));
-  drawRow(row, service, assets);
+  drawRow(row, service, review);
   return row;
 }
 
-export function drawRow(row, service, assets) {
-  row.dataset.why = service.choice === service.match ? service.why.join(", ") : "";
-  row.querySelector("input").checked = service.seen;
-  // Without a match there is nothing to say yes to.
-  row.querySelector(".check").classList.toggle("is-idle", typeof service.choice !== "number");
-  chosen(row, service, assets);
+export function drawRow(row, service, review) {
+  const asset = review.assets.find(({ id }) => id === service.choice);
+  const tick = row.querySelector("input"), why = service.choice === service.match ? service.why.join(", ") : "";
+  tick.checked = service.match ? service.seen : service.choice !== SKIP;
+  // Where a match was taken off there is nothing to say yes to.
+  tick.parentElement.classList.toggle("is-idle", Boolean(service.match) && !asset);
+  sayPicked(row.querySelector("button"), asset?.name ?? (service.choice === NEW ? "Add a new record" : "Skip"), service.choice === SKIP);
+  row.querySelector(".tiles-why").textContent = asset ? [asset.about, why].filter(Boolean).join(" · ") : service.choice === NEW ? kindOf(review, service).label : "";
 }
 
 const GROUPS = [
@@ -58,43 +44,59 @@ const GROUPS = [
   ["none", "Nothing like it here", ({ match }) => !match],
 ];
 
-export function drawMatches({ services, assets }) {
+// What a group can have done to all of it at once.
+function allOf(key, count) {
+  if (key === "none") return el("label", { className: "check" }, el("input", { type: "checkbox", id: "tiles-add-all" }), el("span", { textContent: `Add all ${count.toLocaleString()}` }));
+  const all = el("button", { type: "button", className: "btn btn--xs", textContent: `All ${count.toLocaleString()} are right` });
+  all.dataset.all = key;
+  return all;
+}
+
+export function drawMatches(review) {
   byId("tiles-matches").replaceChildren(...GROUPS.flatMap(([key, label, test]) => {
-    const rows = services.filter(test);
+    const rows = review.services.filter(test);
     if (!rows.length) return [];
-    const all = el("button", { type: "button", className: "btn btn--xs", textContent: `All ${rows.length.toLocaleString()} are right` });
-    all.dataset.all = key;
-    all.hidden = key === "none" || rows.length === 1;
-    const list = el("ul", { className: "csv-columns" }, ...rows.map((service) => matchRow(service, assets)));
-    const group = el("section", { className: "tiles-group" }, el("div", { className: "block-head" }, el("h5", { className: "rail-title", textContent: label }), all), list);
+    const head = el("div", { className: "block-head" }, el("h5", { className: "rail-title", textContent: label }), ...(rows.length > 1 ? [allOf(key, rows.length)] : []));
+    const group = el("section", { className: "tiles-group" }, head, el("ul", { className: "csv-columns" }, ...rows.map((service) => matchRow(service, review))));
     group.dataset.group = key;
     return [group];
   }));
-  drawSum(services);
+  drawSum(review.services);
 }
 
 export function drawSum(services) {
-  const matched = services.filter(({ choice }) => typeof choice === "number").length;
-  const left = services.filter(({ seen }) => !seen).length;
-  const wait = left ? ` ${plural(left, "is", "are")} left to check.` : "";
-  byId("tiles-sum").textContent = services.length ? `${matched.toLocaleString()} of ${plural(services.length, "service")} matched.${wait}` : "Every service in Tiles is matched.";
+  const count = (test) => services.filter(test).length;
+  const matched = count(isMatch), added = count(({ choice }) => choice === NEW), skipped = count(({ choice }) => choice === SKIP);
+  const left = count(({ seen }) => !seen);
+  const parts = [`${matched.toLocaleString()} matched`, ...(added ? [`${added.toLocaleString()} to add`] : []), ...(skipped ? [`${skipped.toLocaleString()} skipped`] : [])];
+  const wait = left ? ` ${plural(left, "match", "matches")} left to check.` : "";
+  byId("tiles-sum").textContent = services.length ? `${parts.join(", ")}.${wait}` : "Every service in Tiles is matched.";
+  const all = byId("tiles-add-all");
+  if (!all) return;
+  const rest = services.filter(({ match }) => !match);
+  all.checked = rest.every(({ choice }) => choice !== SKIP);
+  all.indeterminate = !all.checked && rest.some(({ choice }) => choice !== SKIP);
 }
 
 // ———— New records ————
 
-export function drawNew(services, kinds) {
-  byId("tiles-new-sum").textContent = `${plural(services.length, "service")} to add. Say what each one is.`;
+export function drawNew(services, review) {
+  drawNewSum(services.length);
   byId("tiles-new").replaceChildren(el("ul", { className: "csv-columns" }, ...services.map((service) => {
-    const select = el("select", { className: "select" }, new Option(WORDS[SKIP], SKIP), ...kinds.map(({ label, options }) => (
-      el("optgroup", { label }, ...options.map((kind) => new Option(kind.label, kind.value))))));
-    select.value = service.kind;
-    select.dataset.service = service.id;
-    select.setAttribute("aria-label", `${service.name} is a`);
-    return el("li", { className: "csv-column" }, words(service.name, [service.about, service.group].filter(Boolean).join(" · ")), select);
+    const row = el("li", { className: "csv-column" }, told(service), pickerButton(KINDS, `${service.name} is a`));
+    row.dataset.service = service.id;
+    drawKind(row, service, review);
+    return row;
   })));
 }
 
-export const kindsGiven = () => [...byId("tiles-new").querySelectorAll("select")].map(({ dataset, value }) => [dataset.service, value]);
+export function drawKind(row, service, review) {
+  sayPicked(row.querySelector("button"), service.choice === SKIP ? "Skip" : kindOf(review, service).label, service.choice === SKIP);
+}
+
+export function drawNewSum(count) {
+  byId("tiles-new-sum").textContent = `${plural(count, "service")} to add. Say what each one is.`;
+}
 
 // ———— What it does ————
 
@@ -104,7 +106,7 @@ function summary({ saved, matched, total, changed, left }) {
   const parts = [`${plural(matched, "service")} ${saved || matched !== 1 ? "" : "is "}matched`];
   if (total) parts.push(`${plural(total, "record")} ${saved ? "added" : "to add"}`);
   if (changed) parts.push(`${changed.toLocaleString()} ${changed === 1 ? "has" : "have"} something filled in here`);
-  if (left) parts.push(`${left.toLocaleString()} left out`);
+  if (left) parts.push(`${left.toLocaleString()} skipped`);
   return `${parts.join(", ").replace(/ {2,}/g, " ")}.`;
 }
 

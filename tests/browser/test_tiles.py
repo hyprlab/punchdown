@@ -37,6 +37,16 @@ def slide_of(page):
     return page.locator("#tiles-panel")
 
 
+def pick(page, button, typed, name):
+    """Find something in the popover of a button with the keys alone."""
+    button.click()
+    expect(page.locator(".picker:popover-open").get_by_label("Find")).to_be_focused()
+    page.keyboard.type(typed)
+    expect(page.locator(".picker:popover-open .is-current")).to_contain_text(name)
+    page.keyboard.press("Enter")
+    expect(page.locator(".picker:popover-open")).to_have_count(0)
+
+
 def forward(slide, button, heading):
     slide.get_by_role("button", name=button, exact=True).click()
     expect(slide.get_by_role("heading", name=heading)).to_be_visible()
@@ -55,13 +65,15 @@ def test_from_the_link_to_everything_matched(new_page, api, tiles, library, view
     forward(slide, "Connect", "Check each match")
 
     # Each match is looked at before anything goes on.
-    expect(slide.locator("#tiles-sum")).to_have_text("2 of 3 services matched. 2 are left to check.")
+    expect(slide.locator("#tiles-sum")).to_have_text("2 matched, 1 skipped. 2 matches left to check.")
     expect(slide.get_by_role("button", name="Next")).to_be_disabled()
     slide.get_by_label("Karakeep is right").check()
     slide.get_by_label("Plex is right").check()
+    slide.get_by_label("Add Sonarr").check()
+    expect(slide.locator("#tiles-sum")).to_have_text("2 matched, 1 to add.")
     assert slide.locator(".slideover-body").evaluate("b => b.scrollWidth <= b.clientWidth")
     forward(slide, "Next", "Add the rest")
-    slide.get_by_label("Sonarr is a").select_option("Docker stack")
+    pick(page, slide.get_by_role("button", name="Sonarr is a"), "docker st", "Docker stack")
     forward(slide, "Next", "Keep in sync")
     expect(slide.get_by_label("When something changes in Punchdown")).to_have_value("ask")
     forward(slide, "Next", "Check what it does")
@@ -77,15 +89,44 @@ def test_choosing_another_match_frees_the_first(page, tiles, library):
     slide = slide_of(page)
     slide.get_by_label("Connection link").fill(tiles.link)
     page.keyboard.press("Enter")
-    sonarr = slide.get_by_label("Sonarr is", exact=True)
-    sonarr.focus()
-    sonarr.select_option(str(library["plex"]))
-    expect(slide.locator('[data-service="p"] select')).to_have_value("new")
+    slide.get_by_role("button", name="Sonarr is: Skip").click()
+    pop = page.locator("#tiles-records")
+    expect(pop.get_by_role("group", name="Matched already")).to_contain_text("With Plex")
+    pop.get_by_label("Find").fill("nothing like this")
+    expect(pop).to_contain_text("Nothing has that in its name.")
+    page.keyboard.press("Escape")
+    expect(slide).to_be_visible()
+    pick(page, slide.get_by_role("button", name="Sonarr is: Skip"), "plex", "Plex")
+    expect(slide.get_by_role("button", name="Plex is: Skip")).to_be_visible()
     expect(slide.locator('[data-service="s"] .tiles-why')).to_contain_text("http://10.0.0.5:32400")
-    expect(slide.locator("#tiles-sum")).to_contain_text("2 are left to check")
+    expect(slide.get_by_label("Add Sonarr")).to_be_checked()
+    expect(slide.locator("#tiles-sum")).to_contain_text("1 match left to check")
     page.keyboard.press("Escape")
     expect(slide).to_be_hidden()
     expect(page.locator("#settings-modal")).to_be_visible()
+
+
+def test_what_matches_nothing_is_skipped_until_it_is_added(new_page, api, tiles):
+    for at in range(3):
+        tiles.services[f"x{at}"] = service(f"x{at}", f"Extra {at}", f"http://10.0.0.7:{at + 80}")
+    page = new_page(api)
+    slide = slide_of(page)
+    slide.get_by_label("Connection link").fill(tiles.link)
+    forward(slide, "Connect", "Check each match")
+    said, everything = slide.locator("#tiles-sum"), slide.get_by_label("Add all 6")
+    expect(said).to_have_text("0 matched, 6 skipped.")
+    everything.check()
+    expect(said).to_have_text("0 matched, 6 to add.")
+    slide.get_by_label("Add Extra 1").uncheck()
+    assert everything.evaluate("box => box.indeterminate")
+    everything.check()
+    everything.uncheck()
+    slide.get_by_label("Add Extra 2").check()
+    forward(slide, "Next", "Add the rest")
+    expect(slide.locator("#tiles-new li")).to_have_count(1)
+    forward(slide, "Next", "Keep in sync")
+    forward(slide, "Next", "Check what it does")
+    expect(slide.locator("#tiles-check-sum")).to_have_text("0 services matched, 1 record to add, 5 skipped.")
 
 
 @pytest.fixture()
@@ -116,11 +157,11 @@ def test_deciding_what_waits(page, tiles, connected):
     assert tiles.services["p"]["fields"]["description"] == "Movies"
 
     links = page.locator(".row--tiles", has_text="Karakeep").first
-    expect(links.get_by_label("Karakeep is")).to_have_value("match:3")
+    expect(links.get_by_role("button", name="Karakeep is: Same as Karakeep")).to_be_enabled()
     wait_for_reload(page, lambda: links.get_by_role("button", name="Apply").click())
     sonarr = page.locator(".row--tiles", has_text="Sonarr").first
     expect(sonarr.locator(".tiles-about")).to_have_text("http://10.0.0.5:8989")
-    wait_for_reload(page, lambda: sonarr.get_by_role("button", name="Leave it out").click())
+    wait_for_reload(page, lambda: sonarr.get_by_role("button", name="Skip").click())
     expect(page.get_by_role("heading", name="Nothing waits for you")).to_be_visible()
 
 

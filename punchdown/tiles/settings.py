@@ -3,7 +3,6 @@ with what is here, and what is done with changes."""
 
 from flask import Blueprint, jsonify, request
 
-from ..library import Asset
 from ..models import db, set_setting
 from ..security import admin_required
 from ..validation import json_body, refuse
@@ -67,7 +66,7 @@ def disconnect():
 # ———— The wizard ————
 
 
-def _service(service: dict, match, left: bool) -> dict:
+def _service(service: dict, match, scored: list) -> dict:
     said = service["fields"]
     return {
         "id": service["id"],
@@ -75,7 +74,7 @@ def _service(service: dict, match, left: bool) -> dict:
         "group": service["group"],
         "about": said["url"] or said["ip"] or "",
         "kind": kinds.guess(service),
-        "left": left,
+        "alike": matching.alike(scored),
         "match": match.asset_id if match else None,
         "sure": bool(match and match.sure),
         "why": match.why if match else [],
@@ -91,22 +90,16 @@ def review():
     links = {link.service_id: link for link in TilesLink.query}
     open_ = [s for s in services.values() if s["id"] not in links or links[s["id"]].asset_id is None]
     free = matching.free()
-    found = matching.suggest(open_, free)
+    scored = matching.scores(open_, free)
+    found = matching.suggest(scored)
     return jsonify(
         ok=True,
-        services=[_service(s, found.get(s["id"]), s["id"] in links) for s in open_],
-        assets=[
-            {"id": a.id, "name": a.name, "about": " · ".join(filter(None, (a.spec.label, _where(a))))}
-            for a in free
-        ],
+        services=[_service(s, found.get(s["id"]), scored[s["id"]]) for s in open_],
+        assets=matching.listed(free),
         kinds=kinds.offered(),
         ways=USUAL | {side: way for side, way in client.ways().items() if way},
         may_change=tiles.may_change,
     )
-
-
-def _where(asset: Asset) -> str:
-    return asset.address or asset.details.get("url", "")
 
 
 @bp.post("/bring")

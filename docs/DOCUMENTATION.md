@@ -370,8 +370,8 @@ connect it, so that a service there and its page here are kept the same:
    put the server's IP address there instead.
 3. Check each match. Services are matched by MAC address, IP address and port, hostname, container
    and name, and each says why. Nothing is connected until you have looked at it, and any match can
-   be changed to another record.
-4. Choose which of the others to add here, and as what.
+   be changed to another record, from a list you can search.
+4. The rest are skipped. Tick those to add here, or all of them at once, and say what each one is.
 5. Choose what happens when something changes later, and look over what would be done. Nothing is
    saved before **Connect them**.
 

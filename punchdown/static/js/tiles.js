@@ -4,7 +4,8 @@ import { api, get, setBusy } from "../ui/js/api.js";
 import { ask } from "../ui/js/ask.js";
 import { formError } from "../ui/js/dom.js";
 import { reloadWith, toast, toastError } from "../ui/js/toast.js";
-import { byId, el } from "./csv-draw.js";
+import { byId } from "./csv-draw.js";
+import { assetGroups, Picker, sayPicked } from "./picker.js";
 
 // ———— Settings ————
 
@@ -34,7 +35,7 @@ byId("tiles-links")?.addEventListener("click", ({ target }) => {
 /* The page is drawn again after each decision, as one can settle others: a
  * new IP address in Tiles moves its page too. */
 async function decide(row, body) {
-  const buttons = row.querySelectorAll("button, select, input");
+  const buttons = row.querySelectorAll("button, input");
   buttons.forEach((part) => { part.disabled = true; });
   try {
     await api(`/tiles/${row.dataset.item}`, body);
@@ -62,8 +63,7 @@ document.addEventListener("click", ({ target }) => {
   if ("edit" in button.dataset) edit(row);
   else if (button.dataset.do === "remove") remove(row);
   else if (button.dataset.do === "chosen") {
-    const [what, value] = row.querySelector("select").value.split(":");
-    decide(row, what === "match" ? { do: what, asset_id: Number(value) } : { do: what, kind: value });
+    decide(row, chosen.get(row));
   } else if (button.dataset.do) decide(row, { do: button.dataset.do });
 });
 
@@ -84,18 +84,34 @@ byId("tiles-apply")?.addEventListener("click", ({ currentTarget: button }) => {
 });
 
 // What a service new in Tiles can be is worked out when the page is open.
+const OFFERS = "tiles-offers", chosen = new Map();
+const sayWhat = (row, body, text) => { chosen.set(row, body); sayPicked(row.querySelector(`[popovertarget="${OFFERS}"]`), text); };
+const add = ({ value, label, icon }) => ({ value: `add-${value}`, label: `Add as ${label}`, icon, body: { do: "add", kind: value } });
+
 async function offer(rows) {
   const { offers, assets, kinds } = await get("/tiles/new");
+  const all = kinds.flatMap(({ options }) => options);
+  const same = (group) => ({ ...group, options: group.options.map((option) => ({ ...option, body: { do: "match", asset_id: option.value } })) });
+  const pick = (button, { label, body }) => sayWhat(button.closest("[data-item]"), body, body.do === "match" ? `Same as ${label}` : label);
+  const groupsOf = ({ alike, kind }) => [
+    { options: [add(all.find(({ value }) => value === kind))] },
+    ...assetGroups(assets, alike).map(same),
+    { heading: "Add as something else", options: all.filter(({ value }) => value !== kind).map(add) },
+  ];
+  new Picker({
+    id: OFFERS, label: "What it is here", root: document, host: document.body, wide: true, pick,
+    offer: (button) => {
+      const row = button.closest("[data-item]"), body = chosen.get(row);
+      return { value: body.asset_id ?? `add-${body.kind}`, groups: groupsOf(offers[row.dataset.service]) };
+    },
+  });
   for (const row of rows) {
-    const found = offers[row.dataset.service], select = row.querySelector("select");
+    const found = offers[row.dataset.service], button = row.querySelector(".select");
     if (!found) continue;
     row.querySelector(".tiles-about").textContent = found.about;
-    select.replaceChildren(
-      ...kinds.map(({ label, options }) => el("optgroup", { label }, ...options.map((kind) => new Option(`Add as ${kind.label}`, `add:${kind.value}`)))),
-      el("optgroup", { label: "Here already" }, ...assets.map((asset) => new Option(`Same as ${asset.label}`, `match:${asset.value}`))),
-    );
-    select.value = found.match ? `match:${found.match}` : `add:${found.kind}`;
-    select.disabled = false;
+    const options = groupsOf(found).flatMap((group) => group.options);
+    pick(button, options.find(({ value }) => value === (found.match ?? `add-${found.kind}`)));
+    button.disabled = false;
   }
 }
 

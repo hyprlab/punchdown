@@ -51,6 +51,7 @@ export class Stepper {
   }
 
   relabel() {
+    this.slide.querySelectorAll("[data-for]").forEach((part) => this.mark(part));
     const { label, busy = "Reading…", ready = true } = this.next(this.at);
     this.button.querySelector(".btn-label").textContent = label;
     this.button.querySelector(".btn-busy").textContent = busy;
@@ -61,7 +62,6 @@ export class Stepper {
     const last = step === this.steps.at(-1);
     this.at = step;
     this.slide.querySelectorAll("[data-step]").forEach((part) => { part.hidden = part.dataset.step !== step; });
-    this.slide.querySelectorAll("[data-for]").forEach((part) => this.mark(part));
     this.relabel();
     this.button.hidden = last;
     this.part("back").hidden = !this.back[step];

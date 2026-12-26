@@ -1,10 +1,11 @@
 /* Settings > Tiles, connecting: from the link to every service matched with
- * something here, added or left out. The server suggests, the person looks at
+ * something here, added or skipped. The server suggests, the person looks at
  * each match, and nothing is written before the last step. */
 import { api, get } from "../ui/js/api.js";
 import { reloadWith, toast, toastError } from "../ui/js/toast.js";
 import { byId, plural } from "./csv-draw.js";
-import { drawCheck, drawDone, drawMatches, drawNew, drawRow, drawSum, kindsGiven, NEW, SKIP } from "./tiles-draw.js";
+import { assetGroups, Picker } from "./picker.js";
+import { drawCheck, drawDone, drawKind, drawMatches, drawNew, drawNewSum, drawRow, drawSum, isMatch, KINDS, kindsOf, NEW, RECORDS, SKIP } from "./tiles-draw.js";
 import { Stepper } from "./steps.js";
 
 const opener = byId("tiles-open");
@@ -25,7 +26,7 @@ function next(step) {
 async function read() {
   review = await get("/admin/tiles/review");
   for (const service of review.services) {
-    service.choice = service.match ?? (service.left ? SKIP : NEW);
+    service.choice = service.match ?? SKIP;
     service.seen = !service.match;
   }
   drawMatches(review);
@@ -34,43 +35,59 @@ async function read() {
   return "match";
 }
 
-const rowOf = (id) => byId("tiles-matches").querySelector(`[data-service="${CSS.escape(id)}"]`);
+const serviceOf = (target) => {
+  const id = target.closest("[data-service]")?.dataset.service;
+  return review.services.find((service) => service.id === id);
+};
 
-function seen(services, yes = true) {
+// Changes services and what is said of them.
+function put(services, change) {
   for (const service of services) {
-    service.seen = yes;
-    rowOf(service.id).querySelector("input").checked = yes;
+    Object.assign(service, change);
+    drawRow(byId("tiles-matches").querySelector(`[data-service="${CSS.escape(service.id)}"]`), service, review);
   }
   drawSum(review.services);
   wizard.relabel();
 }
 
 // Something here is one service at most: chosen for another, it leaves the first.
-function choose(service, value) {
-  const id = Number(value), choice = Number.isInteger(id) ? id : value;
-  const before = typeof choice === "number" && review.services.find((each) => each !== service && each.choice === choice);
-  if (before) {
-    Object.assign(before, { choice: NEW, seen: false });
-    drawRow(rowOf(before.id), before, review.assets);
-    toast(`${before.name} isn't matched any more`);
-  }
-  service.choice = choice;
-  drawRow(rowOf(service.id), service, review.assets);
-  seen([service]);
+function choose(service, choice) {
+  const before = review.services.find((each) => each !== service && isMatch(each) && each.choice === choice);
+  if (before) toast(`${before.name} is skipped now`);
+  put(before ? [before] : [], { choice: SKIP, seen: true });
+  put([service], { choice, seen: true });
 }
 
-const serviceOf = (target) => {
-  const id = target.closest("[data-service]")?.dataset.service;
-  return review.services.find((service) => service.id === id);
-};
+function offerRecords(button) {
+  const service = serviceOf(button), kind = kindsOf(review).find(({ value }) => value === service.kind);
+  const taken = new Map(review.services.filter((each) => each !== service && isMatch(each)).map(({ choice, name }) => [choice, name]));
+  return {
+    value: service.choice,
+    groups: [
+      { options: [{ value: SKIP, label: "Skip", icon: "close" }, { value: NEW, label: "Add a new record", hint: kind.label, icon: "plus" }] },
+      ...assetGroups(review.assets, service.alike, taken),
+    ],
+  };
+}
+
+function offerKinds(button) {
+  const service = serviceOf(button);
+  return { value: service.choice === SKIP ? SKIP : service.kind, groups: [{ options: [{ value: SKIP, label: "Skip", icon: "close" }] }, ...review.kinds] };
+}
+
+function pickKind(button, value) {
+  const service = serviceOf(button);
+  put([service], value === SKIP ? { choice: SKIP } : { choice: NEW, kind: value });
+  drawKind(button.closest("[data-service]"), service, review);
+  drawNewSum(adding().length);
+}
 
 // ———— Trying it, and making it ————
 
 function plan() {
-  const left = kindsGiven().filter(([, kind]) => kind === SKIP).map(([id]) => id);
   return {
-    matches: Object.fromEntries(review.services.map(({ id, choice }) => [id, left.includes(id) ? SKIP : choice])),
-    kinds: Object.fromEntries(kindsGiven()),
+    matches: Object.fromEntries(review.services.map(({ id, choice }) => [id, choice])),
+    kinds: Object.fromEntries(adding().map(({ id, kind }) => [id, kind])),
     differ: byId("tiles-differ").value,
     grouped: byId("tiles-grouped").checked,
   };
@@ -86,7 +103,7 @@ const FORWARD = {
   }),
   match: () => {
     const rest = adding();
-    drawNew(rest, review.kinds);
+    drawNew(rest, review);
     wizard.go(rest.length ? "new" : "sync");
   },
   new: () => wizard.go("sync"),
@@ -118,13 +135,18 @@ if (opener) {
     if (again && connected) wizard.busily(read);
   });
   byId("tiles-link").addEventListener("keydown", (event) => { if (event.key === "Enter") FORWARD.connect(); });
+  const { slide } = wizard;
+  new Picker({ id: RECORDS, label: "What it is here", root: slide, host: slide, wide: true, offer: offerRecords, pick: (button, { value }) => choose(serviceOf(button), value) });
+  new Picker({ id: KINDS, label: "What it is", root: slide, host: slide, offer: offerKinds, pick: (button, { value }) => pickKind(button, value) });
   byId("tiles-matches").addEventListener("change", ({ target }) => {
-    if (target.matches("select")) choose(serviceOf(target), target.value);
-    else seen([serviceOf(target)], target.checked);
+    const { checked } = target, service = serviceOf(target);
+    if (service?.match) put([service], { seen: checked });
+    else if (service) put([service], { choice: checked ? NEW : SKIP });
+    else put(review.services.filter(({ match, choice }) => !match && choice === (checked ? SKIP : NEW)), { choice: checked ? NEW : SKIP });
   });
   byId("tiles-matches").addEventListener("click", ({ target }) => {
     const group = target.closest("[data-all]")?.closest("[data-group]");
-    if (group) seen([...group.querySelectorAll("[data-service]")].map(serviceOf));
+    if (group) put([...group.querySelectorAll("[data-service]")].map(serviceOf), { seen: true });
   });
   byId("tiles-undo").addEventListener("click", ({ target }) => {
     target.disabled = true;

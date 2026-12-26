@@ -16,6 +16,7 @@ from .models import TilesLink
 
 SURE, LIKELY = 80, 50
 CLOSE = 12  # two candidates nearer than this could each be it
+ALIKE = 5  # how many are offered first
 
 
 class Match(NamedTuple):
@@ -26,6 +27,9 @@ class Match(NamedTuple):
     @property
     def sure(self) -> bool:
         return self.score >= SURE
+
+
+Scores = dict[str, list[Match]]  # by the id of a service
 
 
 def _network(service: Marks, asset: Marks, crowd: Counter) -> Iterable[tuple[int, str]]:
@@ -98,24 +102,48 @@ def free() -> list[Asset]:
     return [asset for asset in Asset.live().order_by(db.func.lower(Asset.name)) if asset.id not in taken]
 
 
-def suggest(services: list[dict], assets: list[Asset]) -> dict[str, Match]:
-    """The likeliest asset of each service, each asset once: the best pairs
-    are made first."""
+def scores(services: list[dict], assets: list[Asset]) -> Scores:
+    """For each service every asset anything speaks for, the likeliest first."""
     told = {service["id"]: marks.of_service(service) for service in services}
     here = {asset.id: marks.of_asset(asset) for asset in assets}
     crowd = Counter(ip for each in told.values() for ip in each.ips)
     crowd.update(each.name for side in (told, here) for each in side.values())
-    pairs, rivals = [], {}
+    found = {}
     for ident, service in told.items():
-        scored = [(Match(asset_id, *compare(service, asset, crowd))) for asset_id, asset in here.items()]
-        rivals[ident] = [match for match in scored if match.score >= LIKELY]
-        pairs += [(ident, match) for match in rivals[ident]]
+        each = (Match(asset_id, *compare(service, asset, crowd)) for asset_id, asset in here.items())
+        found[ident] = sorted((match for match in each if match.score), key=lambda match: -match.score)
+    return found
+
+
+def suggest(scored: Scores) -> dict[str, Match]:
+    """The likeliest asset of each service, each asset once: the best pairs
+    are made first."""
+    rivals = {ident: [match for match in each if match.score >= LIKELY] for ident, each in scored.items()}
+    pairs = [(ident, match) for ident, each in rivals.items() for match in each]
     found, taken = {}, set()
     for ident, match in sorted(pairs, key=lambda pair: -pair[1].score):
         if ident not in found and match.asset_id not in taken:
             taken.add(match.asset_id)
             found[ident] = match
     return {ident: _doubted(match, rivals[ident], found) for ident, match in found.items()}
+
+
+def alike(scored: list[Match]) -> list[dict]:
+    """The few to offer first when someone chooses themselves."""
+    return [{"id": match.asset_id, "why": ", ".join(match.why)} for match in scored[:ALIKE]]
+
+
+def listed(assets: list[Asset]) -> list[dict]:
+    """Assets for a list to pick from."""
+    return [
+        {
+            "id": asset.id,
+            "name": asset.name,
+            "icon": asset.icon,
+            "about": " · ".join(filter(None, (asset.spec.label, asset.address or asset.details.get("url")))),
+        }
+        for asset in assets
+    ]
 
 
 def _doubted(match: Match, rivals: list[Match], found: dict[str, Match]) -> Match:

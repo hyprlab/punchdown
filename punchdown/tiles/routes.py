@@ -42,18 +42,20 @@ def new():
     services = Client.saved().services()
     asked = [item.service_id for item in TilesItem.waiting().filter_by(kind="new")]
     waiting, free = [services[ident] for ident in asked if ident in services], matching.free()
-    found = matching.suggest(waiting, free)
+    scored = matching.scores(waiting, free)
+    found = matching.suggest(scored)
     return jsonify(
         ok=True,
         offers={
             s["id"]: {
                 "kind": kinds.guess(s),
                 "match": found[s["id"]].asset_id if s["id"] in found else None,
+                "alike": matching.alike(scored[s["id"]]),
                 "about": s["fields"]["url"] or s["fields"]["ip"] or "",
             }
             for s in waiting
         },
-        assets=[{"value": a.id, "label": a.name} for a in free],
+        assets=matching.listed(free),
         kinds=kinds.offered(),
     )
 

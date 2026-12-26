@@ -233,8 +233,8 @@ for _prefix, _size in (("", DESKTOP), ("phone-", PHONE)):
     @shot(f"{_prefix}tiles", viewport=_size, on="tiles_server")
     def _tiles(page):
         page.goto("/tiles")
-        for select in page.locator(".row--tiles select").all():
-            expect(select).to_be_enabled()
+        for button in page.locator(".row--tiles .select").all():
+            expect(button).to_be_enabled()
 
     @shot(f"{_prefix}settings-tiles-matches", viewport=_size, on="tiles_server")
     def _tiles_matches(page, phone=bool(_prefix)):

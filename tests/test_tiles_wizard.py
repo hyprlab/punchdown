@@ -104,7 +104,8 @@ def test_the_services_are_listed_with_what_they_likely_are(client, post, homelab
     assert (services["p"]["match"], services["p"]["sure"]) == (homelab["plex"], True)
     assert "Same address" in services["p"]["why"]
     assert (services["r"]["match"], services["r"]["kind"]) == (None, "router")
-    assert services["w"]["left"] and not services["s"]["left"]
+    assert services["p"]["alike"][0]["id"] == homelab["plex"]
+    assert (services["s"]["match"], services["w"]["alike"]) == (None, [])
     assert [each["name"] for each in found["assets"]] == ["docker-vm", "Plex"]
     assert found["kinds"] == kinds.offered()
 

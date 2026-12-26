@@ -118,6 +118,7 @@ question.
 | An icon of the app's own | `icons.py`, drawn with `{{ icon("name") }}`. A record's is `{{ icon(record.icon) }}`: its kind's, or the address of the one chosen |
 | A place to search for icons | `SOURCES` in `icon-sources.js`, its tab in `partials/chooser.html`, and `icon_library.py` if it is somewhere new |
 | A wizard in Settings | `Stepper` in `steps.js`, its steps in a `step_panel` from `partials/step_panel.html` |
+| Picking one thing from a long list | `Picker` in `picker.js`, a popover with a search that puts the likeliest first |
 | A JavaScript feature | One module in `static/js/` that guards on its own elements, imported by `app.js` |
 | A style | The app's own stylesheet for its part in `static/css/`: `shell`, `lists`, `page`, `pictures`, `prose`, `panel`, `labels`, `settings`, `import`, `tiles` (linked after the kit's) |
 | A change to the shared look | Hyprapp, never here ([DESIGN.md](DESIGN.md#the-ui-kit)) |

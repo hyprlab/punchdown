@@ -16,7 +16,7 @@ def suggest(app, post, admin):
         with app.app_context():
             free = matching.free()
             names = {asset.id: asset.name for asset in free}
-            found = matching.suggest(list(services), free)
+            found = matching.suggest(matching.scores(list(services), free))
             return {ident: (names[match.asset_id], match.sure) for ident, match in found.items()}
 
     return run
@@ -68,6 +68,15 @@ def test_a_shared_address_alone_is_no_match(post, suggest):
         for port, name in enumerate(("One", "Two"), 81)
     ]
     assert suggest(*apps) == {}
+
+
+def test_what_is_no_match_is_still_offered_first(app, post, admin):
+    add(post, "Grafana", "service")
+    ident = add(post, "wiki-js", "service")
+    with app.app_context():
+        scored = matching.scores([service("w", "Wiki")], matching.free())
+        assert matching.suggest(scored) == {}
+        assert matching.alike(scored["w"]) == [{"id": ident, "why": "Similar name"}]
 
 
 def test_the_only_two_of_a_name_are_worth_a_look(post, suggest):

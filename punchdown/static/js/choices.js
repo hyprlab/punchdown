@@ -5,6 +5,7 @@
 import { chipItems, setUpChips, tagName, tickChips } from "./chips.js";
 import { derived } from "./derive.js";
 import { fillMaker, makerFor, setUpSearch } from "./model-search.js";
+import { readyToType, shareAmong } from "./shared-popover.js";
 
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 const boxesIn = (pop) => [...pop.querySelectorAll("input[type=checkbox]")];
@@ -133,17 +134,9 @@ async function onEnter(form, pop, field, find) {
 }
 
 function setUpPopover(form, pop) {
-  let field = form.querySelector(`[popovertarget="${pop.id}"]`)?.parentElement;
+  let field = null;
+  shareAmong(form, pop, (button) => { field = button.parentElement; });
   const find = pop.dataset.search && setUpSearch(form, pop, (found) => { filter(form, pop); showFound(pop, found); });
-  form.addEventListener("click", (event) => {
-    const button = event.target.closest(`[popovertarget="${pop.id}"]`);
-    if (!button) return;
-    const other = pop.matches(":popover-open") && field !== button.parentElement;
-    // The browser would only close it: it is open, for another row.
-    if (other) { event.preventDefault(); pop.hidePopover(); }
-    field = button.parentElement;
-    if (other) pop.showPopover();
-  }, true);
   pop.addEventListener("beforetoggle", (event) => {
     if (event.newState !== "open") {
       if (isNew(pop)) addTyped(form, pop, field); // typed, and then clicked away
@@ -152,12 +145,7 @@ function setUpPopover(form, pop) {
     load(form, pop, field);
     find?.("");
   });
-  pop.addEventListener("toggle", (event) => {
-    if (event.newState !== "open") return;
-    // Ready to type in, but not where that brings up a keyboard over the list.
-    if (!window.matchMedia("(pointer: coarse)").matches) typedIn(pop).focus({ preventScroll: true });
-    else if (field.contains(document.activeElement)) document.activeElement.blur();
-  });
+  pop.addEventListener("toggle", (event) => { if (event.newState === "open") readyToType(typedIn(pop), field); });
   pop.addEventListener("input", ({ target }) => {
     if (target === typedIn(pop)) {
       filter(form, pop);

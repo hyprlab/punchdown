@@ -50,7 +50,12 @@ def guess(service: dict) -> str:
 def offered() -> list[dict]:
     """Every kind, for a list to pick from."""
     return [
-        {"label": label, "options": [{"value": kind.key, "label": kind.label} for kind in of_family(family)]}
+        {
+            "heading": label,
+            "options": [
+                {"value": kind.key, "label": kind.label, "icon": kind.icon} for kind in of_family(family)
+            ],
+        }
         for family, label in FAMILIES.items()
     ]
 

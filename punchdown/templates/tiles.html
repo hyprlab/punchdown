@@ -59,7 +59,7 @@
   <article class="row row--tiles" data-item="{{ item.id }}" data-service="{{ item.service_id }}">
     {{ named(item) }}
     <span class="row-about tiles-about"></span>
-    <span class="row-actions"><select class="select" aria-label="{{ item.name }} is" disabled><option>Looking…</option></select>{{ act("chosen", "Apply", true) }}{{ act("leave", "Leave it out") }}</span>
+    <span class="row-actions"><button type="button" class="select" popovertarget="tiles-offers" data-label="{{ item.name }} is" disabled>Looking…</button>{{ act("chosen", "Apply", true) }}{{ act("leave", "Skip") }}</span>
   </article>
   {% endfor %}
 {% endcall %}
