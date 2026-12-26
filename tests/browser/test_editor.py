@@ -47,7 +47,6 @@ def test_marks_go_around_the_selection_and_off_again(page, area):
         ("Checklist", "- [ ] line"),
         ("Callout", "> [!NOTE]\n> line"),
         ("Bold", "line****"),
-        ("Table", "line\n\n| Name | Value |\n| --- | --- |\n|  |  |\n"),
         ("Link to a record", "line[["),
     ],
 )

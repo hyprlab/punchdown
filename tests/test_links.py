@@ -37,6 +37,16 @@ def test_renaming_takes_the_links_along(app, client, post, admin):
     assert "About" in linked_from(client, f"/assets/{server}")
 
 
+def test_a_link_with_words_of_its_own_in_a_table(app, client, post, admin):
+    server = add(post, "pve1")
+    table = "| Where |\n| --- |\n| [[pve1\\|the server]] |"
+    document = write(post, "Map", table)
+    assert "Map" in linked_from(client, f"/assets/{server}")
+    assert ">the server</a></td>" in client.get(f"/docs/{document}").get_data(as_text=True)
+    post(f"/assets/{server}", {"name": "pve2"})
+    assert body(app, document) == table.replace("pve1", "pve2")
+
+
 def test_a_name_another_record_has_keeps_its_links(app, post, admin):
     add(post, "tank", "nas")
     second = write(post, "tank")

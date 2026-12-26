@@ -37,6 +37,28 @@ export function lineAt(area) {
   return { start, line: value.slice(start, end === -1 ? undefined : end), before: value.slice(start, at) };
 }
 
+// A field as tall as its text (panel.css): a copy of the text beside it, out of sight, makes the room.
+export function growing(text, label) {
+  const el = document.createElement("div");
+  const area = document.createElement("textarea");
+  el.className = "grow";
+  el.dataset.text = text;
+  Object.assign(area, { rows: 1, value: text });
+  area.setAttribute("aria-label", label);
+  area.addEventListener("input", () => { el.dataset.text = area.value; });
+  el.append(area);
+  return el;
+}
+
+// Whether the cursor is on the first line as drawn (-1) or the last (1).
+export function atEdge(area, way) {
+  const { value, selectionStart: from, selectionEnd: to } = area;
+  if (from !== to) return false;
+  const rest = way > 0 ? value.slice(to) : value.slice(0, from);
+  if (!rest || rest.includes("\n")) return !rest;
+  return caretBox(area, from).top === caretBox(area, way > 0 ? value.length : 0).top;
+}
+
 const COPIED = ["fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing", "paddingTop", "paddingRight", "paddingBottom",
   "paddingLeft", "borderTopWidth", "borderLeftWidth", "tabSize"];
 

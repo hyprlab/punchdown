@@ -1,0 +1,65 @@
+/* Writing a document: the editor in its panel, and the page that shows how it will look. */
+
+.panel-form--document .panel-body { gap: 14px; padding-bottom: 0; }
+.starters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.starters .field-label { margin: 0 4px 0 0; }
+.editor { flex: 1; min-height: 320px; display: flex; flex-direction: column; margin: 0 -20px; border-top: 1px solid var(--line); }
+.editor-tools { display: flex; flex-wrap: wrap; gap: 1px; padding: 5px 14px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.editor-help { margin-left: auto; }
+.editor.is-dropping { box-shadow: inset 0 0 0 2px var(--accent); }
+.editor-tools .iconbtn:disabled { opacity: .3; }
+
+/* ————— The text, and the tables in it (editor-flow.js) ————— */
+.editor-flow { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 16px 0; overflow-y: auto; font-size: 14.5px; line-height: 1.65; tab-size: 2; }
+.editor-flow > .grow { flex: none; }
+.editor-flow > .grow:last-child { flex: 1 0 auto; }
+/* A field as tall as its text: the copy after it makes the room, so the two are set alike. */
+.grow { display: grid; min-width: 0; }
+.grow::after { content: attr(data-text) " "; visibility: hidden; pointer-events: none; }
+.grow::after, .grow > textarea { grid-area: 1 / 1; min-width: 0; padding: 0 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.grow > textarea { width: 100%; border: 0; outline: none; resize: none; background: none; font: inherit; text-align: inherit; overflow: hidden; }
+.grow > textarea::placeholder { color: var(--faint); }
+.editor-flow.is-all { background: var(--wash); }
+.editor-flow.is-all textarea::selection { background: none; color: inherit; }
+
+.editor-table { position: relative; flex: none; margin: 4px 0 10px; padding: 8px 30px 18px 20px; font-size: 14px; line-height: 1.5; }
+.editor-table-scroll { overflow-x: auto; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
+.editor-table table { width: 100%; border-collapse: collapse; }
+.editor-table :is(th, td) { min-width: 84px; height: 1px; padding: 0; text-align: left; vertical-align: top; }
+.editor-table :is(th, td) + :is(th, td) { border-left: 1px solid var(--line); }
+.editor-table tr + tr > td { border-top: 1px solid var(--line); }
+.editor-table th { font-weight: 650; background: var(--panel); }
+.editor-table :is(th, td):focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+.editor-table .grow { height: 100%; }
+/* Only the text says how wide a column is, not the field's own width. */
+.editor-table .grow > textarea { width: 0; min-width: 100%; }
+.editor-table .grow::after, .editor-table .grow > textarea { padding: 7px 10px; overflow-wrap: break-word; }
+
+.table-add, .table-handle { position: absolute; display: grid; place-items: center; border-radius: 6px; color: var(--faint); opacity: 0; transition: opacity .12s, background .12s, color .12s; }
+.editor-table:is(:hover, :focus-within) :is(.table-add, .table-handle), .table-handle[aria-expanded="true"] { opacity: 1; }
+.table-add { background: var(--field); }
+.table-add svg { width: 12px; height: 12px; }
+.table-add--column { top: 8px; right: 9px; bottom: 18px; width: 16px; }
+.table-add--row { left: 20px; right: 30px; bottom: 0; height: 14px; }
+.table-handle { z-index: 1; width: 26px; height: 16px; background: var(--surface); border: 1px solid var(--line-strong); }
+.table-handle svg { width: 14px; height: 14px; }
+.table-handle--column { top: 0; left: 0; transform: translateX(-50%); }
+.table-handle--row { top: 0; left: 20px; transform: translate(-50%, -50%) rotate(90deg); }
+@media (hover: hover) { :is(.table-add, .table-handle):hover { color: var(--ink); background: var(--pressed); } }
+.table-menu { min-width: 180px; padding: 5px; }
+@media (pointer: coarse) {
+  .editor-flow, .editor-table { font-size: 16px; }
+  .table-handle { width: 34px; height: 22px; }
+}
+
+/* ————— How it will look ————— */
+.preview-toggle { display: none; }
+.pane--preview { max-width: 832px; margin: 0 auto; }
+.preview-note { margin-bottom: 18px; font-size: 12.5px; color: var(--faint); }
+/* The page and its preview take turns with the text where they don't fit side by side. */
+@media (max-width: 1180px) {
+  .preview-toggle { display: inline-flex; }
+  html.shows-preview .panel[data-wide] .panel-body { display: none; }
+  html.shows-preview .panel[data-wide] .panel-preview { display: block; }
+}
+.panel-preview { display: none; flex: 1; min-height: 0; overflow-y: auto; padding: 20px; }

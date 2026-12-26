@@ -249,6 +249,10 @@ highlighting. The help button in the editor shows all of it with examples. This 
 A link to something that isn't written yet offers to write it. Images and other
 files can be pasted, dropped or chosen; they are only served to someone signed in.
 
+A table is drawn as one while you write. The buttons at a row and a column add, move, align and
+delete them, and the + at its edges adds one more. Cells copied from a spreadsheet can be pasted,
+into a table or as a new one.
+
 What is typed is kept in the browser until it is saved, so closing the panel or the
 page loses nothing. Passwords are left out of that.
 
@@ -462,6 +466,8 @@ write.
 | Ctrl S, Ctrl Enter | a form | Save |
 | Ctrl B, Ctrl I, Ctrl E | the editor | Bold, italic, code |
 | Tab, Shift Tab | a list in the editor | Indent, and back |
+| Tab, Enter | a table in the editor | The next cell, the one below; after the last a new row |
+| Shift Enter | a table in the editor | A new line in the cell |
 | Esc | a form, a search, a dialog | Close it |
 
 ## Troubleshooting

@@ -4,7 +4,7 @@
 import { api } from "../ui/js/api.js";
 import { setUpChoices } from "./choices.js";
 import { followLinks } from "./connected.js";
-import { setUpEditor } from "./editor.js";
+import { setUpDocument } from "./editor.js";
 import { onForm } from "./panel.js";
 
 const WAIT = 220;
@@ -23,26 +23,22 @@ function article() {
 }
 
 // The preview keeps level with the text: as far down as the text is.
-function follow(area, box) {
-  const room = area.scrollHeight - area.clientHeight;
-  const share = room > 0 ? area.scrollTop / room : 0;
+function follow(text, box) {
+  const room = text.scrollHeight - text.clientHeight;
+  const share = room > 0 ? text.scrollTop / room : 0;
   if (box.closest(".panel")) box.scrollTop = share * (box.scrollHeight - box.clientHeight);
   else window.scrollTo(0, share * (document.documentElement.scrollHeight - window.innerHeight));
 }
 
-function setUpStarters(form, area) {
+function setUpStarters(form, flow) {
   const starters = form.querySelector("#starters");
   if (!starters) return;
-  const sync = () => { starters.hidden = Boolean(area.value.trim()); };
+  const sync = () => { starters.hidden = Boolean(flow.store.value.trim()); };
   starters.addEventListener("click", (event) => {
     const button = event.target.closest("[data-starter]");
-    if (!button) return;
-    area.value = button.dataset.starter;
-    area.dispatchEvent(new Event("input", { bubbles: true }));
-    area.focus();
-    area.setSelectionRange(0, 0);
+    if (button) flow.write(button.dataset.starter);
   });
-  area.addEventListener("input", sync);
+  form.addEventListener("input", sync);
   sync();
 }
 
@@ -87,10 +83,9 @@ function renderer(form, title, prose) {
 }
 
 onForm("document", (form) => {
-  const area = form.elements.body;
+  const flow = setUpDocument(form.elements.body);
   setUpChoices(form);
-  setUpEditor(area);
-  setUpStarters(form, area);
+  setUpStarters(form, flow);
   setUpToggle(form.querySelector("#preview-toggle"));
   const { note, title, prose } = article();
   const narrow = window.matchMedia("(max-width: 1180px)");
@@ -109,7 +104,7 @@ onForm("document", (form) => {
   };
   const soon = () => { clearTimeout(timer); timer = setTimeout(render, WAIT); };
   form.addEventListener("input", soon);
-  area.addEventListener("scroll", () => follow(area, narrow.matches ? inPanel : preview), { passive: true });
+  flow.el.addEventListener("scroll", () => follow(flow.el, narrow.matches ? inPanel : preview), { passive: true });
   narrow.addEventListener("change", place);
   place();
   render();
@@ -119,7 +114,7 @@ onForm("document", (form) => {
   const showPane = () => { if (!narrow.matches) { pane.hidden = false; preview.hidden = true; } };
   const search = document.getElementById("search-input");
   search.addEventListener("input", showPane);
-  area.addEventListener("focus", place);
+  flow.el.addEventListener("focusin", place);
 
   return () => {
     stop();

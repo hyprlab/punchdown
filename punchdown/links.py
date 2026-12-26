@@ -18,7 +18,8 @@ from .library import Asset, Document, Link
 from .models import db
 
 # Not in code: see strip_code().
-WIKI = re.compile(r"\[\[([^\[\]|#\n]{1,200})(?:#([^\[\]|\n]{1,200}))?(?:\|([^\[\]\n]{1,200}))?\]\]")
+# In a table the | before the words is written \|, which is no part of the name.
+WIKI = re.compile(r"\[\[([^\[\]|#\n]{1,200}?)(?:#([^\[\]|\n]{1,200}?))?(?:\\?\|([^\[\]\n]{1,200}))?\]\]")
 ADDRESS = re.compile(r"\]\(/(docs|assets)/(\d{1,12})(?:[-#?][^)\s]*)?\)")
 CODE = re.compile(r"(^|\n)(```|~~~).*?\n\2[^\n]*|`[^`\n]+`", re.S)
 PREFIXES = {"docs": "document", "assets": "asset"}

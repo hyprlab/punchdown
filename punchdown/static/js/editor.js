@@ -1,20 +1,21 @@
 /* Writing Markdown in a textarea: the toolbar, the usual keys, lists that go
  * on by themselves, [[ and # with suggestions, and files pasted or dropped. */
 import { toastError } from "../ui/js/toast.js";
+import { selectsAll } from "./editor-all.js";
+import { Flow } from "./editor-flow.js";
 import { caretBox, insert, lineAt, replace, wrap } from "./editor-text.js";
 import { sendFile } from "./files.js";
 import { endSuggest, lookUp, suggest, suggestKey } from "./suggest.js";
+import { writeTable } from "./tables.js";
 
 const WRAPS = { bold: "**", italic: "*", code: "`" };
 const PREFIXES = { heading: "## ", list: "- ", numbered: "1. ", tasks: "- [ ] ", quote: "> [!NOTE]\n> " };
-const TABLE = "| Name | Value |\n| --- | --- |\n|  |  |\n";
 const KEYS = { b: "bold", i: "italic", e: "code" };
 
 function useTool(area, name, pickFile) {
   area.focus();
   if (WRAPS[name]) wrap(area, WRAPS[name]);
   else if (PREFIXES[name]) prefix(area, PREFIXES[name]);
-  else if (name === "table") insert(area, `${lineAt(area).before ? "\n\n" : ""}${TABLE}`);
   else if (name === "link") insert(area, "[[");
   else if (name === "image") pickFile();
 }
@@ -48,17 +49,21 @@ function indent(area, event) {
   else replace(area, start, start, "  ");
 }
 
-function onKey(area, event) {
+function onKey(area, event, flow) {
   if (suggestKey(event)) return;
   const tool = (event.ctrlKey || event.metaKey) && KEYS[event.key.toLowerCase()];
   if (tool) {
     event.preventDefault();
     wrap(area, WRAPS[tool]);
-  } else if (event.key === "Enter" && !event.shiftKey && !event.ctrlKey && !event.metaKey) {
-    continueList(area, event);
-  } else if (event.key === "Tab") {
-    indent(area, event);
+  } else if (!flow?.key(area, event) && !flow?.viewOf(area)) {
+    // In a table Enter and Tab are the table's.
+    writeOn(area, event);
   }
+}
+
+function writeOn(area, event) {
+  if (event.key === "Tab") indent(area, event);
+  else if (event.key === "Enter" && !event.shiftKey && !event.ctrlKey && !event.metaKey) continueList(area, event);
 }
 
 // What is being typed after [[ or #, up to the cursor.
@@ -85,41 +90,89 @@ async function offer(area) {
   });
 }
 
-async function addFiles(area, files) {
+// current(): the field to write in once a file is there, which may be another by then.
+async function addFiles(current, files) {
   for (const file of files) {
     try {
       const { markdown } = await sendFile("/files", file);
-      insert(area, `${lineAt(area).before ? "\n" : ""}${markdown}\n`);
+      const area = current();
+      const inCell = Boolean(area.closest("table"));
+      insert(area, inCell ? markdown : `${lineAt(area).before ? "\n" : ""}${markdown}\n`);
     } catch (err) {
       toastError(err);
     }
   }
 }
 
-export function setUpEditor(area) {
-  const box = area.closest(".editor") || area;
-  const chooser = box.querySelector?.("input[type=file]");
-  area.addEventListener("keydown", (event) => onKey(area, event));
-  area.addEventListener("input", () => offer(area));
-  area.addEventListener("blur", endSuggest);
-  area.addEventListener("scroll", endSuggest);
-  area.addEventListener("paste", (event) => {
-    if (!event.clipboardData.files.length) return;
-    event.preventDefault();
-    addFiles(area, [...event.clipboardData.files]);
-  });
-  area.addEventListener("dragover", (event) => {
+// Cells copied from a spreadsheet, as a table; null for anything else.
+function copiedCells(data) {
+  const text = data.getData("text/plain").replace(/\r?\n$/, "");
+  if (!text.includes("\t") || !data.getData("text/html").includes("<table")) return null;
+  const rows = text.split(/\r?\n/).map((line) => line.split("\t"));
+  const width = Math.max(...rows.map((row) => row.length));
+  return writeTable({ rows: rows.map((row) => Array.from({ length: width }, (_, at) => row[at] ?? "")), aligns: Array(width).fill("") });
+}
+
+function onPaste(event, current, flow) {
+  const { files } = event.clipboardData;
+  const view = flow?.viewOf(event.target);
+  const cells = flow && !view && copiedCells(event.clipboardData);
+  if (view?.paste(event.target, event)) return;
+  if (!cells && !files.length) return;
+  event.preventDefault();
+  if (cells) flow.insertTable(cells); // a spreadsheet puts a picture of them there too
+  else addFiles(current, [...files]);
+}
+
+// What any field that takes Markdown has, whether it is one field (root) or several in it.
+function listen(root, current, flow) {
+  const box = root.closest(".editor") || root;
+  root.addEventListener("keydown", (event) => { if (event.target.matches("textarea")) onKey(event.target, event, flow); });
+  root.addEventListener("input", (event) => { flow?.typed(event.target, event); offer(current()); });
+  root.addEventListener("focusout", endSuggest);
+  root.addEventListener("scroll", endSuggest);
+  root.addEventListener("paste", (event) => onPaste(event, current, flow));
+  root.addEventListener("dragover", (event) => {
     if ([...event.dataTransfer.types].includes("Files")) { event.preventDefault(); box.classList.add("is-dropping"); }
   });
-  area.addEventListener("dragleave", () => box.classList.remove("is-dropping"));
-  area.addEventListener("drop", (event) => {
+  root.addEventListener("dragleave", () => box.classList.remove("is-dropping"));
+  root.addEventListener("drop", (event) => {
     box.classList.remove("is-dropping");
     if (!event.dataTransfer.files.length) return;
     event.preventDefault();
-    addFiles(area, [...event.dataTransfer.files]);
+    addFiles(current, [...event.dataTransfer.files]);
   });
-  chooser?.addEventListener("change", () => { addFiles(area, [...chooser.files]); chooser.value = ""; });
-  box.querySelectorAll?.("[data-tool]").forEach((button) => {
-    button.addEventListener("click", () => useTool(area, button.dataset.tool, () => chooser.click()));
+}
+
+// A field for Markdown as it is typed, with no toolbar.
+export const setUpEditor = (area) => listen(area, () => area);
+
+// The text of a document: its field gives way to one that has tables in it.
+export function setUpDocument(area) {
+  const box = area.closest(".editor");
+  const store = Object.assign(document.createElement("input"), { type: "hidden", name: area.name, value: area.value });
+  store.placeholder = area.placeholder;
+  const flow = new Flow(store, () => store.dispatchEvent(new Event("input", { bubbles: true })));
+  area.replaceWith(store, flow.el, flow.menu);
+  flow.shareMenu();
+  selectsAll(flow);
+  const current = () => flow.field();
+  listen(flow.el, current, flow);
+  flow.el.addEventListener("beforeinput", (event) => {
+    const way = { historyUndo: -1, historyRedo: 1 }[event.inputType];
+    if (way) { event.preventDefault(); flow.undo(way); }
   });
+  const chooser = box.querySelector("input[type=file]");
+  chooser.addEventListener("change", () => { addFiles(current, [...chooser.files]); chooser.value = ""; });
+  const buttons = [...box.querySelectorAll("[data-tool]")];
+  for (const button of buttons) {
+    const { tool } = button.dataset;
+    button.addEventListener("click", () => (tool === "table" ? flow.insertTable() : useTool(current(), tool, () => chooser.click())));
+  }
+  // A cell is one line of text: no heading, list or table goes in it.
+  flow.el.addEventListener("focusin", ({ target }) => {
+    const inTable = Boolean(flow.viewOf(target));
+    for (const button of buttons) button.disabled = inTable && (button.dataset.tool in PREFIXES || button.dataset.tool === "table");
+  });
+  return flow;
 }
