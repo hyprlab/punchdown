@@ -22,6 +22,38 @@ def test_it_is_beside_the_page_and_nothing_floats(page, form):
     expect(page.locator("dialog[open]")).to_have_count(0)
 
 
+HALFWAY = """() => {
+  const panel = document.getElementById("panel");
+  const [move] = panel.getAnimations();
+  move.pause();
+  move.currentTime = move.effect.getTiming().duration / 4;
+  const page = document.getElementById("content").getBoundingClientRect();
+  const left = panel.getBoundingClientRect().left;
+  const wide = document.documentElement.scrollWidth > innerWidth;
+  move.play();
+  return { width: page.width, gap: Math.abs(page.right - left), wide };
+}"""
+
+
+def test_the_page_moves_over_with_it(page):
+    page.goto("/hardware")
+    page.add_style_tag(content=".panel { animation-duration: 3s !important; }")
+    content = page.locator("#content")
+    whole = content.bounding_box()["width"]
+    page.keyboard.press("a")
+    expect(page.locator("#panel")).to_have_class(re.compile("is-opening"))
+    opening = page.evaluate(HALFWAY)
+    page.evaluate("document.getElementById('panel').getAnimations()[0].finish()")
+    beside = content.bounding_box()["width"]
+    page.evaluate("document.querySelector('[data-panel-close]').click()")
+    closing = page.evaluate(HALFWAY)
+    for moving in (opening, closing):
+        assert beside < moving["width"] < whole
+        assert moving["gap"] < 1 and not moving["wide"]
+    expect(page.locator("#panel")).to_be_hidden()
+    assert content.bounding_box()["width"] == whole
+
+
 def test_closing_keeps_a_draft(page, form):
     form.get_by_label("Tags", exact=True).fill("zfs,")
     page.locator("#panel").get_by_role("button", name="Close").click()

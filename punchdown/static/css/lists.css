@@ -95,6 +95,7 @@
 .fit { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; height: 24px; overflow: hidden; }
 .fit.is-fitted { flex-wrap: nowrap; }
 .fit > * { max-width: 100%; height: 24px; }
+.fit:not(.is-fitted) > * { flex: none; max-width: none; }
 .fit > .tag:not(.tag--more) { display: block; min-width: 0; overflow: hidden; line-height: 22px; text-overflow: ellipsis; }
 .fit > .tag::before { margin-right: 2px; }
 .fit > .tag--more { flex: none; cursor: pointer; }

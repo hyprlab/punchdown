@@ -58,6 +58,7 @@ export async function openPanel(url, { slide = true } = {}) {
   }
   leaveForm?.();
   const wasOpen = isOpen();
+  const width = panel.offsetWidth;
   slot.innerHTML = html;
   setSidebar(false);
   panel.inert = false;
@@ -65,6 +66,9 @@ export async function openPanel(url, { slide = true } = {}) {
   if (slide && !wasOpen) panel.classList.add("is-opening");
   remembered(url);
   start(slot.firstElementChild, url);
+  if (wasOpen && panel.offsetWidth !== width && !prefersReducedMotion()) {
+    panel.animate({ width: [`${width}px`, `${panel.offsetWidth}px`] }, { duration: 280, easing: "cubic-bezier(.2, .8, .3, 1)" });
+  }
 }
 
 function start(first, url) {
@@ -119,7 +123,7 @@ export function closePanel() {
   panel.inert = true;
   const gone = () => { panel.classList.remove("is-closing"); if (panel.inert) slot.replaceChildren(); };
   if (prefersReducedMotion()) gone();
-  else setTimeout(gone, 200); // as long as panel-out
+  else setTimeout(gone, 240); // as long as panel-out
   if (opener?.isConnected) opener.focus({ preventScroll: true });
 }
 

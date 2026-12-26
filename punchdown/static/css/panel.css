@@ -4,15 +4,19 @@
 
 :root { --panel-min: 420px; }
 .panel {
-  position: sticky; top: 0; z-index: 35; height: 100dvh; width: var(--panel-w, 460px); min-width: 0;
+  --wide: var(--panel-w, 460px);
+  position: sticky; top: 0; z-index: 35; height: 100dvh; width: var(--wide); min-width: 0;
   display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--line);
 }
-.panel[data-wide] { width: var(--panel-wide-w, max(var(--panel-min), 42vw)); }
+.panel[data-wide] { --wide: var(--panel-wide-w, max(var(--panel-min), 42vw)); }
 .panel[inert]:not(.is-closing) { display: none; }
 .panel.is-opening { animation: panel-in .28s cubic-bezier(.2, .8, .3, 1); }
-.panel.is-closing { animation: panel-out .2s ease-in both; }
-@keyframes panel-in { from { transform: translateX(100%); } }
-@keyframes panel-out { to { transform: translateX(100%); } }
+.panel.is-closing { animation: panel-out .24s cubic-bezier(.4, 0, .2, 1) both; }
+/* It takes its room as it comes and gives it back as it goes, so the page moves with it. */
+@keyframes panel-in { from { margin-right: calc(-1 * var(--wide)); } }
+@keyframes panel-out { to { margin-right: calc(-1 * var(--wide)); } }
+@keyframes panel-over { from { transform: translateX(100%); } }
+@keyframes panel-off { to { transform: translateX(100%); } }
 /* The gutter the page keeps for its scrollbar is beside the panel, so it takes the panel's color. */
 html:has(.panel:not([inert])) { background: var(--surface); }
 .panel.is-loading { opacity: .6; }
@@ -38,6 +42,8 @@ html.is-widening, html.is-widening * { cursor: col-resize !important; user-selec
 /* No room beside the page: the panel covers part of it, and on a phone all. */
 @media (max-width: 1180px) {
   .panel, .panel[data-wide] { position: fixed; inset: 0 0 0 auto; z-index: 46; width: min(560px, 92vw); box-shadow: var(--shadow-2); }
+  .panel.is-opening { animation-name: panel-over; }
+  .panel.is-closing { animation-name: panel-off; }
 }
 @media (max-width: 700px) {
   .panel, .panel[data-wide] { width: 100%; border-left: 0; padding-bottom: env(safe-area-inset-bottom); }
