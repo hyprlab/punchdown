@@ -2,12 +2,14 @@
 on its card."""
 
 import io
+import re
 
 import pytest
 from PIL import Image
 from playwright.sync_api import expect
 
 from .conftest import open_panel, wait_for_reload
+from .sample import photo
 
 
 def shot(name: str, color: str) -> dict:
@@ -162,3 +164,30 @@ def test_a_file_that_is_no_photo(page, form):
     )
     expect(page.locator("#toast")).to_have_text("A photo must be a JPEG, PNG or WebP image.")
     expect(form.locator(".gallery-item")).to_have_count(1)
+
+
+def test_the_images_in_a_text(page, api):
+    first, second = photo(api), photo(api)
+    text = f'![Front]({first})\n\n<img src="{second}" alt="Back">\n\n[![Linked]({first})](/hardware)'
+    page.goto(f"/docs/{api.doc('The rack', text)}")
+    box, count = page.locator("#lightbox"), page.locator(".lightbox-count")
+    page.locator("#pane").get_by_alt_text("Back").click()
+    expect(count).to_have_text("2 of 2")
+    page.keyboard.press("ArrowLeft")
+    expect(box.locator("img")).to_have_attribute("alt", "Front")
+    page.keyboard.press("Escape")
+    open_panel(page, "e", "document")
+    page.locator("#preview").get_by_alt_text("Front").click()
+    expect(count).to_have_text("1 of 2")
+    page.keyboard.press("Escape")
+    expect(box).to_be_hidden()
+    expect(page.locator("#panel [data-form]")).to_be_visible()  # only the photo closed
+    page.locator("#panel").get_by_role("button", name="Close").click()
+    page.locator("#pane").get_by_alt_text("Linked").click()
+    expect(page).to_have_url(re.compile("/hardware$"))
+
+
+def test_an_image_in_notes(page, api):
+    page.goto(f"/assets/{api.asset('pve1', notes=f'![Front]({photo(api)})')}")
+    page.locator(".prose--notes img").click()
+    expect(page.locator("#lightbox img")).to_have_js_property("naturalWidth", 600)

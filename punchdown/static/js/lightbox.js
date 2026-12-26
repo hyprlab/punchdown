@@ -1,34 +1,48 @@
 /* The photos of a page, one at a time over all of the window: any link with
- * data-photo opens it, and the others on the page come before and after. */
+ * data-photo opens it, as does an image written in HTML in a text, and the
+ * others on the page come before and after. */
 import { closeDialog } from "../ui/js/dialogs.js";
 import { Zoom } from "./zoom.js";
 
 const box = document.getElementById("lightbox");
+const PHOTO = "[data-photo], .prose img";
+const PAGES = "#pane, #preview, .panel-preview";
 let photos = [];
 let at = 0;
 let zoom = null;
+
+const addressOf = (photo) => photo.href || photo.src;
+const imageOf = (photo) => (photo.matches("img") ? photo : photo.querySelector("img"));
+
+// The photo a click was on. An image in a link of its own goes where that goes.
+function photoAt(target) {
+  const photo = target.closest(PHOTO);
+  const link = photo?.closest("a");
+  return photo?.closest(PAGES) && (!link || link.matches("[data-photo]")) ? link || photo : null;
+}
 
 const part = (name) => box.querySelector(`[data-lightbox="${name}"]`);
 
 function show(to) {
   at = (to + photos.length) % photos.length;
-  const link = photos[at];
+  const photo = photos[at];
   const img = part("photo");
   zoom.whole(false);
-  img.src = link.href;
-  img.alt = link.querySelector("img").alt || "Featured image";
-  part("whole").href = link.href;
+  img.src = addressOf(photo);
+  img.alt = imageOf(photo).alt || "Photo";
+  part("whole").href = addressOf(photo);
   part("count").textContent = photos.length > 1 ? `${at + 1} of ${photos.length}` : "";
   // The next ones are there by the time they are asked for.
-  for (const near of [1, -1]) new Image().src = photos[(at + near + photos.length) % photos.length].href;
+  for (const near of [1, -1]) new Image().src = addressOf(photos[(at + near + photos.length) % photos.length]);
 }
 
-function open(link) {
-  photos = [...document.querySelectorAll("#pane [data-photo]")];
+function open(photo) {
+  const all = [...photo.closest(PAGES).querySelectorAll(PHOTO)].map(photoAt);
+  photos = [...new Set(all.filter(Boolean))];
   for (const name of ["back", "next"]) part(name).hidden = photos.length < 2;
   box.showModal();
   part("frame").focus();
-  show(photos.indexOf(link));
+  show(photos.indexOf(photo));
 }
 
 function onKey(event) {
@@ -61,9 +75,9 @@ if (box) {
   box.addEventListener("keydown", onKey);
   box.addEventListener("close", () => { part("photo").removeAttribute("src"); });
   document.addEventListener("click", (event) => {
-    const link = event.target.closest("#pane [data-photo]");
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return; // a tab of its own, as any link
+    const photo = photoAt(event.target);
+    if (!photo || event.ctrlKey || event.metaKey || event.shiftKey) return; // a tab of its own, as any link
     event.preventDefault();
-    open(link);
+    open(photo);
   });
 }

@@ -93,3 +93,13 @@ def test_the_words_alone():
     text = "# Title\n\n**Bold** [[pve1|it]] and #tag `code`\n\n```\nblock\n```\n![alt](x.png)"
     assert markdown.plain(text) == "Title Bold it and #tag code block alt"
     assert markdown.plain("") == ""
+
+
+def test_an_image_opens_to_look_at(app):
+    with app.test_request_context():
+        html = markdown.render("![A plan](/files/x/plan.png)").html
+        assert html.startswith('<p><a data-photo href="/files/x/plan.png" target="_blank"')
+        linked = "[![A](/a.png)](/docs/1) ![B](/b.png)", '<a href="/docs/1">![A](/a.png)</a> ![B](/b.png)'
+        for text in linked:  # one in a link goes where that goes
+            shown = markdown.render(text).html
+            assert shown.count("data-photo") == 1 and 'data-photo href="/b.png"' in shown

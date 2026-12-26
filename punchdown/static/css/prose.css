@@ -26,6 +26,8 @@ html[data-theme="dark"] {
 .prose .wikilink.is-missing { color: var(--muted); text-decoration-style: dashed; text-decoration-color: var(--faint); text-decoration-thickness: 1px; }
 .prose .hashtag { color: var(--muted); text-decoration: none; font-weight: 550; }
 @media (hover: hover) { .prose .hashtag:hover { color: var(--ink); } }
+.prose a[data-photo] { text-decoration: none; background: none; }
+.prose img:not(a:not([data-photo]) img) { cursor: zoom-in; }
 .prose img { height: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
 .prose ul, .prose ol { padding-left: 1.5em; }
 .prose li { margin-bottom: .3em; }

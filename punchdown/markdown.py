@@ -134,7 +134,24 @@ def _link_open(self, tokens, idx, options, env):
 def _image(self, tokens, idx, options, env):
     tokens[idx].attrSet("loading", "lazy")
     tokens[idx].attrSet("alt", self.renderInlineAsText(tokens[idx].children or [], options, env))
-    return self.renderToken(tokens, idx, options, env)
+    image = self.renderToken(tokens, idx, options, env)
+    if _in_link(tokens[:idx]):
+        return image
+    # To look at closely (lightbox.js), or in a tab of its own.
+    source = escape(tokens[idx].attrGet("src") or "")
+    return f'<a data-photo href="{source}" target="_blank" rel="noopener noreferrer">{image}</a>'
+
+
+def _in_link(before) -> bool:
+    """Whether what comes after these is in a link, of Markdown's or of HTML's."""
+    inside = False
+    for token in before:
+        tag = token.content.lower() if token.type == "html_inline" else ""
+        if token.type == "link_open" or tag.startswith(("<a ", "<a>")):
+            inside = True
+        elif token.type == "link_close" or tag.startswith("</a"):
+            inside = False
+    return inside
 
 
 def _wiki(self, tokens, idx, options, env):
