@@ -18,8 +18,8 @@ def test_the_first_screen_of_an_empty_library(page):
     expect(page.locator('#panel [data-form="kinds"]')).to_be_visible()
     expect(page).to_have_url(re.compile(r"/$"))
     page.keyboard.press("Escape")
-    page.get_by_role("link", name="Start the setup guide").click()
-    expect(page.locator(".page-title")).to_have_text("How it fits together")
+    page.get_by_role("button", name="Start the setup guide").click()
+    expect(page.locator("#guide-title")).to_have_text("How it fits together")
 
 
 def test_cards_and_list_views(page, api):

@@ -83,7 +83,7 @@ const FORWARD = {
     report = await ask("/import/csv", { save: "1" });
     wizard.stale = true;
     drawDone(report);
-    if (!wizard.inView) reloadWith("Imported");
+    if (!wizard.window.open) reloadWith("Imported");
     return "done";
   }),
 };

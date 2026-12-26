@@ -68,7 +68,8 @@ export function suggest(items, place, onPick) {
     button.item = item;
     list.append(button);
   });
-  document.body.append(list);
+  // Over a window, in it: what is outside can't be clicked.
+  (document.activeElement.closest("dialog") ?? document.body).append(list);
   const { offsetHeight: height, offsetWidth: width } = list;
   const under = place.bottom + 6 + height < window.innerHeight;
   list.style.top = `${under ? place.bottom + 6 : Math.max(8, place.top - height - 6)}px`;

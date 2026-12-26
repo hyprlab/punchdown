@@ -113,7 +113,7 @@
 /setup POST setup.submit
 /site.webmanifest GET site.manifest
 /software GET assets.software
-/start GET guide.page
+/start GET guide.address
 /start POST guide.finish
 /start/<key> GET guide.page
 /static/<path:filename> GET static

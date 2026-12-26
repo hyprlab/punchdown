@@ -116,17 +116,19 @@ onForm("document", (form) => {
   let timer = null;
   const { render, stop } = renderer(form, title, prose);
 
+  // In a window there is no page beside it.
+  const alone = () => narrow.matches || Boolean(form.closest("dialog"));
   const place = () => {
-    const home = narrow.matches ? inPanel : preview;
+    const home = alone() ? inPanel : preview;
     home.replaceChildren(note, cover, title, prose, gallery);
-    preview.hidden = narrow.matches;
-    pane.hidden = !narrow.matches;
-    if (!narrow.matches) document.documentElement.classList.remove("shows-preview");
+    preview.hidden = alone();
+    pane.hidden = !alone();
+    if (!alone()) document.documentElement.classList.remove("shows-preview");
   };
   const soon = () => { clearTimeout(timer); timer = setTimeout(render, WAIT); };
   const pictures = () => drawPictures(form, cover, gallery);
   form.addEventListener("input", () => { soon(); pictures(); });
-  flow.el.addEventListener("scroll", () => follow(flow.el, narrow.matches ? inPanel : preview), { passive: true });
+  flow.el.addEventListener("scroll", () => follow(flow.el, alone() ? inPanel : preview), { passive: true });
   narrow.addEventListener("change", place);
   place();
   pictures();
@@ -134,7 +136,7 @@ onForm("document", (form) => {
   // Saved right after a link was written, it is connected all the same.
   form.ready = () => { clearTimeout(timer); return render(); };
   // Search takes the pane back while it is used (search.js).
-  const showPane = () => { if (!narrow.matches) { pane.hidden = false; preview.hidden = true; } };
+  const showPane = () => { if (!alone()) { pane.hidden = false; preview.hidden = true; } };
   const search = document.getElementById("search-input");
   search.addEventListener("input", showPane);
   flow.el.addEventListener("focusin", place);

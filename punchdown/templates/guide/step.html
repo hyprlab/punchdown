@@ -1,0 +1,6 @@
+{#- A step of the setup guide, for its window (guide.js). -#}
+<div class="guide" data-title="{{ step.title }}">
+  <p class="guide-lede">{% block lede %}{% endblock %}</p>
+  {% block part %}{% endblock %}
+  <div class="guide-tips">{% block tips %}{% endblock %}</div>
+</div>

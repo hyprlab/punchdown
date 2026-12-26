@@ -1,9 +1,9 @@
 {#- What the steps of the guide share. -#}
 
-{# One thing worth knowing, beside the step. #}
+{# What is worth knowing, under the step. #}
 {% macro tip(title) %}
-<section class="rail-block tip">
-  <h3>{{ title }}</h3>
+<section>
+  <h5>{{ title }}</h5>
   <p>{{ caller() }}</p>
 </section>
 {% endmacro %}
@@ -28,7 +28,7 @@
 {% if records %}
 <section class="block" aria-labelledby="guide-added">
   <div class="block-head">
-    <h3 class="block-title" id="guide-added">In your library <span>{{ total }}</span></h3>
+    <h5 class="block-title" id="guide-added">In your library <span>{{ total }}</span></h5>
     {% if total > records|length %}<a class="btn btn--xs btn--quiet" href="{{ url }}">See all</a>{% endif %}
   </div>
   <div class="grid--list grid--recent">

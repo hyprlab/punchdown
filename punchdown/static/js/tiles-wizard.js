@@ -125,7 +125,7 @@ const FORWARD = {
     report = await api("/admin/tiles/bring", { plan: plan(), ways: ways(), save: true });
     wizard.stale = true;
     drawDone(report);
-    if (!wizard.inView) reloadWith("Connected to Tiles");
+    if (!wizard.window.open) reloadWith("Connected to Tiles");
     return "done";
   }),
 };

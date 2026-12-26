@@ -3,6 +3,7 @@
 
 {% macro head(title, icon_name=none) %}
 <div class="panel-head">
+  <button type="button" class="iconbtn panel-back" data-panel-close aria-label="Back" title="Back (Esc)">{{ icon("back") }}</button>
   {% if icon_name %}{{ icon(icon_name) }}{% endif %}
   <h2 class="panel-title" tabindex="-1">{{ title }}</h2>
   {{ caller() if caller else "" }}

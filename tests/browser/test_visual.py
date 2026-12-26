@@ -104,6 +104,10 @@ def _error(page):
     page.goto("/no-such-page")
 
 
+def guided(page):
+    expect(page.locator("#guide-body .guide")).to_be_visible()
+
+
 GUIDE = ("basics", "bring", "hardware", "software", "documents", "find")
 
 
@@ -147,7 +151,7 @@ SCREENS = {
     "tag": ("/tags/runbook", None),
     "trash": ("/trash", None),
     "labels": ("/labels", None),
-    **{f"guide-{step}": (f"/start/{step}", None) for step in GUIDE},
+    **{f"guide-{step}": (f"/?guide={step}", guided) for step in GUIDE},
 }
 # On every size, and only on the desktop.
 EVERYWHERE = [

@@ -61,10 +61,10 @@ them out of the image.
 | `.picture`, `.logos` | The icon and the photo in a form, and the logos offered for a name |
 | `.iconchooser`, `.iconpick` | The window where an icon is chosen, one of the few that float, and an icon in it |
 | `.doc-cover`, `.card-cover`, `.gallery` | A document's featured image on its page and card, and its photos |
-| `.lightbox` | Photos over the window, to look at closely: the other thing that floats |
+| `.lightbox` | Photos over the window, to look at closely |
 | `.art`, `.photo` | A chosen icon wherever one is drawn, and the photo on a page |
 | `.editor` | The Markdown editor |
-| `.guide`, `.guide-map`, `.tip` | The setup guide: its steps, the picture of how the library fits together, and what is worth knowing beside a step |
+| `#guide-modal`, `.guide`, `.guide-map`, `.guide-tips` | The setup guide: a window like the settings' with its steps in the rail, a step, the picture of how the library fits together, and what is worth knowing. The forms and the steps of Tiles are in it, in place of the step |
 | `.label` | A 4 × 1 inch label, in real units |
 
 ## Interface rules

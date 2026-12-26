@@ -115,7 +115,7 @@ running it.
   changed lately, warranties, renewals and certificates that end in the next 60 days or did in the
   last 30, and the hardware nothing is written about yet, with a button to write it.
 - The sidebar on the left, the page in the middle, and forms in a panel on the right whose width
-  can be dragged. Only the settings window floats.
+  can be dragged. Only the settings and the setup guide are windows over the page.
 - Rows or cards, sorting, filters, pinned records, and paging by button or by scrolling.
 - Deleting is undone with one click, or from the trash for 30 days.
 - A key for everything common ([Keyboard](DOCUMENTATION.md#keyboard)).

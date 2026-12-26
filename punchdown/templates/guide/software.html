@@ -1,13 +1,13 @@
-{% extends "guide/frame.html" %}
+{% extends "guide/step.html" %}
 {% from "guide/parts.html" import tip, kind_picks, added_block with context %}
 {% block lede %}Say where it runs and pick what it is.{% endblock %}
 {% block part %}
 {% if hosts %}
-<nav class="filters" aria-label="Runs on">
+<div class="filters" role="group" aria-label="Runs on">
   <span class="guide-on">Runs on</span>
-  {% for asset in hosts %}<a class="filter {{ 'is-active' if asset.id == host }}"{% if asset.id == host %} aria-current="true"{% endif %} href="{{ url_for('guide.page', key='software', host=asset.id) }}">{{ asset.name }}</a>{% endfor %}
-  <a class="filter {{ 'is-active' if not host }}"{% if not host %} aria-current="true"{% endif %} href="{{ url_for('guide.page', key='software', host=0) }}">Somewhere else</a>
-</nav>
+  {% for asset in hosts %}<button type="button" class="filter {{ 'is-active' if asset.id == host }}" aria-pressed="{{ 'true' if asset.id == host else 'false' }}" data-guide-show="{{ url_for('guide.page', key='software', host=asset.id) }}">{{ asset.name }}</button>{% endfor %}
+  <button type="button" class="filter {{ 'is-active' if not host }}" aria-pressed="{{ 'false' if host else 'true' }}" data-guide-show="{{ url_for('guide.page', key='software', host=0) }}">Somewhere else</button>
+</div>
 {% endif %}
 {{ kind_picks(common, "software", host) }}
 {{ added_block(added, total, url_for("assets.software")) }}

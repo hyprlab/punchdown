@@ -1,9 +1,9 @@
-{% extends "guide/frame.html" %}
+{% extends "guide/step.html" %}
 {% block lede %}Each one shows what it would add before it adds anything. They are in Settings too, under Library.{% endblock %}
 {% macro way(icon_name, title, about) %}
 <li class="guide-way">
   <span class="plate">{{ icon(icon_name) }}</span>
-  <div><h3>{{ title }}</h3><p>{{ about }}</p></div>
+  <div><h5>{{ title }}</h5><p>{{ about }}</p></div>
   {{ caller() }}
 </li>
 {% endmacro %}

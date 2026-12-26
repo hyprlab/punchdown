@@ -160,3 +160,4 @@ def init_app(app: Flask, version: str) -> None:
     app.add_template_filter(links.url_of, "url_of")
     app.add_template_global(find.operators, "search_operators")
     app.add_template_global(guide.waiting, "guide_waits")
+    app.add_template_global(guide.steps, "guide_steps")

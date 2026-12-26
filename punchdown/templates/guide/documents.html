@@ -1,4 +1,4 @@
-{% extends "guide/frame.html" %}
+{% extends "guide/step.html" %}
 {% from "guide/parts.html" import tip, added_block with context %}
 {% from "partials/lists.html" import unwritten_row with context %}
 {% block lede %}Documents are written in Markdown, from a blank page or a starter such as a how-to or a runbook.{% endblock %}
@@ -6,14 +6,14 @@
 <button type="button" class="btn btn--primary" data-panel="{{ url_for('documents.form') }}">{{ icon("plus") }}New document</button>
 {% if write %}
 <section class="block" aria-labelledby="guide-write">
-  <div class="block-head"><h3 class="block-title" id="guide-write">Nothing written about these yet</h3></div>
+  <div class="block-head"><h5 class="block-title" id="guide-write">Nothing written about these yet</h5></div>
   <div class="guide-write">{% for asset in write %}{{ unwritten_row(asset, running[asset.id]|length) }}{% endfor %}</div>
 </section>
 {% endif %}
 {{ added_block(added, total, url_for("documents.index")) }}
 <section class="block" aria-labelledby="guide-example">
   <div class="block-head">
-    <h3 class="block-title" id="guide-example">What you type, and what it becomes</h3>
+    <h5 class="block-title" id="guide-example">What you type, and what it becomes</h5>
     <a class="btn btn--xs btn--quiet" href="{{ url_for('documents.guide') }}">More Markdown</a>
   </div>
   <div class="mdguide-row">

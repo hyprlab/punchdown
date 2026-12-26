@@ -13,8 +13,8 @@ STEPS = ["basics", "bring", "hardware", "software", "documents", "find"]
 
 @pytest.fixture()
 def html(client, admin):
-    def get(step=""):
-        resp = client.get(f"/start{step and '/' + step}")
+    def get(step):
+        resp = client.get(f"/start/{step}")
         assert resp.status_code == 200
         return resp.get_data(as_text=True)
 
@@ -22,42 +22,42 @@ def html(client, admin):
 
 
 def in_sidebar(client) -> bool:
-    return "<span>Setup guide</span>" in client.get("/docs").get_data(as_text=True)
+    return re.search(r"data-guide>.*Setup guide</span>", client.get("/docs").text) is not None
 
 
-@pytest.mark.parametrize("step", STEPS)
-def test_each_step_leads_to_the_next(html, step):
-    page, at = html(step), STEPS.index(step)
-    assert re.findall(r'aria-current="step"><a href="/start/(\w+)"', page) == [step]
-    foot = page.partition('class="guide-foot"')[2]
-    links = re.findall(r'href="/start/(\w+)">(Back|Next)', foot)
-    around = [(STEPS[at - 1], "Back")] if at else []
-    assert links == around + ([(STEPS[at + 1], "Next")] if at < len(STEPS) - 1 else [])
-    assert ("Finish" in foot, "Skip the guide" in foot) == (step == "find", step != "find")
+def rail(client) -> list[str]:
+    return re.findall(r'data-guide-step="(\w+)"', client.get("/docs").text)
 
 
-def test_it_waits_in_the_sidebar_until_it_is_finished(client, csrf, admin):
-    assert in_sidebar(client)
-    resp = client.post("/start", data={"_csrf": csrf})
-    assert resp.status_code == 302 and resp.headers["Location"] == "/"
-    assert not in_sidebar(client)
-    # Settings > About still leads to it.
-    assert "Close the guide" in client.get("/start").get_data(as_text=True)
+def test_the_steps(client, html):
+    assert rail(client) == STEPS
+    for step in STEPS:
+        assert re.match(r'\s*<div class="guide" data-title="[A-Z]', html(step))
+
+
+def test_an_address_for_it(client, admin):
+    assert client.get("/start").headers["Location"] == "/?guide=basics"
+
+
+def test_it_waits_in_the_sidebar_until_it_is_finished(client, post, admin):
+    assert in_sidebar(client) and "Skip the guide" in client.get("/docs").text
+    assert post("/start").get_json() == {"ok": True}
+    assert not in_sidebar(client) and "Close the guide" in client.get("/docs").text
 
 
 def test_who_can_go_through_it(app, client, second_user):
     other, token = second_user
-    assert other.get("/start").status_code == 403
-    assert other.post("/start", data={"_csrf": token}).status_code == 403
+    assert other.get("/start/basics").status_code == 403
+    assert other.post("/start", headers={"X-CSRF": token}).status_code == 403
+    assert "guide-modal" not in other.get("/docs").text
     with app.app_context():
         User.query.filter_by(username="other@example.com").one().role = "editor"
         db.session.commit()
-    page = other.get("/start").get_data(as_text=True)
-    assert 'href="/start/hardware">Next' in page and "/start/bring" not in page
+    assert rail(other) == [step for step in STEPS if step != "bring"]
     assert other.get("/start/bring").status_code == 404
     # Finishing it for oneself leaves it to the admin.
     assert not in_sidebar(other)
-    other.post("/start", data={"_csrf": token})
+    assert other.post("/start", headers={"X-CSRF": token}).status_code == 200
     assert in_sidebar(client)
 
 

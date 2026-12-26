@@ -30,7 +30,7 @@ function remembered(url) {
   } catch { /* private browsing: a reload just doesn't bring the panel back */ }
 }
 
-async function load(url) {
+export async function load(url) {
   let response;
   try {
     // X-CSRF makes the server answer an error in JSON rather than with a page.
@@ -63,7 +63,7 @@ export async function openPanel(url, { slide = true } = {}) {
   setSidebar(false);
   panel.inert = false;
   panel.classList.remove("is-closing");
-  if (slide && !wasOpen) panel.classList.add("is-opening");
+  if (slide && !wasOpen && !panel.closest("dialog")) panel.classList.add("is-opening");
   remembered(url);
   start(slot.firstElementChild, url);
   if (wasOpen && panel.offsetWidth !== width && !prefersReducedMotion()) {
@@ -122,7 +122,7 @@ export function closePanel() {
   panel.classList.add("is-closing");
   panel.inert = true;
   const gone = () => { panel.classList.remove("is-closing"); if (panel.inert) slot.replaceChildren(); };
-  if (prefersReducedMotion()) gone();
+  if (prefersReducedMotion() || panel.closest("dialog")) gone();
   else setTimeout(gone, 240); // as long as panel-out
   if (opener?.isConnected) opener.focus({ preventScroll: true });
 }
@@ -150,7 +150,10 @@ async function send(form, force = false) {
     clearDraft(form.dataset.draft);
     remembered(null);
     // The setup guide adds one thing after another, so it stays.
-    if (saved.url === location.pathname || document.querySelector("[data-panel-stays]")) location.reload();
+    if (!panel.dispatchEvent(new Event("panel:saved", { cancelable: true }))) {
+      form.dataset.clean = JSON.stringify(collect(form));
+      closePanel();
+    } else if (saved.url === location.pathname) location.reload();
     else location.assign(saved.url);
   } catch (err) {
     setBusy(button, false);
@@ -181,12 +184,18 @@ function onClick(event) {
   }
 }
 
+// Open, with no window over it but the one it may be in.
+function inFront() {
+  const dialog = openDialogElement();
+  return isOpen() && (!dialog || dialog.contains(panel));
+}
+
 function onKey(event) {
-  if (openDialogElement() || !isOpen()) return;
+  if (!inFront()) return;
   if ((event.ctrlKey || event.metaKey) && (event.key === "s" || event.key === "Enter")) {
     event.preventDefault();
     slot.querySelector("form[data-form]")?.requestSubmit();
-  } else if (event.key === "Escape" && !event.defaultPrevented && !document.querySelector(":popover-open")) {
+  } else if (event.key === "Escape" && !event.defaultPrevented && !document.querySelector("dialog[open], :popover-open")) {
     closePanel();
   }
 }

@@ -1,5 +1,5 @@
 """The setup guide, in the browser: the library filled step by step with the
-forms it has everywhere, and Tiles connected without leaving it."""
+forms it has everywhere, and Tiles connected without leaving its window."""
 
 import pytest
 from playwright.sync_api import expect
@@ -9,39 +9,49 @@ from .conftest import PHONE, open_settings, wait_for_reload
 
 
 def step(page, title):
-    expect(page.locator(".page-title")).to_have_text(title)
-    page.wait_for_load_state()  # its scripts have run
+    expect(page.locator("#guide-title")).to_have_text(title)
+
+
+def at(page, key, title):
+    page.goto(f"/?guide={key}")
+    step(page, title)
 
 
 def onward(page, title):
-    page.get_by_role("link", name="Next", exact=True).click()
+    page.locator("#guide-next").click()
     step(page, title)
 
 
 def add(page, field, value):
-    """Fill the form that is open, save it, and be back in the guide."""
+    """Fill the form that is open, save it, and be back at the step."""
     page.locator(f'#panel [name="{field}"]').fill(value)
-    wait_for_reload(page, page.locator('#panel [type="submit"]').click)
+    page.locator('#panel [type="submit"]').click()
     expect(page.locator(".guide .row .card-link").first).to_have_text(value)
+    expect(page.locator("#panel")).to_be_hidden()
 
 
 @pytest.mark.parametrize("viewport", [None, PHONE])
 def test_filling_a_library(new_page, api, server, viewport):
     page = new_page(api, viewport=viewport)
-    page.goto("/start/hardware")
+    at(page, "hardware", "Add your hardware")
+    expect(page).to_have_url(server.url + "/")
     page.locator(".guide .kind", has_text="Server").click()
+    expect(page.locator("#guide-next")).to_be_hidden()
     add(page, "name", "pve1")
-    expect(page).to_have_url(server.url + "/start/hardware")
 
     onward(page, "Add what runs on it")
     page.locator(".guide .kind", has_text="App or service").click()
     expect(page.locator('#panel [data-chips="host_id"] .chipin')).to_have_text("pve1")
     add(page, "name", "Jellyfin")
-    # From the panel's own list of kinds, it runs there too.
+    # From the list of every kind, it runs there too.
     page.locator(".guide .kind", has_text="Something else").click()
     page.locator("#panel .kind", has_text="Database").click()
     expect(page.locator('#panel [data-chips="host_id"] .chipin')).to_have_text("pve1")
+    # Escape goes back to the step, and not out of the window.
     page.keyboard.press("Escape")
+    step(page, "Add what runs on it")
+    page.get_by_role("button", name="Somewhere else").click()
+    expect(page.get_by_role("button", name="Somewhere else")).to_have_attribute("aria-pressed", "true")
 
     onward(page, "Write it down")
     page.get_by_role("button", name="Write about pve1").click()
@@ -49,9 +59,56 @@ def test_filling_a_library(new_page, api, server, viewport):
     expect(page.locator(".guide")).not_to_contain_text("Nothing written about these yet")
 
     onward(page, "Find it again")
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.get_by_role("button", name="Finish").click()
-    step(page, "Welcome back, Ada")
+    expect(page.locator(".page-title")).to_have_text("Welcome back, Ada")
+    expect(page.locator(".host .guest")).to_have_count(1)
+    expect(page.locator("#guide-modal")).to_be_hidden()
+
+
+def test_writing_a_document_in_it(page, api):
+    """What the form shows beside the page has its place in the window."""
+    api.asset("Jellyfin", "service")
+    at(page, "documents", "Write it down")
+    page.locator(".guide").get_by_role("button", name="New document").click()
+    page.locator('#panel [name="title"]').fill("Films")
+    page.locator("#panel .editor-flow textarea").first.press_sequentially("Runs [[Jel")
+    page.locator("#guide-modal .suggest button").click()
+    page.get_by_role("button", name="Preview").click()
+    expect(page.locator("#guide-modal .panel-preview .prose")).to_have_text("Runs Jellyfin")
+    # A reload brings both back, with what was typed.
+    wait_for_reload(page, lambda: page.evaluate("location.reload()"))
+    expect(page.locator('#guide-modal [name="title"]')).to_have_value("Films")
+    # Another step leaves it, as a draft.
+    page.locator('[data-guide-step="hardware"]').click()
+    step(page, "Add your hardware")
+    expect(page.locator(".toast")).to_contain_text("Kept as a draft")
+
+
+def test_closing_it(page):
+    """The page behind is drawn again with what was added, and has its panel back."""
+    at(page, "hardware", "Add your hardware")
+    page.locator(".guide .kind", has_text="NAS").click()
+    add(page, "name", "vault")
+    wait_for_reload(page, lambda: page.keyboard.press("Escape"))
+    expect(page.locator("#guide-modal")).to_be_hidden()
+    expect(page.locator(".row-title")).to_have_text("vault")
+    page.goto("/hardware")
+    page.locator("#add-asset").click()
+    expect(page.locator(".shell > #panel")).to_be_visible()
+    expect(page.locator(".panel-back")).to_be_hidden()
+
+
+def test_an_icon_and_a_form_closed_with_the_window(page):
+    at(page, "hardware", "Add your hardware")
+    page.locator(".guide .kind", has_text="NAS").click()
+    page.locator("#panel [data-icon-field] .btn").first.click()
+    expect(page.locator("#icon-chooser")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(page.locator("#icon-chooser")).to_be_hidden()
+    expect(page.locator('#panel [name="name"]')).to_be_visible()
+    page.locator("#guide-modal .panel-head").get_by_role("button", name="Close").click()
+    expect(page.locator("#guide-modal")).to_be_hidden()
+    expect(page.locator("#panel")).to_be_hidden()
 
 
 @pytest.fixture()
@@ -74,41 +131,42 @@ def through_tiles(page, tiles):
 
 
 def test_connecting_to_tiles(page, tiles):
-    page.goto("/start/bring")
+    at(page, "bring", "Bring in what you already have")
     page.get_by_role("button", name="Connect to Tiles").click()
-    expect(page.locator("#settings-modal")).to_be_hidden()
-    expect(page.locator(".guide-foot")).to_be_hidden()
+    expect(page.locator("#guide-modal #tiles-panel")).to_be_visible()
+    expect(page.locator("#guide-next")).to_be_hidden()
     # Back out of it, and in again.
-    page.get_by_role("button", name="Back to the guide").click()
+    page.keyboard.press("Escape")
+    expect(page.locator("#tiles-panel")).to_be_hidden()
     expect(page.get_by_role("button", name="Connect to Tiles")).to_be_focused()
     page.keyboard.press("Enter")
-    # The settings window over it leaves it as it is.
-    open_settings(page, "appearance")
-    page.keyboard.press("Escape")
     through_tiles(page, tiles)
     page.get_by_role("link", name="Continue").click()
     step(page, "Add your hardware")
     onward(page, "Add what runs on it")
     expect(page.locator(".guide .row .card-link")).to_have_text("Karakeep")
-    page.goto("/start/bring")
+    page.locator('[data-guide-step="bring"]').click()
     expect(page.locator(".guide-way").first).to_contain_text("Connected, 1 service matched.")
 
 
 def test_leaving_tiles_half_way(page, tiles):
-    page.goto("/start/bring")
+    at(page, "bring", "Bring in what you already have")
     page.get_by_role("button", name="Connect to Tiles").click()
     page.get_by_label("Connection link").fill(tiles.link)
     page.locator("#tiles-next").click()
     expect(page.get_by_label("Add Karakeep")).to_be_visible()
-    wait_for_reload(page, page.get_by_role("button", name="Back to the guide").click)
+    wait_for_reload(page, page.locator('[data-guide-step="hardware"]').click)
+    step(page, "Add your hardware")
+    page.locator("#guide-back").click()
     page.get_by_role("button", name="Match your services").click()
     expect(page.get_by_label("Add Karakeep")).to_be_visible()
 
 
-def test_the_settings_window_still_has_it(page, tiles):
-    """On the guide's own page too, where its steps can be in either place."""
-    page.goto("/start/bring")
+def test_the_settings_still_have_tiles(page, tiles):
+    at(page, "bring", "Bring in what you already have")
     page.get_by_role("button", name="Connect to Tiles").click()
+    page.locator("#tiles-panel [data-close]").click()
+    expect(page.locator("#guide-modal")).to_be_hidden()
     open_settings(page, "tiles")
     page.locator("#tiles-open").click()
     expect(page.locator("#settings-modal #tiles-panel")).to_be_visible()
@@ -119,7 +177,7 @@ def test_the_settings_window_still_has_it(page, tiles):
 
 
 def test_a_spreadsheet(page):
-    page.goto("/start/bring")
+    at(page, "bring", "Bring in what you already have")
     page.get_by_role("button", name="Import a CSV file").click()
     page.locator("#csv-paste").fill("Name,Type\nnas1,NAS")
     forward = page.locator("#csv-next")
@@ -133,7 +191,19 @@ def test_a_spreadsheet(page):
     expect(page.locator(".guide .row .card-link")).to_have_text("nas1")
 
 
+def test_hyprvolt_is_in_the_settings_over_it(page):
+    at(page, "bring", "Bring in what you already have")
+    page.get_by_role("button", name="Import from Hyprvolt").click()
+    expect(page.locator("#import-form")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(page.locator("#settings-modal")).to_be_hidden()
+    step(page, "Bring in what you already have")
+
+
 def test_the_way_back_to_it(page):
     open_settings(page, "about")
-    page.get_by_role("link", name="Setup guide").click()
+    page.get_by_role("button", name="Setup guide").click()
     step(page, "How it fits together")
+    expect(page.locator("#settings-modal")).to_be_hidden()
+    wait_for_reload(page, page.get_by_role("button", name="Close the guide").click)
+    expect(page.locator("#guide-modal")).to_be_hidden()

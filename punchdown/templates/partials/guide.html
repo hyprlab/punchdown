@@ -1,0 +1,28 @@
+{# The setup guide (guide.js): the window the settings have, with the steps in
+   its rail. A step comes from guide.py when it is shown, and a form or the
+   steps of Tiles take its place. #}
+{% from "ui/buttons.html" import close_button with context %}
+<dialog class="modal" id="guide-modal" aria-labelledby="guide-name">
+  <div class="settings">
+    <nav class="settings-nav" aria-labelledby="guide-name">
+      <div class="settings-nav-head"><h3 class="settings-nav-title" id="guide-name">Setup guide</h3></div>
+      <ol class="settings-nav-list">
+        {% for step in guide_steps() %}
+        <li><button type="button" class="settings-navitem" data-guide-step="{{ step.key }}">{{ icon(step.icon) }}<span>{{ step.label }}</span>{{ icon("tick", "guide-tick") }}</button></li>
+        {% endfor %}
+      </ol>
+      <button type="button" class="btn btn--quiet guide-skip" data-guide-end>{{ "Skip" if guide_waits() else "Close" }} the guide</button>
+    </nav>
+    <div class="settings-main">
+      <header class="settings-head">
+        <h4 class="settings-head-title" id="guide-title" tabindex="-1"></h4>
+        {{ close_button(title="Close (Esc)") }}
+      </header>
+      <div class="settings-pane is-active" id="guide-body" aria-live="polite"></div>
+      <footer class="steps-foot">
+        <button type="button" class="btn btn--quiet" id="guide-back">Back</button>
+        <button type="button" class="btn btn--primary" id="guide-next">Next</button>
+      </footer>
+    </div>
+  </div>
+</dialog>

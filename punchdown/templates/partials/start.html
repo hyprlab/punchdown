@@ -4,7 +4,7 @@
   <h2 class="empty-title">{{ app_tagline }}</h2>
   {% if current_user.may_edit %}
   <p class="empty-text">Add the hardware and software you run, then write documents and connect them to it.</p>
-  <a class="btn btn--primary" href="{{ url_for('guide.page') }}">Start the setup guide</a>
+  <button type="button" class="btn btn--primary" data-guide>Start the setup guide</button>
   <div class="starts">
     <button type="button" class="start" data-panel="{{ url_for('assets.choose') }}">{{ icon("hardware") }}<strong>Add what you have</strong><span>Hardware or software, from a list</span></button>
     <button type="button" class="start" data-panel="{{ url_for('documents.form') }}">{{ icon("document") }}<strong>Write a document</strong><span>Markdown, from blank or a starter</span></button>

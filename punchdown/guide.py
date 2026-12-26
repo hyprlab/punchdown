@@ -1,19 +1,20 @@
-"""The setup guide: a page for each part of the library, which says how it
-works and has the real forms to fill it with. It opens after the first-run
-setup and waits in the admin's sidebar until it is finished or skipped; after
-that Settings > About has it."""
+"""The setup guide: a window like the settings, with a step for each part of the
+library, which says how it works and has the real forms to fill it with. It
+opens after the first-run setup and waits in the admin's sidebar until it is
+finished or skipped; after that Settings > About has it."""
 
 from typing import NamedTuple
 
-from flask import Blueprint, abort, redirect, request, url_for
+from flask import Blueprint, abort, jsonify, redirect, render_template, request, url_for
 from flask_login import current_user
 
-from . import main, markdown, numbering, shell
+from . import main, markdown, numbering
 from .catalog import KINDS, of_family
 from .library import Asset, Document
 from .models import get_setting, set_setting
 from .query import quoted
 from .security import editor_required
+from .tiles import settings as tiles
 
 bp = Blueprint("guide", __name__, url_prefix="/start")
 
@@ -43,16 +44,17 @@ systemctl status backup
 class Step(NamedTuple):
     key: str
     label: str
+    icon: str
     title: str
 
 
 STEPS = (
-    Step("basics", "How it works", "How it fits together"),
-    Step("bring", "Bring it in", "Bring in what you already have"),
-    Step("hardware", "Hardware", "Add your hardware"),
-    Step("software", "Software", "Add what runs on it"),
-    Step("documents", "Documents", "Write it down"),
-    Step("find", "Find it", "Find it again"),
+    Step("basics", "How it works", "guide", "How it fits together"),
+    Step("bring", "Bring it in", "upload", "Bring in what you already have"),
+    Step("hardware", "Hardware", "hardware", "Add your hardware"),
+    Step("software", "Software", "software", "Add what runs on it"),
+    Step("documents", "Documents", "document", "Write it down"),
+    Step("find", "Find it", "search", "Find it again"),
 )
 
 
@@ -71,31 +73,27 @@ def steps() -> list[Step]:
 
 
 @bp.get("")
+@editor_required
+def address():
+    """A link to it: the window is over the dashboard."""
+    return redirect(url_for("main.index", guide=STEPS[0].key))
+
+
 @bp.get("/<key>")
 @editor_required
-def page(key="basics"):
-    shown = steps()
-    at = next((n for n, step in enumerate(shown) if step.key == key), None)
-    if at is None:
-        abort(404)
-    return shell.page(
-        f"guide/{key}.html",
-        steps=shown,
-        step=shown[at],
-        at=at,
-        before=shown[at - 1] if at else None,
-        after=shown[at + 1] if at + 1 < len(shown) else None,
-        **(CONTEXT[key]() if key in CONTEXT else {}),
-    )
+def page(key):
+    """One step, for the window (guide.js)."""
+    step = next((step for step in steps() if step.key == key), None) or abort(404)
+    return render_template(f"guide/{key}.html", step=step, **(CONTEXT[key]() if key in CONTEXT else {}))
 
 
 @bp.post("")
 @editor_required
 def finish():
-    """Finished or skipped: out of the sidebar, and on to the dashboard."""
+    """Finished or skipped: out of the sidebar."""
     if waiting():
         set_setting(SETTING, "done")
-    return redirect(url_for("main.index"))
+    return jsonify(ok=True)
 
 
 # ———— What each step shows ————
@@ -157,6 +155,7 @@ def _find() -> dict:
 
 
 CONTEXT = {
+    "bring": lambda: {"tiles": tiles.pane()},
     "hardware": _hardware,
     "software": _software,
     "documents": _documents,

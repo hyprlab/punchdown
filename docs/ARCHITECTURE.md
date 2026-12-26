@@ -45,7 +45,7 @@ punchdown/
   auth.py          sign in, sign up, sign out
   throttle.py      counting wrong passwords, and asking someone signed in for theirs again
   setup.py         the first-run wizard and the gate that sends a fresh install to it
-  guide.py         the setup guide after it: a step for each part of the library
+  guide.py         the setup guide after it: a step for each part of the library, for guide.js
   account.py       a person's own preferences and password
   admin.py         instance settings, registration, users and their roles
   encryption.py    a copy of the passwords' key, putting one back, who looked at what
@@ -114,11 +114,11 @@ question.
 | A per-user setting | See "Code" below; `infinite_scroll` is the worked example |
 | An admin setting | `INSTANCE_SETTINGS` in `admin.py` (see "Code" below) |
 | A settings section | A row in `settings_sections` in `partials/settings.html`, and `partials/settings/<id>.html` |
-| Something to show | A screen: a template that extends `shell`, rendered with `shell.page()`, its controls in the topbar. Never a floating dialog; only Settings floats |
+| Something to show | A screen: a template that extends `shell`, rendered with `shell.page()`, its controls in the topbar. Never a floating dialog; only Settings and the setup guide float |
 | A form | The panel on the right: a template in `templates/panels/`, opened by anything with `data-panel="<url>"`; its behavior registered with `onForm()` from `panel.js` |
 | An icon of the app's own | `icons.py`, drawn with `{{ icon("name") }}`. A record's is `{{ icon(record.icon) }}`: its kind's, or the address of the one chosen |
 | A place to search for icons | `SOURCES` in `icon-sources.js`, its tab in `partials/chooser.html`, and `icon_library.py` if it is somewhere new |
-| A wizard in Settings | `Stepper` in `steps.js`, its steps in a `step_panel` from `partials/step_panel.html`. A button with `data-steps="<prefix>"` opens it in a page that has `#steps-here` |
+| A wizard in Settings | `Stepper` in `steps.js`, its steps in a `step_panel` from `partials/step_panel.html`. A button with `data-steps="<prefix>"` in the setup guide opens it there |
 | A step of the setup guide | `STEPS` in `guide.py`, what it needs in `CONTEXT`, its template in `templates/guide/` |
 | Picking one thing from a long list | `Picker` in `picker.js`, a popover with a search that puts the likeliest first |
 | A JavaScript feature | One module in `static/js/` that guards on its own elements, imported by `app.js` |

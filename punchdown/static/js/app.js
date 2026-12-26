@@ -37,9 +37,11 @@ import "./tiles-sync.js";
 import "./keys.js";
 import "./pull-to-refresh.js";
 import "./updates.js";
+import { openLinkedGuide } from "./guide.js";
 import { openLinkedSettings } from "./settings-link.js";
 import { restoreDialogs } from "../ui/js/restore.js";
 
 reopenPanel();
 restoreDialogs();
 openLinkedSettings();
+openLinkedGuide();
