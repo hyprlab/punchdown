@@ -20,7 +20,7 @@
 {% endmacro %}
 
 {% macro named(item) %}
-    <span class="row-icon">{{ icon(item.asset.icon if item.asset else "cards") }}</span>
+    <span class="row-icon">{{ icon(item.asset.icon if item.asset else "tiles") }}</span>
     <h3 class="row-title">{% if item.asset and not item.asset.deleted_at %}<a class="link" href="{{ item.asset|url_of }}">{{ item.asset.name }}</a>{% else %}{{ item.name }}{% endif %}</h3>
 {% endmacro %}
 

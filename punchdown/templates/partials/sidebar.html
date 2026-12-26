@@ -27,7 +27,7 @@
         {{ navitem("Hardware", "hardware", url_for("assets.hardware"), here == "/hardware" or family == "hardware", counts.hardware) }}
         {{ navitem("Software", "software", url_for("assets.software"), here == "/software" or family == "software", counts.software) }}
         {{ navitem("Tags", "tag", url_for("tags.all_tags"), here == "/tags", counts.tag) }}
-        {% if counts.tiles or here == "/tiles" %}{{ navitem("Tiles", "cards", url_for("tiles.page"), here == "/tiles", counts.tiles) }}{% endif %}
+        {% if counts.tiles or here == "/tiles" %}{{ navitem("Tiles", "tiles", url_for("tiles.page"), here == "/tiles", counts.tiles) }}{% endif %}
       </nav>
 
       {% if side_pins %}
