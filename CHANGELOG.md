@@ -6,6 +6,8 @@ All notable changes to Punchdown are documented here. The format follows
 
 ## Unreleased
 
+## [1.0.1] — 2026-12-26
+
 ### Security
 - Updated Pillow, requests and Flask in the image to versions that fix known vulnerabilities, most of them in reading images
 
