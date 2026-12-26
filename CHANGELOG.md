@@ -7,6 +7,7 @@ All notable changes to Punchdown are documented here. The format follows
 ## Unreleased
 
 ### Added
+- A setup guide that shows how the library works while you add your first hardware, software and documents, or bring them from Tiles, a spreadsheet or Hyprvolt
 - A dashboard with what runs where, what changed lately, the renewals and warranties that are near, and what has no document yet
 - Pages for hardware and software, with fields for each of 32 kinds, IP and MAC addresses, and sign-ins stored encrypted
 - Asset tags given to new hardware, PD-1000 and up, with a prefix and numbering of your own in Settings

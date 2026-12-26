@@ -125,7 +125,7 @@ const FORWARD = {
     report = await api("/admin/tiles/bring", { plan: plan(), ways: ways(), save: true });
     wizard.stale = true;
     drawDone(report);
-    if (!wizard.modal.open) reloadWith("Connected to Tiles");
+    if (!wizard.inView) reloadWith("Connected to Tiles");
     return "done";
   }),
 };
@@ -137,11 +137,11 @@ if (opener) {
     prefix: "tiles", opener, next, forward: FORWARD, back: BACK,
     steps: ["connect", "match", "new", "sync", "check", "done"],
     skipped: (step) => (step === "connect" && connected) || (step === "new" && review !== null && !adding().length),
-  });
-  opener.addEventListener("click", () => {
-    const again = wizard.at === "done" || (connected && !review);
-    wizard.open(connected && !review ? "match" : again ? "connect" : wizard.at);
-    if (again && connected) wizard.busily(read);
+    begin: () => {
+      const again = wizard.at === "done" || (connected && !review);
+      wizard.open(connected && !review ? "match" : again ? "connect" : wizard.at);
+      if (again && connected) wizard.busily(read);
+    },
   });
   byId("tiles-link").addEventListener("keydown", (event) => { if (event.key === "Enter") FORWARD.connect(); });
   const { slide } = wizard;

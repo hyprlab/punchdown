@@ -33,16 +33,8 @@ class Due(NamedTuple):
 @bp.get("/")
 @login_required
 def index():
-    # An icon's drawing is a request of its own, so it isn't read here.
-    icons = joinedload(Asset.artwork).defer(Artwork.data)
-    assets = sorted(Asset.live().options(icons), key=lambda asset: asset.name.lower())
-    running = defaultdict(list)
-    for asset in assets:
-        if asset.host_id:
-            running[asset.host_id].append(asset)
-    # sorted() keeps those with as many in the order of their names.
-    busiest = sorted(assets, key=lambda asset: -len(running[asset.id]))
-    hosts = [asset for asset in busiest if running[asset.id]]
+    assets, running = what_runs_where()
+    hosts = [asset for asset in assets if running[asset.id]]
     recent = _recent(assets)
     return shell.page(
         "dashboard.html",
@@ -52,11 +44,24 @@ def index():
         running=running,
         recent=recent,
         due=_due(assets),
-        unwritten=_unwritten(busiest, running),
+        unwritten=unwritten(assets, running),
         hardware=sum(asset.spec.family == "hardware" for asset in assets),
         software=sum(asset.spec.family == "software" for asset in assets),
         documents=Document.live().count(),
     )
+
+
+def what_runs_where() -> tuple[list[Asset], dict[int, list[Asset]]]:
+    """Every asset, those with the most on them first, and what is on each."""
+    # An icon's drawing is a request of its own, so it isn't read here.
+    icons = joinedload(Asset.artwork).defer(Artwork.data)
+    assets = sorted(Asset.live().options(icons), key=lambda asset: asset.name.lower())
+    running = defaultdict(list)
+    for asset in assets:
+        if asset.host_id:
+            running[asset.host_id].append(asset)
+    # sorted() keeps those with as many in the order of their names.
+    return sorted(assets, key=lambda asset: -len(running[asset.id])), running
 
 
 def _recent(assets: list[Asset]) -> list[Asset | Document]:
@@ -83,7 +88,7 @@ def _days(on: str, today: date) -> int | None:
         return None
 
 
-def _unwritten(assets: list[Asset], running: dict) -> list[Asset]:
+def unwritten(assets: list[Asset], running: dict) -> list[Asset]:
     """Hardware, and what others run on, that no document is about."""
     query = db.select(document_assets.c.asset_id).join(Document).where(Document.deleted_at.is_(None))
     written = set(db.session.scalars(query))

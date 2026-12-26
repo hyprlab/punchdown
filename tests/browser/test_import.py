@@ -5,12 +5,13 @@ import pytest
 from playwright.sync_api import expect
 
 from ..hyprvolt import KEY_TEXT, backup, export
+from .conftest import open_settings
 
 
 @pytest.fixture()
 def import_page(page):
     page.goto("/")
-    page.get_by_role("button", name="Import your library").click()
+    open_settings(page, "import")
     expect(page.locator("#settings-section-title")).to_have_text("Import")
     return page
 
@@ -91,7 +92,7 @@ def test_closing_it_while_importing(import_page):
 
 
 def test_a_link_to_it(page, server):
-    """As at the end of the setup. A reload is as it was left."""
+    """An address that opens a section. A reload is as it was left."""
     page.goto("/?settings=import")
     expect(page.locator("#import-form")).to_be_visible()
     expect(page).to_have_url(server.url + "/")

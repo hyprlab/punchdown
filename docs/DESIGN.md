@@ -64,6 +64,7 @@ them out of the image.
 | `.lightbox` | Photos over the window, to look at closely: the other thing that floats |
 | `.art`, `.photo` | A chosen icon wherever one is drawn, and the photo on a page |
 | `.editor` | The Markdown editor |
+| `.guide`, `.guide-map`, `.tip` | The setup guide: its steps, the picture of how the library fits together, and what is worth knowing beside a step |
 | `.label` | A 4 × 1 inch label, in real units |
 
 ## Interface rules

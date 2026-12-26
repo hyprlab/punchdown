@@ -1,14 +1,14 @@
-{# The first screen of an empty library: the two ways to begin. #}
+{# The first screen of an empty library: the ways to begin. #}
 <div class="empty empty--onboard">
   {% with extra = "mark--xl" %}{% include "partials/mark.html" %}{% endwith %}
   <h2 class="empty-title">{{ app_tagline }}</h2>
   {% if current_user.may_edit %}
   <p class="empty-text">Add the hardware and software you run, then write documents and connect them to it.</p>
+  <a class="btn btn--primary" href="{{ url_for('guide.page') }}">Start the setup guide</a>
   <div class="starts">
     <button type="button" class="start" data-panel="{{ url_for('assets.choose') }}">{{ icon("hardware") }}<strong>Add what you have</strong><span>Hardware or software, from a list</span></button>
     <button type="button" class="start" data-panel="{{ url_for('documents.form') }}">{{ icon("document") }}<strong>Write a document</strong><span>Markdown, from blank or a starter</span></button>
   </div>
-  {% if current_user.is_admin %}<p class="empty-text">Coming from Hyprvolt? <button type="button" class="link" data-open="settings-modal" data-settings-section="import">Import your library</button>.</p>{% endif %}
   {% else %}
   <p class="empty-text">Nothing has been added to this library yet.</p>
   {% endif %}

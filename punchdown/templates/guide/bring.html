@@ -1,0 +1,23 @@
+{% extends "guide/frame.html" %}
+{% block lede %}Each one shows what it would add before it adds anything. They are in Settings too, under Library.{% endblock %}
+{% macro way(icon_name, title, about) %}
+<li class="guide-way">
+  <span class="plate">{{ icon(icon_name) }}</span>
+  <div><h3>{{ title }}</h3><p>{{ about }}</p></div>
+  {{ caller() }}
+</li>
+{% endmacro %}
+{% block part %}
+<ul class="guide-ways">
+  {% set matched = tiles.matched|length if tiles.url else 0 %}
+  {% call way("tiles", "Tiles", ("Connected, %d %s matched."|format(matched, "service" if matched == 1 else "services")) if tiles.ready else "The services on your dashboard become hardware and software here, and both stay in sync.") %}
+  <button type="button" class="btn {{ 'btn--primary' if not tiles.ready }}" data-steps="tiles">{{ "Match more" if tiles.ready else "Match your services" if tiles.url else "Connect to Tiles" }}</button>
+  {% endcall %}
+  {% call way("table", "A spreadsheet", "A CSV file or pasted cells, with its columns matched to the fields.") %}
+  <button type="button" class="btn" data-steps="csv">Import a CSV file</button>
+  {% endcall %}
+  {% call way("upload", "Hyprvolt", "A backup or export, with its documents, files and saved passwords.") %}
+  <button type="button" class="btn" data-open="settings-modal" data-settings-section="import">Import from Hyprvolt</button>
+  {% endcall %}
+</ul>
+{% endblock %}

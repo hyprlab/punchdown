@@ -1,5 +1,4 @@
-/* A link into the settings window from a page without one (the setup wizard),
- * or from anywhere as an address: /?settings=import. The address goes back to
+/* A link into the settings window from anywhere, as an address: /?settings=import. The address goes back to
  * the page's own, so a reload is left to what restore.js remembers. */
 import { openDialog } from "../ui/js/dialogs.js";
 

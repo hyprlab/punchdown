@@ -6,6 +6,7 @@
           <a class="link" href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL-3.0</a>.
           Built by <a class="link" href="https://hyprlab.co" target="_blank" rel="noopener">Hyprlab</a>.</p>
 
+        {% if current_user.may_edit %}<div class="about-row"><a class="btn" href="{{ url_for('guide.page') }}">{{ icon("guide") }}Setup guide</a></div>{% endif %}
         {% if releases_url and current_user.is_admin %}
         <div class="about-updates">
           <div class="about-row">

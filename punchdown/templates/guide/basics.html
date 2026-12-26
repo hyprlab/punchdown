@@ -1,0 +1,31 @@
+{% extends "guide/frame.html" %}
+{% block lede %}Everything in your library is one of these three, connected to each other.{% endblock %}
+{% block part %}
+<div class="guide-map">
+  <section>
+    <h3>{{ icon("hardware") }}Hardware</h3>
+    <p>What you own: servers, switches, a UPS.</p>
+    <article class="card host">
+      <span class="plate">{{ icon("kind-server") }}</span>
+      <div class="card-text"><strong class="card-title">pve1</strong><p class="card-sub">Server, 10.0.20.5</p></div>
+    </article>
+  </section>
+  <section>
+    <h3>{{ icon("software") }}Software</h3>
+    <p>What runs on it: machines, containers, apps.</p>
+    <article class="card host">
+      <span class="plate">{{ icon("kind-service") }}</span>
+      <div class="card-text"><strong class="card-title">Jellyfin</strong><p class="card-sub">App on pve1</p></div>
+    </article>
+  </section>
+  <section>
+    <h3>{{ icon("document") }}Documents</h3>
+    <p>What you know: how to set up, fix and restore.</p>
+    <article class="card host">
+      <span class="plate">{{ icon("document") }}</span>
+      <div class="card-text"><strong class="card-title">Restore Jellyfin</strong><p class="card-sub">Connected to Jellyfin</p></div>
+    </article>
+  </section>
+</div>
+<p class="guide-so">Open pve1 and you see Jellyfin and how to restore it. Open Jellyfin and you see where it runs.</p>
+{% endblock %}

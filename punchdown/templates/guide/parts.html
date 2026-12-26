@@ -1,0 +1,39 @@
+{#- What the steps of the guide share. -#}
+
+{# One thing worth knowing, beside the step. #}
+{% macro tip(title) %}
+<section class="rail-block tip">
+  <h3>{{ title }}</h3>
+  <p>{{ caller() }}</p>
+</section>
+{% endmacro %}
+
+{# Kinds to add with one click. Any other is in the panel's own list. #}
+{% macro kind_picks(kinds, family, host=none) %}
+<div class="kinds guide-kinds">
+  {% for kind in kinds %}
+  <button type="button" class="kind" data-panel="{{ url_for('assets.new_form', kind=kind.key, host=host if kind.hosted else none) }}">
+    <span class="plate">{{ icon(kind.icon) }}</span><span><strong>{{ kind.label }}</strong><small>{{ kind.hint }}</small></span>
+  </button>
+  {% endfor %}
+  <button type="button" class="kind" data-panel="{{ url_for('assets.choose', family=family, host=host) }}">
+    <span class="plate">{{ icon("plus") }}</span><span><strong>Something else</strong><small>Every kind there is</small></span>
+  </button>
+</div>
+{% endmacro %}
+
+{# What is in the library already, the newest first. #}
+{% macro added_block(records, total, url) %}
+{% from "partials/lists.html" import recent_rows with context %}
+{% if records %}
+<section class="block" aria-labelledby="guide-added">
+  <div class="block-head">
+    <h3 class="block-title" id="guide-added">In your library <span>{{ total }}</span></h3>
+    {% if total > records|length %}<a class="btn btn--xs btn--quiet" href="{{ url }}">See all</a>{% endif %}
+  </div>
+  <div class="grid--list grid--recent">
+    {{ recent_rows(records) }}
+  </div>
+</section>
+{% endif %}
+{% endmacro %}

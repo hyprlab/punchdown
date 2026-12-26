@@ -11,7 +11,7 @@ from pathlib import Path
 
 from flask import Flask, current_app, request, url_for
 
-from . import auth, drives, files, find, icons, links, maps, markdown, turnstile, updates
+from . import auth, drives, files, find, guide, icons, links, maps, markdown, turnstile, updates
 from .models import utcnow
 from .security import csrf_token
 
@@ -159,3 +159,4 @@ def init_app(app: Flask, version: str) -> None:
     app.add_template_filter(markdown.summary, "summary")
     app.add_template_filter(links.url_of, "url_of")
     app.add_template_global(find.operators, "search_operators")
+    app.add_template_global(guide.waiting, "guide_waits")

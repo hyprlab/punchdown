@@ -123,6 +123,8 @@ running it.
 
 ## Accounts
 
+- A setup guide after the first sign-in, which explains how the library works while you add your first
+  hardware, software and documents, or bring them from Tiles, a spreadsheet or Hyprvolt.
 - Email sign-in, a first-run setup wizard and per-user preferences. There is no
   default account or password. The first account is the admin.
 - Viewers, who read and never see sign-ins, editors, and admins ([Accounts](DOCUMENTATION.md#accounts)).

@@ -149,7 +149,8 @@ async function send(form, force = false) {
     const saved = await api(form.getAttribute("action"), { ...collect(form, { secrets: true }), force });
     clearDraft(form.dataset.draft);
     remembered(null);
-    if (saved.url === location.pathname) location.reload();
+    // The setup guide adds one thing after another, so it stays.
+    if (saved.url === location.pathname || document.querySelector("[data-panel-stays]")) location.reload();
     else location.assign(saved.url);
   } catch (err) {
     setBusy(button, false);
@@ -201,11 +202,6 @@ export function reopenPanel() {
   // A link to something not written yet, followed without the script.
   const asked = new URLSearchParams(location.search);
   if (asked.get("new")) openPanel(`/docs/form?title=${encodeURIComponent(asked.get("new"))}`);
-  // From the end of the setup. Only once: not again on a reload.
-  if (asked.has("add")) {
-    history.replaceState(history.state, "", location.pathname);
-    document.getElementById("add-asset")?.click();
-  }
 }
 
 if (panel) {

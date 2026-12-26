@@ -45,6 +45,7 @@ punchdown/
   auth.py          sign in, sign up, sign out
   throttle.py      counting wrong passwords, and asking someone signed in for theirs again
   setup.py         the first-run wizard and the gate that sends a fresh install to it
+  guide.py         the setup guide after it: a step for each part of the library
   account.py       a person's own preferences and password
   admin.py         instance settings, registration, users and their roles
   encryption.py    a copy of the passwords' key, putting one back, who looked at what
@@ -96,7 +97,7 @@ question.
 
 | A change | Goes in |
 | --- | --- |
-| A route | The blueprint for its concern: `documents.py`, `assets.py`, `records.py` (what both have), `tags.py`, `find.py`, `labels.py`, `files.py`, `imports.py`, `tiles/routes.py`, `tiles/settings.py`, `account.py`, `admin.py`, `backups.py`, `encryption.py`, `auth.py`, `setup.py`, `turnstile.py`, `updates.py`, `health.py`. A new blueprint joins `BLUEPRINTS` in `__init__.py`; a new route, `tests/snapshots/routes.txt` |
+| A route | The blueprint for its concern: `documents.py`, `assets.py`, `records.py` (what both have), `tags.py`, `find.py`, `labels.py`, `files.py`, `imports.py`, `tiles/routes.py`, `tiles/settings.py`, `account.py`, `admin.py`, `backups.py`, `encryption.py`, `auth.py`, `setup.py`, `guide.py`, `turnstile.py`, `updates.py`, `health.py`. A new blueprint joins `BLUEPRINTS` in `__init__.py`; a new route, `tests/snapshots/routes.txt` |
 | A model, processor or graphics card to choose | `catalog/models/`, one a line under its `[Maker]`; `catalog/makes.py` searches them |
 | How a name becomes a hostname | `hostname.py` and, while typing, `hostname.js` |
 | What a field offers to pick | `catalog/popular.py`; from the rest of the form, `derive.js` and `DERIVED` in `offers.py` |
@@ -117,10 +118,11 @@ question.
 | A form | The panel on the right: a template in `templates/panels/`, opened by anything with `data-panel="<url>"`; its behavior registered with `onForm()` from `panel.js` |
 | An icon of the app's own | `icons.py`, drawn with `{{ icon("name") }}`. A record's is `{{ icon(record.icon) }}`: its kind's, or the address of the one chosen |
 | A place to search for icons | `SOURCES` in `icon-sources.js`, its tab in `partials/chooser.html`, and `icon_library.py` if it is somewhere new |
-| A wizard in Settings | `Stepper` in `steps.js`, its steps in a `step_panel` from `partials/step_panel.html` |
+| A wizard in Settings | `Stepper` in `steps.js`, its steps in a `step_panel` from `partials/step_panel.html`. A button with `data-steps="<prefix>"` opens it in a page that has `#steps-here` |
+| A step of the setup guide | `STEPS` in `guide.py`, what it needs in `CONTEXT`, its template in `templates/guide/` |
 | Picking one thing from a long list | `Picker` in `picker.js`, a popover with a search that puts the likeliest first |
 | A JavaScript feature | One module in `static/js/` that guards on its own elements, imported by `app.js` |
-| A style | The app's own stylesheet for its part in `static/css/`: `shell`, `lists`, `page`, `pictures`, `prose`, `panel`, `labels`, `settings`, `import`, `tiles` (linked after the kit's) |
+| A style | The app's own stylesheet for its part in `static/css/`: `shell`, `lists`, `page`, `pictures`, `prose`, `panel`, `labels`, `settings`, `import`, `tiles`, `guide` (linked after the kit's) |
 | A change to the shared look | Hyprapp, never here ([DESIGN.md](DESIGN.md#the-ui-kit)) |
 | A template global or filter | `templating.py` |
 | A request guard or header | `security.py`; error pages in `errors.py` |

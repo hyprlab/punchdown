@@ -1,12 +1,12 @@
 {% extends "card.html" %}
 {% block title %}Set up {{ app_name }}{% endblock %}
-{% block card_attrs %}class="auth-card wizard" id="wizard"{% endblock %}
+{% block card_attrs %}class="auth-card wizard" id="wizard" data-next-page="{{ url_for('guide.page') }}"{% endblock %}
 {% block card %}
 
     {% include "partials/brand.html" %}
 
     <div class="wiz-dots" aria-hidden="true">
-      <span class="wiz-dot is-active"></span><span class="wiz-dot"></span><span class="wiz-dot"></span><span class="wiz-dot"></span>
+      <span class="wiz-dot is-active"></span><span class="wiz-dot"></span><span class="wiz-dot"></span>
     </div>
 
     <!-- Step 1 · Welcome -->
@@ -16,7 +16,7 @@
       <ul class="wiz-list">
         <li>Create the admin account</li>
         <li>Choose how the instance behaves</li>
-        <li>Add what you have, or bring it from Hyprvolt</li>
+        <li>Add what you have, step by step</li>
       </ul>
       <div class="wiz-nav">
         <button class="btn btn--primary btn--block" data-next>Get started</button>
@@ -71,18 +71,6 @@
           <span class="btn-label">Create the instance</span>
           <span class="btn-busy" hidden>Setting up…</span>
         </button>
-      </div>
-    </section>
-
-    <!-- Step 4 · The library -->
-    <section class="wiz-step" data-step="3">
-      <h2 class="wiz-title">Add what you have</h2>
-      <p class="wiz-text">Pick your hardware and software from a list and give each a name. Details and
-        documents can come later.</p>
-      <div class="wiz-ways">
-        <a class="btn btn--primary btn--block" id="wiz-guide" href="{{ url_for('assets.hardware', add=1) }}">Add hardware and software</a>
-        <a class="btn btn--block" href="{{ url_for('main.index', settings='import') }}">Import from Hyprvolt</a>
-        <a class="btn btn--quiet btn--block" href="{{ url_for('main.index') }}">Skip to {{ app_name }}</a>
       </div>
     </section>
 

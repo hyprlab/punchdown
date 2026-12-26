@@ -2,8 +2,9 @@
 
 Shown exactly once: while the instance has zero users, every request is steered
 to /setup. The wizard creates the admin account and the initial instance
-settings in one POST, signs the admin in, and hands over to the app. There is
-no seeded account and no default password.
+settings in one POST, signs the admin in, and hands over to the guide that
+fills the library (guide.py). There is no seeded account and no default
+password.
 """
 
 import threading
@@ -11,6 +12,7 @@ import threading
 from flask import Blueprint, Flask, current_app, jsonify, redirect, render_template, request, url_for
 from flask_login import login_user
 
+from . import guide
 from .errors import for_programs, json_error
 from .models import User, db, set_setting
 from .validation import (
@@ -94,6 +96,7 @@ def submit():
         refuse_if_done()
         admin = User.create(username, password, name=clean_name(data.get("name")), role="admin")
         current_app.extensions["setup_done"] = True
+    guide.begin()
     set_setting("registration_open", "1" if data.get("registration_open") else "0")
 
     login_user(admin, remember=True)

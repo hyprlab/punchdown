@@ -1,0 +1,64 @@
+/* The setup guide (guide.py): its steps at the top, and what each shows. */
+
+.guide { max-width: 1078px; margin: 0 auto; }
+.guide > nav .csv-steps { margin-bottom: 32px; padding: 0; }
+.guide .csv-steps a { display: block; margin-top: -11px; padding-top: 11px; }
+@media (hover: hover) { .guide .csv-steps a:hover { color: var(--ink); } }
+.guide-page { justify-content: start; }
+.guide-page:has(.rail:empty) { grid-template-columns: minmax(0, 1fr); }
+.guide-page .rail:empty { display: none; }
+.guide-page .page-head { margin-bottom: 20px; }
+.guide-foot { display: flex; align-items: center; gap: 8px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); }
+.guide-foot .btn--primary { min-width: 96px; margin-left: auto; }
+
+.tip h3 { font-size: 13.5px; font-weight: 680; }
+.tip p { margin-top: 3px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+
+/* ————— How it fits together ————— */
+.guide-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.guide-map section { position: relative; display: grid; grid-template-rows: auto 1fr auto; }
+.guide-map h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 720; letter-spacing: -0.015em; }
+.guide-map h3 svg { width: 18px; height: 18px; color: var(--muted); }
+.guide-map p { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.guide-map h3 + p { margin: 4px 0 14px; }
+.guide-map .card-sub { font-size: 13px; }
+/* Each is tied to the one before it. */
+.guide-map section + section::before { content: ""; position: absolute; right: 100%; bottom: 36px; width: 28px; border-top: 2px solid var(--line-strong); }
+.guide-so { margin-top: 24px; font-size: 14.5px; line-height: 1.55; }
+
+/* ————— Bringing it in ————— */
+.guide-ways { margin: 0; padding: 0; list-style: none; }
+.guide-way { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.guide-way:first-child { border-top: 1px solid var(--line); }
+.guide-way h3 { font-size: 15px; font-weight: 680; }
+.guide-way p { margin-top: 2px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+
+/* The steps of an import or of Tiles (steps.js), in place of the guide's. */
+.guide:has(.guide-steps > .steps-panel:not([hidden])) > :not(.guide-steps) { display: none; }
+.guide-steps .settings-head { min-height: 0; padding: 0; border: 0; }
+.guide-steps .settings-head [data-close] { display: none; }
+.guide-steps .csv-steps { padding: 14px 0 0; }
+.guide-steps .steps-body { overflow: visible; padding: 20px 0 28px; }
+.guide-steps .steps-foot { position: sticky; bottom: 0; z-index: 2; padding: 12px 0; background: var(--bg); }
+.guide-steps .tiles-group { scroll-margin-top: var(--topbar-h); }
+.guide-steps .tiles-group .block-head { top: var(--topbar-h); background: var(--bg); }
+
+/* ————— Adding ————— */
+.guide-kinds { margin: 0 -8px 34px; }
+.guide .filters { align-items: center; }
+.guide-on { margin-right: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.guide-page .page-main > .btn + .block { margin-top: 28px; }
+.guide-write { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 36px; }
+.guide .mdguide-row { padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 0; }
+.guide .syntax div { align-items: baseline; }
+.syntax kbd { display: inline-block; min-width: 24px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); font: inherit; font-size: 13px; text-align: center; }
+
+@container content (max-width: 640px) {
+  /* Room for the name of one step: where one is. */
+  .guide .csv-steps li:not([aria-current]) { flex: .35; overflow: hidden; color: transparent; white-space: nowrap; }
+  .guide-map { grid-template-columns: minmax(0, 1fr); }
+  .guide-map section + section::before { right: auto; bottom: 100%; left: 32px; width: 0; height: 28px; border-top: 0; border-left: 2px solid var(--line-strong); }
+  .guide-way { grid-template-columns: auto minmax(0, 1fr); }
+  .guide-way .btn { grid-column: 2; justify-self: start; }
+  .guide-write { grid-template-columns: minmax(0, 1fr); }
+}

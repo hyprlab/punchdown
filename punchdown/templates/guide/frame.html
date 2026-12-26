@@ -1,0 +1,39 @@
+{#- A step of the setup guide (guide.py): the steps at the top, its own part,
+    and the way on. What is saved in the panel comes back to it. -#}
+{% extends shell %}
+{% from "partials/bar.html" import heading with context %}
+{% block page_title %}{{ step.title }}{% endblock %}
+{% block screen %}guide{% endblock %}
+{% block bar_title %}{{ heading("Setup guide") }}{% endblock %}
+{% block pane %}
+<div class="guide" data-panel-stays>
+  <nav aria-label="Steps of the guide">
+    <ol class="csv-steps">
+      {% for each in steps %}
+      <li class="{{ 'is-done' if loop.index0 < at }}"{% if each == step %} aria-current="step"{% endif %}><a href="{{ url_for('guide.page', key=each.key) }}">{{ each.label }}</a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+  <div class="guide-steps" id="steps-here" data-next="{{ url_for('guide.page', key=after.key) if after else url_for('main.index') }}"></div>
+  <div class="page guide-page">
+    <div class="page-main">
+      <header class="page-head">
+        <h2 class="page-title">{{ step.title }}</h2>
+        <p class="page-lede dashboard-lede">{% block lede %}{% endblock %}</p>
+      </header>
+      {% block part %}{% endblock %}
+    </div>
+    <aside class="rail">{% block tips %}{% endblock %}</aside>
+  </div>
+  <form class="guide-foot" method="post" action="{{ url_for('guide.finish') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    {% if before %}<a class="btn" href="{{ url_for('guide.page', key=before.key) }}">Back</a>{% endif %}
+    {% if after %}
+    <button type="submit" class="btn btn--quiet">{{ "Skip" if guide_waits() else "Close" }} the guide</button>
+    <a class="btn btn--primary" href="{{ url_for('guide.page', key=after.key) }}">Next</a>
+    {% else %}
+    <button type="submit" class="btn btn--primary">Finish</button>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

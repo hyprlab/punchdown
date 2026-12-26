@@ -65,7 +65,8 @@ export function fold(group, open) {
   group.querySelector("ul").hidden = !open;
   // Closed from far down, its name is still in view.
   const top = (part) => part.getBoundingClientRect().top;
-  if (top(group) < top(group.closest(".steps-body"))) group.scrollIntoView({ block: "start" });
+  const edge = Math.max(top(group.closest(".steps-body")), document.querySelector(".topbar").offsetHeight);
+  if (top(group) < edge) group.scrollIntoView({ block: "start" });
 }
 
 export function drawMatches(review) {

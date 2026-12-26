@@ -1,5 +1,5 @@
-/* The first-run wizard on /setup: four steps, the admin account created on
- * the third. Loaded only by setup.html. */
+/* The first-run wizard on /setup: three steps, the admin account created on
+ * the last, which leads to the guide. Loaded only by setup.html. */
 import { setBusy } from "../ui/js/api.js";
 import { formError } from "../ui/js/dom.js";
 
@@ -62,7 +62,7 @@ document.querySelectorAll("[data-next]").forEach(function (btn) {
         password: document.getElementById("wiz-password").value,
         registration_open: document.getElementById("wiz-registration").checked
       }).then(function () {
-        show(3);
+        location.assign(document.getElementById("wizard").dataset.nextPage);
       }).catch(function (e) {
         err(2, e.message);
       }).finally(function () { setBusy(btn, false); });

@@ -1,6 +1,6 @@
 {% extends shell %}
 {% from "partials/bar.html" import heading with context %}
-{% from "partials/lists.html" import subjects, pin with context %}
+{% from "partials/lists.html" import recent_rows, unwritten_row with context %}
 {% block page_title %}Dashboard{% endblock %}
 {% block screen %}dashboard{% endblock %}
 {% block bar_title %}{{ heading("Dashboard") }}{% endblock %}
@@ -68,14 +68,7 @@
     <section class="block" aria-labelledby="dashboard-recent">
       <div class="block-head"><h2 class="block-title" id="dashboard-recent">Recent updates</h2></div>
       <div class="grid--list grid--recent">
-        {% for record in recent %}
-        <article class="row">
-          <span class="row-icon">{{ icon(record.icon if record.type == "asset" else "document") }}</span>
-          <h3 class="row-title"><a class="card-link" href="{{ record|url_of }}">{{ record.title }}</a>{{ pin(record) }}</h3>
-          <span class="row-about">{% if record.type == "document" %}{{ subjects(record, 2) }}{% else %}{{ record.spec.label }}{% if record.live_host %} on {{ record.live_host.name }}{% endif %}{% endif %}</span>
-          <time class="row-time" datetime="{{ record.updated_at.isoformat() }}Z">{{ record.updated_at|ago }}</time>
-        </article>
-        {% endfor %}
+        {{ recent_rows(recent) }}
       </div>
     </section>
   </div>
@@ -94,11 +87,7 @@
     <section class="rail-block">
       <h2 class="rail-title">Nothing written yet</h2>
       {% for asset in write %}
-      {% set guests = running[asset.id]|length %}
-      <div class="unwritten">
-        <a class="rail-link" href="{{ asset|url_of }}">{{ icon(asset.icon) }}<span>{{ asset.name }}<small>{% if guests %}Runs {{ guests }} {{ "thing" if guests == 1 else "things" }}{% else %}{{ asset.spec.label }}{% endif %}</small></span></a>
-        <button type="button" class="btn btn--xs" data-panel="{{ url_for('documents.form', asset=asset.id) }}" aria-label="Write about {{ asset.name }}">Write</button>
-      </div>
+      {{ unwritten_row(asset, running[asset.id]|length) }}
       {% endfor %}
     </section>
     {% endif %}

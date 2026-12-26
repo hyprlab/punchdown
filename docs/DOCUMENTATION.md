@@ -17,8 +17,11 @@ creates the admin account. There is no default account or password.
 Changing a password, in Settings > Account or by an admin's reset, signs the
 account out everywhere else; the session that changed it stays signed in.
 
-The wizard's last step leads to a page where you pick the kinds of hardware and
-software you have and give each a name, or to [Settings > Import](#importing-from-hyprvolt).
+The wizard leads on to the setup guide, which fills the library with you: it shows how hardware,
+software and documents go together, brings in what you have from [Tiles](#tiles),
+[a spreadsheet](#importing-a-spreadsheet) or [Hyprvolt](#importing-from-hyprvolt), and has the forms to
+add the rest. Leave it at any step: it waits in the admin's sidebar until it is finished or skipped, and
+**Settings > About > Setup guide** opens it again for anyone who can edit.
 
 From a clone of the repository, `docker compose up -d --build` builds the
 image from source instead: `docker-compose.override.yml` is picked up

@@ -104,6 +104,9 @@ def _error(page):
     page.goto("/no-such-page")
 
 
+GUIDE = ("basics", "bring", "hardware", "software", "documents", "find")
+
+
 # The screens: name, address, and what to do there before the picture.
 def add_server(page):
     open_panel(page, "a", "kinds").locator(".kind", has_text="Server").first.click()
@@ -144,6 +147,7 @@ SCREENS = {
     "tag": ("/tags/runbook", None),
     "trash": ("/trash", None),
     "labels": ("/labels", None),
+    **{f"guide-{step}": (f"/start/{step}", None) for step in GUIDE},
 }
 # On every size, and only on the desktop.
 EVERYWHERE = [
@@ -156,6 +160,8 @@ EVERYWHERE = [
     "icons",
     "search",
     "labels",
+    "guide-basics",
+    "guide-software",
 ]
 
 

@@ -102,3 +102,23 @@
 <p class="pager-end">That's everything.</p>
 {% endif %}
 {% endmacro %}
+
+{#- Records of any type, with what each is about or runs on, in a .grid--recent. -#}
+{% macro recent_rows(records) %}
+{% for record in records %}
+<article class="row">
+  <span class="row-icon">{{ icon(record.icon if record.type == "asset" else "document") }}</span>
+  <h3 class="row-title"><a class="card-link" href="{{ record|url_of }}">{{ record.title }}</a>{{ pin(record) }}</h3>
+  <span class="row-about">{% if record.type == "document" %}{{ subjects(record, 2) }}{% else %}{{ record.spec.label }}{% if record.live_host %} on {{ record.live_host.name }}{% endif %}{% endif %}</span>
+  <time class="row-time" datetime="{{ record.updated_at.isoformat() }}Z">{{ record.updated_at|ago }}</time>
+</article>
+{% endfor %}
+{% endmacro %}
+
+{#- A thing with no document yet, and the way to write one. -#}
+{% macro unwritten_row(asset, guests) %}
+<div class="unwritten">
+  <a class="rail-link" href="{{ asset|url_of }}">{{ icon(asset.icon) }}<span>{{ asset.name }}<small>{% if guests %}Runs {{ guests }} {{ "thing" if guests == 1 else "things" }}{% else %}{{ asset.spec.label }}{% endif %}</small></span></a>
+  <button type="button" class="btn btn--xs" data-panel="{{ url_for('documents.form', asset=asset.id) }}" aria-label="Write about {{ asset.name }}">Write</button>
+</div>
+{% endmacro %}

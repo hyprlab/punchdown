@@ -44,17 +44,11 @@ def test_the_setup_wizard(new_page, server):
     page.get_by_role("button", name="Get started").click()
     wizard_account(page)
     wizard_instance(page)
-    step = page.locator('.wiz-step[data-step="3"]')
-    expect(step).to_have_class("wiz-step is-active")
-    expect(step.get_by_role("link", name="Import from Hyprvolt")).to_be_visible()
-    step.get_by_role("link", name="Add hardware and software").click()
-    expect(page.locator('#panel [data-form="kinds"]')).to_be_visible()
-    expect(page).to_have_url(server.url + "/hardware")
-    page.keyboard.press("Escape")
-    page.reload()  # it was asked for once
+    # On to the guide, which waits in the sidebar.
+    expect(page.locator(".page-title")).to_have_text("How it fits together")
+    expect(page).to_have_url(server.url + "/start")
+    expect(page.locator(".sidebar .is-active")).to_have_text("Setup guide")
     expect(page.locator("#user-name")).to_have_text("Ada")
-    page.wait_for_load_state()  # its scripts have run
-    expect(page.locator('#panel [data-form="kinds"]')).to_have_count(0)
     page.get_by_role("button", name="Settings").click()
     page.locator('.settings-navitem[data-section="admin"]').click()
     expect(page.locator("#reg-open")).not_to_be_checked()

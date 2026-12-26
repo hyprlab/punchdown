@@ -83,7 +83,7 @@ const FORWARD = {
     report = await ask("/import/csv", { save: "1" });
     wizard.stale = true;
     drawDone(report);
-    if (!wizard.modal.open) reloadWith("Imported");
+    if (!wizard.inView) reloadWith("Imported");
     return "done";
   }),
 };
@@ -96,8 +96,8 @@ if (opener) {
     prefix: "csv", opener, next, forward: FORWARD, back: BACK,
     steps: ["file", "columns", "values", "check", "done"],
     skipped: (step) => step === "values" && !report?.asks.length,
+    begin: () => wizard.open(wizard.at === "done" ? "file" : wizard.at),
   });
-  opener.addEventListener("click", () => wizard.open(wizard.at === "done" ? "file" : wizard.at));
   byId("csv-file").addEventListener("change", ({ target }) => { byId("csv-paste").value = ""; take(target.files[0]); });
   byId("csv-kind").addEventListener("change", ({ target }) => { plan.kind = target.value; busily(readColumns); });
   byId("csv-headed").addEventListener("change", ({ target }) => {

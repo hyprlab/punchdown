@@ -20,7 +20,7 @@ def submit(client, csrf, **fields):
 def test_the_wizard_page(client):
     html = client.get("/setup").data.decode()
     assert "<title>Set up Punchdown</title>" in html
-    assert 'data-step="3"' in html and 'href="/hardware?add=1"' in html and 'href="/?settings=import"' in html
+    assert 'data-step="2"' in html and 'data-next-page="/start"' in html
 
 
 @pytest.mark.parametrize(

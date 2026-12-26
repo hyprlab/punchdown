@@ -1,0 +1,19 @@
+{% extends "guide/frame.html" %}
+{% from "guide/parts.html" import tip, kind_picks, added_block with context %}
+{% block lede %}Say where it runs and pick what it is.{% endblock %}
+{% block part %}
+{% if hosts %}
+<nav class="filters" aria-label="Runs on">
+  <span class="guide-on">Runs on</span>
+  {% for asset in hosts %}<a class="filter {{ 'is-active' if asset.id == host }}"{% if asset.id == host %} aria-current="true"{% endif %} href="{{ url_for('guide.page', key='software', host=asset.id) }}">{{ asset.name }}</a>{% endfor %}
+  <a class="filter {{ 'is-active' if not host }}"{% if not host %} aria-current="true"{% endif %} href="{{ url_for('guide.page', key='software', host=0) }}">Somewhere else</a>
+</nav>
+{% endif %}
+{{ kind_picks(common, "software", host) }}
+{{ added_block(added, total, url_for("assets.software")) }}
+{% endblock %}
+{% block tips %}
+{% call tip("Runs on") %}The page of what it runs on lists it, with every document about it.{% endcall %}
+{% call tip("Machines in machines") %}An app can run on a virtual machine, which runs on a server.{% endcall %}
+{% call tip("Icons") %}Type a name such as Jellyfin and its logo is offered.{% endcall %}
+{% endblock %}

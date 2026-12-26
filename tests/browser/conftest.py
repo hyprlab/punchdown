@@ -90,7 +90,7 @@ class Api:
     def post(self, path: str, body: dict | None = None) -> dict:
         resp = self.http.post(self.base + path, json=body or {}, headers={"X-CSRF": self.token})
         assert resp.ok, f"{path}: {resp.status_code} {resp.text[:200]}"
-        return resp.json()
+        return resp.json() if resp.headers["Content-Type"] == "application/json" else {}
 
     def get(self, path: str) -> dict:
         resp = self.http.get(self.base + path, headers={"X-CSRF": self.token})
@@ -98,7 +98,9 @@ class Api:
         return resp.json()
 
     def setup(self, **fields) -> "Api":
+        """Through the wizard, and past the guide after it."""
         self.post("/setup", {**ADMIN, "registration_open": True, **fields})
+        self.post("/start")
         return self
 
     def login(self, username: str, password: str) -> "Api":

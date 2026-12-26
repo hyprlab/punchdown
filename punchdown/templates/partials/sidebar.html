@@ -22,6 +22,7 @@
 
     <div class="sidebar-scroll">
       <nav class="nav-primary" aria-label="Library">
+        {% if guide_waits() %}{{ navitem("Setup guide", "guide", url_for("guide.page"), here.startswith("/start")) }}{% endif %}
         {{ navitem("Dashboard", "dashboard", url_for("main.index"), here == "/") }}
         {{ navitem("Documents", "document", url_for("documents.index"), here.startswith("/docs"), counts.document) }}
         {{ navitem("Hardware", "hardware", url_for("assets.hardware"), here == "/hardware" or family == "hardware", counts.hardware) }}
