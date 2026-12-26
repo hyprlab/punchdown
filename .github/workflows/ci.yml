@@ -53,6 +53,9 @@ jobs:
       - run: pip install --break-system-packages -r requirements-dev.txt
       - name: Browser suite, with the visual comparison
         run: tools/check.sh browser
+        env:
+          # GitHub's home folder is another user's, and Firefox won't start in it.
+          HOME: /root
       - name: Upload the screenshots that differ
         if: failure()
         uses: actions/upload-artifact@v4
