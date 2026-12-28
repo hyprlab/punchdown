@@ -6,6 +6,8 @@ All notable changes to Punchdown are documented here. The format follows
 
 ## Unreleased
 
+## [1.0.3] — 2026-12-28
+
 ### Changed
 - Importing from Hyprvolt goes step by step, as a spreadsheet does
 
