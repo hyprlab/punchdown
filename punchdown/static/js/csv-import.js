@@ -93,7 +93,7 @@ const BACK = { columns: () => "file", values: () => "columns", check: () => (rep
 
 if (opener) {
   wizard = new Stepper({
-    prefix: "csv", opener, again: true, next, forward: FORWARD, back: BACK,
+    prefix: "csv", opener, next, forward: FORWARD, back: BACK,
     steps: ["file", "columns", "values", "check", "done"],
     skipped: (step) => step === "values" && !report?.asks.length,
     begin: () => wizard.open(wizard.at === "done" ? "file" : wizard.at),

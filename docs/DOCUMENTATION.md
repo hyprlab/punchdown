@@ -20,7 +20,7 @@ account out everywhere else; the session that changed it stays signed in.
 The wizard leads on to the setup guide, a window with its steps down the side, which fills the library with you: it shows how hardware,
 software and documents go together, brings in what you have from [Tiles](#tiles),
 [a spreadsheet](#importing-a-spreadsheet) or [Hyprvolt](#importing-from-hyprvolt), and has the forms to
-add the rest. Its Import step comes back after each file, for another spreadsheet or Hyprvolt. Leave it at any step: it waits in the admin's sidebar until it is finished or skipped, and
+add the rest. Its Import step comes back after each file and after Tiles, for whatever else there is to bring. Leave it at any step: it waits in the admin's sidebar until it is finished or skipped, and
 **Settings > About > Setup guide** opens it again for anyone who can edit.
 
 From a clone of the repository, `docker compose up -d --build` builds the
@@ -388,7 +388,7 @@ connect it, so that a service there and its page here are kept the same:
 2. Here, open Settings > Tiles, choose **Connect to Tiles** and paste it. If the link says `localhost`,
    put the server's IP address there instead.
 3. Check each match. Services are matched by MAC address, IP address and port, hostname, container
-   and name, and each says why. Nothing is connected until you have looked at it, and any match can
+   and name, and each says why; those under **Weak matches** are less certain. Nothing is connected until you have looked at it, and any match can
    be changed to another record, from a list you can search.
 4. The rest are skipped. Tick those to add here, or all of them at once, and say what each one is.
 5. Choose what happens when something changes later, and look over what would be done. Nothing is

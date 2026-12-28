@@ -48,7 +48,7 @@ const FORWARD = {
 
 if (opener) {
   wizard = new Stepper({
-    prefix: "hyprvolt", opener, again: true, next, forward: FORWARD, back: { check: () => "file" },
+    prefix: "hyprvolt", opener, next, forward: FORWARD, back: { check: () => "file" },
     steps: ["file", "check", "done"],
     begin: () => wizard.open(wizard.at === "done" ? "file" : wizard.at),
   });

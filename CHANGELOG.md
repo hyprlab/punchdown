@@ -7,8 +7,8 @@ All notable changes to Punchdown are documented here. The format follows
 ## Unreleased
 
 ### Changed
-- In the setup guide, importing from Hyprvolt or a spreadsheet leads back to the Import step, for another file or to connect Tiles
-- The groups of matches with Tiles are called Matches, Close matches and Unmatched
+- In the setup guide, importing from Hyprvolt or a spreadsheet and connecting to Tiles lead back to the Import step, for another file or source
+- The groups of matches with Tiles are called Matches, Weak matches and Unmatched, in that order
 
 ## [1.0.3] — 2026-12-28
 

@@ -139,6 +139,12 @@ def through_tiles(page, tiles):
         expect(page.locator("#tiles-panel").get_by_role("heading", name=title, exact=True)).to_be_visible()
 
 
+def back_to_import(page):
+    page.get_by_role("link", name="Back to Import").click()
+    expect(page.locator(".steps-panel:visible")).to_have_count(0)
+    step(page, "Import from outside sources")
+
+
 def test_connecting_to_tiles(page, tiles):
     at(page, "bring", "Import from outside sources")
     page.get_by_role("button", name="Connect to Tiles").click()
@@ -150,12 +156,11 @@ def test_connecting_to_tiles(page, tiles):
     expect(page.get_by_role("button", name="Connect to Tiles")).to_be_focused()
     page.keyboard.press("Enter")
     through_tiles(page, tiles)
-    page.get_by_role("link", name="Continue").click()
-    step(page, "Add your hardware")
+    back_to_import(page)
+    expect(page.locator(".guide-way").first).to_contain_text("Connected, 1 service matched.")
+    onward(page, "Add your hardware")
     onward(page, "Software and apps")
     expect(page.locator(".guide .row .card-link")).to_have_text("Karakeep")
-    page.locator('[data-guide-step="bring"]').click()
-    expect(page.locator(".guide-way").first).to_contain_text("Connected, 1 service matched.")
 
 
 def test_leaving_tiles_half_way(page, tiles):
@@ -183,12 +188,6 @@ def test_the_settings_still_have_tiles(page, tiles):
     page.keyboard.press("Escape")
     expect(page.locator("#tiles-panel")).to_be_hidden()
     expect(page.locator("#settings-modal")).to_be_visible()
-
-
-def back_to_import(page):
-    page.get_by_role("link", name="Back to Import").click()
-    expect(page.locator(".steps-panel:visible")).to_have_count(0)
-    step(page, "Import from outside sources")
 
 
 def import_csv(page, name):

@@ -162,7 +162,8 @@ if (opener) {
     target.disabled = true;
     api("/admin/tiles/undo", { batch: report.batch }).then(({ count }) => {
       byId("tiles-done").textContent = `Undone. ${plural(count, "record")} moved to the trash. The matches stay.`;
-      byId("tiles-see").hidden = target.hidden = true;
+      target.hidden = true;
+      byId("tiles-see").hidden = !wizard.inGuide;
     }).catch(toastError).finally(() => { target.disabled = false; });
   });
 }

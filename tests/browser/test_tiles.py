@@ -1,6 +1,8 @@
 """Connecting to Tiles, in the browser: the wizard over the settings window,
 and the page of what waits. Tiles is a stand-in on a port of its own."""
 
+import re
+
 import pytest
 from playwright.sync_api import expect
 
@@ -38,7 +40,7 @@ def slide_of(page):
 
 
 def unfold(slide, name):
-    toggle = slide.get_by_role("button", name=name)
+    toggle = slide.get_by_role("button", name=re.compile(f"^{name}"))
     expect(toggle).to_have_attribute("aria-expanded", "false")
     toggle.click()
 
@@ -73,11 +75,13 @@ def test_from_the_link_to_everything_matched(new_page, api, tiles, library, view
     # Each match is looked at before anything goes on.
     expect(slide.locator("#tiles-sum")).to_have_text("2 matched, 1 skipped. 2 matches left to check.")
     expect(slide.get_by_role("button", name="Next")).to_be_disabled()
-    slide.get_by_label("Karakeep is right").check()
-    expect(slide.get_by_role("button", name="Matches 1 of 1 checked")).to_be_visible()
-    expect(slide.get_by_label("Plex is right")).to_be_hidden()
-    unfold(slide, "Close matches")
+    groups = [re.compile(f"^{name}") for name in ("Matches", "Weak matches", "Unmatched")]
+    expect(slide.locator(".tiles-fold")).to_have_text(groups)
     slide.get_by_label("Plex is right").check()
+    expect(slide.get_by_role("button", name="Matches 1 of 1 checked")).to_be_visible()
+    expect(slide.get_by_label("Karakeep is right")).to_be_hidden()
+    unfold(slide, "Weak matches")
+    slide.get_by_label("Karakeep is right").check()
     unfold(slide, "Unmatched")
     slide.get_by_label("Add Sonarr").check()
     expect(slide.locator("#tiles-sum")).to_have_text("2 matched, 1 to add.")
@@ -108,7 +112,6 @@ def test_choosing_another_match_frees_the_first(page, tiles, library):
     page.keyboard.press("Escape")
     expect(slide).to_be_visible()
     pick(page, slide.get_by_role("button", name="Sonarr is: Skip"), "plex", "Plex")
-    unfold(slide, "Close matches")
     expect(slide.get_by_role("button", name="Plex is: Skip")).to_be_visible()
     expect(slide.locator('[data-service="s"] .tiles-why')).to_contain_text("http://10.0.0.5:32400")
     expect(slide.get_by_label("Add Sonarr")).to_be_checked()
@@ -129,7 +132,7 @@ def test_a_group_that_is_right_makes_room_for_the_next(page, api, tiles):
     slide.get_by_role("button", name="All 2 are right").click()
     expect(slide.get_by_label("Notes 1 is right")).to_be_hidden()
     expect(slide.get_by_role("button", name="All 2 are right")).to_be_hidden()
-    expect(slide.get_by_role("button", name="Matches 2 of 2 checked")).to_be_visible()
+    expect(slide.get_by_role("button", name="Weak matches 2 of 2 checked")).to_be_visible()
     expect(slide.get_by_role("button", name="Unmatched 3 of 3 skipped")).to_be_focused()
     expect(slide.get_by_label("Add Sonarr")).to_be_visible()
 

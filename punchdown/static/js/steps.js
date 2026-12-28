@@ -14,10 +14,9 @@ export class Stepper {
    * skipped(step): whether it is left out. next(step): what the button says,
    * what it says while it works, and whether it is ready. forward and back:
    * what the two buttons do at each step; back answers with the step.
-   * begin: what opens it at the right one, once it is in its place.
-   * again: whether there may be another to do, so the guide stays at its step. */
-  constructor({ prefix, opener, steps, skipped = () => false, next, forward, back, begin, again = false }) {
-    Object.assign(this, { prefix, opener, steps, skipped, next, forward, back, begin, again, at: steps[0] });
+   * begin: what opens it at the right one, once it is in its place. */
+  constructor({ prefix, opener, steps, skipped = () => false, next, forward, back, begin }) {
+    Object.assign(this, { prefix, opener, steps, skipped, next, forward, back, begin, at: steps[0] });
     this.modal = byId("settings-modal");
     this.section = this.modal.querySelector(".settings-main");
     this.slide = byId(`${prefix}-panel`);
@@ -101,11 +100,9 @@ export class Stepper {
     this.slide.querySelector(`[data-step="${step}"] .import-title`).focus({ preventScroll: true });
   }
 
-  // From the guide, its end leads on, or back to do another, rather than to what it made.
+  // From the guide, its end leads back to its step, for another, rather than to what it made.
   carryOn() {
-    const see = this.part("see");
-    const { step, next } = this.window.dataset;
-    Object.assign(see, { href: `/?guide=${this.again ? step : next}`, textContent: this.again ? "Back to Import" : "Continue", hidden: false });
+    Object.assign(this.part("see"), { href: `/?guide=${this.window.dataset.step}`, textContent: "Back to Import", hidden: false });
   }
 
   // One of the steps' names at the top.

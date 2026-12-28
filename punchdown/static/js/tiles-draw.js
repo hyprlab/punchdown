@@ -40,8 +40,8 @@ export function drawRow(row, service, review) {
 }
 
 const GROUPS = [
-  ["unsure", "Matches", ({ match, sure }) => match && !sure],
-  ["sure", "Close matches", ({ match, sure }) => match && sure],
+  ["sure", "Matches", ({ match, sure }) => match && sure],
+  ["unsure", "Weak matches", ({ match, sure }) => match && !sure],
   ["none", "Unmatched", ({ match }) => !match],
 ];
 
