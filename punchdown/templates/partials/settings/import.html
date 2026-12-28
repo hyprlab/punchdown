@@ -1,25 +1,6 @@
-      <div class="setting-actions"><button type="button" class="btn btn--primary" id="csv-open">{{ icon("download") }}Import a CSV file</button></div>
+      <div class="setting-actions">
+        <button type="button" class="btn btn--primary" id="csv-open">{{ icon("download") }}Import a CSV file</button>
+        <button type="button" class="btn" id="hyprvolt-open">{{ icon("bolt") }}Import from Hyprvolt</button>
+      </div>
       {% include "partials/csv_import.html" %}
-
-      <p class="setting-label setting-label--spaced">From Hyprvolt</p>
-      <form class="stack" id="import-form" action="{{ url_for('imports.from_hyprvolt') }}">
-        <input class="input filepick" type="file" name="file" accept=".json,.gz,.tgz,.tar" aria-label="File from Hyprvolt" required>
-        <p class="form-error" data-error hidden></p>
-        <button class="btn" type="submit"><span class="btn-label">Check the file</span><span class="btn-busy" hidden>Reading…</span></button>
-        <label class="field">
-          <span class="field-label">Secrets key to unlock passwords stored in the Hyprvolt archive</span>
-          <input name="key" type="password" autocomplete="off" spellcheck="false" maxlength="100" placeholder="From Settings > Secrets there, or secrets.key">
-        </label>
-        <p class="hint">Used for this import and not kept. Passwords are encrypted again with this app's own key.</p>
-        <label class="check"><input type="checkbox" name="restricted" value="1"><span>Bring restricted documents too. Everyone who can sign in here can read them.</span></label>
-      </form>
-      <section class="import-found" id="import-found" aria-live="polite" hidden>
-        <h3 class="import-title" data-title></h3>
-        <dl class="facts import-facts" data-made></dl>
-        <div data-left-block>
-          <h4 class="rail-title">Left out</h4>
-          <ul class="import-left" data-left></ul>
-        </div>
-        <button type="button" class="btn btn--primary" data-import><span class="btn-label">Import</span><span class="btn-busy" hidden>Importing…</span></button>
-        <a class="btn btn--primary" href="{{ url_for('assets.hardware') }}" data-done hidden>See the library</a>
-      </section>
+      {% include "partials/hyprvolt_import.html" %}

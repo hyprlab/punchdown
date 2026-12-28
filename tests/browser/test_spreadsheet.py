@@ -74,7 +74,7 @@ def test_undoing_it(page, slide):
     expect(slide.locator("#csv-done")).to_contain_text("in the trash")
     expect(slide.get_by_role("link", name="See what was added")).to_be_hidden()
     wait_for_reload(page, lambda: slide.get_by_role("button", name="Back to Import").click())
-    expect(page.locator("#import-form")).to_be_visible()
+    expect(page.locator("#hyprvolt-open")).to_be_visible()
     expect(page.get_by_role("navigation", name="Library").locator(".count")).to_have_count(0)
 
 
@@ -166,4 +166,4 @@ def test_on_a_phone(new_page, api):
     assert slide.locator(".steps-body").evaluate("b => b.scrollWidth <= b.clientWidth")
     page.keyboard.press("Escape")
     expect(slide).to_be_hidden()
-    expect(page.locator("#import-form")).to_be_visible()  # not back to the list of sections
+    expect(page.locator("#hyprvolt-open")).to_be_visible()  # not back to the list of sections

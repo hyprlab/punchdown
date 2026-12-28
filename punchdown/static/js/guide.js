@@ -1,6 +1,6 @@
 /* The setup guide, in a window like the settings': its steps down the side,
  * and the one chosen beside them. The panel's forms and the steps of Tiles
- * (steps.js) take the step's place there, and lead back to it. */
+ * or an import (steps.js) take the step's place there, and lead back to it. */
 import { api } from "../ui/js/api.js";
 import { closeDialog, markRestoring } from "../ui/js/dialogs.js";
 import { remember } from "../ui/js/restore.js";

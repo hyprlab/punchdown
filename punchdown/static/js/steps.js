@@ -1,6 +1,6 @@
 /* What takes the place of a settings section and goes one step at a time, with
- * the rail beside it as ever: importing a spreadsheet (csv-import.js),
- * matching with Tiles (tiles-wizard.js). Its markup is
+ * the rail beside it as ever: importing a spreadsheet (csv-import.js)
+ * or from Hyprvolt (import.js), matching with Tiles (tiles-wizard.js). Its markup is
  * partials/step_panel.html. A button with data-steps="<prefix>" in the
  * setup guide (guide.js) has them there instead. */
 import { setBusy } from "../ui/js/api.js";

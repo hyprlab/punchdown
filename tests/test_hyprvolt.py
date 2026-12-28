@@ -224,7 +224,7 @@ def test_a_database_too_large_to_take(bring, tmp_path, monkeypatch):
 
 
 def test_it_is_in_the_settings(client, admin):
-    assert 'id="import-form"' in client.get("/").get_data(as_text=True)
+    assert 'id="hyprvolt-open"' in client.get("/").get_data(as_text=True)
     assert client.get("/import").status_code == 404
 
 

@@ -4,6 +4,7 @@ forms it has everywhere, and Tiles connected without leaving its window."""
 import pytest
 from playwright.sync_api import expect
 
+from ..hyprvolt import export
 from ..tiles import FakeTiles, Served, service
 from .conftest import PHONE, open_settings, wait_for_reload
 
@@ -199,13 +200,28 @@ def test_a_spreadsheet(page):
     expect(page.locator(".guide .row .card-link")).to_have_text("nas1")
 
 
-def test_hyprvolt_is_in_the_settings_over_it(page):
+@pytest.mark.parametrize("viewport", [None, PHONE])
+def test_hyprvolt(new_page, api, viewport):
+    """In the window of the guide, from the file to the next step."""
+    page = new_page(api, viewport=viewport)
     at(page, "bring", "Import from outside sources")
     page.get_by_role("button", name="Import from Hyprvolt").click()
-    expect(page.locator("#import-form")).to_be_visible()
-    page.keyboard.press("Escape")
+    slide = page.locator("#guide-modal #hyprvolt-panel")
+    expect(slide).to_be_visible()
     expect(page.locator("#settings-modal")).to_be_hidden()
+    page.keyboard.press("Escape")
+    expect(slide).to_be_hidden()
     step(page, "Import from outside sources")
+    page.get_by_role("button", name="Import from Hyprvolt").click()
+    slide.get_by_label("Backup or JSON export").set_input_files(
+        {"name": "export.json", "mimeType": "application/json", "buffer": export()}
+    )
+    slide.get_by_role("button", name="Next").click()
+    assert slide.locator(".steps-body").evaluate("b => b.scrollWidth <= b.clientWidth")
+    slide.get_by_role("button", name="Import", exact=True).click()
+    slide.get_by_role("link", name="Continue").click()
+    step(page, "Add your hardware")
+    expect(page.locator(".guide .row .card-link", has_text="pve1")).to_be_visible()
 
 
 def test_the_way_back_to_it(page):

@@ -65,7 +65,7 @@ them out of the image.
 | `.lightbox` | Photos over the window, to look at closely |
 | `.art`, `.photo` | A chosen icon wherever one is drawn, and the photo on a page |
 | `.editor` | The Markdown editor |
-| `#guide-modal`, `.guide`, `.guide-map`, `.guide-tips` | The setup guide: a window like the settings' with its steps in the rail, a step, the picture of how the library fits together, and what is worth knowing. The forms and the steps of Tiles are in it, in place of the step |
+| `#guide-modal`, `.guide`, `.guide-map`, `.guide-tips` | The setup guide: a window like the settings' with its steps in the rail, a step, the picture of how the library fits together, and what is worth knowing. The forms and the steps of Tiles or an import are in it, in place of the step |
 | `.label` | A 4 × 1 inch label, in real units |
 
 ## Interface rules

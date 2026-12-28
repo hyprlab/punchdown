@@ -1,0 +1,25 @@
+{# Importing from Hyprvolt (import.js). #}
+{% from "partials/step_panel.html" import step, step_panel with context %}
+{% call step_panel("hyprvolt", "Import", "Import from Hyprvolt", (("file", "File"), ("check", "Check"), ("done", "Done")), "See the library") %}
+  {% call step("file", "Choose the file") %}
+  <form class="stack" id="hyprvolt-form" action="{{ url_for('imports.from_hyprvolt') }}">
+    <label class="field"><span class="field-label">Backup or JSON export from Hyprvolt</span><input class="input filepick" type="file" name="file" accept=".json,.gz,.tgz,.tar"></label>
+    <label class="field">
+      <span class="field-label">Secrets key to unlock passwords stored in the Hyprvolt archive</span>
+      <input name="key" type="password" autocomplete="off" spellcheck="false" maxlength="100" placeholder="From Settings > Secrets there, or secrets.key">
+    </label>
+    <p class="hint">Used for this import and not kept. Passwords are encrypted again with this app's own key.</p>
+    <label class="check"><input type="checkbox" name="restricted" value="1"><span>Bring restricted documents too. Everyone who can sign in here can read them.</span></label>
+  </form>
+  {% endcall %}
+
+  {% call step("check", "Check what it brings") %}
+  <p class="csv-sum" id="hyprvolt-sum" aria-live="polite"></p>
+  <dl class="facts import-facts" data-made></dl>
+  <div id="hyprvolt-left" hidden><h5 class="rail-title">Left out</h5><ul class="import-left"></ul></div>
+  {% endcall %}
+
+  {% call step("done", "Imported") %}
+  <dl class="facts import-facts" data-made></dl>
+  {% endcall %}
+{% endcall %}

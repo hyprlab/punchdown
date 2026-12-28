@@ -354,7 +354,7 @@ fill in what is missing, write over it or add it again. An empty cell never empt
 
 ## Importing from Hyprvolt
 
-An admin can bring a Hyprvolt library over in Settings > Import.
+An admin can bring a Hyprvolt library over in Settings > Import or in the setup guide.
 It takes either file Hyprvolt writes:
 
 | File | From, in Hyprvolt | Brings |
@@ -366,8 +366,8 @@ To bring the passwords, use a backup and give Hyprvolt's secrets key with it:
 Settings > Secrets there downloads it. The key is used for that import only, and the passwords
 are encrypted again with this app's own key.
 
-**Check the file** first shows what would be made and what would be left out, without
-saving anything. **Import** then saves it. Importing the same library again adds only
+**Next** shows what would be made and what would be left out, without saving
+anything. **Import** then saves it. Importing the same library again adds only
 what is new; what was edited here in the meantime stays as it is.
 
 Some things take another form here, as this app has only hardware, software and documents:
