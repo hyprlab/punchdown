@@ -40,9 +40,9 @@ export function drawRow(row, service, review) {
 }
 
 const GROUPS = [
-  ["unsure", "Look closely", ({ match, sure }) => match && !sure],
-  ["sure", "Very likely the same", ({ match, sure }) => match && sure],
-  ["none", "Nothing like it here", ({ match }) => !match],
+  ["unsure", "Matches", ({ match, sure }) => match && !sure],
+  ["sure", "Close matches", ({ match, sure }) => match && sure],
+  ["none", "Unmatched", ({ match }) => !match],
 ];
 
 // What a group can have done to all of it at once.
