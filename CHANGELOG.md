@@ -6,6 +6,9 @@ All notable changes to Punchdown are documented here. The format follows
 
 ## Unreleased
 
+### Changed
+- In the setup guide, importing from Hyprvolt or a spreadsheet leads back to the Import step, for another file or to connect Tiles
+
 ## [1.0.3] — 2026-12-28
 
 ### Changed

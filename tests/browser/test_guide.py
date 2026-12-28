@@ -4,7 +4,7 @@ forms it has everywhere, and Tiles connected without leaving its window."""
 import pytest
 from playwright.sync_api import expect
 
-from ..hyprvolt import export
+from ..hyprvolt import another, export
 from ..tiles import FakeTiles, Served, service
 from .conftest import PHONE, open_settings, wait_for_reload
 
@@ -185,43 +185,71 @@ def test_the_settings_still_have_tiles(page, tiles):
     expect(page.locator("#settings-modal")).to_be_visible()
 
 
-def test_a_spreadsheet(page):
-    at(page, "bring", "Import from outside sources")
+def back_to_import(page):
+    page.get_by_role("link", name="Back to Import").click()
+    expect(page.locator(".steps-panel:visible")).to_have_count(0)
+    step(page, "Import from outside sources")
+
+
+def import_csv(page, name):
     page.get_by_role("button", name="Import a CSV file").click()
-    page.locator("#csv-paste").fill("Name,Type\nnas1,NAS")
+    page.locator("#csv-paste").fill(f"Name,Type\n{name},NAS")
     forward = page.locator("#csv-next")
     forward.click()
     expect(page.get_by_role("heading", name="Match the columns")).to_be_visible()
     forward.click()
     expect(forward).to_have_accessible_name("Import 1")
     forward.click()
-    page.get_by_role("link", name="Continue").click()
-    step(page, "Add your hardware")
-    expect(page.locator(".guide .row .card-link")).to_have_text("nas1")
+    expect(page.locator("#csv-done")).to_have_text("Added 1 record.")
+
+
+def test_one_spreadsheet_after_another(page):
+    at(page, "bring", "Import from outside sources")
+    import_csv(page, "nas1")
+    back_to_import(page)
+    import_csv(page, "nas2")
+    # Undone, it still leads back.
+    page.get_by_role("button", name="Undo the import").click()
+    expect(page.locator("#csv-done")).to_contain_text("in the trash")
+    back_to_import(page)
+    import_csv(page, "nas3")
+    back_to_import(page)
+    onward(page, "Add your hardware")
+    expect(page.locator(".guide .row .card-link")).to_have_text(["nas3", "nas1"])
+
+
+def import_hyprvolt(page, data):
+    page.get_by_role("button", name="Import from Hyprvolt").click()
+    slide = page.locator("#guide-modal #hyprvolt-panel")
+    expect(slide.get_by_role("heading", name="Choose the file")).to_be_visible()
+    slide.get_by_label("Backup or JSON export").set_input_files(
+        {"name": "export.json", "mimeType": "application/json", "buffer": data}
+    )
+    slide.get_by_role("button", name="Next").click()
+    expect(slide.locator("#hyprvolt-sum")).to_have_text("Nothing is saved yet.")
+    assert slide.locator(".steps-body").evaluate("b => b.scrollWidth <= b.clientWidth")
+    slide.get_by_role("button", name="Import", exact=True).click()
 
 
 @pytest.mark.parametrize("viewport", [None, PHONE])
-def test_hyprvolt(new_page, api, viewport):
-    """In the window of the guide, from the file to the next step."""
+def test_one_hyprvolt_after_another(new_page, api, viewport):
+    """In the window of the guide, and back at its step for the next."""
     page = new_page(api, viewport=viewport)
     at(page, "bring", "Import from outside sources")
     page.get_by_role("button", name="Import from Hyprvolt").click()
-    slide = page.locator("#guide-modal #hyprvolt-panel")
-    expect(slide).to_be_visible()
+    expect(page.locator("#guide-modal #hyprvolt-panel")).to_be_visible()
     expect(page.locator("#settings-modal")).to_be_hidden()
     page.keyboard.press("Escape")
-    expect(slide).to_be_hidden()
+    expect(page.locator("#hyprvolt-panel")).to_be_hidden()
     step(page, "Import from outside sources")
-    page.get_by_role("button", name="Import from Hyprvolt").click()
-    slide.get_by_label("Backup or JSON export").set_input_files(
-        {"name": "export.json", "mimeType": "application/json", "buffer": export()}
-    )
-    slide.get_by_role("button", name="Next").click()
-    assert slide.locator(".steps-body").evaluate("b => b.scrollWidth <= b.clientWidth")
-    slide.get_by_role("button", name="Import", exact=True).click()
-    slide.get_by_role("link", name="Continue").click()
-    step(page, "Add your hardware")
-    expect(page.locator(".guide .row .card-link", has_text="pve1")).to_be_visible()
+    import_hyprvolt(page, export())
+    back_to_import(page)
+    import_hyprvolt(page, another())
+    back_to_import(page)
+    # Tiles is there to connect next.
+    expect(page.get_by_role("button", name="Connect to Tiles")).to_be_visible()
+    onward(page, "Add your hardware")
+    expect(page.locator(".guide .row .card-link", has_text="pve1")).to_have_count(2)
 
 
 def test_the_way_back_to_it(page):

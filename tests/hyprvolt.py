@@ -31,6 +31,11 @@ def export(**changes) -> bytes:
     return json.dumps({"format": "hyprvolt-export", "version": 1, "tables": {**tables(), **changes}}).encode()
 
 
+def another() -> bytes:
+    """Another Hyprvolt's export: the same ids, given at other times."""
+    return export(entities=[{**row, "created_at": "2021-05-06T07:08:09"} for row in tables()["entities"]])
+
+
 def backup(tmp_path) -> bytes:
     path = tmp_path / "hyprvolt.db"
     found = tables()

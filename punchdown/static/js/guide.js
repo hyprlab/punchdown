@@ -26,7 +26,8 @@ function mark() {
     if (index === here) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
   });
   const following = items()[here + 1];
-  // Where the steps of Tiles or an import lead on to.
+  // Where the steps of Tiles lead on to, and those of an import back to.
+  dialog.dataset.step = stepOf(at) ?? "";
   dialog.dataset.next = following?.dataset.guideStep ?? "";
   byId("guide-back").hidden = here === 0;
   byId("guide-next").textContent = following ? "Next" : "Finish";

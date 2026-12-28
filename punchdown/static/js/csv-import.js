@@ -93,7 +93,7 @@ const BACK = { columns: () => "file", values: () => "columns", check: () => (rep
 
 if (opener) {
   wizard = new Stepper({
-    prefix: "csv", opener, next, forward: FORWARD, back: BACK,
+    prefix: "csv", opener, again: true, next, forward: FORWARD, back: BACK,
     steps: ["file", "columns", "values", "check", "done"],
     skipped: (step) => step === "values" && !report?.asks.length,
     begin: () => wizard.open(wizard.at === "done" ? "file" : wizard.at),
@@ -115,7 +115,8 @@ if (opener) {
     target.disabled = true;
     api("/import/csv/undo", { batch: report.batch }).then(({ count }) => {
       byId("csv-done").textContent = `Undone. ${count === 1 ? "The record it added is" : `The ${count.toLocaleString()} records it added are`} in the trash.`;
-      byId("csv-see").hidden = target.hidden = true;
+      target.hidden = true;
+      byId("csv-see").hidden = !wizard.inGuide;
     }).catch(toastError).finally(() => { target.disabled = false; });
   });
 }

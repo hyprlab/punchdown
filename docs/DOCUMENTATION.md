@@ -20,7 +20,7 @@ account out everywhere else; the session that changed it stays signed in.
 The wizard leads on to the setup guide, a window with its steps down the side, which fills the library with you: it shows how hardware,
 software and documents go together, brings in what you have from [Tiles](#tiles),
 [a spreadsheet](#importing-a-spreadsheet) or [Hyprvolt](#importing-from-hyprvolt), and has the forms to
-add the rest. Leave it at any step: it waits in the admin's sidebar until it is finished or skipped, and
+add the rest. Its Import step comes back after each file, for another spreadsheet or Hyprvolt. Leave it at any step: it waits in the admin's sidebar until it is finished or skipped, and
 **Settings > About > Setup guide** opens it again for anyone who can edit.
 
 From a clone of the repository, `docker compose up -d --build` builds the
@@ -368,7 +368,8 @@ are encrypted again with this app's own key.
 
 **Next** shows what would be made and what would be left out, without saving
 anything. **Import** then saves it. Importing the same library again adds only
-what is new; what was edited here in the meantime stays as it is.
+what is new; what was edited here in the meantime stays as it is. With more than one Hyprvolt, import
+each in turn.
 
 Some things take another form here, as this app has only hardware, software and documents:
 

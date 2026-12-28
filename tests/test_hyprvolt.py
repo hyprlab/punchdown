@@ -8,7 +8,7 @@ import pytest
 from punchdown import files, hyprvolt, vault
 from punchdown.library import Asset, Document, Upload
 
-from .hyprvolt import KEY_TEXT, backup, export, tables
+from .hyprvolt import KEY_TEXT, another, backup, export, tables
 
 
 @pytest.fixture()
@@ -174,6 +174,14 @@ def test_importing_again_adds_only_what_is_new(app, client, bring):
     with app.app_context():
         assert (Asset.query.count(), Document.query.count()) == (before[0], before[1] + 1)
     assert "New</mark>" in client.get("/search?q=new+page").get_data(as_text=True)
+
+
+def test_a_second_hyprvolt_is_all_new(app, bring):
+    first = bring(export(), save="1").get_json()
+    second = bring(another(), save="1").get_json()
+    assert second["already"] == 0 and second["made"] == first["made"]
+    with app.app_context():
+        assert Asset.query.filter_by(name="pve1").count() == 2
 
 
 def test_restricted_records_only_when_asked(app, bring):
