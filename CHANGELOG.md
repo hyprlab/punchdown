@@ -6,6 +6,8 @@ All notable changes to Punchdown are documented here. The format follows
 
 ## Unreleased
 
+## [1.1.0] — 2026-12-29
+
 ### Changed
 - The panel stays open, with what is typed in it, as you go from page to page
 - The panel is beside the page in every window wide enough for both. It lies over the page only on a phone
