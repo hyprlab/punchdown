@@ -74,6 +74,8 @@ def test_signing_in_and_out(new_page, server):
     expect(page.locator(".context-title")).to_have_text("Dashboard")
 
     page.get_by_role("button", name="Sign out").click()
+    ask = page.get_by_role("dialog", name="Sign out of Punchdown?")
+    ask.get_by_role("button", name="Sign out").click()
     expect(page).to_have_url(server.url + "/login")
     page.goto("/docs?filter=pinned")
     expect(page).to_have_url(server.url + "/login?next=/docs?filter%3Dpinned")
