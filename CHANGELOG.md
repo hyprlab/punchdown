@@ -6,6 +6,8 @@ All notable changes to Punchdown are documented here. The format follows
 
 ## Unreleased
 
+## [1.0.5] — 2026-12-29
+
 ### Changed
 - Sign out asks first, just above your name in the sidebar
 
