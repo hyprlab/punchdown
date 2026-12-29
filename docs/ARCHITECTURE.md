@@ -115,7 +115,7 @@ question.
 | An admin setting | `INSTANCE_SETTINGS` in `admin.py` (see "Code" below) |
 | A settings section | A row in `settings_sections` in `partials/settings.html`, and `partials/settings/<id>.html` |
 | Something to show | A screen: a template that extends `shell`, rendered with `shell.page()`, its controls in the topbar. Never a floating dialog; only Settings and the setup guide float |
-| A form | The panel on the right: a template in `templates/panels/`, opened by anything with `data-panel="<url>"`; its behavior registered with `onForm()` from `panel.js` |
+| A form | The kit's panel, beside the page: a template in `templates/panels/`, opened by anything with `data-panel="<url>"`; its behavior registered with `onForm()` from `static/js/panel.js` |
 | An icon of the app's own | `icons.py`, drawn with `{{ icon("name") }}`. A record's is `{{ icon(record.icon) }}`: its kind's, or the address of the one chosen |
 | A place to search for icons | `SOURCES` in `icon-sources.js`, its tab in `partials/chooser.html`, and `icon_library.py` if it is somewhere new |
 | A wizard in Settings | `Stepper` in `steps.js`, its steps in a `step_panel` from `partials/step_panel.html`. A button with `data-steps="<prefix>"` in the setup guide opens it there |
@@ -254,7 +254,7 @@ presses Check for updates.
 | `tiles_links`, `tiles_items` | Which service in Tiles is which asset, with what both last held; what waits for someone and the latest changes |
 | `settings` | Instance settings an admin changes at runtime |
 | The session cookie | The signed-in user and the CSRF token |
-| The browser's storage | Drafts of what isn't saved (never a password), the panel's width, folded sidebar sections |
+| The browser's storage | Drafts of what isn't saved (never a password), the panel's widths, folded sidebar sections |
 
 Backing up the app is backing up `DATA_DIR` (see
 [DOCUMENTATION.md](DOCUMENTATION.md#backups)).

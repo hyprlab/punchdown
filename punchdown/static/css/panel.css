@@ -1,56 +1,14 @@
-/* The panel on the right, where things are added and edited: it stands beside
-   the page, never over it, so what is being written about stays in view. Then
-   the forms in it. */
+/* The panel (ui/css/panel.css) as this app has it, and the forms in it. */
 
-:root { --panel-min: 420px; }
-.panel {
-  --wide: var(--panel-w, 460px);
-  position: sticky; top: 0; z-index: 35; height: 100dvh; width: var(--wide); min-width: 0;
-  display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--line);
-}
-.panel[data-wide] { --wide: var(--panel-wide-w, max(var(--panel-min), 42vw)); }
-.panel[inert]:not(.is-closing) { display: none; }
-.panel.is-opening { animation: panel-in .28s cubic-bezier(.2, .8, .3, 1); }
-.panel.is-closing { animation: panel-out .24s cubic-bezier(.4, 0, .2, 1) both; }
-/* It takes its room as it comes and gives it back as it goes, so the page moves with it. */
-@keyframes panel-in { from { margin-right: calc(-1 * var(--wide)); } }
-@keyframes panel-out { to { margin-right: calc(-1 * var(--wide)); } }
-@keyframes panel-over { from { transform: translateX(100%); } }
-@keyframes panel-off { to { transform: translateX(100%); } }
-/* The gutter the page keeps for its scrollbar is beside the panel, so it takes the panel's color. */
-html:has(.panel:not([inert])) { background: var(--surface); }
-.panel.is-loading { opacity: .6; }
-/* Its left edge, dragged to make it wider (panel.js). */
-.panel-grip { position: absolute; inset: 0 auto 0 -4px; z-index: 2; width: 8px; cursor: col-resize; touch-action: none; }
-.panel-grip::after { content: ""; position: absolute; inset: 0 3px; transition: background .15s; }
-.panel-grip:hover::after, .panel-grip:focus-visible::after, html.is-widening .panel-grip::after { background: var(--accent); }
-.panel-grip:focus-visible { outline: none; }
-html.is-widening, html.is-widening * { cursor: col-resize !important; user-select: none; }
-
+.sidepanel { --narrowest: 400px; }
+/* A document wants more room than a form, and keeps a width of its own. */
+.sidepanel[data-width="document"] { --sidepanel-start: max(420px, 42vw); }
 .panel-slot { container: panel / inline-size; }
 .panel-slot, .panel-form { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-/* Level with the topbar's rule beside it. */
-.panel-head { display: flex; align-items: center; gap: 9px; flex: none; height: var(--topbar-h); padding: 0 12px 0 20px; border-bottom: 1px solid var(--line); }
+/* Only in the setup guide (guide.css). */
 .panel-back { display: none; }
-.panel-title { flex: 1; min-width: 0; font-size: 16px; font-weight: 720; letter-spacing: -0.018em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.panel-title:focus { outline: none; }
-.panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 16px; }
-.panel-body > .input { flex: none; }
-.panel-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex: none; padding: 12px 20px; border-top: 1px solid var(--line); }
-.panel-foot .form-error { flex: 1; }
-.panel-foot .btn--primary { min-width: 84px; }
-
-/* No room beside the page: the panel covers part of it, and on a phone all. */
-@media (max-width: 1180px) {
-  .panel, .panel[data-wide] { position: fixed; inset: 0 0 0 auto; z-index: 46; width: min(560px, 92vw); box-shadow: var(--shadow-2); }
-  .panel.is-opening { animation-name: panel-over; }
-  .panel.is-closing { animation-name: panel-off; }
-}
-@media (max-width: 700px) {
-  .panel, .panel[data-wide] { width: 100%; border-left: 0; padding-bottom: env(safe-area-inset-bottom); }
-  .panel-grip { display: none; }
-  html:has(.panel:not([inert])) { overflow: hidden; }
-}
+.sidepanel-body > .input { flex: none; }
+.sidepanel-foot .btn--primary { min-width: 84px; }
 
 /* ————— Choosing a kind ————— */
 .kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px; }

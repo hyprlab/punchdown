@@ -2,17 +2,17 @@
     with Save. -#}
 
 {% macro head(title, icon_name=none) %}
-<div class="panel-head">
-  <button type="button" class="iconbtn panel-back" data-panel-close aria-label="Back" title="Back (Esc)">{{ icon("back") }}</button>
+<div class="sidepanel-head">
+  <button type="button" class="iconbtn panel-back" data-close-panel aria-label="Back" title="Back (Esc)">{{ icon("back") }}</button>
   {% if icon_name %}{{ icon(icon_name) }}{% endif %}
-  <h2 class="panel-title" tabindex="-1">{{ title }}</h2>
+  <h2 class="sidepanel-title" tabindex="-1">{{ title }}</h2>
   {{ caller() if caller else "" }}
-  <button type="button" class="iconbtn" data-panel-close aria-label="Close" title="Close (Esc)">{{ icon("close") }}</button>
+  <button type="button" class="iconbtn" data-close-panel aria-label="Close" title="Close (Esc)">{{ icon("close") }}</button>
 </div>
 {% endmacro %}
 
 {% macro foot(new) %}
-<div class="panel-foot">
+<div class="sidepanel-foot">
   <p class="form-error" data-error hidden></p>
   <button type="button" class="btn btn--quiet" data-panel-discard>Discard</button>
   <button type="submit" class="btn btn--primary" title="Save (Ctrl+S)">

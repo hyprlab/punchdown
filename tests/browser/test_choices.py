@@ -30,7 +30,7 @@ def test_ticking_what_an_address_and_a_sign_in_are_for(page, api):
     own.fill("proxmox")
     page.locator("#choices-sign-in").get_by_role("button", name="Add").click()
     own.fill("api")  # on the list already, and clicked away from
-    form.locator(".panel-title").click()
+    form.locator(".sidepanel-title").click()
     expect(login).to_have_text("Web, SSH, API, proxmox")
     wait_for_reload(page, lambda: page.keyboard.press("Control+s"))
     expect(page.locator(".address-name")).to_have_text(

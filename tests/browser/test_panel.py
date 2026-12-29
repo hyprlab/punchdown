@@ -37,7 +37,7 @@ HALFWAY = """() => {
 
 def test_the_page_moves_over_with_it(page):
     page.goto("/hardware")
-    page.add_style_tag(content=".panel { animation-duration: 3s !important; }")
+    page.add_style_tag(content=".sidepanel { animation-duration: 3s !important; }")
     content = page.locator("#content")
     whole = content.bounding_box()["width"]
     page.keyboard.press("a")
@@ -45,7 +45,7 @@ def test_the_page_moves_over_with_it(page):
     opening = page.evaluate(HALFWAY)
     page.evaluate("document.getElementById('panel').getAnimations()[0].finish()")
     beside = content.bounding_box()["width"]
-    page.evaluate("document.querySelector('[data-panel-close]').click()")
+    page.evaluate("document.querySelector('[data-close-panel]').click()")
     closing = page.evaluate(HALFWAY)
     for moving in (opening, closing):
         assert beside < moving["width"] < whole
@@ -111,6 +111,31 @@ def test_a_reload_brings_it_back(page, form):
     page.keyboard.press("Escape")
     page.goto("/hardware")
     expect(page.locator("#panel")).to_have_attribute("inert", "")
+
+
+def test_it_comes_along_to_another_page(page, form):
+    """Which shows that page, until one goes on with the text."""
+    form.locator("textarea").fill("**Strong**")
+    page.locator(".sidebar").get_by_role("link", name="Hardware").click()
+    page.wait_for_url("**/hardware")
+    title = page.locator("#panel").get_by_label("Title")
+    expect(title).to_have_value("Half written")
+    expect(title).not_to_be_focused()
+    expect(page.locator("#pane")).to_be_visible()
+    page.locator("#panel textarea").first.click()
+    expect(page.locator("#preview strong")).to_have_text("Strong")
+
+
+def test_a_document_has_a_width_of_its_own(page, form):
+    page.wait_for_timeout(300)
+    panel, grip = page.locator("#panel"), page.get_by_role("separator", name="Width of the panel")
+    grip.focus()
+    page.keyboard.press("ArrowRight")
+    document = panel.bounding_box()["width"]
+    page.keyboard.press("Escape")
+    open_panel(page, "a", "kinds")
+    page.wait_for_timeout(300)
+    assert panel.bounding_box()["width"] == 460 != document
 
 
 def test_a_password_is_never_in_a_draft(page):
@@ -207,7 +232,7 @@ def test_adding_is_in_the_corner_of_every_screen(page, api):
     # From a list of one kind it goes straight to that kind's form.
     page.wait_for_load_state()
     bar.get_by_role("button", name="Add server").click()
-    expect(page.locator("#panel .panel-title")).to_have_text("New server")
+    expect(page.locator("#panel .sidepanel-title")).to_have_text("New server")
 
 
 def test_on_a_phone_a_record_has_the_bar_to_itself(new_page, api):

@@ -1,9 +1,7 @@
 /* The shell as this app arranges it: the sidebar, the content with its bar,
-   and the panel beside it. The kit has the rest (ui/css/shell.css). */
+   and the pane. The kit has the rest (ui/css/shell.css, panel.css). */
 
-.shell { grid-template-columns: var(--sidebar-w) minmax(0, 1fr) auto; overflow-x: clip; }
-@media (max-width: 900px) { .shell { grid-template-columns: minmax(0, 1fr); } }
-/* The pane answers to its own width, which the panel changes, not to the window's. */
+/* The pane answers to its own width, also while the panel is in the setup guide. */
 .content { container: content / inline-size; background: var(--bg); }
 .pane { padding: clamp(18px, 3cqw, 30px) clamp(16px, 3.5cqw, 36px) 80px; }
 

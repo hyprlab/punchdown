@@ -157,7 +157,7 @@ def test_hardware_by_kind(page, api):
     expect(page.locator(".row-title")).to_have_text(["core"])
     page.wait_for_load_state()
     page.get_by_role("button", name="Add switch").click()
-    expect(page.locator("#panel .panel-title")).to_have_text("New switch")
+    expect(page.locator("#panel .sidepanel-title")).to_have_text("New switch")
 
 
 def test_pinning_puts_it_in_the_sidebar(page, api):

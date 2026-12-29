@@ -115,7 +115,7 @@ def test_an_icon_and_a_form_closed_with_the_window(page):
     page.keyboard.press("Escape")
     expect(page.locator("#icon-chooser")).to_be_hidden()
     expect(page.locator('#panel [name="name"]')).to_be_visible()
-    page.locator("#guide-modal .panel-head").get_by_role("button", name="Close").click()
+    page.locator("#guide-modal .sidepanel-head").get_by_role("button", name="Close").click()
     expect(page.locator("#guide-modal")).to_be_hidden()
     expect(page.locator("#panel")).to_be_hidden()
 

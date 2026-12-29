@@ -3,9 +3,10 @@
  * or an import (steps.js) take the step's place there, and lead back to it. */
 import { api } from "../ui/js/api.js";
 import { closeDialog, markRestoring } from "../ui/js/dialogs.js";
+import { closePanel } from "../ui/js/panel.js";
 import { remember } from "../ui/js/restore.js";
 import { toastError } from "../ui/js/toast.js";
-import { closePanel, isOpen, load } from "./panel.js";
+import { isOpen, load } from "./panel.js";
 
 const byId = (id) => document.getElementById(id);
 const dialog = byId("guide-modal");
@@ -84,7 +85,7 @@ function onClick(event) {
   if (item) go(addressOf(item.dataset.guideStep));
   else if (target.closest("[data-guide-end]")) end();
   // A cross in here is the window's, whatever it is on.
-  else if (target.closest(".panel-head [data-panel-close]:not(.panel-back), .steps-panel [data-close]")) {
+  else if (target.closest(".sidepanel-head [data-close-panel]:not(.panel-back), .steps-panel [data-close]")) {
     event.stopPropagation();
     closeDialog(dialog);
   }

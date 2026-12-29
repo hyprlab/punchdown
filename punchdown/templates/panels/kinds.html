@@ -1,8 +1,8 @@
 {# The panel's first step when adding hardware or software: what kind it is. #}
 {% from "panels/frame.html" import head %}
 {{ head("Add to the library") }}
-<div class="panel-body" data-form="kinds">
-  <input class="input" type="search" id="kind-filter" placeholder="Find a kind: switch, VLAN, license" aria-label="Find a kind" autocomplete="off" spellcheck="false" autofocus>
+<div class="sidepanel-body" data-form="kinds">
+  <input class="input" type="search" id="kind-filter" placeholder="Find a kind: switch, VLAN, license" aria-label="Find a kind" autocomplete="off" spellcheck="false" data-autofocus>
   {% for key, label, kinds in groups|sort(attribute="0", reverse=(family == "software")) %}
   <section class="kinds" data-family="{{ key }}">
     <h3 class="rail-title">{{ label }}</h3>

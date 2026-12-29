@@ -26,7 +26,7 @@ def test_adding_a_server(page, api, server):
     expect(kinds.locator(".kind:visible").first).to_contain_text("Server")
     page.keyboard.press("Enter")
     form = page.locator('#panel [data-form="asset"]')
-    expect(form.locator(".panel-title")).to_have_text("New server")
+    expect(form.locator(".sidepanel-title")).to_have_text("New server")
     expect(form.get_by_label("Name", exact=True)).to_be_focused()
     form.get_by_label("Name", exact=True).fill("pve1")
     nets = form.locator('[data-rows="interfaces"]')

@@ -47,7 +47,7 @@ class Starters {
 
   // From its first line, and with the buttons where they are.
   write(text) {
-    const form = this.flow.el.closest(".panel-body"), down = form.scrollTop;
+    const form = this.flow.el.closest(".sidepanel-body"), down = form.scrollTop;
     this.flow.write(text);
     this.flow.el.scrollTop = 0;
     form.scrollTop = down;

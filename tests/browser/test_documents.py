@@ -130,7 +130,7 @@ def test_going_between_the_starters(page):
     starter("How-to").evaluate("button => button.click()")  # a real click may scroll to it first
     expect(text).to_have_value(re.compile("^## Before you start"))
     expect(chosen).to_have_text("How-to")
-    for box in (".panel-body", ".editor-flow"):
+    for box in (".sidepanel-body", ".editor-flow"):
         expect(form.locator(box)).to_have_js_property("scrollTop", 0)
     # Nothing was written, so there is nothing to keep.
     starter("Change log").click()

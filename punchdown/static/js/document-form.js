@@ -1,6 +1,6 @@
 /* Writing a document: the page beside the form shows it as it will look, from
  * the server's own renderer, following what is typed and where. Where the two
- * don't fit side by side they take turns (panel.css). */
+ * don't fit side by side they take turns (editor.css). */
 import { api } from "../ui/js/api.js";
 import { setUpChoices } from "./choices.js";
 import { followLinks } from "./connected.js";
@@ -46,7 +46,7 @@ function drawPictures(form, cover, gallery) {
 function follow(text, box) {
   const room = text.scrollHeight - text.clientHeight;
   const share = room > 0 ? text.scrollTop / room : 0;
-  if (box.closest(".panel")) box.scrollTop = share * (box.scrollHeight - box.clientHeight);
+  if (box.closest(".sidepanel")) box.scrollTop = share * (box.scrollHeight - box.clientHeight);
   else window.scrollTo(0, share * (document.documentElement.scrollHeight - window.innerHeight));
 }
 
@@ -98,10 +98,10 @@ onForm("document", (form) => {
   setUpGallery(form.querySelector("[data-gallery]"));
   setUpToggle(form.querySelector("#preview-toggle"));
   const { note, cover, title, prose, gallery } = article();
-  const narrow = window.matchMedia("(max-width: 1180px)");
+  const narrow = window.matchMedia("(max-width: 700px)");
   const inPanel = document.createElement("div");
   inPanel.className = "panel-preview";
-  form.querySelector(".panel-body").after(inPanel);
+  form.querySelector(".sidepanel-body").after(inPanel);
   let timer = null;
   const { render, stop } = renderer(form, title, prose);
 
@@ -129,6 +129,8 @@ onForm("document", (form) => {
   const search = document.getElementById("search-input");
   search.addEventListener("input", showPane);
   flow.el.addEventListener("focusin", place);
+  // Brought along to another page, that page is what one came to see.
+  if (form.dataset.elsewhere) showPane();
 
   return () => {
     stop();

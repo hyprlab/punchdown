@@ -8,14 +8,14 @@
   {% call head(("New " ~ kind.noun) if new else "Edit", kind.icon) %}
   {% if new %}<button type="button" class="btn btn--xs btn--quiet" data-panel="{{ url_for('assets.choose', family=kind.family) }}">Change kind</button>{% endif %}
   {% endcall %}
-  <div class="panel-body">
+  <div class="sidepanel-body">
     {% if new %}{% include "guide/tips.html" %}{% endif %}
     <input type="hidden" name="kind" value="{{ kind.key }}">
     {% set hostname = kind.fields|selectattr("type", "equalto", "hostname")|first %}
     <div class="{{ 'group' if hostname }}">
       <label class="field">
         <span class="field-label">Name</span>
-        <input name="name" value="{{ record.name }}" maxlength="200" autocomplete="off" spellcheck="false" required {{ "autofocus" if new }}>
+        <input name="name" value="{{ record.name }}" maxlength="200" autocomplete="off" spellcheck="false" required {{ "data-autofocus" if new }}>
       </label>
       {% if hostname %}{{ field(hostname, values.get("hostname", ""), next_tag, none) }}{% endif %}
     </div>

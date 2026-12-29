@@ -9,10 +9,10 @@
 #guide-title:focus { outline: none; }
 
 /* ————— A form in it, in place of the step ————— */
-#guide-modal .panel { position: static; flex: 1; width: auto; height: auto; min-height: 0; padding: 0; border: 0; box-shadow: none; }
-#guide-modal .panel-grip { display: none; }
-#guide-modal .settings-main:has(> .panel:not([inert])) > :not(.panel) { display: none; }
-#guide-modal .panel-head { height: auto; padding: 14px 14px 14px 18px; }
+#guide-modal .sidepanel { position: static; flex: 1; width: auto; height: auto; min-height: 0; border: 0; animation: none; }
+#guide-modal .sidepanel-grip { display: none; }
+#guide-modal .settings-main:has(> .sidepanel:not([inert])) > :not(.sidepanel) { display: none; }
+#guide-modal .sidepanel-head { height: auto; padding: 14px 14px 14px 18px; }
 #guide-modal .panel-back { display: inline-flex; }
 
 /* ————— A step ————— */
@@ -27,8 +27,8 @@
 .guide-tips p { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
 /* Over the form of something new, and only in this window. */
-.panel .guide-tips { display: none; }
-#guide-modal .panel .guide-tips { display: grid; padding: 0 0 18px; border-top: 0; border-bottom: 1px solid var(--line); }
+.sidepanel .guide-tips { display: none; }
+#guide-modal .sidepanel .guide-tips { display: grid; padding: 0 0 18px; border-top: 0; border-bottom: 1px solid var(--line); }
 
 /* How Punchdown works: an example in a box of its own, each card in line with what it is one of. */
 .guide-map { display: grid; grid-template: auto repeat(3, auto) auto / 290px minmax(0, 1fr); gap: 0 28px; }

@@ -27,7 +27,7 @@
 .logo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 @media print {
-  .sidebar, .topbar, .scrim, .labels-head, .toast, .panel, .rail, .ptr, dialog { display: none !important; }
+  .sidebar, .topbar, .scrim, .labels-head, .toast, .sidepanel, .rail, .ptr, dialog { display: none !important; }
   .shell { display: block; }
   .content { container: none; }
   body, .pane { background: #fff; padding: 0; margin: 0; }
